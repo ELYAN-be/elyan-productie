@@ -11,8 +11,8 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=95">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=225">
 </head>
 <body class="page-vbd">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -20,7 +20,15 @@
 <svg style="display:none" aria-hidden="true"><defs>
   <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z" fill="currentColor"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7.2 3.8c.4-.4 1-.5 1.5-.3l2.1.9c.5.2.8.7.8 1.2v2.1c0 .4-.2.8-.6 1L9.5 9.5c1.2 2.3 3.1 4.2 5.4 5.4l.8-1.5c.2-.4.6-.6 1-.6h2.1c.5 0 1 .3 1.2.8l.9 2.1c.2.5.1 1.1-.3 1.5l-1.3 1.3c-.4.4-1 .6-1.6.5C11.4 19.4 4.6 12.6 3 5.7c-.1-.6.1-1.2.5-1.6L7.2 3.8z" fill="currentColor"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 6h10v10M18 6L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-logo" viewBox="0 0 32 32"><rect x="4" y="14" width="6" height="14" fill="currentColor"/><rect x="13" y="8" width="6" height="20" fill="currentColor"/><rect x="22" y="2" width="6" height="26" fill="currentColor"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6H10v6H5a1 1 0 0 1-1-1v-9.5z"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3.5h6l4 4V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4.5M9.5 12h5M9.5 16h5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M5 12h14M12 4v16"/></symbol>
+  <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 0 0 5.6-5.6L15.5 11.5 14.7 6.3z"/></symbol>
 </defs></svg>
 
 <header class="vbd-top">
@@ -29,37 +37,36 @@
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
       ELYAN
     </a>
+    <a class="vbd-top-demo" href="/ontdek-vakmannen-demo">Vakmannen</a>
   </div>
 </header>
 
 <!-- 01. Bedrijfsidentiteit -->
 <section class="vbd-hero" id="vbd-content">
-  <svg class="vbd-hero-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-    <rect x="4" y="14" width="6" height="14" fill="currentColor"/>
-    <rect x="13" y="8" width="6" height="20" fill="currentColor"/>
-    <rect x="22" y="2" width="6" height="26" fill="currentColor"/>
-  </svg>
   <div class="vbd-hero-inner">
-    <a class="vbd-back" href="/vakmannen">← Terug naar vakmannen</a>
+    <a class="vbd-back" href="/ontdek-vakmannen-demo">← Terug naar ontdekken</a>
 
     <header class="vbd-identity">
-      <div class="vbd-mark">
-        <img src="/assets/photos/hero.jpg" alt="">
-      </div>
       <div class="vbd-identity-copy">
-        <span class="vbd-cat-pill">Dakwerken</span>
         <h1 class="vbd-title">Noord Dakatelier</h1>
-        <p class="vbd-place">Antwerpen</p>
-        <p class="vbd-google">
+        <p class="vbd-meta"><span class="vbd-cat-pill">Dakwerken</span><span class="vbd-place">Antwerpen</span></p>
+        <a class="vbd-google" href="#vbdReviews">
           <svg aria-hidden="true"><use href="#i-star"></use></svg>
-          4,8 · 47 Google-beoordelingen
-        </p>
+          <strong>4,8</strong>
+          <span class="vbd-google-count">· 47 Google-beoordelingen</span>
+        </a>
+        <div class="vbd-trust">
+          <button type="button" class="vbd-trust-btn" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop">
+            <span class="vbd-trust-check" aria-hidden="true">✓</span>
+            Bedrijfsgegevens gecontroleerd
+          </button>
+        </div>
       </div>
     </header>
 
     <div class="vbd-actions">
       <a class="vbd-btn vbd-btn-call" href="tel:+3230000000">Bel vakman</a>
-      <a class="vbd-btn vbd-btn-primary" href="#vbdBook">Plan plaatsbezoek</a>
+      <button type="button" class="vbd-btn vbd-btn-primary" data-vbd-open-book>Plan plaatsbezoek</button>
     </div>
   </div>
 </section>
@@ -73,17 +80,24 @@
       <span class="vbd-gallery-count" id="vbdCount">1 / 5</span>
       <span class="vbd-gallery-open">Bekijk alle foto's</span>
     </button>
-    <div class="vbd-gallery-rail" aria-hidden="true">
-      <button type="button" class="vbd-rail-tile" data-jump="1">
+    <div class="vbd-gallery-rail">
+      <button type="button" class="vbd-rail-tile" data-jump="1" aria-label="Bekijk foto 2">
         <img src="/assets/photos/why.jpg" alt="">
       </button>
-      <button type="button" class="vbd-rail-tile" data-jump="2">
+      <button type="button" class="vbd-rail-tile" data-jump="2" aria-label="Bekijk foto 3">
         <img src="/assets/photos/editorial.jpg" alt="">
       </button>
-      <button type="button" class="vbd-rail-tile" data-jump="3">
+      <button type="button" class="vbd-rail-tile" data-jump="3" aria-label="Bekijk foto 4">
         <img src="/assets/photos/about.jpg" alt="">
         <span class="vbd-rail-more">+2</span>
       </button>
+    </div>
+    <div class="vbd-gallery-mobile">
+      <div class="vbd-gallery-scroller" id="vbdGalleryScroll" aria-label="Projectfoto's, veeg horizontaal"></div>
+      <div class="vbd-gallery-bar">
+        <span class="vbd-gallery-mcount" id="vbdMCount" aria-live="polite">1 / 5</span>
+        <button type="button" class="vbd-gallery-all" id="vbdMAll">Bekijk alle foto's</button>
+      </div>
     </div>
   </section>
 
@@ -95,101 +109,47 @@
     <p class="vbd-lb-count" id="vbdLbCount" aria-live="polite">1 / 5</p>
   </div>
 
-  <!-- 03. Projectbeschikbaarheid (renovatie) ≠ plaatsbezoekmomenten -->
-  <section class="vbd-avail" id="vbdAvail" data-avail="open" aria-labelledby="vbdAvailStatus">
-    <div class="vbd-avail-copy">
-      <div class="vbd-sec-head">
-        <p class="vbd-sec-kicker">Beschikbaarheid</p>
-      </div>
-      <h2 class="vbd-sr">Beschikbaarheid</h2>
-      <p class="vbd-avail-status" id="vbdAvailStatus">Nieuwe projecten vanaf november 2026</p>
-      <p class="vbd-avail-meta">Plaatsbezoeken afzonderlijk in te plannen</p>
-    </div>
-  </section>
+  <nav class="vbd-subnav" id="vbdSubnav" aria-label="Secties van dit profiel">
+    <a href="#vbdOverview" class="is-on" aria-current="true">Overzicht</a>
+    <a href="#vbdServices">Diensten &amp; prijzen</a>
+    <a href="#vbdReviews">Reviews</a>
+    <a href="#vbdAvail">Beschikbaarheid</a>
+  </nav>
 
   <div class="vbd-layout">
     <div class="vbd-maincol">
-
-      <!-- 04. Expertise — editorial, geen kaart; beschrijving pas bij openklappen -->
-      <section class="vbd-expertise" aria-labelledby="vbdExpertiseLead">
-        <div class="vbd-sec-head">
-          <p class="vbd-sec-kicker">Expertise</p>
-        </div>
-        <p class="vbd-sec-lead" id="vbdExpertiseLead">Gespecialiseerd in dakwerken</p>
-        <h2 class="vbd-sr">Expertise</h2>
-
-        <ul class="vbd-expertise-list">
-          <li>
-            <details>
-              <summary>
-                <span class="vbd-expertise-num">01</span>
-                <span class="vbd-expertise-name">Volledige dakrenovatie</span>
-              </summary>
-              <p>Vernieuwing van bestaande daken, inclusief onderdak en afwerking.</p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary>
-                <span class="vbd-expertise-num">02</span>
-                <span class="vbd-expertise-name">Dakisolatie</span>
-              </summary>
-              <p>Isolatie van hellende en platte daken.</p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary>
-                <span class="vbd-expertise-num">03</span>
-                <span class="vbd-expertise-name">Hellende daken</span>
-              </summary>
-              <p>Herstelling en vernieuwing van hellende daken in pannen of leien.</p>
-            </details>
-          </li>
-          <li>
-            <details>
-              <summary>
-                <span class="vbd-expertise-num">04</span>
-                <span class="vbd-expertise-name">Dakvensters</span>
-              </summary>
-              <p>Plaatsing en vervanging van dakramen.</p>
-            </details>
-          </li>
-        </ul>
-
-        <div class="vbd-expertise-also">
-          <p class="vbd-expertise-also-label">Onderhoud &amp; herstellingen</p>
-          <p class="vbd-expertise-also-items">Dakonderhoud · Kleine herstellingen</p>
-        </div>
-
-        <div class="vbd-expertise-urgent">
-          <p class="vbd-expertise-urgent-q">Dringende dakherstelling nodig?</p>
-          <a class="vbd-expertise-urgent-link" href="tel:+3230000000">
-            <svg class="vbd-expertise-phone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>
-            Bel het bedrijf rechtstreeks
-          </a>
-        </div>
-      </section>
-
-      <!-- 06. Prijzen & kosten — flexibele prijslijst (geen zware tabel) -->
-      <section class="vbd-rates" id="vbdRates" aria-labelledby="vbdRatesLead" hidden>
-        <div class="vbd-sec-head">
-          <p class="vbd-sec-kicker">Richtprijzen</p>
-        </div>
-        <p class="vbd-sec-lead" id="vbdRatesLead">Wat kosten deze werken?</p>
-        <h2 class="vbd-sr">Richtprijzen</h2>
-        <p class="vbd-rates-source">Prijzen opgegeven door dit vakbedrijf</p>
-
-        <ul class="vbd-rates-list" id="vbdRatesList"></ul>
-        <button type="button" class="vbd-rates-more" id="vbdRatesMore" hidden>Bekijk alle prijzen</button>
-
-        <p class="vbd-rates-note">Indicatieve prijzen opgegeven door het vakbedrijf. De definitieve prijs hangt af van de werkzaamheden.</p>
-      </section>
-
-      <!-- Ondersteunend: eenvoudige secties, geen kaarten -->
       <div class="vbd-support">
 
-      <!-- 07. Werkgebied -->
+      <section class="vbd-support-item vbd-about-block" id="vbdOverview" aria-labelledby="vbdAboutLead">
+        <div class="vbd-ov-grid">
+          <div class="vbd-ov-main">
+          <div class="vbd-sec-head">
+            <p class="vbd-sec-kicker">Over Noord Dakatelier</p>
+          </div>
+          <p class="vbd-sec-lead" id="vbdAboutLead">Kort over dit bedrijf</p>
+          <div class="vbd-fold vbd-fold-static">
+            <div class="vbd-fold-summary">
+              <span class="vbd-fold-hint">18 jaar ervaring · Eigen team</span>
+            </div>
+            <div class="vbd-fold-body">
+              <p class="vbd-about">
+                Noord Dakatelier is gespecialiseerd in dakrenovaties en dakisolatie in Antwerpen en omgeving. Met 18 jaar ervaring en een eigen team begeleiden ze projecten van de eerste inspectie tot de uiteindelijke oplevering.
+              </p>
+            </div>
+          </div>
+        </div>
+        <aside class="vbd-fv" aria-labelledby="vbdFvTitle">
+          <h3 class="vbd-fv-title" id="vbdFvTitle">Eerst mogelijk plaatsbezoek</h3>
+          <div class="vbd-fv-slot">
+            <svg class="vbd-fv-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-cal"></use></svg>
+            <span class="vbd-fv-dot" aria-hidden="true"></span>
+            <span class="vbd-fv-date">—</span>
+          </div>
+          <button type="button" class="vbd-fv-cta" data-vbd-open-book>Bekijk beschikbaarheid</button>
+        </aside>
+        </div>
+      </section>
+
       <section
         class="vbd-support-item vbd-band"
         id="vbdArea"
@@ -201,9 +161,9 @@
           <div class="vbd-sec-head">
             <p class="vbd-sec-kicker" id="vbdAreaTitle">Werkgebied</p>
           </div>
-          <p class="vbd-sec-lead">Waar is dit vakbedrijf actief?</p>
+          <p class="vbd-sec-lead">Werkt dit bedrijf bij jou?</p>
           <h2 class="vbd-sr">Werkgebied</h2>
-          <p class="vbd-avail-meta">Gevestigd in Antwerpen · Actief in Antwerpen en omliggende gemeenten</p>
+          <p class="vbd-avail-meta">Actief in Antwerpen en omgeving.</p>
         </div>
         <form class="vbd-area-form" id="vbdAreaForm" novalidate>
           <label class="vbd-sr" for="vbdPostcode">Postcode</label>
@@ -225,53 +185,59 @@
         </form>
       </section>
 
-      <!-- 08. Over het bedrijf -->
-      <section class="vbd-support-item vbd-about-block" aria-labelledby="vbdAboutLead">
-        <div class="vbd-sec-head">
-          <p class="vbd-sec-kicker">Over het bedrijf</p>
-        </div>
-        <p class="vbd-sec-lead" id="vbdAboutLead">Maak kennis met dit vakbedrijf.</p>
-        <details class="vbd-fold">
-          <summary>
-            <span class="vbd-fold-title">Meer over Noord Dakatelier</span>
-            <span class="vbd-fold-hint">18 jaar ervaring · Eigen team</span>
-          </summary>
-          <div class="vbd-fold-body">
-            <p class="vbd-about">
-              Noord Dakatelier is een dakbedrijf uit Antwerpen, gespecialiseerd in hellende dakrenovaties voor gezinswoningen.
-              Het team werkt met eigen dakwerkers — van inspectie en prijsindicatie tot oplevering — zodat planning en uitvoering bij dezelfde mensen blijven.
-              Op de werf houden ze het netjes en voorspelbaar: duidelijke afspraken vooraf, en een prijsindicatie vóór de start.
-            </p>
-            <dl class="vbd-facts">
-              <div>
-                <dt>Ervaring</dt>
-                <dd>18 jaar in dakwerken</dd>
-              </div>
-              <div>
-                <dt>Vestiging</dt>
-                <dd>Antwerpen</dd>
-              </div>
-              <div>
-                <dt>Specialisatie</dt>
-                <dd>Hellende dakrenovaties</dd>
-              </div>
-              <div>
-                <dt>Team</dt>
-                <dd>Eigen dakwerkers</dd>
-              </div>
-            </dl>
+      <section class="vbd-support-item vbd-offer" id="vbdServices" aria-labelledby="vbdOfferTitle">
+        <div class="vbd-sec-head"><h2 class="vbd-sec-kicker" id="vbdOfferTitle">Diensten en prijzen</h2></div>
+        <div class="vbd-expertise" aria-labelledby="vbdExpertiseLead">
+          <div class="vbd-sec-head">
+            <p class="vbd-sec-kicker">Diensten</p>
           </div>
-        </details>
+          <p class="vbd-sec-lead" id="vbdExpertiseLead">Waarmee kan dit bedrijf je helpen?</p>
+          <h2 class="vbd-sr">Diensten</h2>
+
+          <ul class="vbd-svc-grid" id="vbdSvcGrid" aria-label="Diensten van dit vakbedrijf"></ul>
+          <button type="button" class="vbd-svc-more" id="vbdSvcMore" hidden></button>
+
+          <div class="vbd-svc-detail" id="vbdSvcDetail" hidden>
+            <p class="vbd-svc-detail-title" id="vbdSvcDetailTitle"></p>
+            <p class="vbd-svc-detail-text" id="vbdSvcDetailText"></p>
+            <a class="vbd-svc-detail-price" id="vbdSvcDetailPrice" href="#vbdRates" hidden></a>
+          </div>
+
+          <div class="vbd-expertise-urgent">
+            <p class="vbd-expertise-urgent-q">Dringende dakherstelling nodig?</p>
+            <a class="vbd-expertise-urgent-link" href="tel:+3230000000">
+              <svg class="vbd-expertise-phone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-phone"></use></svg>
+              Bel het bedrijf rechtstreeks
+            </a>
+          </div>
+        </div>
+
+        <div class="vbd-rates" id="vbdRates" aria-labelledby="vbdRatesLead" hidden>
+          <div class="vbd-sec-head">
+            <p class="vbd-sec-kicker">Prijzen</p>
+          </div>
+          <p class="vbd-sec-lead" id="vbdRatesLead">Wat kost het ongeveer?</p>
+          <h2 class="vbd-sr">Prijzen</h2>
+
+          <ul class="vbd-rates-list" id="vbdRatesList"></ul>
+
+          <button type="button" class="vbd-rates-more" id="vbdRatesMore" hidden>
+            <svg class="vbd-rates-more-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-doc"></use></svg>
+            <span>Bekijk alle richtprijzen →</span>
+          </button>
+
+          <p class="vbd-rates-note">Indicatieve prijzen opgegeven door het vakbedrijf. Definitieve prijs na plaatsbezoek.</p>
+        </div>
+
       </section>
 
-      <!-- 09. Reviews -->
-      <section class="vbd-support-item vbd-reviews-band" aria-labelledby="vbdReviewsLead">
+      <section class="vbd-support-item vbd-reviews-band" id="vbdReviews" aria-labelledby="vbdReviewsLead">
         <div class="vbd-reviews-head">
           <div class="vbd-sec-head">
-            <p class="vbd-sec-kicker">Klantenervaringen</p>
+            <p class="vbd-sec-kicker">Beoordelingen</p>
           </div>
-          <p class="vbd-sec-lead" id="vbdReviewsLead">Wat zeggen eerdere klanten?</p>
-          <h2 class="vbd-sr">Klantenervaringen</h2>
+          <p class="vbd-sec-lead" id="vbdReviewsLead">Wat eerdere klanten zeggen</p>
+          <h2 class="vbd-sr">Beoordelingen</h2>
           <div class="vbd-reviews-score" aria-label="4,8 van 5">
             <span class="vbd-reviews-stars" aria-hidden="true">
               <svg><use href="#i-star"></use></svg>
@@ -283,147 +249,379 @@
             <strong>4,8/5</strong>
           </div>
           <p class="vbd-reviews-source">Gebaseerd op 47 Google-beoordelingen</p>
-          <a class="vbd-reviews-link" href="https://www.google.com/maps/search/?api=1&amp;query=Noord+Dakatelier+Antwerpen" target="_blank" rel="noopener noreferrer">
-            Bekijk beoordelingen op Google <span aria-hidden="true">↗</span>
-          </a>
         </div>
-        <details class="vbd-fold vbd-fold-nested">
+        <details class="vbd-fold vbd-fold-nested" open>
           <summary>
-            <span class="vbd-fold-title">Recente beoordelingen</span>
-            <span class="vbd-fold-hint">3 tonen</span>
+            <span class="vbd-fold-title">3 recente beoordelingen</span>
           </summary>
-          <div class="vbd-fold-body">
+          <div class="vbd-fold-body vbd-reviews-list">
             <article class="vbd-review">
-              <div class="vbd-review-head">
-                <strong>Annelies V.</strong>
-                <span class="vbd-review-stars" aria-label="5 van 5">
+              <header class="vbd-review-meta">
+                <p class="vbd-review-name">Annelies V.</p>
+                <p class="vbd-review-stars" aria-label="5 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
-                </span>
-              </div>
-              <p>Nette werf, duidelijke planning en nette afwerking van het hellend dak.</p>
+                </p>
+              </header>
+              <p class="vbd-review-text">Nette werf, duidelijke planning en nette afwerking van het hellend dak.</p>
             </article>
             <article class="vbd-review">
-              <div class="vbd-review-head">
-                <strong>Pieter D.</strong>
-                <span class="vbd-review-stars" aria-label="5 van 5">
+              <header class="vbd-review-meta">
+                <p class="vbd-review-name">Pieter D.</p>
+                <p class="vbd-review-stars" aria-label="5 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
-                </span>
-              </div>
-              <p>Goede uitleg over isolatieopties. Prijs bleef dicht bij de indicatie.</p>
+                </p>
+              </header>
+              <p class="vbd-review-text">Goede uitleg over isolatieopties. Prijs bleef dicht bij de indicatie.</p>
             </article>
             <article class="vbd-review">
-              <div class="vbd-review-head">
-                <strong>Sofie M.</strong>
-                <span class="vbd-review-stars" aria-label="4 van 5">
+              <header class="vbd-review-meta">
+                <p class="vbd-review-name">Sofie M.</p>
+                <p class="vbd-review-stars" aria-label="4 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
-                </span>
-              </div>
-              <p>Correcte oplevering en snelle opvolging bij een kleine herstelling.</p>
+                </p>
+              </header>
+              <p class="vbd-review-text">Correcte oplevering en snelle opvolging bij een kleine herstelling.</p>
             </article>
           </div>
         </details>
+        <a class="vbd-reviews-link" href="https://www.google.com/maps/search/?api=1&amp;query=Noord+Dakatelier+Antwerpen" target="_blank" rel="noopener noreferrer">
+          Bekijk beoordelingen op Google
+          <svg class="vbd-reviews-ext" aria-hidden="true" focusable="false"><use href="#i-ext"></use></svg>
+        </a>
       </section>
 
-      <!-- 10. Contact — mobiel; desktop = boekingskaart -->
+  <!-- Plaatsbezoek: titel buiten → boekingskaart -->
+  <section class="vbd-support-item vbd-bookblock" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
+    <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
+    <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
+
+    <div class="vbd-bookblock-card">
+      <button
+        type="button"
+        class="vbd-bookblock-slot"
+        id="vbdAvailSlot"
+        data-vbd-open-book
+        aria-describedby="vbdAvailSlotDate"
+      >
+        <span class="vbd-bookblock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>
+        </span>
+        <span class="vbd-bookblock-slot-copy">
+          <span class="vbd-bookblock-slot-label">Eerst beschikbaar</span>
+          <span class="vbd-bookblock-date" id="vbdAvailSlotDate">—</span>
+        </span>
+        <span class="vbd-bookblock-status">
+          <span class="vbd-bookblock-dot" aria-hidden="true"></span>
+          Beschikbaar
+        </span>
+      </button>
+      <button type="button" class="vbd-bookblock-cta" data-vbd-open-book>
+        Bekijk beschikbaarheid
+      </button>
+    </div>
+    <p class="vbd-bookblock-note">Je aanvraag wordt doorgestuurd naar de vakman. Je ontvangt een bevestiging zodra het plaatsbezoek is ingepland.</p>
+  </section>
+
       <section class="vbd-support-item vbd-contact-bar" aria-labelledby="vbdContactLead">
-        <div>
+        <div class="vbd-contact-bar-copy">
           <div class="vbd-sec-head">
             <p class="vbd-sec-kicker" id="vbdContactTitle">Contact</p>
           </div>
-          <p class="vbd-sec-lead" id="vbdContactLead">Bespreek je project rechtstreeks met het vakbedrijf.</p>
+          <p class="vbd-sec-lead" id="vbdContactLead">Klaar om je project te bespreken?</p>
+          <p class="vbd-contact-bar-note">Neem rechtstreeks contact op met Noord Dakatelier of plan een plaatsbezoek.</p>
           <h2 class="vbd-sr">Contact</h2>
         </div>
         <div class="vbd-contact-bar-actions">
-          <a class="vbd-btn vbd-btn-call" href="tel:+3230000000">Bel</a>
-          <a class="vbd-btn vbd-btn-primary" href="#vbdBook">Plaatsbezoek</a>
+          <button type="button" class="vbd-btn vbd-btn-primary vbd-contact-bar-cta" data-vbd-open-book>Plan een plaatsbezoek <span aria-hidden="true">→</span></button>
+          <a class="vbd-contact-bar-call" href="tel:+3230000000">Liever bellen? <span aria-hidden="true">→</span></a>
         </div>
       </section>
 
       </div>
-
-      <p class="vbd-foot">© ELYAN</p>
     </div>
 
-    <!-- 10. Plaatsbezoek aanvragen — geen 12-maandenkalender -->
-    <aside
-      class="vbd-book"
-      id="vbdBook"
-      aria-label="Plaatsbezoek aanvragen"
-      data-visit-agenda="true"
-    >
-      <p class="vbd-book-kicker">Plaatsbezoek</p>
-      <h2>Plan een plaatsbezoek</h2>
-      <p class="vbd-book-lead">Kies een moment dat voor jou past.</p>
-
-      <div id="vbdVisitAgenda">
-        <p class="vbd-visit-month" id="vbdVisitMonth">Oktober 2026</p>
-        <div class="vbd-visit-days" id="vbdVisitDays" role="listbox" aria-label="Beschikbare dagen"></div>
-        <button type="button" class="vbd-visit-more" id="vbdVisitMore">Bekijk meer momenten</button>
-
-        <div class="vbd-visit-parts" id="vbdVisitParts" hidden>
-          <p class="vbd-visit-parts-title" id="vbdVisitPartsTitle"></p>
-          <div class="vbd-visit-radios" role="radiogroup" aria-labelledby="vbdVisitPartsTitle">
-            <label class="vbd-visit-radio">
-              <input type="radio" name="vbdDaypart" value="am">
-              <span>Voormiddag <em>(8:00–12:00)</em></span>
-            </label>
-            <label class="vbd-visit-radio">
-              <input type="radio" name="vbdDaypart" value="pm">
-              <span>Namiddag <em>(12:00–17:00)</em></span>
-            </label>
-          </div>
-        </div>
+    <aside class="vbd-book-rail" aria-label="Plaatsbezoek">
+      <h2>Eerst mogelijk plaatsbezoek</h2>
+      <div class="vbd-fv-slot">
+        <svg class="vbd-fv-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-cal"></use></svg>
+        <span class="vbd-fv-dot" aria-hidden="true"></span>
+        <span class="vbd-fv-date">—</span>
       </div>
-
-      <div id="vbdVisitEmpty" class="vbd-avail-empty" hidden>
-        <p>Plaatsbezoeken op aanvraag. Stuur een vraag — de vakman plant een moment in.</p>
-      </div>
-
-      <button type="button" class="vbd-cta" id="vbdVisitSubmit" data-vbd-visit disabled>
-        Vraag plaatsbezoek aan <span aria-hidden="true">→</span>
-      </button>
-      <p class="vbd-book-note">De vakman bevestigt je aanvraag. Dit is nog geen vaste afspraak.</p>
+      <p class="vbd-book-lead">Vertel kort wat je wilt laten uitvoeren. Het vakbedrijf bereidt je aanvraag voor.</p>
+      <button type="button" class="vbd-cta vbd-fv-cta" data-vbd-open-book>Bekijk beschikbaarheid <span aria-hidden="true">→</span></button>
+      <p class="vbd-book-note">Het vakbedrijf bevestigt je aanvraag. Dit is nog geen vaste afspraak.</p>
     </aside>
+  </div>
+
+  <footer class="vbd-foot">
+    <div class="vbd-foot-brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
+      <span>ELYAN</span>
+    </div>
+    <p class="vbd-foot-tag">De juiste vakman voor jouw project.</p>
+    <p class="vbd-foot-meta">
+      <a href="/vakmannen">Terug naar vakmannen</a>
+      <span aria-hidden="true">·</span>
+      <span>© 2026 ELYAN</span>
+    </p>
+  </footer>
+</div>
+
+<div class="vbd-sticky is-away" id="vbdSticky">
+  <button type="button" class="vbd-cta" data-vbd-open-book>Vraag plaatsbezoek aan <span aria-hidden="true">→</span></button>
+</div>
+
+<div class="vbd-trust-layer" id="vbdTrustPop" hidden>
+  <button type="button" class="vbd-trust-backdrop" id="vbdTrustBackdrop" tabindex="-1" aria-label="Sluiten"></button>
+  <div class="vbd-trust-panel" role="dialog" aria-modal="true" aria-labelledby="vbdTrustTitle">
+    <div class="vbd-trust-panel-top">
+      <p class="vbd-trust-panel-title" id="vbdTrustTitle">Door ELYAN gecontroleerd</p>
+      <button type="button" class="vbd-trust-close" id="vbdTrustClose" aria-label="Sluiten">×</button>
+    </div>
+    <ul class="vbd-trust-list">
+      <li><span aria-hidden="true">✓</span> Bedrijfsnaam en ondernemingsnummer</li>
+      <li><span aria-hidden="true">✓</span> Vestigingsgegevens</li>
+    </ul>
   </div>
 </div>
 
-<div class="vbd-sticky" id="vbdSticky">
-  <a class="vbd-cta" href="#vbdBook">Vraag plaatsbezoek aan <span aria-hidden="true">→</span></a>
+<!-- Aanvraagflow: Project → Plaatsbezoek → Gegevens -->
+<div class="vbd-book-layer" id="vbdBookLayer" hidden>
+  <button type="button" class="vbd-book-backdrop" id="vbdBookBackdrop" tabindex="-1" aria-label="Sluiten"></button>
+  <aside
+    class="vbd-book"
+    id="vbdBook"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="vbdBookTitle"
+    data-visit-agenda="true"
+    data-company="Noord Dakatelier"
+  >
+    <div class="vbd-book-head" id="vbdBookHead">
+      <div class="vbd-book-top">
+        <h2 id="vbdBookTitle">Vraag een plaatsbezoek aan</h2>
+        <button type="button" class="vbd-book-close" id="vbdBookClose" aria-label="Sluiten">×</button>
+      </div>
+      <nav class="vbd-flow-steps" id="vbdFlowSteps" aria-label="Voortgang">
+        <span class="is-on" data-step-label="1"><span class="vbd-flow-step-num" aria-hidden="true">01</span><span class="vbd-flow-step-check" aria-hidden="true">✓</span><span class="vbd-flow-step-name">Project</span></span>
+        <span data-step-label="2"><span class="vbd-flow-step-num" aria-hidden="true">02</span><span class="vbd-flow-step-check" aria-hidden="true">✓</span><span class="vbd-flow-step-name">Plaatsbezoek</span></span>
+        <span data-step-label="3"><span class="vbd-flow-step-num" aria-hidden="true">03</span><span class="vbd-flow-step-check" aria-hidden="true">✓</span><span class="vbd-flow-step-name">Gegevens</span></span>
+      </nav>
+    </div>
+
+    <div class="vbd-book-body" id="vbdBookBody">
+    <!-- Stap 1 -->
+    <section class="vbd-flow-panel" data-flow-step="1" id="vbdFlowStep1">
+      <p class="vbd-flow-title">Vertel ons over je project</p>
+      <p class="vbd-flow-intro">Zo kan <span data-vbd-company>Noord Dakatelier</span> je aanvraag goed voorbereiden.</p>
+
+      <fieldset class="vbd-flow-field">
+        <legend>Welke werken wil je laten uitvoeren?</legend>
+        <p class="vbd-flow-hint">Selecteer één of meerdere diensten van dit vakbedrijf.</p>
+        <div class="vbd-flow-works" id="vbdFlowWorks">
+          <button
+            type="button"
+            class="vbd-flow-works-trigger"
+            id="vbdFlowWorksTrigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="vbdFlowWorksPanel"
+          >
+            <span class="vbd-flow-works-icon" aria-hidden="true">⌕</span>
+            <span class="vbd-flow-works-label is-placeholder" id="vbdFlowWorksLabel">Selecteer je werken</span>
+            <span class="vbd-flow-works-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="vbd-flow-works-panel" id="vbdFlowWorksPanel" role="listbox" aria-multiselectable="true" aria-label="Beschikbare diensten" hidden>
+            <ul class="vbd-flow-works-list" id="vbdFlowWorksList"></ul>
+            <button type="button" class="vbd-flow-works-done" id="vbdFlowWorksDone">Klaar</button>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="vbd-flow-field">
+        <label for="vbdFlowPostcode">Waar vinden de werken plaats?</label>
+        <div class="vbd-flow-postcode">
+          <input id="vbdFlowPostcode" class="vbd-flow-input" type="text" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Postcode" autocomplete="postal-code">
+          <p class="vbd-flow-area" id="vbdFlowArea" role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+
+      <fieldset class="vbd-flow-field">
+        <legend>Wanneer zou je de werken willen laten uitvoeren?</legend>
+        <p class="vbd-flow-hint">Dit helpt het vakbedrijf om je project beter in te plannen.</p>
+        <div class="vbd-flow-choices" id="vbdFlowTiming">
+          <label class="vbd-flow-choice"><input type="radio" name="vbdTiming" value="asap"> <span>Zo snel mogelijk</span></label>
+          <label class="vbd-flow-choice"><input type="radio" name="vbdTiming" value="1-3"> <span>Binnen 1 tot 3 maanden</span></label>
+          <label class="vbd-flow-choice"><input type="radio" name="vbdTiming" value="3-6"> <span>Binnen 3 tot 6 maanden</span></label>
+          <label class="vbd-flow-choice"><input type="radio" name="vbdTiming" value="later"> <span>Later of nog niet bepaald</span></label>
+        </div>
+        <p class="vbd-flow-clarify">Dit gaat over de uitvoering van je werken, niet over het plaatsbezoek.</p>
+      </fieldset>
+    </section>
+
+    <!-- Stap 2 -->
+    <section class="vbd-flow-panel" data-flow-step="2" id="vbdFlowStep2" hidden>
+      <p class="vbd-flow-title" id="vbdVisitTitle">Kies een moment</p>
+      <p class="vbd-flow-intro" id="vbdVisitLead">Selecteer een beschikbaar tijdstip of stel zelf een moment voor.</p>
+
+      <div id="vbdVisitAgenda">
+        <div class="vbd-cal" id="vbdCal">
+          <div class="vbd-cal-head">
+            <button type="button" class="vbd-cal-nav" id="vbdCalPrev" aria-label="Vorige maand">‹</button>
+            <p class="vbd-cal-month" id="vbdCalMonth"></p>
+            <button type="button" class="vbd-cal-nav" id="vbdCalNext" aria-label="Volgende maand">›</button>
+          </div>
+          <div class="vbd-cal-dow" aria-hidden="true">
+            <span>Ma</span><span>Di</span><span>Wo</span><span>Do</span><span>Vr</span><span>Za</span><span>Zo</span>
+          </div>
+          <div class="vbd-cal-grid" id="vbdCalGrid" role="grid" aria-labelledby="vbdCalMonth"></div>
+        </div>
+        <div class="vbd-cal-times" id="vbdCalTimes" hidden>
+          <p class="vbd-cal-times-title" id="vbdCalTimesTitle">Beschikbare uren</p>
+          <div class="vbd-flow-times" id="vbdFlowTimes"></div>
+        </div>
+        <p class="vbd-cal-empty" id="vbdCalEmpty" hidden>Geen beschikbare uren op deze dag.</p>
+        <div class="vbd-cal-daypart" id="vbdCalDaypart" hidden>
+          <p class="vbd-cal-times-title" id="vbdCalDaypartTitle">Gewenst dagdeel</p>
+          <div class="vbd-flow-dayparts" role="group" aria-label="Dagdeel">
+            <label class="vbd-flow-daypart"><input type="radio" name="vbdDaypart" value="am"> <span>Voormiddag</span></label>
+            <label class="vbd-flow-daypart"><input type="radio" name="vbdDaypart" value="pm"> <span>Namiddag</span></label>
+            <label class="vbd-flow-daypart"><input type="radio" name="vbdDaypart" value="any"> <span>Geen voorkeur</span></label>
+          </div>
+        </div>
+        <p class="vbd-flow-pick" id="vbdVisitPick" hidden></p>
+      </div>
+
+      <div class="vbd-flow-prefer" id="vbdFlowPreferWrap">
+        <button type="button" class="vbd-flow-prefer-toggle" id="vbdFlowPreferToggle" aria-expanded="false" aria-controls="vbdCalDaypart">
+          <span id="vbdFlowPreferLabel">Stel een ander moment voor</span>
+        </button>
+      </div>
+
+      <p class="vbd-flow-footnote" id="vbdVisitConfirmNote">Je aanvraag wordt pas een afspraak na bevestiging door <span data-vbd-company>Noord Dakatelier</span>.</p>
+    </section>
+
+    <!-- Stap 3 -->
+    <section class="vbd-flow-panel" data-flow-step="3" id="vbdFlowStep3" hidden>
+      <div class="vbd-flow-block">
+        <p class="vbd-flow-sec-kicker">Jouw gegevens</p>
+        <p class="vbd-flow-sec-title">Hoe kan het vakbedrijf je bereiken?</p>
+
+        <div class="vbd-flow-field vbd-flow-field--compact">
+          <label for="vbdFlowName">Naam</label>
+          <input id="vbdFlowName" class="vbd-flow-input" type="text" autocomplete="name" required aria-describedby="vbdErrName">
+          <p class="vbd-flow-error" id="vbdErrName" hidden></p>
+        </div>
+        <div class="vbd-flow-field vbd-flow-field--compact">
+          <label for="vbdFlowPhone">Telefoonnummer</label>
+          <input id="vbdFlowPhone" class="vbd-flow-input" type="tel" autocomplete="tel" required aria-describedby="vbdErrPhone">
+          <p class="vbd-flow-error" id="vbdErrPhone" hidden></p>
+        </div>
+        <div class="vbd-flow-field vbd-flow-field--compact">
+          <label for="vbdFlowEmail">E-mailadres</label>
+          <input id="vbdFlowEmail" class="vbd-flow-input" type="email" autocomplete="email" required aria-describedby="vbdErrEmail" inputmode="email">
+          <p class="vbd-flow-error" id="vbdErrEmail" hidden></p>
+        </div>
+      </div>
+
+      <div class="vbd-flow-block vbd-flow-block--soft">
+        <p class="vbd-flow-sec-kicker">Over je project</p>
+        <p class="vbd-flow-sec-title">Geef het vakbedrijf wat extra informatie.</p>
+        <p class="vbd-flow-hint">Aanvullende informatie helpt het vakbedrijf om je aanvraag beter voor te bereiden.</p>
+
+        <div class="vbd-flow-field vbd-flow-field--compact">
+          <label for="vbdFlowNote">Vertel iets meer over je project</label>
+          <textarea id="vbdFlowNote" class="vbd-flow-input vbd-flow-textarea" rows="3" placeholder="Bijvoorbeeld: het dak is ongeveer 120 m² en we willen ook isoleren."></textarea>
+        </div>
+        <div class="vbd-flow-field vbd-flow-field--compact">
+          <p class="vbd-flow-field-label">Foto’s toevoegen</p>
+          <input id="vbdFlowPhotos" class="vbd-flow-file-native" type="file" accept="image/*" multiple hidden>
+          <button type="button" class="vbd-flow-photo-btn" id="vbdFlowPhotoBtn">＋ Voeg foto’s van je project toe</button>
+          <p class="vbd-flow-file-hint" id="vbdFlowPhotoHint">Optioneel · Maximaal 5 foto’s</p>
+        </div>
+      </div>
+
+      <div class="vbd-flow-block vbd-flow-block--soft" id="vbdFlowSummary" aria-live="polite">
+        <p class="vbd-flow-sec-kicker">Controleer je aanvraag</p>
+        <p class="vbd-flow-sec-title">Dit ontvangt <span data-vbd-company>Noord Dakatelier</span>.</p>
+        <div class="vbd-flow-summary-card">
+          <section class="vbd-flow-summary-sec">
+            <p class="vbd-flow-summary-label">Project</p>
+            <p class="vbd-flow-summary-works" id="vbdSumWorks"></p>
+            <p class="vbd-flow-summary-place" id="vbdSumPlace"></p>
+            <p class="vbd-flow-summary-timing" id="vbdSumTiming"></p>
+          </section>
+          <section class="vbd-flow-summary-sec">
+            <p class="vbd-flow-summary-label">Plaatsbezoek</p>
+            <p class="vbd-flow-summary-visit-date" id="vbdSumVisitDate"></p>
+            <p class="vbd-flow-summary-visit-time" id="vbdSumVisitTime"></p>
+            <p class="vbd-flow-summary-visit-note" id="vbdSumVisitNote">Onder voorbehoud van bevestiging.</p>
+          </section>
+          <section class="vbd-flow-summary-sec">
+            <p class="vbd-flow-summary-label">Contact</p>
+            <p class="vbd-flow-summary-contact" id="vbdSumContact"></p>
+          </section>
+        </div>
+        <p class="vbd-flow-privacy">Je gegevens worden uitsluitend met <span data-vbd-company>Noord Dakatelier</span> gedeeld om je aanvraag te behandelen.</p>
+      </div>
+    </section>
+
+    <!-- Bevestiging -->
+    <section class="vbd-flow-panel" data-flow-step="done" id="vbdFlowDone" hidden>
+      <p class="vbd-flow-done-title">Aanvraag verstuurd</p>
+      <p class="vbd-flow-intro">Bedankt. <span data-vbd-company>Noord Dakatelier</span> heeft je aanvraag ontvangen.</p>
+      <div class="vbd-flow-summary vbd-flow-summary--done">
+        <p class="vbd-flow-summary-kicker">Wat gebeurt er hierna?</p>
+        <p class="vbd-flow-summary-next"><span data-vbd-company>Noord Dakatelier</span> laat weten of het voorgestelde moment past. Dit is nog geen vaste afspraak.</p>
+      </div>
+    </section>
+    </div>
+
+    <div class="vbd-book-foot" id="vbdBookFoot">
+      <button type="button" class="vbd-flow-back" id="vbdFlowBack" hidden>← Terug</button>
+      <button type="button" class="vbd-cta" id="vbdFlowPrimary" disabled>Verder <span aria-hidden="true">→</span></button>
+    </div>
+  </aside>
 </div>
 
 <div class="vbd-toast" id="vbdToast" role="status" aria-live="polite">Aanvraag verstuurd.</div>
 
 <div class="vbd-rates-sheet" id="vbdRatesSheet" hidden>
   <div class="vbd-rates-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="vbdRatesSheetTitle">
+    <div class="vbd-rates-sheet-grab" aria-hidden="true"></div>
     <div class="vbd-rates-sheet-head">
-      <div>
-        <div class="vbd-sec-head">
-          <p class="vbd-sec-kicker">Richtprijzen</p>
-        </div>
-        <p class="vbd-sec-lead" id="vbdRatesSheetTitle">Alle richtprijzen en voorwaarden van dit vakbedrijf.</p>
+      <div class="vbd-rates-sheet-titles">
+        <p class="vbd-sec-lead" id="vbdRatesSheetTitle">Alle richtprijzen</p>
+        <p class="vbd-rates-sheet-intro">Indicatieve tarieven van Noord Dakatelier.</p>
       </div>
       <button type="button" class="vbd-rates-sheet-close" id="vbdRatesSheetClose" aria-label="Sluiten">×</button>
     </div>
-    <ul class="vbd-rates-list vbd-rates-list--sheet" id="vbdRatesSheetList"></ul>
-    <p class="vbd-rates-note">Indicatieve prijzen opgegeven door het vakbedrijf. De definitieve prijs hangt af van de werkzaamheden.</p>
+    <div class="vbd-rates-sheet-body">
+      <ul class="vbd-rates-sheet-list" id="vbdRatesSheetList"></ul>
+      <div class="vbd-rates-sheet-info">
+        <p class="vbd-rates-sheet-info-title">Goed om te weten</p>
+        <p class="vbd-rates-sheet-info-text">De vermelde bedragen zijn richtprijzen. De definitieve prijs wordt bepaald na beoordeling van je project.</p>
+      </div>
+    </div>
   </div>
 </div>
 
 <script>
 (function () {
   var MONTHS_NL = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
-  var photos = [
+  var VBD_CO = window.VBD_COMPANY || null;
+  var photos = (VBD_CO && VBD_CO.photos) || [
     { src: '/assets/photos/hero.jpg', alt: 'Hellend dak' },
     { src: '/assets/photos/why.jpg', alt: 'Renovatie-detail' },
     { src: '/assets/photos/editorial.jpg', alt: 'Afwerking' },
@@ -479,44 +677,213 @@
     });
   });
 
-  /* Expertise: één dienst tegelijk open */
-  Array.prototype.forEach.call(document.querySelectorAll('.vbd-expertise-list details'), function (d) {
-    d.addEventListener('toggle', function () {
-      if (!d.open) return;
-      Array.prototype.forEach.call(document.querySelectorAll('.vbd-expertise-list details'), function (other) {
-        if (other !== d) other.open = false;
-      });
+  /* Mobiele galerij: swipe + zichtbare volgende foto */
+  (function initMobileGallery() {
+    var scroller = document.getElementById('vbdGalleryScroll');
+    if (!scroller) return;
+    var mCount = document.getElementById('vbdMCount');
+    photos.forEach(function (ph, idx) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Foto ' + (idx + 1) + ' bekijken');
+      var im = document.createElement('img');
+      im.src = ph.src;
+      im.alt = ph.alt;
+      im.decoding = 'async';
+      if (idx > 0) im.loading = 'lazy';
+      b.appendChild(im);
+      b.addEventListener('click', function () { openLb(idx); });
+      scroller.appendChild(b);
     });
-  });
+    if (mCount) mCount.textContent = '1 / ' + photos.length;
+    var ticking = false;
+    scroller.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var first = scroller.firstElementChild;
+        var step = first ? first.offsetWidth + 10 : 1;
+        var n = Math.max(0, Math.min(photos.length - 1, Math.round(scroller.scrollLeft / step)));
+        if (mCount) mCount.textContent = (n + 1) + ' / ' + photos.length;
+      });
+    }, { passive: true });
+    var all = document.getElementById('vbdMAll');
+    if (all) all.addEventListener('click', function () { openLb(0); });
+  })();
 
-  /* Prijzen & kosten — bestaande gegevens; voorwaarden alleen indien opgegeven */
+  /* Diensten: preview + uitklappen bij 7+ → meenemen naar aanvraag */
+  (function initServices() {
+    var PREVIEW = 6; /* 3 rijen × 2 kolommen; rest achter “Meer diensten” */
+    var SERVICES = (VBD_CO && VBD_CO.services) || [
+      { id: 'renovatie', work: 'Dakrenovatie', text: 'Vernieuwing van bestaande daken, inclusief onderdak en afwerking.', price: true },
+      { id: 'isolatie', work: 'Dakisolatie', text: 'Isolatie van hellende en platte daken.', price: true },
+      { id: 'hellend', work: 'Hellende daken', text: 'Herstelling en vernieuwing van hellende daken in pannen of leien.', price: false },
+      { id: 'vensters', work: 'Dakvensters', text: 'Plaatsing en vervanging van dakramen.', price: true },
+      { id: 'goten', work: 'Dakgoten', text: 'Plaatsing en herstelling van goten en afvoeren.', price: false },
+      { id: 'plat', work: 'Platte daken', text: 'Aanleg en renovatie van platte daken.', price: false },
+      { id: 'schoorsteen', work: 'Schoorsteenwerken', text: 'Herstelling en waterdicht maken van schoorstenen.', price: false },
+      { id: 'zink', work: 'Zinkwerken', text: 'Zinken afwerking aan dakranden, goten en details.', price: false },
+      { id: 'onderdak', work: 'Onderdak', text: 'Plaatsing of vernieuwing van onderdakfolie en latwerk.', price: false },
+      { id: 'storm', work: 'Stormschade', text: 'Inspectie en herstelling na storm- of waterschade.', price: false },
+      { id: 'onderhoud', work: 'Dakonderhoud', text: 'Periodiek onderhoud en kleine herstellingen.', price: false },
+      { id: 'nood', work: 'Noodherstellingen', text: 'Snelle tussenkomst bij acute daklekken.', price: false }
+    ];
+
+    var grid = document.getElementById('vbdSvcGrid');
+    var moreBtn = document.getElementById('vbdSvcMore');
+    var detail = document.getElementById('vbdSvcDetail');
+    var titleEl = document.getElementById('vbdSvcDetailTitle');
+    var textEl = document.getElementById('vbdSvcDetailText');
+    var priceEl = document.getElementById('vbdSvcDetailPrice');
+    if (!grid || !detail) return;
+
+    var expanded = false;
+    var byId = {};
+    window.__vbdSelectedWork = '';
+    window.__vbdServiceWorks = SERVICES.map(function (s) { return s.work; });
+    SERVICES.forEach(function (s) { byId[s.id] = s; });
+
+    function itemList() {
+      return grid.querySelectorAll('.vbd-svc-item');
+    }
+
+    function rowList() {
+      return grid.querySelectorAll('.vbd-svc-li');
+    }
+
+    function syncMoreLabel() {
+      if (!moreBtn) return;
+      var total = SERVICES.length;
+      var extra = total - PREVIEW;
+      if (extra <= 0) {
+        moreBtn.hidden = true;
+        return;
+      }
+      moreBtn.hidden = false;
+      moreBtn.textContent = expanded
+        ? 'Minder diensten tonen'
+        : 'Bekijk alle ' + total + ' diensten →';
+      moreBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    }
+
+    function applyVisibility() {
+      Array.prototype.forEach.call(rowList(), function (row, idx) {
+        row.hidden = !expanded && idx >= PREVIEW;
+      });
+      syncMoreLabel();
+    }
+
+    function selectSvc(id) {
+      var data = byId[id];
+      if (!data) return;
+      Array.prototype.forEach.call(itemList(), function (item) {
+        var on = item.getAttribute('data-svc') === id;
+        item.setAttribute('aria-pressed', on ? 'true' : 'false');
+        item.classList.toggle('is-on', on);
+      });
+      window.__vbdSelectedWork = data.work;
+      if (titleEl) titleEl.textContent = data.work;
+      textEl.textContent = data.text;
+      if (data.price && priceEl) {
+        priceEl.textContent = 'Bekijk richtprijzen →';
+        priceEl.href = '#vbdRates';
+        priceEl.hidden = false;
+      } else if (priceEl) {
+        priceEl.hidden = true;
+      }
+      detail.hidden = false;
+    }
+
+    function clearSvc() {
+      Array.prototype.forEach.call(itemList(), function (item) {
+        item.setAttribute('aria-pressed', 'false');
+        item.classList.remove('is-on');
+      });
+      window.__vbdSelectedWork = '';
+      detail.hidden = true;
+    }
+
+    SERVICES.forEach(function (s) {
+      var li = document.createElement('li');
+      li.className = 'vbd-svc-li';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vbd-svc-item';
+      btn.setAttribute('data-svc', s.id);
+      btn.setAttribute('aria-pressed', 'false');
+      var check = document.createElement('span');
+      check.className = 'vbd-svc-check';
+      check.setAttribute('aria-hidden', 'true');
+      check.textContent = '✓';
+      var name = document.createElement('span');
+      name.className = 'vbd-svc-name';
+      name.textContent = s.work;
+      btn.appendChild(check);
+      btn.appendChild(name);
+      btn.addEventListener('click', function () {
+        if (btn.getAttribute('aria-pressed') === 'true') clearSvc();
+        else selectSvc(s.id);
+      });
+      li.appendChild(btn);
+      grid.appendChild(li);
+    });
+
+    if (moreBtn) {
+      moreBtn.addEventListener('click', function () {
+        expanded = !expanded;
+        applyVisibility();
+      });
+    }
+
+    applyVisibility();
+  })();
+
+  /* Prijzen — compact overzicht; rijen klikbaar voor detail */
   (function initRates() {
     var PREVIEW = 2;
-    /* types: from | range | fixed | on_request — conditions alleen tonen als aanwezig */
-    var rates = [
+    /* types: from | range | fixed | on_request */
+    var rates = (VBD_CO && VBD_CO.rates) || [
       {
+        id: 'renovatie',
         name: 'Dakrenovatie',
+        icon: 'i-home',
         type: 'range',
         min: 160,
         max: 230,
-        unit: '/ m²',
-        conditions: 'Inclusief materiaal en plaatsing'
+        unit: '/m²',
+        conditions: 'Incl. materiaal en plaatsing',
+        sheetCond: 'Inclusief materiaal en plaatsing',
+        text: 'Vernieuwing van bestaande daken, inclusief onderdak en afwerking. De richtprijs hangt af van dakvlak, bereikbaarheid en materialen.'
       },
       {
+        id: 'isolatie',
         name: 'Dakisolatie',
+        icon: 'i-layers',
         type: 'range',
         min: 45,
         max: 75,
-        unit: '/ m²',
-        conditions: 'Vanaf 40 m²'
+        unit: '/m²',
+        conditions: 'Vanaf 40 m²',
+        text: 'Isolatie van hellende en platte daken. De richtprijs geldt vanaf 40 m² en wordt verfijnd na beoordeling van je project.'
       },
       {
+        id: 'venster',
         name: 'Dakvenster',
+        icon: 'i-window',
         type: 'from',
         amount: 1200,
-        conditions: 'Standaarduitvoering'
+        conditions: 'Standaarduitvoering',
+        text: 'Plaatsing van een standaard dakvenster, inclusief afwerking. Exacte prijs na opmeting.'
       },
-      { name: 'Complexe werken', type: 'on_request' }
+      {
+        id: 'complex',
+        name: 'Complexe werken',
+        icon: 'i-tool',
+        type: 'on_request',
+        conditions: 'Prijs na beoordeling',
+        text: 'Voor complexe of maatwerkwerken is geen vaste richtprijs mogelijk. Je ontvangt een offerte na plaatsbezoek.'
+      }
     ];
 
     function formatEuro(n) {
@@ -544,55 +911,148 @@
 
     function fillPrice(el, item) {
       el.textContent = '';
-      function addUnit() {
-        if (!item.unit) return;
-        el.appendChild(document.createTextNode(' '));
-        var u = document.createElement('span');
-        u.className = 'vbd-rates-unit';
-        u.textContent = item.unit;
-        el.appendChild(u);
-      }
+      var amount = document.createElement('span');
+      amount.className = 'vbd-rates-amount';
       if (item.type === 'from') {
-        el.appendChild(document.createTextNode('Vanaf ' + formatEuro(item.amount)));
-        addUnit();
-        return;
+        amount.textContent = 'Vanaf ' + formatEuro(item.amount);
+      } else if (item.type === 'fixed') {
+        amount.textContent = formatEuro(item.amount);
+      } else if (item.type === 'range') {
+        amount.textContent = formatEuro(item.min) + ' – ' + formatEuro(item.max);
+      } else {
+        amount.textContent = 'Op aanvraag';
+        el.classList.add('is-soft');
       }
-      if (item.type === 'fixed') {
-        el.appendChild(document.createTextNode(formatEuro(item.amount)));
-        addUnit();
-        return;
+      el.appendChild(amount);
+      var u = document.createElement('span');
+      u.className = 'vbd-rates-unit';
+      if (item.unit && item.type !== 'on_request') {
+        u.textContent = String(item.unit).replace(/^\s*/, '');
+      } else {
+        u.textContent = '\u00a0';
+        u.classList.add('is-empty');
       }
-      if (item.type === 'range') {
-        el.appendChild(document.createTextNode(formatEuro(item.min) + ' – ' + formatEuro(item.max)));
-        addUnit();
-        return;
-      }
-      if (item.type === 'on_request') {
-        el.appendChild(document.createTextNode('Prijs op aanvraag'));
-      }
+      el.appendChild(u);
     }
 
-    function buildItem(item) {
+    function fillPriceSheet(el, item) {
+      el.textContent = '';
+      var amount = document.createElement('span');
+      amount.className = 'vbd-rates-sheet-amount';
+      if (item.type === 'from') {
+        amount.textContent = 'Vanaf ' + formatEuro(item.amount);
+      } else if (item.type === 'fixed') {
+        amount.textContent = formatEuro(item.amount);
+      } else if (item.type === 'range') {
+        amount.textContent = formatEuro(item.min) + ' – ' + formatEuro(item.max);
+        if (item.unit) {
+          var u = document.createElement('span');
+          u.className = 'vbd-rates-sheet-unit';
+          u.textContent = String(item.unit).replace(/^\s*/, '');
+          amount.appendChild(u);
+        }
+      } else {
+        amount.textContent = 'Op aanvraag';
+      }
+      el.appendChild(amount);
+    }
+
+    /* Kaarten op de pagina (met icoon + verticalelijn) */
+    function buildItem(item, interactive) {
       var li = document.createElement('li');
       li.className = 'vbd-rates-item';
 
-      var name = document.createElement('p');
+      var row = interactive ? document.createElement('button') : document.createElement('div');
+      if (interactive) row.type = 'button';
+      row.className = 'vbd-rates-row';
+
+      var icoWrap = document.createElement('span');
+      icoWrap.className = 'vbd-rates-ico';
+      icoWrap.setAttribute('aria-hidden', 'true');
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      use.setAttribute('href', '#' + (item.icon || 'i-home'));
+      svg.appendChild(use);
+      icoWrap.appendChild(svg);
+
+      var copy = document.createElement('span');
+      copy.className = 'vbd-rates-copy';
+      var name = document.createElement('span');
       name.className = 'vbd-rates-name';
       name.textContent = item.name;
+      copy.appendChild(name);
+      if (item.conditions) {
+        var cond = document.createElement('span');
+        cond.className = 'vbd-rates-cond';
+        cond.textContent = item.conditions;
+        copy.appendChild(cond);
+      }
 
-      var price = document.createElement('p');
+      var rule = document.createElement('span');
+      rule.className = 'vbd-rates-rule';
+      rule.setAttribute('aria-hidden', 'true');
+
+      var price = document.createElement('span');
       price.className = 'vbd-rates-price';
       fillPrice(price, item);
 
-      li.appendChild(name);
-      li.appendChild(price);
+      var chev = document.createElement('span');
+      chev.className = 'vbd-rates-chev';
+      chev.setAttribute('aria-hidden', 'true');
+      var cSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      cSvg.setAttribute('viewBox', '0 0 24 24');
+      var cUse = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+      cUse.setAttribute('href', '#i-chev');
+      cSvg.appendChild(cUse);
+      chev.appendChild(cSvg);
 
-      if (item.conditions) {
-        var cond = document.createElement('p');
-        cond.className = 'vbd-rates-cond';
-        cond.textContent = item.conditions;
-        li.appendChild(cond);
+      row.appendChild(icoWrap);
+      row.appendChild(copy);
+      row.appendChild(rule);
+      row.appendChild(price);
+      row.appendChild(chev);
+      li.appendChild(row);
+
+      if (interactive) {
+        row.addEventListener('click', function () {
+          openSheet();
+        });
       }
+      return li;
+    }
+
+    /* Rustige prijslijst in de sheet (geen iconen/kaarten) */
+    function buildSheetItem(item) {
+      var li = document.createElement('li');
+      li.className = 'vbd-rates-sheet-item';
+
+      var copy = document.createElement('div');
+      copy.className = 'vbd-rates-sheet-copy';
+      var name = document.createElement('p');
+      name.className = 'vbd-rates-sheet-name';
+      name.textContent = item.name;
+      copy.appendChild(name);
+
+      var condText = item.sheetCond || item.conditions;
+      if (condText) {
+        var cond = document.createElement('p');
+        cond.className = 'vbd-rates-sheet-cond';
+        cond.textContent = condText;
+        copy.appendChild(cond);
+      }
+
+      var rule = document.createElement('span');
+      rule.className = 'vbd-rates-sheet-rule';
+      rule.setAttribute('aria-hidden', 'true');
+
+      var price = document.createElement('p');
+      price.className = 'vbd-rates-sheet-price';
+      fillPriceSheet(price, item);
+
+      li.appendChild(copy);
+      li.appendChild(rule);
+      li.appendChild(price);
       return li;
     }
 
@@ -600,37 +1060,50 @@
     var list = document.getElementById('vbdRatesList');
     var moreBtn = document.getElementById('vbdRatesMore');
     var sheet = document.getElementById('vbdRatesSheet');
+    var sheetPanel = sheet ? sheet.querySelector('.vbd-rates-sheet-panel') : null;
     var sheetList = document.getElementById('vbdRatesSheetList');
     var sheetClose = document.getElementById('vbdRatesSheetClose');
     if (!section || !list) return;
 
     var visible = rates.filter(hasPriceInfo);
     if (!visible.length) return;
-
-    visible.forEach(function (item, idx) {
-      var li = buildItem(item);
-      if (idx >= PREVIEW) li.hidden = true;
-      list.appendChild(li);
-    });
-
-    section.hidden = false;
+    var closeTimer = null;
+    var dragStartY = 0;
+    var dragDelta = 0;
+    var dragging = false;
 
     function openSheet() {
       if (!sheet || !sheetList) return;
       sheetList.textContent = '';
       visible.forEach(function (item) {
-        sheetList.appendChild(buildItem(item));
+        sheetList.appendChild(buildSheetItem(item));
       });
+      clearTimeout(closeTimer);
       sheet.hidden = false;
+      if (sheetPanel) sheetPanel.style.transform = '';
       document.body.style.overflow = 'hidden';
+      requestAnimationFrame(function () {
+        sheet.classList.add('is-open');
+      });
       if (sheetClose) sheetClose.focus();
     }
 
+    visible.slice(0, PREVIEW).forEach(function (item) {
+      list.appendChild(buildItem(item, true));
+    });
+
+    section.hidden = false;
+
     function closeSheet() {
       if (!sheet || sheet.hidden) return;
-      sheet.hidden = true;
+      sheet.classList.remove('is-open');
+      if (sheetPanel) sheetPanel.style.transform = '';
       document.body.style.overflow = '';
-      if (moreBtn) moreBtn.focus();
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(function () {
+        sheet.hidden = true;
+        if (moreBtn) moreBtn.focus();
+      }, 320);
     }
 
     if (visible.length > PREVIEW && moreBtn) {
@@ -646,6 +1119,36 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') closeSheet();
     });
+
+    /* Swipe-down om te sluiten */
+    if (sheetPanel) {
+      sheetPanel.addEventListener('touchstart', function (e) {
+        if (!e.touches || !e.touches.length) return;
+        dragging = true;
+        dragStartY = e.touches[0].clientY;
+        dragDelta = 0;
+        sheetPanel.classList.add('is-dragging');
+      }, { passive: true });
+
+      sheetPanel.addEventListener('touchmove', function (e) {
+        if (!dragging || !e.touches || !e.touches.length) return;
+        dragDelta = e.touches[0].clientY - dragStartY;
+        if (dragDelta < 0) dragDelta = 0;
+        sheetPanel.style.transform = 'translateY(' + dragDelta + 'px)';
+      }, { passive: true });
+
+      sheetPanel.addEventListener('touchend', function () {
+        if (!dragging) return;
+        dragging = false;
+        sheetPanel.classList.remove('is-dragging');
+        if (dragDelta > 90) {
+          closeSheet();
+        } else {
+          sheetPanel.style.transform = '';
+        }
+        dragDelta = 0;
+      });
+    }
   })();
 
   var toast = document.getElementById('vbdToast');
@@ -700,11 +1203,13 @@
         showResult(false, 'Vul een geldige Belgische postcode in (4 cijfers).');
         return;
       }
+      window.__vbdLastPostcode = code;
       if (inArea(code)) showResult(true, '✓ Dit bedrijf werkt in jouw regio.');
       else showResult(false, 'Buiten het opgegeven werkgebied.');
     });
     input.addEventListener('input', function () {
       input.value = String(input.value || '').replace(/\D/g, '').slice(0, 4);
+      window.__vbdLastPostcode = input.value;
       if (result && !result.hidden) {
         result.hidden = true;
         result.classList.remove('is-ok', 'is-no');
@@ -712,124 +1217,1022 @@
     });
   })();
 
-  /* Plaatsbezoek: korte daglijst → dagdeel → aanvraag (geen 12-maandenkalender) */
-  (function initVisitBooking() {
-    var book = document.getElementById('vbdBook');
-    if (!book) return;
-    var hasAgenda = book.getAttribute('data-visit-agenda') === 'true';
-    var agenda = document.getElementById('vbdVisitAgenda');
-    var empty = document.getElementById('vbdVisitEmpty');
-    var daysEl = document.getElementById('vbdVisitDays');
-    var monthEl = document.getElementById('vbdVisitMonth');
-    var moreBtn = document.getElementById('vbdVisitMore');
-    var partsEl = document.getElementById('vbdVisitParts');
-    var partsTitle = document.getElementById('vbdVisitPartsTitle');
-    var submitBtn = document.getElementById('vbdVisitSubmit');
-    var DOW_FULL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
-    var selectedDay = null;
-    var selectedPart = null;
-    var showCount = 3;
+  /* Trust badge: kleine info-pop-up */
+  (function initTrustPop() {
+    var openBtn = document.getElementById('vbdTrustOpen');
+    var layer = document.getElementById('vbdTrustPop');
+    var closeBtn = document.getElementById('vbdTrustClose');
+    var backdrop = document.getElementById('vbdTrustBackdrop');
+    if (!openBtn || !layer) return;
 
-    if (!hasAgenda) {
-      if (agenda) agenda.hidden = true;
-      if (empty) empty.hidden = false;
-      if (submitBtn) {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'Vraag plaatsbezoek aan →';
-      }
-      submitBtn.addEventListener('click', function () {
-        ping('Aanvraag verstuurd. De vakman bevestigt of stelt een alternatief voor.');
+    function openTrust() {
+      layer.hidden = false;
+      requestAnimationFrame(function () {
+        layer.classList.add('is-open');
       });
-      return;
+      openBtn.setAttribute('aria-expanded', 'true');
+      if (closeBtn) closeBtn.focus();
     }
-    if (empty) empty.hidden = true;
-
-    /* Demo: gegenereerd uit standaardbeschikbaarheid vakman (ma–vr, geen weekend) */
-    function nextVisitDays(count) {
-      var out = [];
-      var d = new Date(2026, 9, 20, 12, 0, 0, 0); /* 20 okt 2026 */
-      var guard = 0;
-      while (out.length < count && guard < 60) {
-        guard++;
-        var day = d.getDay();
-        if (day !== 0 && day !== 6) out.push(new Date(d.getTime()));
-        d.setDate(d.getDate() + 1);
-      }
-      return out;
+    function closeTrust() {
+      layer.classList.remove('is-open');
+      openBtn.setAttribute('aria-expanded', 'false');
+      setTimeout(function () {
+        if (!layer.classList.contains('is-open')) layer.hidden = true;
+      }, 160);
+      openBtn.focus();
     }
 
-    function formatDayLabel(d) {
-      var short = DOW_FULL[d.getDay()].slice(0, 2);
-      short = short.charAt(0).toUpperCase() + short.slice(1);
-      return short + ' ' + d.getDate() + ' ' + MONTHS_NL[d.getMonth()];
+    openBtn.addEventListener('click', openTrust);
+    if (closeBtn) closeBtn.addEventListener('click', closeTrust);
+    if (backdrop) backdrop.addEventListener('click', closeTrust);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && layer.classList.contains('is-open')) closeTrust();
+    });
+  })();
+
+  /* Sticky CTA + 3-stappen aanvraagflow */
+  (function initRequestFlow() {
+    var layer = document.getElementById('vbdBookLayer');
+    var book = document.getElementById('vbdBook');
+    var sticky = document.getElementById('vbdSticky');
+    var contact = document.querySelector('.vbd-contact-bar');
+    var closeBtn = document.getElementById('vbdBookClose');
+    var backdrop = document.getElementById('vbdBookBackdrop');
+    var bookHead = document.getElementById('vbdBookHead');
+    var bookBody = document.getElementById('vbdBookBody');
+    var visitPick = document.getElementById('vbdVisitPick');
+    var stepsNav = document.getElementById('vbdFlowSteps');
+    var worksEl = document.getElementById('vbdFlowWorks');
+    var worksTrigger = document.getElementById('vbdFlowWorksTrigger');
+    var worksLabel = document.getElementById('vbdFlowWorksLabel');
+    var worksPanel = document.getElementById('vbdFlowWorksPanel');
+    var worksList = document.getElementById('vbdFlowWorksList');
+    var worksDone = document.getElementById('vbdFlowWorksDone');
+    var postcodeEl = document.getElementById('vbdFlowPostcode');
+    var areaEl = document.getElementById('vbdFlowArea');
+    var agendaEl = document.getElementById('vbdVisitAgenda');
+    var preferWrap = document.getElementById('vbdFlowPreferWrap');
+    var preferToggle = document.getElementById('vbdFlowPreferToggle');
+    var preferLabel = document.getElementById('vbdFlowPreferLabel');
+    var calMonthEl = document.getElementById('vbdCalMonth');
+    var calGrid = document.getElementById('vbdCalGrid');
+    var calPrev = document.getElementById('vbdCalPrev');
+    var calNext = document.getElementById('vbdCalNext');
+    var calTimes = document.getElementById('vbdCalTimes');
+    var calTimesTitle = document.getElementById('vbdCalTimesTitle');
+    var timesEl = document.getElementById('vbdFlowTimes');
+    var calEmpty = document.getElementById('vbdCalEmpty');
+    var calDaypart = document.getElementById('vbdCalDaypart');
+    var calDaypartTitle = document.getElementById('vbdCalDaypartTitle');
+    var visitTitle = document.getElementById('vbdVisitTitle');
+    var visitLead = document.getElementById('vbdVisitLead');
+    var sumWorks = document.getElementById('vbdSumWorks');
+    var sumPlace = document.getElementById('vbdSumPlace');
+    var sumTiming = document.getElementById('vbdSumTiming');
+    var sumVisitDate = document.getElementById('vbdSumVisitDate');
+    var sumVisitTime = document.getElementById('vbdSumVisitTime');
+    var sumVisitNote = document.getElementById('vbdSumVisitNote');
+    var sumContact = document.getElementById('vbdSumContact');
+    var bookFoot = document.getElementById('vbdBookFoot');
+    var footBack = document.getElementById('vbdFlowBack');
+    var footPrimary = document.getElementById('vbdFlowPrimary');
+    var nameEl = document.getElementById('vbdFlowName');
+    var phoneEl = document.getElementById('vbdFlowPhone');
+    var emailEl = document.getElementById('vbdFlowEmail');
+    var errName = document.getElementById('vbdErrName');
+    var errPhone = document.getElementById('vbdErrPhone');
+    var errEmail = document.getElementById('vbdErrEmail');
+    var photoInput = document.getElementById('vbdFlowPhotos');
+    var photoBtn = document.getElementById('vbdFlowPhotoBtn');
+    var photoHint = document.getElementById('vbdFlowPhotoHint');
+    var areaSec = document.getElementById('vbdArea');
+    var availSlot = document.getElementById('vbdAvailSlot');
+    var availSlotDate = document.getElementById('vbdAvailSlotDate');
+    if (!layer || !book) return;
+
+    /* Alleen diensten die dit vakbedrijf effectief aanbiedt (via profiel/SERVICES). */
+    var WORKS = (window.__vbdServiceWorks && window.__vbdServiceWorks.length)
+      ? window.__vbdServiceWorks.slice()
+      : [];
+    var TIMING_LABELS = {
+      asap: 'Zo snel mogelijk',
+      '1-3': 'Binnen 1 tot 3 maanden',
+      '3-6': 'Binnen 3 tot 6 maanden',
+      later: 'Later of nog niet bepaald'
+    };
+    var PART_LABELS = { am: 'Voormiddag', pm: 'Namiddag', any: 'Geen voorkeur' };
+    var DOW_FULL = ['zondag', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag', 'zaterdag'];
+    var PLACE_NAMES = {
+      '2000': 'Antwerpen', '2018': 'Antwerpen', '2020': 'Antwerpen', '2030': 'Antwerpen',
+      '2040': 'Antwerpen', '2050': 'Antwerpen', '2060': 'Antwerpen', '2100': 'Deurne',
+      '2140': 'Borgerhout', '2600': 'Berchem', '2610': 'Wilrijk', '2660': 'Hoboken',
+      '2180': 'Ekeren', '2170': 'Merksem', '2900': 'Schoten', '2970': 'Schilde'
+    };
+
+    /*
+     * Demo van dashboard-instellingen (niet willekeurig):
+     * dinsdag + donderdag, 09:00–12:00, max. 2 bezoeken/dag, vakanties uitgesloten.
+     * Later te vervangen door echte API-beschikbaarheid.
+     */
+    var AVAIL = {
+      weekdays: [2, 4],
+      times: ['09:00', '10:30'],
+      maxPerDay: 2,
+      horizonDays: 56,
+      holidays: ['2026-11-11', '2026-12-25', '2026-12-26', '2027-01-01'],
+      booked: {}
+    };
+
+    var hasAgenda = book.getAttribute('data-visit-agenda') === 'true';
+    var today = startOfDay(new Date());
+    var viewMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    var state = {
+      step: 1,
+      works: [],
+      postcode: '',
+      inArea: null,
+      timing: '',
+      mode: hasAgenda ? 'slot' : 'propose',
+      selectedDate: '',
+      slotKey: '',
+      slotTime: '',
+      daypart: '',
+      photoCount: 0
+    };
+
+    function startOfDay(d) {
+      return new Date(d.getFullYear(), d.getMonth(), d.getDate());
     }
-    function formatDayTitle(d) {
+    function pad(n) { return n < 10 ? '0' + n : String(n); }
+    function toKey(d) {
+      return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+    function parseKey(key) {
+      var p = String(key).split('-');
+      return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+    }
+    function formatDayLong(d) {
+      var name = DOW_FULL[d.getDay()];
+      name = name.charAt(0).toUpperCase() + name.slice(1);
+      return name + ' ' + d.getDate() + ' ' + MONTHS_NL[d.getMonth()] + ' ' + d.getFullYear();
+    }
+    function formatDayShort(d) {
       var name = DOW_FULL[d.getDay()];
       name = name.charAt(0).toUpperCase() + name.slice(1);
       return name + ' ' + d.getDate() + ' ' + MONTHS_NL[d.getMonth()];
     }
-    function keyOf(d) {
-      return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    function formatDayCompact(d) {
+      var short = ['zo', 'ma', 'di', 'wo', 'do', 'vr', 'za'][d.getDay()];
+      return short + ' ' + d.getDate() + ' ' + MONTHS_NL[d.getMonth()];
     }
-    function syncSubmit() {
-      submitBtn.disabled = !(selectedDay && selectedPart);
+    function formatDayVisit(d) {
+      var name = DOW_FULL[d.getDay()];
+      return name.charAt(0).toUpperCase() + name.slice(1) + ' ' + d.getDate() + ' ' + MONTHS_NL[d.getMonth()];
     }
-    function renderDays() {
-      var days = nextVisitDays(showCount);
-      if (monthEl && days[0]) {
-        monthEl.textContent = MONTHS_NL[days[0].getMonth()].charAt(0).toUpperCase() +
-          MONTHS_NL[days[0].getMonth()].slice(1) + ' ' + days[0].getFullYear();
+    function isHoliday(key) {
+      return AVAIL.holidays.indexOf(key) !== -1;
+    }
+    function isVisitWeekday(d) {
+      return AVAIL.weekdays.indexOf(d.getDay()) !== -1;
+    }
+    function openTimesFor(key) {
+      var booked = AVAIL.booked[key] || [];
+      return AVAIL.times.filter(function (t) {
+        return booked.indexOf(t) === -1;
+      }).slice(0, AVAIL.maxPerDay);
+    }
+    function dayStatus(key) {
+      var d = parseKey(key);
+      if (d < today) return 'past';
+      var diff = Math.round((d - today) / 86400000);
+      if (diff > AVAIL.horizonDays) return 'beyond';
+      if (isHoliday(key)) return 'closed';
+      if (state.mode === 'propose') return 'propose';
+      if (!isVisitWeekday(d)) return 'closed';
+      var open = openTimesFor(key);
+      if (!open.length) return 'full';
+      return 'open';
+    }
+    function nextOpenDayKeys(limit) {
+      var out = [];
+      var d = startOfDay(new Date());
+      for (var i = 0; i < 120 && out.length < (limit || 8); i++) {
+        var key = toKey(d);
+        if (isVisitWeekday(d) && !isHoliday(key) && d >= today) out.push(key);
+        d.setDate(d.getDate() + 1);
       }
-      daysEl.innerHTML = '';
-      days.forEach(function (d) {
+      return out;
+    }
+    function firstOpenSlot() {
+      var d = startOfDay(new Date());
+      for (var i = 0; i < AVAIL.horizonDays + 14; i++) {
+        var key = toKey(d);
+        if (isVisitWeekday(d) && !isHoliday(key) && d >= today) {
+          var times = openTimesFor(key);
+          if (times.length) return { date: key, time: times[0], label: formatDayVisit(d) };
+        }
+        d.setDate(d.getDate() + 1);
+      }
+      return null;
+    }
+
+    (function seedBooked() {
+      var seed = nextOpenDayKeys(3);
+      if (seed[0]) AVAIL.booked[seed[0]] = ['09:00'];
+      if (seed[1]) AVAIL.booked[seed[1]] = ['09:00', '10:30'];
+    })();
+
+    function parseRanges(raw) {
+      return String(raw || '').split(',').map(function (part) {
+        var bits = part.trim().split('-');
+        var a = parseInt(bits[0], 10);
+        var b = parseInt(bits[1] || bits[0], 10);
+        if (!a || !b) return null;
+        return [Math.min(a, b), Math.max(a, b)];
+      }).filter(Boolean);
+    }
+    var ranges = areaSec ? parseRanges(areaSec.getAttribute('data-area-ranges')) : [];
+    function inArea(code) {
+      var n = parseInt(code, 10);
+      for (var r = 0; r < ranges.length; r++) {
+        if (n >= ranges[r][0] && n <= ranges[r][1]) return true;
+      }
+      return false;
+    }
+    function placeLabel(code) {
+      var city = PLACE_NAMES[code];
+      return city ? (code + ' ' + city) : code;
+    }
+    function companyName() {
+      return book.getAttribute('data-company') || 'het vakbedrijf';
+    }
+
+    function softJoinWorks(items) {
+      return items.map(function (w, i) {
+        if (i === 0) return w;
+        return w.charAt(0).toLowerCase() + w.slice(1);
+      }).join(', ');
+    }
+
+    function worksSummary(selected) {
+      if (!selected.length) return { text: 'Selecteer je werken', placeholder: true };
+      if (selected.length <= 2) {
+        return { text: softJoinWorks(selected), placeholder: false };
+      }
+      return {
+        text: softJoinWorks(selected.slice(0, 2)) + ' +' + (selected.length - 2),
+        placeholder: false
+      };
+    }
+
+    function syncWorksLabel() {
+      if (!worksLabel) return;
+      var summary = worksSummary(state.works);
+      worksLabel.textContent = summary.text;
+      worksLabel.classList.toggle('is-placeholder', summary.placeholder);
+    }
+
+    function setWorksOpen(open) {
+      if (!worksPanel || !worksTrigger) return;
+      if (!WORKS.length) open = false;
+      worksPanel.hidden = !open;
+      worksTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function renderWorks() {
+      state.works = state.works.filter(function (w) {
+        return WORKS.indexOf(w) !== -1;
+      });
+      if (worksTrigger) worksTrigger.disabled = !WORKS.length;
+      if (!worksList) {
+        syncWorksLabel();
+        return;
+      }
+      worksList.innerHTML = '';
+      if (!WORKS.length) {
+        var empty = document.createElement('li');
+        empty.className = 'vbd-flow-works-option';
+        empty.textContent = 'Geen diensten beschikbaar voor dit vakbedrijf.';
+        empty.setAttribute('aria-disabled', 'true');
+        worksList.appendChild(empty);
+        syncWorksLabel();
+        return;
+      }
+      WORKS.forEach(function (w) {
+        var on = state.works.indexOf(w) !== -1;
+        var li = document.createElement('li');
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'vbd-visit-day';
+        btn.className = 'vbd-flow-works-option' + (on ? ' is-on' : '');
         btn.setAttribute('role', 'option');
-        var k = keyOf(d);
-        btn.setAttribute('aria-selected', selectedDay === k ? 'true' : 'false');
-        if (selectedDay === k) btn.classList.add('is-selected');
-        btn.innerHTML =
-          '<span class="vbd-visit-day-label">' + formatDayLabel(d) + '</span>' +
-          '<span class="vbd-visit-day-status">Beschikbaar</span>';
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        var check = document.createElement('span');
+        check.className = 'vbd-flow-works-check';
+        check.setAttribute('aria-hidden', 'true');
+        check.textContent = '✓';
+        var label = document.createElement('span');
+        label.textContent = w;
+        btn.appendChild(check);
+        btn.appendChild(label);
         btn.addEventListener('click', function () {
-          selectedDay = k;
-          selectedPart = null;
+          var i = state.works.indexOf(w);
+          if (i === -1) state.works.push(w);
+          else state.works.splice(i, 1);
+          renderWorks();
+          syncStep1();
+        });
+        li.appendChild(btn);
+        worksList.appendChild(li);
+      });
+      syncWorksLabel();
+    }
+
+    function checkPostcode() {
+      if (!postcodeEl || !areaEl) return;
+      var code = String(postcodeEl.value || '').replace(/\D/g, '').slice(0, 4);
+      postcodeEl.value = code;
+      state.postcode = code;
+      if (code.length !== 4) {
+        areaEl.hidden = true;
+        state.inArea = null;
+        postcodeEl.classList.remove('is-ok', 'is-no');
+        syncStep1();
+        return;
+      }
+      var ok = !ranges.length || inArea(code);
+      state.inArea = ok;
+      areaEl.hidden = false;
+      areaEl.classList.toggle('is-ok', ok);
+      areaEl.classList.toggle('is-no', !ok);
+      postcodeEl.classList.toggle('is-ok', ok);
+      postcodeEl.classList.toggle('is-no', !ok);
+      areaEl.textContent = ok
+        ? '✓ Dit bedrijf werkt in jouw regio.'
+        : 'Buiten het opgegeven werkgebied.';
+      syncStep1();
+    }
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
+    }
+    function isValidPhone(v) {
+      var digits = String(v || '').replace(/\D/g, '');
+      return digits.length >= 9 && digits.length <= 15;
+    }
+    function setFieldError(input, errEl, message) {
+      if (input) input.classList.toggle('is-invalid', !!message);
+      if (errEl) {
+        errEl.hidden = !message;
+        errEl.textContent = message || '';
+      }
+    }
+    function validateContact(showErrors) {
+      var name = ((nameEl || {}).value || '').trim();
+      var phone = ((phoneEl || {}).value || '').trim();
+      var email = ((emailEl || {}).value || '').trim();
+      var nameOk = name.length >= 2;
+      var phoneOk = isValidPhone(phone);
+      var emailOk = isValidEmail(email);
+      if (showErrors) {
+        setFieldError(nameEl, errName, nameOk ? '' : 'Vul je naam in.');
+        setFieldError(phoneEl, errPhone, phoneOk ? '' : 'Vul een geldig telefoonnummer in.');
+        setFieldError(emailEl, errEmail, emailOk ? '' : 'Vul een geldig e-mailadres in, bijvoorbeeld naam@voorbeeld.be.');
+      }
+      return nameOk && phoneOk && emailOk;
+    }
+    function syncFoot() {
+      if (!footPrimary || !bookFoot) return;
+      var step = state.step;
+      var showBack = step === 2 || step === 3;
+      if (footBack) footBack.hidden = !showBack;
+      bookFoot.classList.toggle('is-solo', !showBack || step === 'done');
+      bookFoot.hidden = false;
+
+      if (step === 1) {
+        footPrimary.disabled = !(state.works.length && state.postcode.length === 4 && state.timing && state.inArea !== false);
+        footPrimary.innerHTML = 'Verder <span aria-hidden="true">→</span>';
+      } else if (step === 2) {
+        var ready = state.mode === 'propose'
+          ? !!(state.selectedDate && state.daypart)
+          : !!state.slotKey;
+        footPrimary.disabled = !ready;
+        footPrimary.innerHTML = 'Verder <span aria-hidden="true">→</span>';
+      } else if (step === 3) {
+        footPrimary.disabled = false;
+        footPrimary.innerHTML = 'Verstuur aanvraag <span aria-hidden="true">→</span>';
+      } else if (step === 'done') {
+        if (footBack) footBack.hidden = true;
+        bookFoot.classList.add('is-solo');
+        footPrimary.disabled = false;
+        footPrimary.textContent = 'Sluiten';
+      }
+    }
+    function syncStep1() { syncFoot(); }
+    function syncStep2() {
+      updateVisitPick();
+      syncFoot();
+    }
+
+    function updateVisitPick() {
+      if (!visitPick) return;
+      var text = '';
+      if (state.mode === 'slot' && state.selectedDate && state.slotTime) {
+        text = 'Gekozen moment: ' + formatDayShort(parseKey(state.selectedDate)).toLowerCase() + ' om ' + state.slotTime + '.';
+      } else if (state.mode === 'propose' && state.selectedDate && state.daypart) {
+        var part = state.daypart === 'any'
+          ? 'tijdstip flexibel'
+          : (PART_LABELS[state.daypart] || state.daypart).toLowerCase();
+        text = 'Voorgesteld moment: ' + formatDayShort(parseKey(state.selectedDate)).toLowerCase() + ', ' + part + '.';
+      }
+      visitPick.hidden = !text;
+      visitPick.textContent = text;
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      var proposing = mode === 'propose';
+      if (preferToggle) {
+        preferToggle.setAttribute('aria-expanded', proposing && hasAgenda ? 'true' : 'false');
+        preferToggle.classList.toggle('is-on', proposing && hasAgenda);
+      }
+      if (preferLabel) {
+        preferLabel.textContent = proposing && hasAgenda
+          ? 'Terug naar beschikbare momenten'
+          : 'Stel een ander moment voor';
+      }
+      if (visitTitle) {
+        visitTitle.textContent = proposing ? 'Stel een moment voor' : 'Kies een moment';
+      }
+      if (visitLead) {
+        visitLead.textContent = proposing
+          ? 'Kies een datum die voor jou past. Het vakbedrijf bekijkt of dit mogelijk is.'
+          : 'Selecteer een beschikbaar tijdstip of stel zelf een moment voor.';
+      }
+      if (agendaEl) agendaEl.classList.toggle('is-propose', proposing);
+    }
+
+    function monthBounds() {
+      var minM = new Date(today.getFullYear(), today.getMonth(), 1);
+      var maxDay = new Date(today);
+      maxDay.setDate(maxDay.getDate() + AVAIL.horizonDays);
+      var maxM = new Date(maxDay.getFullYear(), maxDay.getMonth(), 1);
+      return { minM: minM, maxM: maxM };
+    }
+
+    function selectDay(key) {
+      state.selectedDate = key;
+      state.slotKey = '';
+      state.slotTime = '';
+      if (state.mode !== 'propose') {
+        state.daypart = '';
+        Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdDaypart"]'), function (r) {
+          r.checked = false;
+        });
+      }
+      renderCalendar();
+      renderTimes();
+      renderDaypart();
+      syncStep2();
+    }
+
+    function renderCalendar() {
+      if (!calGrid || !calMonthEl) return;
+      var y = viewMonth.getFullYear();
+      var m = viewMonth.getMonth();
+      calMonthEl.textContent = MONTHS_NL[m].charAt(0).toUpperCase() + MONTHS_NL[m].slice(1) + ' ' + y;
+
+      var bounds = monthBounds();
+      if (calPrev) calPrev.disabled = viewMonth <= bounds.minM;
+      if (calNext) calNext.disabled = viewMonth >= bounds.maxM;
+
+      calGrid.innerHTML = '';
+      var first = new Date(y, m, 1);
+      var startPad = (first.getDay() + 6) % 7;
+      var daysInMonth = new Date(y, m + 1, 0).getDate();
+      var i;
+      for (i = 0; i < startPad; i++) {
+        var blank = document.createElement('span');
+        blank.className = 'vbd-cal-cell is-blank';
+        blank.setAttribute('aria-hidden', 'true');
+        calGrid.appendChild(blank);
+      }
+      for (var day = 1; day <= daysInMonth; day++) {
+        var d = new Date(y, m, day);
+        var key = toKey(d);
+        var status = dayStatus(key);
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vbd-cal-cell';
+        btn.textContent = String(day);
+        btn.dataset.date = key;
+        var selectable = status === 'open' || status === 'propose';
+        if (selectable) {
+          btn.classList.add(status === 'open' ? 'is-open' : 'is-propose');
+          if (state.selectedDate === key) btn.classList.add('is-on');
+          btn.setAttribute('aria-label', formatDayLong(d) + (status === 'open' ? ', beschikbaar' : ', voorstel'));
+          btn.addEventListener('click', function (k) {
+            return function () { selectDay(k); };
+          }(key));
+        } else {
+          btn.disabled = true;
+          btn.classList.add('is-disabled');
+          if (status === 'full') btn.classList.add('is-full');
+          btn.setAttribute('aria-label', formatDayLong(d) + ', niet beschikbaar');
+        }
+        if (key === toKey(today)) btn.classList.add('is-today');
+        calGrid.appendChild(btn);
+      }
+    }
+
+    function renderTimes() {
+      if (!timesEl || !calTimes || !calEmpty) return;
+      if (state.mode === 'propose' || !state.selectedDate) {
+        calTimes.hidden = true;
+        calEmpty.hidden = true;
+        return;
+      }
+      var d = parseKey(state.selectedDate);
+      var open = openTimesFor(state.selectedDate);
+      if (calTimesTitle) calTimesTitle.textContent = 'Beschikbare uren · ' + formatDayShort(d);
+      if (!open.length) {
+        calTimes.hidden = true;
+        calEmpty.hidden = false;
+        return;
+      }
+      calEmpty.hidden = true;
+      calTimes.hidden = false;
+      timesEl.innerHTML = '';
+      open.forEach(function (t) {
+        var key = state.selectedDate + '|' + t;
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'vbd-flow-time' + (state.slotKey === key ? ' is-on' : '');
+        btn.textContent = t;
+        btn.addEventListener('click', function () {
+          state.slotKey = key;
+          state.slotTime = t;
+          state.daypart = '';
           Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdDaypart"]'), function (r) {
             r.checked = false;
           });
-          partsEl.hidden = false;
-          partsTitle.textContent = formatDayTitle(d);
-          renderDays();
-          syncSubmit();
+          renderTimes();
+          syncStep2();
         });
-        daysEl.appendChild(btn);
-      });
-      if (moreBtn) moreBtn.hidden = showCount >= 6;
-    }
-
-    if (moreBtn) {
-      moreBtn.addEventListener('click', function () {
-        showCount = Math.min(6, showCount + 3);
-        renderDays();
+        timesEl.appendChild(btn);
       });
     }
 
+    function renderDaypart() {
+      if (!calDaypart) return;
+      if (state.mode !== 'propose' || !state.selectedDate) {
+        calDaypart.hidden = true;
+        return;
+      }
+      calDaypart.hidden = false;
+      if (calDaypartTitle) {
+        calDaypartTitle.textContent = 'Gewenst dagdeel · ' + formatDayShort(parseKey(state.selectedDate));
+      }
+    }
+
+    function setupVisitMode() {
+      if (!hasAgenda) {
+        setMode('propose');
+        if (preferWrap) preferWrap.hidden = true;
+      } else {
+        setMode(state.mode === 'propose' ? 'propose' : 'slot');
+        if (preferWrap) preferWrap.hidden = false;
+      }
+      renderCalendar();
+      renderTimes();
+      renderDaypart();
+      syncStep2();
+    }
+
+    function buildSummary() {
+      if (sumWorks) sumWorks.textContent = state.works.join(', ') || '—';
+      if (sumPlace) sumPlace.textContent = state.postcode ? placeLabel(state.postcode) : '';
+      if (sumTiming) {
+        sumTiming.textContent = state.timing
+          ? ('Uitvoering ' + (TIMING_LABELS[state.timing] || state.timing).toLowerCase())
+          : '';
+      }
+
+      var visitDate = '';
+      var visitTime = '';
+      if (state.mode === 'propose' && state.selectedDate && state.daypart) {
+        visitDate = formatDayLong(parseKey(state.selectedDate));
+        visitTime = PART_LABELS[state.daypart] || state.daypart;
+      } else if (state.mode === 'slot' && state.selectedDate && state.slotTime) {
+        visitDate = formatDayLong(parseKey(state.selectedDate));
+        visitTime = state.slotTime + ' uur';
+      } else if (state.slotKey) {
+        var parts = String(state.slotKey).split('|');
+        if (parts[0]) visitDate = formatDayLong(parseKey(parts[0]));
+        if (parts[1]) visitTime = parts[1] + ' uur';
+      }
+
+      if (sumVisitDate) sumVisitDate.textContent = visitDate || 'Nog niet gekozen';
+      if (sumVisitTime) {
+        sumVisitTime.textContent = visitTime;
+        sumVisitTime.hidden = !visitTime;
+      }
+      if (sumVisitNote) {
+        sumVisitNote.textContent = state.mode === 'propose'
+          ? 'Voorgesteld moment — bevestiging volgt'
+          : 'Onder voorbehoud van bevestiging';
+      }
+
+      var name = ((document.getElementById('vbdFlowName') || {}).value || '').trim();
+      var phone = ((document.getElementById('vbdFlowPhone') || {}).value || '').trim();
+      var email = ((document.getElementById('vbdFlowEmail') || {}).value || '').trim();
+      if (sumContact) {
+        var lines = [name, phone, email].filter(Boolean);
+        if (!lines.length) {
+          sumContact.textContent = 'Nog niet ingevuld';
+        } else {
+          sumContact.innerHTML = lines.map(function (line) {
+            return '<span>' + String(line).replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>';
+          }).join('');
+        }
+      }
+    }
+
+    function showStep(n) {
+      state.step = n;
+      book.setAttribute('data-step', String(n));
+      Array.prototype.forEach.call(document.querySelectorAll('.vbd-flow-panel'), function (panel) {
+        var s = panel.getAttribute('data-flow-step');
+        panel.hidden = String(s) !== String(n);
+      });
+      if (stepsNav) {
+        Array.prototype.forEach.call(stepsNav.querySelectorAll('[data-step-label]'), function (el) {
+          var sn = Number(el.getAttribute('data-step-label'));
+          el.classList.toggle('is-on', sn === n);
+          el.classList.toggle('is-done', typeof n === 'number' && sn < n);
+        });
+      }
+      if (n === 2) setupVisitMode();
+      if (n === 3) buildSummary();
+      syncFoot();
+      if (bookBody) {
+        bookBody.scrollTop = 0;
+        if (bookHead) bookHead.classList.remove('is-scrolled');
+      }
+    }
+
+    function openBook(pref) {
+      pref = pref || {};
+      state.slotKey = '';
+      state.slotTime = '';
+      state.selectedDate = '';
+      state.daypart = '';
+      state.mode = hasAgenda ? 'slot' : 'propose';
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdDaypart"]'), function (r) {
+        r.checked = false;
+      });
+
+      var prefWork = pref.work || window.__vbdSelectedWork || '';
+      if (prefWork && WORKS.indexOf(prefWork) !== -1) {
+        state.works = [prefWork];
+      }
+
+      if (hasAgenda && pref.date) {
+        var prevMode = state.mode;
+        state.mode = 'slot';
+        if (dayStatus(pref.date) === 'open') {
+          state.selectedDate = pref.date;
+          var open = openTimesFor(pref.date);
+          if (open[0]) {
+            state.slotKey = pref.date + '|' + open[0];
+            state.slotTime = open[0];
+          }
+          viewMonth = new Date(parseKey(pref.date).getFullYear(), parseKey(pref.date).getMonth(), 1);
+        } else {
+          state.mode = prevMode;
+        }
+      }
+      if (!state.selectedDate) {
+        var first = firstOpenSlot();
+        if (first) viewMonth = new Date(parseKey(first.date).getFullYear(), parseKey(first.date).getMonth(), 1);
+        else viewMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+      }
+
+      var knownPost = window.__vbdLastPostcode || (document.getElementById('vbdPostcode') || {}).value || '';
+      if (postcodeEl && knownPost) {
+        postcodeEl.value = String(knownPost).replace(/\D/g, '').slice(0, 4);
+        checkPostcode();
+      }
+      renderWorks();
+      setWorksOpen(false);
+      syncStep1();
+      showStep(1);
+      layer.hidden = false;
+      requestAnimationFrame(function () {
+        layer.classList.add('is-open');
+      });
+      document.body.classList.add('vbd-book-open');
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeBook() {
+      setWorksOpen(false);
+      layer.classList.remove('is-open');
+      document.body.classList.remove('vbd-book-open');
+      setTimeout(function () {
+        if (!layer.classList.contains('is-open')) layer.hidden = true;
+      }, 280);
+    }
+
+    function syncProfileSlot() {
+      var first = firstOpenSlot();
+      if (!first || !availSlot) return;
+      if (availSlotDate) {
+        availSlotDate.textContent = formatDayCompact(parseKey(first.date));
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('.vbd-fv-date'), function (el) {
+        el.textContent = formatDayCompact(parseKey(first.date));
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.vbd-fv-cta'), function (btn) {
+        btn.setAttribute('data-vbd-pref-date', first.date);
+        btn.setAttribute('data-vbd-pref-label', first.label);
+      });
+      availSlot.setAttribute('data-vbd-pref-date', first.date);
+      availSlot.setAttribute('data-vbd-pref-label', first.label);
+      Array.prototype.forEach.call(document.querySelectorAll('.vbd-bookblock-cta[data-vbd-open-book]'), function (btn) {
+        btn.setAttribute('data-vbd-pref-date', first.date);
+        btn.setAttribute('data-vbd-pref-label', first.label);
+      });
+    }
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-vbd-open-book]'), function (el) {
+      el.addEventListener('click', function (e) {
+        e.preventDefault();
+        openBook({
+          date: el.getAttribute('data-vbd-pref-date') || '',
+          label: el.getAttribute('data-vbd-pref-label') || ''
+        });
+      });
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeBook);
+    if (backdrop) backdrop.addEventListener('click', closeBook);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !layer.classList.contains('is-open')) return;
+      if (worksPanel && !worksPanel.hidden) {
+        setWorksOpen(false);
+        return;
+      }
+      closeBook();
+    });
+
+    if (worksTrigger) {
+      worksTrigger.addEventListener('click', function () {
+        if (!WORKS.length) return;
+        setWorksOpen(worksPanel ? worksPanel.hidden : true);
+      });
+    }
+    if (worksDone) {
+      worksDone.addEventListener('click', function () {
+        setWorksOpen(false);
+        if (worksTrigger) worksTrigger.focus();
+      });
+    }
+    document.addEventListener('click', function (e) {
+      if (!worksEl || !worksPanel || worksPanel.hidden) return;
+      if (!worksEl.contains(e.target)) setWorksOpen(false);
+    });
+
+    if (postcodeEl) {
+      postcodeEl.addEventListener('input', function () {
+        postcodeEl.value = String(postcodeEl.value || '').replace(/\D/g, '').slice(0, 4);
+        checkPostcode();
+      });
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdTiming"]'), function (r) {
+      r.addEventListener('change', function () {
+        state.timing = r.value;
+        syncStep1();
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdDaypart"]'), function (r) {
       r.addEventListener('change', function () {
-        selectedPart = r.value;
-        syncSubmit();
+        state.daypart = r.value;
+        state.slotKey = '';
+        state.slotTime = '';
+        state.mode = 'propose';
+        syncStep2();
       });
     });
 
-    submitBtn.addEventListener('click', function () {
-      if (submitBtn.disabled) return;
-      ping('Aanvraag verstuurd. De vakman bevestigt of stelt een alternatief voor.');
-    });
+    function bindContactField(input, onChange) {
+      if (!input) return;
+      input.addEventListener('input', function () {
+        if (state.step === 3) {
+          onChange();
+          buildSummary();
+          syncFoot();
+        }
+      });
+      input.addEventListener('blur', function () {
+        if (state.step === 3) validateContact(true);
+      });
+    }
+    bindContactField(nameEl, function () { setFieldError(nameEl, errName, ''); });
+    bindContactField(phoneEl, function () { setFieldError(phoneEl, errPhone, ''); });
+    bindContactField(emailEl, function () { setFieldError(emailEl, errEmail, ''); });
 
-    renderDays();
-    syncSubmit();
+    if (preferToggle) {
+      preferToggle.addEventListener('click', function () {
+        if (!hasAgenda) return;
+        if (state.mode === 'propose') {
+          state.mode = 'slot';
+          state.selectedDate = '';
+          state.daypart = '';
+          state.slotKey = '';
+          state.slotTime = '';
+          Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdDaypart"]'), function (r) {
+            r.checked = false;
+          });
+        } else {
+          state.mode = 'propose';
+          state.slotKey = '';
+          state.slotTime = '';
+          state.selectedDate = '';
+          state.daypart = '';
+          Array.prototype.forEach.call(document.querySelectorAll('input[name="vbdDaypart"]'), function (r) {
+            r.checked = false;
+          });
+        }
+        setMode(state.mode);
+        renderCalendar();
+        renderTimes();
+        renderDaypart();
+        syncStep2();
+      });
+    }
+
+    if (calPrev) {
+      calPrev.addEventListener('click', function () {
+        viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() - 1, 1);
+        renderCalendar();
+      });
+    }
+    if (calNext) {
+      calNext.addEventListener('click', function () {
+        viewMonth = new Date(viewMonth.getFullYear(), viewMonth.getMonth() + 1, 1);
+        renderCalendar();
+      });
+    }
+
+    if (photoBtn && photoInput) {
+      photoBtn.addEventListener('click', function () { photoInput.click(); });
+      photoInput.addEventListener('change', function () {
+        var files = photoInput.files ? Array.prototype.slice.call(photoInput.files, 0, 5) : [];
+        state.photoCount = files.length;
+        if (photoHint) {
+          photoHint.textContent = files.length
+            ? (files.length + (files.length === 1 ? ' foto geselecteerd' : ' foto’s geselecteerd'))
+            : 'Optioneel · Maximaal 5 foto’s';
+        }
+        if (state.step === 3) buildSummary();
+      });
+    }
+
+    if (footBack) {
+      footBack.addEventListener('click', function () {
+        if (state.step === 2) showStep(1);
+        else if (state.step === 3) showStep(2);
+      });
+    }
+    if (footPrimary) {
+      footPrimary.addEventListener('click', function () {
+        if (footPrimary.disabled) return;
+        if (state.step === 1) showStep(2);
+        else if (state.step === 2) showStep(3);
+        else if (state.step === 3) {
+          if (!validateContact(true)) {
+            ping('Controleer je contactgegevens.');
+            syncFoot();
+            return;
+          }
+          showStep('done');
+          ping((VBD_CO && VBD_CO.pingDone) || 'Aanvraag ontvangen. Wacht op bevestiging van het vakbedrijf.');
+        } else if (state.step === 'done') {
+          closeBook();
+        }
+      });
+    }
+
+    var actions = document.querySelector('.vbd-actions');
+    if (sticky && 'IntersectionObserver' in window) {
+      var actionsInView = true;
+      var contactInView = false;
+      function syncSticky() {
+        sticky.classList.toggle('is-away', actionsInView || contactInView);
+      }
+      if (actions) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { actionsInView = entry.isIntersecting; });
+          syncSticky();
+        }, { root: null, threshold: 0, rootMargin: '0px 0px -4% 0px' }).observe(actions);
+      }
+      if (contact) {
+        new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) { contactInView = entry.isIntersecting; });
+          syncSticky();
+        }, { root: null, threshold: 0.35, rootMargin: '0px 0px -8% 0px' }).observe(contact);
+      }
+      syncSticky();
+    }
+
+    if (bookBody && bookHead) {
+      bookBody.addEventListener('scroll', function () {
+        bookHead.classList.toggle('is-scrolled', bookBody.scrollTop > 4);
+      }, { passive: true });
+    }
+
+    syncProfileSlot();
+    renderWorks();
   })();
+})();
+
+</script>
+
+<script>
+/* Overzicht: ervaring / team / werkgebied als compacte feitenlijst. */
+(function () {
+  var hint = document.querySelector('.vbd-ov-main .vbd-fold-hint');
+  var meta = document.querySelector('.vbd-band-copy .vbd-avail-meta');
+  var host = document.querySelector('.vbd-ov-main .vbd-fold-body');
+  if (!host || document.querySelector('.vbd-facts')) return;
+  var items = [];
+  if (hint) hint.textContent.split('·').forEach(function (t) { t = t.trim(); if (t) items.push(['m', t]); });
+  if (meta && meta.textContent.trim()) items.push(['p', meta.textContent.trim().replace(/\.$/, '')]);
+  if (!items.length) return;
+  var paths = {
+    m: '<circle cx="12" cy="9" r="5"/><path d="M9 13.5 7.5 21 12 18.5 16.5 21 15 13.5"/>',
+    p: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>'
+  };
+  var ul = document.createElement('ul');
+  ul.className = 'vbd-facts';
+  items.forEach(function (it, i) {
+    var kind = it[0] === 'p' ? 'p' : (/team|ploeg|personeel/i.test(it[1]) ? 't' : 'm');
+    var d = kind === 't' ? '<circle cx="9" cy="9" r="3.2"/><path d="M3.5 20c.4-3.4 2.8-5.4 5.5-5.4s5.1 2 5.5 5.4"/><circle cx="17" cy="9.5" r="2.5"/><path d="M16.5 14.4c2.3.1 3.8 1.8 4.1 4.6"/>' : paths[kind];
+    var li = document.createElement('li');
+    li.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg><span></span>';
+    li.querySelector('span').textContent = it[1];
+    ul.appendChild(li);
+  });
+  host.appendChild(ul);
+})();
+
+/* Sectienavigatie: actieve sectie volgen. */
+(function () {
+  var nav = document.getElementById('vbdSubnav');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  var targets = links.map(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    return el && !a.hidden ? { a: a, el: el } : null;
+  }).filter(Boolean);
+  function setOn(a) {
+    if (a && nav.scrollWidth > nav.clientWidth) {
+      var left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+      nav.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+    }
+    links.forEach(function (l) {
+      var on = l === a;
+      l.classList.toggle('is-on', on);
+      if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+    });
+  }
+  function update() {
+    var line = (nav.getBoundingClientRect().bottom || 0) + 24;
+    var current = targets.length ? targets[0] : null;
+    targets.forEach(function (t) {
+      if (t.el.getBoundingClientRect().top <= line) current = t;
+    });
+    if (targets.length && window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2) current = targets[targets.length - 1];
+    if (current) setOn(current.a);
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    setOn(a);
+    if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+  });
+  update();
 })();
 </script>
 </body>
