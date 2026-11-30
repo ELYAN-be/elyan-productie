@@ -1,0 +1,891 @@
+/* ==========================================================================
+   /vakmannen — search summary, toolbar, filter screen (mobile) and filter
+   sidebar (desktop). Breakpoint matches partner-lab.css (.lab-filters-desktop
+   is shown from 980px).
+   ========================================================================== */
+
+.page-vakmannen {
+  --vkf-brand: var(--hp-brand, #3F4A32);
+  --vkf-ink: var(--e-ink, #14150F);
+  --vkf-soft: rgba(47, 49, 43, 0.68);
+  --vkf-line: rgba(100, 102, 98, 0.2);
+  --vkf-line-strong: rgba(100, 102, 98, 0.32);
+  --vkf-tint: rgba(63, 74, 50, 0.08);
+}
+
+.vk-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* ---------- Search summary (mobile) / inline form (desktop) ---------- */
+
+.page-vakmannen .vk-search-summary {
+  display: none;
+  width: 100%;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 54px;
+  margin: 0 0 0.75rem;
+  padding: 0.55rem 0.95rem;
+  border: 1px solid var(--vkf-line-strong);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--vkf-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 21, 15, 0.04);
+}
+
+.page-vakmannen .vk-search-summary:focus-visible {
+  outline: 2px solid var(--vkf-brand);
+  outline-offset: 2px;
+}
+
+.page-vakmannen .vk-search-summary-text {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.page-vakmannen .vk-search-summary-work {
+  overflow: hidden;
+  font-weight: 650;
+  font-size: 0.98rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-vakmannen .vk-search-summary-loc {
+  overflow: hidden;
+  font-size: 0.86rem;
+  color: var(--vkf-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-vakmannen .vk-search-summary-edit {
+  flex: 0 0 auto;
+  font-size: 0.86rem;
+  font-weight: 650;
+  color: var(--vkf-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-vakmannen .vk-tool-ico {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+/* ---------- Toolbar: count + Sorteren + Filters ---------- */
+
+.page-vakmannen .vk-mp-toolbar {
+  align-items: center;
+  margin: 0 0 0.85rem;
+}
+
+.page-vakmannen .vk-mp-toolbar .vk-mp-context {
+  flex: 1 1 auto;
+  font-size: 0.92rem;
+}
+
+.page-vakmannen .vk-mp-toolbar-actions {
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+}
+
+.page-vakmannen .vk-tool-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 0.9rem;
+  border: 1px solid var(--vkf-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--vkf-ink);
+  font: 600 0.88rem/1 Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-tool-btn:focus-within,
+.page-vakmannen .vk-tool-btn:focus-visible {
+  outline: 2px solid var(--vkf-brand);
+  outline-offset: 2px;
+}
+
+.page-vakmannen .vk-sort {
+  flex-direction: row;
+  font-size: 0.88rem;
+  color: var(--vkf-ink);
+}
+
+/* Native select stays the control (accessible, OS picker on mobile); the pill is its visual. */
+.page-vakmannen .vk-sort select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-filter-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--vkf-brand);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.page-vakmannen .vk-active-filters {
+  margin: 0 0 0.85rem;
+}
+
+/* ---------- Empty states ---------- */
+
+.page-vakmannen .vk-results-col .vk-empty[data-empty] {
+  max-width: 36rem;
+  margin: 0.5rem 0 1.5rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.page-vakmannen .vk-results-col .vk-empty[data-empty] p {
+  max-width: 34ch;
+}
+
+.page-vakmannen .vk-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.95rem;
+}
+
+.page-vakmannen .vk-empty-actions .btn {
+  margin-top: 0;
+}
+
+/* ---------- Filter fields (shared by sheet + desktop sidebar) ---------- */
+
+.page-vakmannen .vk-fields {
+  display: grid;
+}
+
+.page-vakmannen .vk-fsec {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--vkf-line);
+}
+
+.page-vakmannen .vk-fsec:first-child {
+  padding-top: 0.25rem;
+}
+
+.page-vakmannen .vk-fsec:last-child {
+  border-bottom: 0;
+}
+
+.page-vakmannen .vk-fsec-title {
+  margin: 0 0 0.6rem;
+  font: 700 1rem/1.25 Inter, system-ui, sans-serif;
+  letter-spacing: -0.005em;
+  text-transform: none;
+  color: var(--vkf-ink);
+}
+
+.page-vakmannen .vk-combo {
+  position: relative;
+}
+
+.page-vakmannen .vk-combo-field {
+  position: relative;
+}
+
+.page-vakmannen .vk-combo-input {
+  display: block;
+  width: 100%;
+  height: 48px;
+  margin: 0;
+  padding: 0 2.75rem 0 0.9rem;
+  border: 1px solid var(--vkf-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--vkf-ink);
+  font: 500 16px/1.2 Inter, system-ui, sans-serif; /* ≥16px: no iOS zoom on focus */
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.page-vakmannen .vk-combo-input::placeholder {
+  color: rgba(47, 49, 43, 0.55);
+  opacity: 1;
+}
+
+.page-vakmannen .vk-combo-input:focus {
+  outline: none;
+  border-color: var(--vkf-brand);
+  box-shadow: 0 0 0 3px rgba(63, 74, 50, 0.16);
+}
+
+.page-vakmannen .vk-combo-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vkf-soft);
+  font-size: 1.35rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-combo-clear[hidden] {
+  display: none;
+}
+
+.page-vakmannen .vk-combo-clear:hover,
+.page-vakmannen .vk-combo-clear:focus-visible {
+  background: var(--vkf-tint);
+  color: var(--vkf-ink);
+  outline: none;
+}
+
+.page-vakmannen .vk-combo-list {
+  max-height: 264px;
+  margin: 0.4rem 0 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--vkf-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(20, 21, 15, 0.08);
+  list-style: none;
+}
+
+.page-vakmannen .vk-combo-list[hidden] {
+  display: none;
+}
+
+.page-vakmannen .vk-combo-list.is-empty::after {
+  content: "Geen overeenkomst";
+  display: block;
+  padding: 0.7rem 0.75rem;
+  font-size: 0.9rem;
+  color: var(--vkf-soft);
+}
+
+.page-vakmannen .vk-combo-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.3;
+  color: var(--vkf-ink);
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-combo-option[hidden] {
+  display: none;
+}
+
+.page-vakmannen .vk-combo-option:hover,
+.page-vakmannen .vk-combo-option.is-active {
+  background: var(--vkf-tint);
+}
+
+.page-vakmannen .vk-combo-option.is-selected {
+  font-weight: 650;
+}
+
+.page-vakmannen .vk-combo-option.is-selected::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 6px;
+  height: 11px;
+  margin-right: 4px;
+  border: solid var(--vkf-brand);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.page-vakmannen .vk-loc-option {
+  display: grid;
+  justify-content: stretch;
+  gap: 0.1rem;
+}
+
+.page-vakmannen .vk-loc-option span {
+  font-size: 0.82rem;
+  color: var(--vkf-soft);
+}
+
+.page-vakmannen .vk-radio-list {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.page-vakmannen .vk-radio,
+.page-vakmannen .vk-check,
+.page-vakmannen .lab-filters .vk-radio,
+.page-vakmannen .lab-filters .vk-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--vkf-ink);
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-radio input,
+.page-vakmannen .vk-check input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--vkf-brand);
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-check.is-disabled {
+  color: rgba(47, 49, 43, 0.5);
+  cursor: not-allowed;
+}
+
+.page-vakmannen .vk-check.is-disabled input {
+  cursor: not-allowed;
+}
+
+.page-vakmannen .vk-field-note {
+  margin: 0.1rem 0 0 calc(20px + 0.75rem);
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--vkf-soft);
+}
+
+.page-vakmannen .vk-field-note--flush {
+  margin: 0.45rem 0 0;
+}
+
+.page-vakmannen .vk-text-btn {
+  margin: 0;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--vkf-brand);
+  font: 650 0.88rem/1.2 Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* ---------- Desktop sidebar ---------- */
+
+.page-vakmannen .vk-desk-filters-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.page-vakmannen .vk-desk-filters-head .lab-filters-title {
+  margin: 0;
+}
+
+.page-vakmannen .lab-filters-desktop .vk-fsec {
+  padding: 0.85rem 0;
+}
+
+.page-vakmannen .lab-filters-desktop .vk-fsec-title {
+  font-size: 0.9rem;
+  margin-bottom: 0.45rem;
+}
+
+.page-vakmannen .lab-filters-desktop .vk-radio,
+.page-vakmannen .lab-filters-desktop .vk-check {
+  min-height: 36px;
+  font-size: 0.88rem;
+}
+
+.page-vakmannen .lab-filters-desktop .vk-combo-input {
+  height: 42px;
+  font-size: 0.92rem;
+}
+
+/* ---------- Filter screen (sheet) chrome ---------- */
+
+.page-vakmannen .vk-sheet-head {
+  display: grid;
+  grid-template-columns: minmax(44px, 1fr) auto minmax(44px, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+}
+
+.page-vakmannen .vk-sheet-title {
+  margin: 0;
+  font: 700 1.02rem/1.2 Inter, system-ui, sans-serif;
+  text-align: center;
+  color: var(--vkf-ink);
+}
+
+.page-vakmannen .vk-sheet-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--vkf-ink);
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-sheet-close .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.page-vakmannen .vk-sheet-reset {
+  justify-self: end;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--vkf-brand);
+  font: 650 0.92rem/1 Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.page-vakmannen .vk-sheet-close:focus-visible,
+.page-vakmannen .vk-sheet-reset:focus-visible {
+  outline: 2px solid var(--vkf-brand);
+  outline-offset: 1px;
+}
+
+.page-vakmannen .lab-drawer-scroll {
+  padding: 1rem 1.15rem 1.5rem;
+  overscroll-behavior: contain;
+  background: #fff;
+}
+
+.page-vakmannen .lab-drawer-foot {
+  gap: 0.45rem;
+  background: #fff;
+  box-shadow: 0 -6px 18px rgba(20, 21, 15, 0.06);
+}
+
+.page-vakmannen .vk-sheet-count {
+  min-height: 1.25em;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--vkf-ink);
+}
+
+.page-vakmannen .vk-sheet-count.is-loading {
+  font-weight: 500;
+  color: var(--vkf-soft);
+}
+
+.page-vakmannen .vk-sheet-apply {
+  min-height: 52px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 650;
+}
+
+/* ---------- Mobile + tablet (< 980px) ---------- */
+
+@media (max-width: 979px) {
+  .page-vakmannen .vk-search-summary {
+    display: flex;
+  }
+
+  .page-vakmannen .vk-search-desktop,
+  .page-vakmannen .lab-search.vk-search-desktop {
+    display: none;
+  }
+
+  .page-vakmannen .vk-mp-head {
+    margin: 0 0 0.7rem;
+  }
+
+  .page-vakmannen .vk-mp-head h1 {
+    margin: 0;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .page-vakmannen .vk-mp-head .lead {
+    display: none;
+  }
+
+  .page-vakmannen .vk-tool-btn.lab-mobile-filters {
+    display: inline-flex;
+    margin: 0;
+  }
+
+  /* Full-screen filter screen (dynamic viewport + safe areas). */
+  .page-vakmannen .lab-drawer {
+    align-items: stretch;
+    justify-content: stretch;
+    padding: 0;
+  }
+
+  .page-vakmannen #filtersDrawer .lab-drawer-panel {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .page-vakmannen #filtersDrawer .vk-sheet-head {
+    margin: 0;
+    padding: calc(0.5rem + env(safe-area-inset-top, 0px)) calc(0.75rem + env(safe-area-inset-right, 0px)) 0.5rem calc(0.75rem + env(safe-area-inset-left, 0px));
+  }
+
+  .page-vakmannen #filtersDrawer .lab-drawer-scroll {
+    padding: 1rem calc(1.25rem + env(safe-area-inset-right, 0px)) 1.5rem calc(1.25rem + env(safe-area-inset-left, 0px));
+  }
+
+  .page-vakmannen #filtersDrawer .lab-drawer-foot {
+    margin: 0;
+    padding: 0.7rem calc(1.25rem + env(safe-area-inset-right, 0px)) calc(0.8rem + env(safe-area-inset-bottom, 0px)) calc(1.25rem + env(safe-area-inset-left, 0px));
+  }
+}
+
+@media (min-width: 980px) {
+  .page-vakmannen .vk-tool-btn.lab-mobile-filters,
+  .page-vakmannen .vk-only-mobile {
+    display: none;
+  }
+
+  .page-vakmannen .vk-sort {
+    padding-right: 0.6rem;
+  }
+
+  .page-vakmannen .vk-sort select {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: 0 0.2rem;
+    opacity: 1;
+    background: transparent;
+    font: 500 0.88rem/1 Inter, system-ui, sans-serif;
+    color: var(--vkf-ink);
+  }
+
+  .page-vakmannen .vk-sort-label::after {
+    content: ":";
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Compact contractor cards (~2 per iPhone viewport): image on top, tight info block.
+   Same photography, colours and type as before; no information removed.
+   -------------------------------------------------------------------------- */
+.page-vakmannen .lab-list { gap: 12px; }
+
+.page-vakmannen a.vk-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+}
+
+.page-vakmannen .vk-media {
+  position: relative;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 8.2;
+}
+
+.page-vakmannen .vk-media-ph { min-height: 0; }
+
+.page-vakmannen .vk-body {
+  gap: 6px;
+  padding: 10px 13px 11px;
+}
+
+.page-vakmannen .vk-top { grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; }
+
+.page-vakmannen .vk-name {
+  margin: 0 0 2px;
+  font-size: 1.05rem;
+}
+
+.page-vakmannen .vk-trade { margin: 0; font-size: 0.82rem; }
+
+.page-vakmannen .vk-area { font-size: 0.8rem; white-space: normal; }
+
+.page-vakmannen .vk-score { flex-direction: row; align-items: center; gap: 6px; }
+.page-vakmannen .vk-score-box { height: 24px; min-width: 30px; }
+.page-vakmannen .vk-score-label { max-width: none; }
+
+.page-vakmannen .vk-google { font-size: 0.78rem; }
+
+.page-vakmannen .vk-compare { gap: 4px 10px; padding-top: 7px; }
+
+.page-vakmannen .vk-avail { font-size: 0.76rem; }
+
+.page-vakmannen .vk-price-label { display: none; }
+.page-vakmannen .vk-price { font-size: 1rem; }
+.page-vakmannen .vk-price-unit { font-size: 0.66rem; }
+
+.page-vakmannen .vk-action { display: none; }
+
+@media (min-width: 400px) {
+  .page-vakmannen a.vk-card { grid-template-columns: none; }
+  .page-vakmannen .vk-media { width: 100%; }
+}
+
+@media (min-width: 700px) {
+  .page-vakmannen .lab-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 860px) {
+  .page-vakmannen a.vk-card { grid-template-columns: none; }
+  .page-vakmannen .vk-media { width: 100%; }
+  .page-vakmannen .vk-name { font-size: 1.05rem; }
+}
+
+
+/* --------------------------------------------------------------------------
+   Card typography refinement (mirrors the homepage cards): breathing room + label/value info row.
+   -------------------------------------------------------------------------- */
+.page-vakmannen .vk-body { gap: 9px; padding: 12px 16px 13px; }
+
+.page-vakmannen .vk-top { gap: 6px 10px; }
+
+.page-vakmannen .vk-name { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.2; }
+
+.page-vakmannen .vk-trade { margin: 0 0 2px; font-size: 0.85rem; line-height: 1.3; }
+
+.page-vakmannen .vk-area { font-size: 0.82rem; line-height: 1.35; }
+
+.page-vakmannen .vk-google { margin-top: 2px; font-size: 0.82rem; line-height: 1.3; }
+
+.page-vakmannen .vk-compare {
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  padding-top: 10px;
+}
+
+.page-vakmannen .vk-avail { display: block; padding: 0 14px 0 0; }
+
+.page-vakmannen .vk-avail.is-missing { grid-column: 1 / -1; padding: 0; font-size: 0.82rem; }
+
+.page-vakmannen .vk-avail-label,
+.page-vakmannen .vk-price-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #6E7062;
+}
+
+.page-vakmannen .vk-avail-value,
+.page-vakmannen .vk-price {
+  display: block;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #14150F;
+}
+
+.page-vakmannen .vk-price-block {
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid rgba(63, 74, 50, 0.14);
+  text-align: left;
+}
+
+.page-vakmannen .vk-price.is-fallback { font-size: 0.9rem; }
+
+.page-vakmannen .vk-price-unit { margin-top: 3px; font-size: 0.7rem; line-height: 1.25; }
+
+/* Score + reviews share one row so the company name keeps the full width */
+.page-vakmannen .vk-top {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "id id" "google score";
+  align-items: center;
+}
+.page-vakmannen .vk-id { grid-area: id; }
+.page-vakmannen .vk-google { grid-area: google; }
+.page-vakmannen .vk-score { grid-area: score; justify-self: end; }
+.page-vakmannen .vk-google { white-space: nowrap; }
+.page-vakmannen .vk-score-label { white-space: nowrap; font-size: 0.66rem; }
+.page-vakmannen .vk-score-box { min-width: 26px; height: 22px; padding: 0 5px; }
+
+.page-vakmannen .vk-score-box.is-empty { display: none; }
+
+
+/* --------------------------------------------------------------------------
+   Premium visual polish — results page: calmer cards and squarer tool buttons.
+   -------------------------------------------------------------------------- */
+.page-vakmannen a.vk-card {
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(20, 21, 15, 0.04), 0 3px 12px -8px rgba(20, 21, 15, 0.12);
+}
+
+.page-vakmannen .vk-tool-btn { border-radius: 8px; }
+
+.page-vakmannen .vk-sortbox [data-sort-open].is-active { box-shadow: inset 0 0 0 1px var(--vkf-brand); }
+
+/* --------------------------------------------------------------------------
+   Mature marketplace finish — results page: neutral background, near-square
+   cards with 1px borders, no decorative shadows, rectangular controls (max 4px).
+   -------------------------------------------------------------------------- */
+.page-vakmannen.page-partner-lab {
+  background: #f6f6f3;
+}
+
+.page-vakmannen .site-header {
+  background: rgba(246, 246, 243, 0.96) !important;
+  box-shadow: 0 1px 0 #e0e0d9;
+}
+
+.page-vakmannen a.vk-card {
+  border: 1px solid #dcdcd5;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.page-vakmannen a.vk-card:hover { border-color: #b9b9b0; }
+
+.page-vakmannen .elyan-demo-pill {
+  border-radius: 2px;
+  box-shadow: none;
+  border: 1px solid rgba(20, 21, 15, 0.1);
+}
+
+.page-vakmannen .vk-tool-btn {
+  border: 1px solid #d2d2cb;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.page-vakmannen .vk-tool-btn:hover { border-color: var(--vkf-brand); }
+.page-vakmannen .vk-sortbox [data-sort-open].is-active { border-color: var(--vkf-brand); box-shadow: none; }
+
+.page-vakmannen .vk-filter-count { border-radius: 4px; }
+
+.page-vakmannen .vk-chip {
+  border-color: #d2d2cb;
+  border-radius: 4px;
+}
+
+.page-vakmannen .vk-search-summary {
+  border-color: #d2d2cb;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+.page-vakmannen .lab-search {
+  border: 1px solid #d2d2cb;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.page-vakmannen .lab-search .btn-primary,
+.page-vakmannen .vk-sheet-apply { border-radius: 4px; }
+
+.page-vakmannen .vk-combo-input,
+.page-vakmannen .vk-combo-list { border-radius: 4px; }
+.page-vakmannen .vk-combo-list { box-shadow: 0 2px 8px rgba(20, 21, 15, 0.08); }
+.page-vakmannen .vk-combo-clear { border-radius: 4px; }
+
+.page-vakmannen .lab-filters {
+  border: 1px solid #dcdcd5;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: none;
+}
+
+.page-vakmannen .vk-empty,
+.page-vakmannen .vk-results-col .vk-empty[data-empty] { border-radius: 4px; }
+
+.page-vakmannen .vk-sortpanel-sheet { border-radius: 4px 4px 0 0; }
+@media (min-width: 820px) {
+  .page-vakmannen .vk-sortpanel-sheet { border-radius: 4px; box-shadow: 0 2px 8px rgba(20, 21, 15, 0.08); }
+}
+
+.page-vakmannen a.vk-card .vk-name {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+}
+
+html body.page-vakmannen.hp-v3 .vk-site-main { background: #f6f6f3; }
+
+html body.page-vakmannen .lab-search .btn-primary,
+html body.page-vakmannen .lab-search .btn-primary:hover { box-shadow: none; transform: none; }
+
+html body.page-vakmannen.hp-v3 main#main { background: #f6f6f3; }
+html:has(body.page-vakmannen) { background: #f6f6f3; }
