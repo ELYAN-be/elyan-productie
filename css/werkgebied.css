@@ -67,11 +67,11 @@
   line-height: 1.35;
 }
 .wg-map {
-  margin: 0 0 1rem;
+  margin: 0 0 0.85rem;
   border: 1px solid var(--wg-line);
   border-radius: 12px;
   overflow: hidden;
-  background: var(--wg-surface);
+  background: #f3f0e6;
 }
 .wg-map-svg {
   display: block;
@@ -81,15 +81,25 @@
 }
 .wg-map-svg .wg-map-center {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   fill: #1f211c;
 }
 .wg-map-svg .wg-map-town {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 500;
-  fill: #8b8d85;
+  fill: #8a8c84;
+}
+.wg-map-note {
+  margin: 0;
+  padding: 0.4rem 0.75rem 0.5rem;
+  border-top: 1px solid rgba(225, 221, 210, 0.95);
+  background: #faf8f3;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--wg-muted);
+  line-height: 1.35;
 }
 .wg-question {
   margin: 0 0 0.55rem;

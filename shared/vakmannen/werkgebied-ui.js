@@ -6,9 +6,44 @@
   'use strict';
 
   var STORAGE_KEY = 'elyan_werkgebied_postcode';
-  var OLIVE_FILL = 'rgba(63, 74, 50, 0.26)';
-  var OLIVE_STROKE = '#3F4A32';
+  /* Light transparent olive — match mockup, not a heavy grey disc */
+  var OLIVE_FILL = 'rgba(124, 136, 99, 0.28)';
+  var OLIVE_STROKE = '#5a6748';
   var mapUid = 0;
+
+  /** Districts / boroughs that should not appear as “omgeving” towns for that city. */
+  var CITY_DISTRICTS = {
+    antwerpen: ['berchem', 'borgerhout', 'deurne', 'wilrijk', 'merksem', 'hoboken', 'ekeren'],
+    gent: ['sint-amandsberg', 'ledeberg'],
+    brussel: [
+      'schaerbeek',
+      'ixelles',
+      'anderlecht',
+      'uccle',
+      'molenbeek-saint-jean',
+      'etterbeek',
+      'woluwe-saint-lambert',
+      'woluwe-saint-pierre',
+      'forest',
+      'jette'
+    ],
+    leuven: ['heverlee', 'kessel-lo'],
+    brugge: ['assebroek']
+  };
+
+  /**
+   * Preferred surrounding municipalities at local “en omgeving” scale.
+   * Used when postcode distance alone would mix city districts with far towns.
+   */
+  var CITY_RING = {
+    antwerpen: ['mortsel', 'edegem', 'kontich', 'hove', 'boechout', 'schoten', 'boom', 'lier'],
+    mechelen: ['willebroek', 'sint-katelijne-waver', 'bonheiden', 'zemst', 'boom', 'rumst', 'niel'],
+    gent: ['destelbergen', 'evergem', 'merelbeke', 'deinze', 'lochristi', 'wetteren'],
+    brugge: ['oostkamp', 'zedelgem', 'damme', 'jabbeke'],
+    leuven: ['herent', 'bertem', 'oud-heverlee', 'lubbeek', 'haacht'],
+    hasselt: ['genk', 'diepenbeek', 'zonhoven', 'wellen'],
+    kortrijk: ['waregem', 'menen', 'wevelgem', 'harelbeke']
+  };
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -36,16 +71,23 @@
     } catch (e) { /* private mode */ }
   }
 
+  function normName(s) {
+    return String(s || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
   function findCenterLocation(center, provinceLabel) {
     var locs = (global.ElyanVakmannen && global.ElyanVakmannen.LOCATIONS) || [];
-    var centerName = String(center || '').toLowerCase();
+    var centerName = normName(center);
     var prov = String(provinceLabel || '').toLowerCase();
     var exact = null;
     var fallback = null;
     for (var i = 0; i < locs.length; i++) {
       var l = locs[i];
       if (!l || !l.name) continue;
-      if (centerName && l.name.toLowerCase() === centerName) {
+      if (centerName && normName(l.name) === centerName) {
         exact = l;
         break;
       }
@@ -56,9 +98,30 @@
     return exact || fallback || null;
   }
 
+  function isDistrictOfCenter(placeName, centerName) {
+    var key = normName(centerName);
+    var districts = CITY_DISTRICTS[key];
+    if (!districts) return false;
+    var n = normName(placeName);
+    for (var i = 0; i < districts.length; i++) {
+      if (n === districts[i]) return true;
+    }
+    return false;
+  }
+
+  function locationByNormName(name) {
+    var locs = (global.ElyanVakmannen && global.ElyanVakmannen.LOCATIONS) || [];
+    var key = normName(name);
+    for (var i = 0; i < locs.length; i++) {
+      if (locs[i] && normName(locs[i].name) === key) return locs[i];
+    }
+    return null;
+  }
+
   /**
-   * Neighboring place names from the configured work area:
-   * same province (or listed provinces), nearest by postcode to the centre.
+   * Neighboring place names at local “omgeving” scale for the configured centre.
+   * Prefer curated local ring when available; otherwise nearest same-province
+   * municipalities by postcode (excluding city districts and distant towns).
    */
   function nearbyLabels(coverage, limit) {
     limit = limit || 4;
@@ -67,50 +130,62 @@
     var center = coverage.centerGemeente || '';
     var centerLoc = findCenterLocation(center, coverage.centerProvincieLabel);
     var centerPc = centerLoc ? parseInt(centerLoc.postcode, 10) : NaN;
-    var centerName = String(center || '').toLowerCase();
+    var centerName = String(center || '');
+    var radiusKm = coverage.radiusKm != null ? Number(coverage.radiusKm) : 30;
+    if (!isFinite(radiusKm) || radiusKm < 5) radiusKm = 30;
 
-    var allowedProv = {};
-    var pl = coverage.provinceLabels || [];
-    for (var p = 0; p < pl.length; p++) allowedProv[String(pl[p]).toLowerCase()] = true;
-    if (coverage.centerProvincieLabel) {
-      allowedProv[String(coverage.centerProvincieLabel).toLowerCase()] = true;
-    }
-    if (centerLoc && centerLoc.province) {
-      allowedProv[String(centerLoc.province).toLowerCase()] = true;
+    var out = [];
+    var seen = {};
+    var ring = CITY_RING[normName(centerName)];
+    if (ring && ring.length) {
+      for (var r = 0; r < ring.length && out.length < limit; r++) {
+        var hit = locationByNormName(ring[r]);
+        if (!hit || seen[hit.name]) continue;
+        seen[hit.name] = true;
+        out.push(hit.name);
+      }
+      if (out.length >= limit) return out;
     }
 
-    var mode = coverage.mode || '';
+    var minDist = 15;
+    var maxDist = Math.max(280, Math.min(850, Math.round(radiusKm * 22)));
+    var homeProv = '';
+    if (centerLoc && centerLoc.province) homeProv = String(centerLoc.province).toLowerCase();
+    else if (coverage.centerProvincieLabel) homeProv = String(coverage.centerProvincieLabel).toLowerCase();
+
+    var allowedExtra = {};
+    (coverage.provinceLabels || []).forEach(function (lab) {
+      allowedExtra[String(lab).toLowerCase()] = true;
+    });
+
     var scored = [];
     for (var i = 0; i < locs.length; i++) {
       var l = locs[i];
       if (!l || !l.name) continue;
-      if (centerName && l.name.toLowerCase() === centerName) continue;
+      if (normName(l.name) === normName(centerName)) continue;
+      if (isDistrictOfCenter(l.name, centerName)) continue;
+      if (seen[l.name]) continue;
+
       var provName = String(l.province || '').toLowerCase();
-      var okProv = false;
-      if (mode === 'heel_belgie' || mode === 'gewest') okProv = true;
-      else {
-        Object.keys(allowedProv).forEach(function (key) {
-          if (key && provName.indexOf(key) >= 0) okProv = true;
-          if (key && key.indexOf(provName) >= 0) okProv = true;
-        });
-        // Brussels Hoofdstedelijk Gewest ↔ brussel
-        if (!okProv && allowedProv.brussel && provName.indexOf('brussel') >= 0) okProv = true;
-      }
-      if (!okProv && Object.keys(allowedProv).length) continue;
+      var sameProv =
+        (homeProv && provName.indexOf(homeProv) >= 0) ||
+        (homeProv && homeProv.indexOf(provName) >= 0) ||
+        allowedExtra[provName];
+      if (!sameProv && coverage.mode !== 'heel_belgie' && coverage.mode !== 'gewest') continue;
+
       var pc = parseInt(l.postcode, 10);
       var dist = isFinite(centerPc) && isFinite(pc) ? Math.abs(pc - centerPc) : 9999;
-      scored.push({ name: l.name, dist: dist, postcode: l.postcode });
+      if (isFinite(centerPc) && (dist < minDist || dist > maxDist)) continue;
+      scored.push({ name: l.name, dist: dist });
     }
+
     scored.sort(function (a, b) {
       return a.dist - b.dist || a.name.localeCompare(b.name, 'nl');
     });
-    var out = [];
-    var seen = {};
     for (var j = 0; j < scored.length && out.length < limit; j++) {
-      var n = scored[j].name;
-      if (seen[n]) continue;
-      seen[n] = true;
-      out.push(n);
+      if (seen[scored[j].name]) continue;
+      seen[scored[j].name] = true;
+      out.push(scored[j].name);
     }
     return out;
   }
@@ -132,25 +207,26 @@
     var mode = coverage.mode || '';
     var uid = 'wg' + ++mapUid;
     var nearby = nearbyLabels(coverage, 4);
-    var r = 72;
+    /* Smaller dashed circle like the mockup */
+    var r = 58;
     if (mode === 'radius' && coverage.radiusKm) {
-      r = Math.max(56, Math.min(96, 48 + Number(coverage.radiusKm) * 0.85));
+      r = Math.max(48, Math.min(68, 42 + Number(coverage.radiusKm) * 0.55));
     } else if (mode === 'provincies') {
-      r = 88;
+      r = 64;
     } else if (mode === 'gewest' || mode === 'heel_belgie') {
-      r = 102;
+      r = 72;
     }
 
     var cx = 160;
-    var cy = 108;
+    var cy = 102;
     var zoneLabel = esc(zoneCenterLabel(coverage));
 
-    /* Place labels around the dashed circle (mockup-style compass points). */
+    /* Four muted labels around the circle — mockup compass placement */
     var positions = [
-      { x: cx - 78, y: cy - 62, anchor: 'middle' },
-      { x: cx + 82, y: cy - 54, anchor: 'middle' },
-      { x: cx - 88, y: cy + 58, anchor: 'middle' },
-      { x: cx + 86, y: cy + 52, anchor: 'middle' }
+      { x: cx - 92, y: cy - 8, anchor: 'end' },
+      { x: cx + 28, y: cy - 58, anchor: 'start' },
+      { x: cx + 72, y: cy + 8, anchor: 'start' },
+      { x: cx - 18, y: cy + 72, anchor: 'end' }
     ];
     var labels = '';
     nearby.forEach(function (name, i) {
@@ -169,51 +245,23 @@
     });
 
     return (
-      '<svg class="wg-map-svg" viewBox="0 0 320 220" role="img" aria-label="Schematische kaart van het werkgebied">' +
+      '<svg class="wg-map-svg" viewBox="0 0 320 200" role="img" aria-label="Schematische kaart van het werkgebied">' +
       '<defs>' +
-      '<linearGradient id="' +
+      '<pattern id="' +
       uid +
-      'Sky" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#f7f5ee"/>' +
-      '<stop offset="100%" stop-color="#efece3"/>' +
-      '</linearGradient>' +
-      '<linearGradient id="' +
-      uid +
-      'Water" x1="0" y1="0" x2="1" y2="0">' +
-      '<stop offset="0%" stop-color="#b9c9d6" stop-opacity="0.35"/>' +
-      '<stop offset="50%" stop-color="#9eb4c8" stop-opacity="0.7"/>' +
-      '<stop offset="100%" stop-color="#b9c9d6" stop-opacity="0.4"/>' +
-      '</linearGradient>' +
-      '<filter id="' +
-      uid +
-      'Soft" x="-20%" y="-20%" width="140%" height="140%">' +
-      '<feGaussianBlur stdDeviation="1.2"/>' +
-      '</filter>' +
+      'Grid" width="18" height="18" patternUnits="userSpaceOnUse">' +
+      '<path d="M18 0H0V18" fill="none" stroke="#d8d5cb" stroke-width="0.8"/>' +
+      '</pattern>' +
       '</defs>' +
-      /* Soft terrain base */
-      '<rect width="320" height="220" fill="url(#' +
+      /* Warm beige field + light square grid (keep grid; no terrain blobs) */
+      '<rect width="320" height="200" fill="#f3f0e6"/>' +
+      '<rect width="320" height="200" fill="url(#' +
       uid +
-      'Sky)"/>' +
-      /* Faint terrain patches (fields / parks) — not a grid */
-      '<ellipse cx="58" cy="46" rx="54" ry="34" fill="#e4e7d8" opacity="0.55"/>' +
-      '<ellipse cx="268" cy="52" rx="48" ry="30" fill="#e2e6d6" opacity="0.5"/>' +
-      '<ellipse cx="48" cy="168" rx="46" ry="28" fill="#e6e9dc" opacity="0.45"/>' +
-      '<ellipse cx="278" cy="170" rx="42" ry="26" fill="#e3e7d7" opacity="0.45"/>' +
-      '<ellipse cx="160" cy="190" rx="90" ry="22" fill="#e8eadf" opacity="0.4"/>' +
-      /* Soft hillside contours */
-      '<path d="M12 78 C48 62, 86 90, 122 74 S178 58, 214 72 S268 88, 312 70" fill="none" stroke="#d5d2c6" stroke-width="1.1" opacity="0.55"/>' +
-      '<path d="M8 128 C44 112, 90 140, 130 124 S190 108, 236 126 S286 142, 316 122" fill="none" stroke="#d5d2c6" stroke-width="1" opacity="0.4"/>' +
-      /* Road / route curve */
-      '<path d="M-4 156 C36 148, 70 168, 108 158 S168 140, 208 152 S268 172, 324 158" fill="none" stroke="#cfcab9" stroke-width="2.2" stroke-linecap="round" opacity="0.85"/>' +
-      '<path d="M-4 156 C36 148, 70 168, 108 158 S168 140, 208 152 S268 172, 324 158" fill="none" stroke="#f4f1e8" stroke-width="0.9" stroke-linecap="round" opacity="0.9"/>' +
-      /* River */
-      '<path d="M-8 178 C42 166, 78 188, 118 176 S176 158, 220 174 S278 196, 328 180" fill="none" stroke="url(#' +
-      uid +
-      'Water)" stroke-width="7" stroke-linecap="round" filter="url(#' +
-      uid +
-      'Soft)"/>' +
-      '<path d="M-8 178 C42 166, 78 188, 118 176 S176 158, 220 174 S278 196, 328 180" fill="none" stroke="#a8bfd0" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>' +
-      /* Active region */
+      'Grid)"/>' +
+      /* One smooth blue river/road band across the lower third */
+      '<path d="M-10 152 C48 138, 96 168, 148 152 S220 128, 268 148 S310 168, 330 156" fill="none" stroke="#9eb6c9" stroke-width="10" stroke-linecap="round" opacity="0.55"/>' +
+      '<path d="M-10 152 C48 138, 96 168, 148 152 S220 128, 268 148 S310 168, 330 156" fill="none" stroke="#b7c9d8" stroke-width="5" stroke-linecap="round" opacity="0.85"/>' +
+      /* Active region — smaller light olive dashed circle */
       '<circle cx="' +
       cx +
       '" cy="' +
@@ -224,16 +272,16 @@
       OLIVE_FILL +
       '" stroke="' +
       OLIVE_STROKE +
-      '" stroke-width="1.6" stroke-dasharray="4.5 3.5"/>' +
+      '" stroke-width="1.5" stroke-dasharray="4 3.5"/>' +
       '<circle cx="' +
       cx +
       '" cy="' +
       cy +
-      '" r="3" fill="#1f211c"/>' +
+      '" r="2.6" fill="#1f211c"/>' +
       '<text x="' +
       cx +
       '" y="' +
-      (cy - 10) +
+      (cy - 8) +
       '" text-anchor="middle" class="wg-map-center">' +
       zoneLabel +
       '</text>' +
@@ -306,6 +354,7 @@
       '</div></div>' +
       '<div class="wg-map">' +
       mapSvg(coverage) +
+      '<p class="wg-map-note">Schematische kaart op basis van het ingestelde werkgebied.</p>' +
       '</div>' +
       '<form class="wg-form" id="' +
       esc(idPrefix + 'Form') +
