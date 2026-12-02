@@ -1,0 +1,162 @@
+/* ELYAN — Werkgebied section (profile map + postcode check) */
+.wg-section {
+  --wg-olive: #3f4a32;
+  --wg-olive-dark: #2f3626;
+  --wg-ink: #1f211c;
+  --wg-muted: #5c5e56;
+  --wg-line: #e1ddd2;
+  --wg-surface: #f4f2ea;
+}
+.wg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.wg-title {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--wg-ink);
+}
+.wg-region {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0 0 0.85rem;
+}
+.wg-pin {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-top: 0.15rem;
+  color: var(--wg-olive);
+}
+.wg-region-copy { min-width: 0; }
+.wg-region-name {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wg-ink);
+  line-height: 1.3;
+}
+.wg-region-meta,
+.wg-muted,
+.wg-map-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--wg-muted);
+  line-height: 1.4;
+}
+.wg-map {
+  margin: 0 0 1rem;
+  border: 1px solid var(--wg-line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--wg-surface);
+}
+.wg-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 220px;
+}
+.wg-map-svg .wg-map-center {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  fill: #1f211c;
+}
+.wg-map-svg .wg-map-town {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  fill: #8a8c84;
+}
+.wg-map-note {
+  margin: 0;
+  padding: 0.45rem 0.75rem 0.55rem;
+  border-top: 1px solid rgba(225, 221, 210, 0.9);
+  background: #faf8f4;
+  font-size: 0.72rem;
+}
+.wg-question {
+  margin: 0 0 0.55rem;
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wg-ink);
+  line-height: 1.3;
+}
+.wg-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+  max-width: 22rem;
+}
+.wg-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 0.85rem;
+  border: 1.5px solid rgba(63, 74, 50, 0.22);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--wg-ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.wg-input::placeholder { color: #8a8c84; }
+.wg-input:focus {
+  outline: none;
+  border-color: var(--wg-olive);
+  box-shadow: 0 0 0 3px rgba(63, 74, 50, 0.12);
+}
+.wg-check {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 1.05rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wg-olive);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.wg-check:hover { background: var(--wg-olive-dark); }
+.wg-form.is-loading .wg-check {
+  opacity: 0.72;
+  pointer-events: none;
+}
+.wg-result {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--wg-ink);
+}
+.wg-result.is-ok { color: var(--wg-olive-dark); }
+.wg-result.is-no { color: var(--wg-muted); font-weight: 500; }
+
+/* Tighten inside lab profile */
+.page-vakmannen .lab-profile .wg-section.lab-section .wg-title {
+  margin-bottom: 0.85rem;
+}
+.page-vakmannen .lab-profile .wg-map {
+  border-radius: 8px;
+}
+.page-vakmannen .lab-profile .wg-check {
+  background: var(--l-olive, #3f4a32);
+}

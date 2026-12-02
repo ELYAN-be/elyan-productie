@@ -18,6 +18,7 @@ var {
   buildCoverageFromDraftArea
 } = require('./marketplace-ranking');
 var { normalizeLocation } = require('./marketplace-location');
+var { toPublicCoverage, evaluateCoverage } = require('./marketplace-coverage');
 
 var PROBLEMS = [
   { id: 'leak_roof', label: 'Lekkage of beschadigd dak', categoryId: 'dakwerken' },
@@ -118,7 +119,79 @@ async function getProfessionalBySlug(slug) {
     return { ok: false, code: 'not_found' };
   }
 
-  return { ok: true, professional: profile.public_snapshot };
+  var draft = await loadOnboardingDraft(admin, profile.partner_id);
+  var coverage = toPublicCoverage(draft, profile.public_snapshot);
+
+  return { ok: true, professional: profile.public_snapshot, coverage: coverage };
+}
+
+async function loadOnboardingDraft(admin, partnerId) {
+  if (!partnerId) return {};
+  var { data: onb, error } = await admin
+    .from('partner_onboarding')
+    .select('draft')
+    .eq('partner_id', partnerId)
+    .maybeSingle();
+  if (error) {
+    console.error('public_onboarding_lookup_failed', error.message);
+    return {};
+  }
+  var draft = onb && onb.draft;
+  return draft && typeof draft === 'object' && !Array.isArray(draft) ? draft : {};
+}
+
+/**
+ * Public postcode check against the partner's configured draft.service_area.
+ */
+async function checkProfessionalCoverage(slug, postcode) {
+  slug = slug ? String(slug).trim().toLowerCase() : '';
+  if (!slug || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    return { ok: false, code: 'not_found' };
+  }
+
+  var admin = createAdminClient();
+  var { data: profile, error } = await admin
+    .from('partner_profiles')
+    .select('partner_id, profile_status, slug, public_snapshot, public_snapshot_version, published_at')
+    .eq('slug', slug)
+    .maybeSingle();
+
+  if (error) {
+    var schemaCode = schemaFailureCode(error);
+    if (schemaCode) return { ok: false, code: schemaCode };
+    console.error('public_coverage_lookup_failed', error.message);
+    return { ok: false, code: 'server_error' };
+  }
+  if (!profile) return { ok: false, code: 'not_found' };
+
+  var { data: partner, error: pErr } = await admin
+    .from('partners')
+    .select('id, account_status')
+    .eq('id', profile.partner_id)
+    .maybeSingle();
+  if (pErr) {
+    console.error('public_coverage_partner_failed', pErr.message);
+    return { ok: false, code: 'server_error' };
+  }
+  if (!isPubliclyVisible(partner, profile)) {
+    return { ok: false, code: 'not_found' };
+  }
+
+  var draft = await loadOnboardingDraft(admin, profile.partner_id);
+  var pc = postcode != null ? String(postcode).replace(/\D/g, '').slice(0, 4) : '';
+  if (!pc) {
+    return {
+      ok: true,
+      inArea: null,
+      postcode: null,
+      gemeente: null,
+      message: null,
+      coverage: toPublicCoverage(draft, profile.public_snapshot)
+    };
+  }
+  var evaluated = evaluateCoverage(draft, profile.public_snapshot, pc);
+  if (!evaluated.ok) return evaluated;
+  return evaluated;
 }
 
 function parsePage(q) {
@@ -398,6 +471,8 @@ module.exports = {
   listCategories: listCategories,
   listProblems: listProblems,
   getProfessionalBySlug: getProfessionalBySlug,
+  checkProfessionalCoverage: checkProfessionalCoverage,
+  toPublicCoverage: toPublicCoverage,
   searchProfessionals: searchProfessionals,
   listPublishedProfileSlugs: listPublishedProfileSlugs,
   isPubliclyVisible: isPubliclyVisible

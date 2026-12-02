@@ -2713,55 +2713,30 @@ button.vbd-rates-row:hover {
   }
 }
 
-/* Werkgebied postcode inside band */
-.vbd-band .vbd-area-form { margin: 0; padding: 0; border: 0; }
-.vbd-area-row {
-  display: flex;
-  gap: 0.45rem;
-  align-items: stretch;
+/* Werkgebied band hosts shared .wg-* component */
+.vbd-support-item.vbd-band.vbd-werkgebied,
+body.page-vbd .vbd-support > .vbd-support-item.vbd-band.vbd-werkgebied {
+  display: block;
+  padding: 1.35rem 1.15rem 1.45rem;
+}
+body.page-vbd .vbd-werkgebied .wg-section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+body.page-vbd .vbd-werkgebied .wg-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--olive, #3f4a32);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+body.page-vbd .vbd-werkgebied .wg-map {
+  max-width: 28rem;
+}
+body.page-vbd .vbd-werkgebied .wg-row {
   max-width: 22rem;
 }
-.vbd-area-input {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 40px;
-  padding: 0 0.8rem;
-  border: 1.5px solid rgba(63, 74, 50, 0.22);
-  border-radius: 10px;
-  background: var(--white);
-  color: var(--ink);
-  font-family: inherit;
-  font-size: 0.88rem;
-}
-.vbd-area-input::placeholder { color: #8a8c84; }
-.vbd-area-input:focus {
-  outline: none;
-  border-color: var(--olive);
-  box-shadow: 0 0 0 3px rgba(63, 74, 50, 0.12);
-}
-.vbd-area-check {
-  flex: 0 0 auto;
-  min-height: 40px;
-  padding: 0 0.9rem;
-  border: 0;
-  border-radius: 10px;
-  background: var(--olive);
-  color: #fff;
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s var(--ease);
-}
-.vbd-area-check:hover { background: var(--olive-dark); }
-.vbd-area-result {
-  margin: 0.55rem 0 0;
-  font-size: 0.86rem;
-  font-weight: 600;
-  line-height: 1.4;
-}
-.vbd-area-result.is-ok { color: var(--olive-dark); }
-.vbd-area-result.is-no { color: var(--muted); font-weight: 500; }
 
 /* Reviews */
 .vbd-reviews-score {
@@ -3224,7 +3199,7 @@ body.page-vbd :where(a, button, input, textarea, summary):focus-visible {
 body.page-vbd .vbd-btn,
 body.page-vbd .vbd-cta,
 body.page-vbd a.vbd-cta,
-body.page-vbd .vbd-area-check,
+body.page-vbd .wg-check,
 body.page-vbd .vbd-bookblock-cta { font-weight: 600; letter-spacing: 0; }
 body.page-vbd .vbd-btn:hover,
 body.page-vbd .vbd-cta:hover,
@@ -3419,22 +3394,21 @@ body.page-vbd .vbd-support > .vbd-about-block + .vbd-band { margin-bottom: 2.25r
 body.page-vbd .vbd-band .vbd-sec-kicker { font-size: 1rem; }
 body.page-vbd .vbd-band .vbd-sec-lead { margin: 0.2rem 0 0.35rem; }
 body.page-vbd .vbd-band-copy .vbd-avail-meta { margin: 0; font-size: 0.88rem; color: var(--v2-muted); }
-body.page-vbd .vbd-area-row { display: flex; gap: 0.5rem; }
-body.page-vbd .vbd-area-input {
+body.page-vbd .vbd-werkgebied .wg-row { display: flex; gap: 0.5rem; }
+body.page-vbd .vbd-werkgebied .wg-input {
   flex: 1 1 0;
   width: 100%;
   min-width: 0;
   min-height: 44px;
-  padding: 0 0.85rem;
-  border: 1px solid #c8c8bf;
-  background: #fff;
   font-size: 1rem;
-  color: var(--v2-ink);
 }
-body.page-vbd .vbd-area-input:focus { border-color: var(--olive); outline: none; box-shadow: 0 0 0 2px rgba(63, 74, 50, 0.22); }
-body.page-vbd .vbd-area-check { flex: 0 0 auto; min-height: 44px; padding: 0 1.15rem; font-size: 0.9rem; }
+body.page-vbd .vbd-werkgebied .wg-check { flex: 0 0 auto; min-height: 44px; padding: 0 1.15rem; font-size: 0.9rem; }
 @media (min-width: 900px) {
-  body.page-vbd .vbd-support > .vbd-support-item.vbd-band { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); align-items: center; gap: 1rem 2rem; }
+  body.page-vbd .vbd-support > .vbd-support-item.vbd-band:not(.vbd-werkgebied) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    align-items: center;
+    gap: 1rem 2rem;
+  }
 }
 
 /* ---- combined services + pricing ----------------------------------------- */

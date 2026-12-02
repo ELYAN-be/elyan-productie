@@ -69,6 +69,7 @@
     platformHasSupply: null,
     platformSupplyStatus: 'idle',
     profile: null,
+    profileCoverage: null,
     profileStatus: 'idle',
     profileMessage: '',
     galleryImages: [],
@@ -1359,6 +1360,22 @@
     var full = isTemporarilyFull(p);
     var story = p.story || {};
     var strengths = [story.strength, story.prefer].filter(Boolean);
+    var coverage = state.profileCoverage || {
+      configured: !!(p.serviceArea && p.serviceArea.publicText),
+      publicText: (p.serviceArea && p.serviceArea.publicText) || null,
+      mode: null,
+      activityLabel: 'Regionaal actief vakbedrijf',
+      centerGemeente: (p.location && p.location.gemeente) || null
+    };
+    var WG = window.ElyanWerkgebiedUi;
+    var werkgebiedHtml = WG
+      ? WG.sectionHtml({
+          coverage: coverage,
+          slug: p.slug || '',
+          sectionId: 'lab-werkgebied',
+          idPrefix: 'labWg'
+        })
+      : '';
     var pricedRows = (p.pricing || []).filter(function (row) {
       return row.priceSource === 'partner' && row.displayString && row.displayString !== 'Prijs op aanvraag';
     });
@@ -1408,6 +1425,7 @@
         galleryHtml(p) +
         '<nav class="lab-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
+          '<a href="#lab-werkgebied">Werkgebied</a>' +
           '<a href="#lab-offer">Diensten &amp; prijzen</a>' +
           (hasReviews ? '<a href="#lab-reviews">Reviews</a>' : '') +
           '<a href="#lab-availability">Beschikbaarheid</a>' +
@@ -1425,6 +1443,10 @@
               '<div><span>Plaatsbezoek</span><strong>' + esc(visit) + '</strong></div>' +
             '</div>' +
           '</section>' +
+          (werkgebiedHtml ||
+            '<section class="lab-section wg-section" id="lab-werkgebied"><h2 class="wg-title">Werkgebied</h2><p>' +
+              esc(area) +
+              '</p></section>') +
           '<section class="lab-section" id="lab-offer"><h2>Diensten en prijzen</h2>' +
             (servicesHtml ? '<h3 class="lab-subhead">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
             '<h3 class="lab-subhead" id="lab-prices">Prijzen</h3>' + priceIntro + '<div class="lab-price-table">' +
@@ -2472,12 +2494,14 @@
   function loadProfile(slug) {
     state.profileStatus = 'loading';
     state.profile = null;
+    state.profileCoverage = null;
     state.aanvraagNote = false;
     render();
     fetchJson('/api/public/v1/professionals/' + encodeURIComponent(slug))
       .then(function (data) {
         if (!data || !data.ok || !data.professional) throw new Error('not_found');
         state.profile = data.professional;
+        state.profileCoverage = data.coverage || null;
         state.profileStatus = 'ready';
         var pCat = data.professional.primaryCategoryId || data.professional.categoryId || 'all';
         trackAnalyticsOnce('profile_' + slug, 'profile_opened', { category: pCat });
@@ -2491,10 +2515,22 @@
       })
       .catch(function () {
         state.profile = null;
+        state.profileCoverage = null;
         state.profileStatus = 'error';
         state.profileMessage = 'Dit profiel bestaat niet of is nog niet gepubliceerd.';
         render();
       });
+  }
+
+  function bindWerkgebied() {
+    var WG = window.ElyanWerkgebiedUi;
+    if (!WG) return;
+    var root = document.querySelector('[data-wg-root="1"]');
+    if (!root) return;
+    WG.bind(root, {
+      slug: (state.profile && state.profile.slug) || root.getAttribute('data-wg-slug') || '',
+      coverage: state.profileCoverage
+    });
   }
 
   /* Profile section navigation: smooth scroll + active section. */
@@ -2550,7 +2586,10 @@
     }
     bindLightboxOnce();
     bindCommon();
-    if (route.page === 'profile') bindProfileNav();
+    if (route.page === 'profile') {
+      bindProfileNav();
+      bindWerkgebied();
+    }
   }
 
   function bootFromRoute(opts) {
