@@ -11,6 +11,7 @@ var {
   listCategories,
   listProblems,
   getProfessionalBySlug,
+  checkProfessionalCoverage,
   searchProfessionals
 } = require('../../server/marketplace-public');
 var { submitInterest } = require('../../server/interest-intake');
@@ -166,13 +167,39 @@ async function handleGet(req, res) {
     return sendJson(res, 200, result, 'search');
   }
 
+  var coverageMatch = path.match(/^professionals\/([a-z0-9]+(?:-[a-z0-9]+)*)\/coverage$/);
+  if (coverageMatch) {
+    var checked = await checkProfessionalCoverage(coverageMatch[1], q.postcode || q.pc || '');
+    if (!checked.ok) {
+      return sendError(res, statusForCode(checked.code), checked.code);
+    }
+    return sendJson(
+      res,
+      200,
+      {
+        ok: true,
+        inArea: checked.inArea,
+        postcode: checked.postcode,
+        gemeente: checked.gemeente || null,
+        message: checked.message,
+        coverage: checked.coverage
+      },
+      null
+    );
+  }
+
   var profMatch = path.match(/^professionals\/([a-z0-9]+(?:-[a-z0-9]+)*)$/);
   if (profMatch) {
     var got = await getProfessionalBySlug(profMatch[1]);
     if (!got.ok) {
       return sendError(res, statusForCode(got.code), got.code);
     }
-    return sendJson(res, 200, { ok: true, professional: got.professional }, 'profile');
+    return sendJson(
+      res,
+      200,
+      { ok: true, professional: got.professional, coverage: got.coverage || null },
+      'profile'
+    );
   }
 
   return sendError(res, 404, 'not_found');

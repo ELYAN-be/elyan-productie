@@ -1,0 +1,177 @@
+/* ELYAN — Werkgebied section (profile map + postcode check) */
+.wg-section {
+  --wg-olive: #3f4a32;
+  --wg-olive-dark: #2f3626;
+  --wg-ink: #1f211c;
+  --wg-muted: #6a6c64;
+  --wg-line: #e4e1d8;
+  --wg-surface: #f3f1e9;
+}
+.wg-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Compact white card — matches design reference */
+.wg-card {
+  box-sizing: border-box;
+  max-width: 28rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid var(--wg-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.wg-title {
+  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--wg-ink);
+}
+.wg-region {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0 0 0.85rem;
+}
+.wg-pin {
+  flex: 0 0 auto;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.12rem;
+  color: var(--wg-olive);
+}
+.wg-region-copy { min-width: 0; }
+.wg-region-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wg-ink);
+  line-height: 1.3;
+}
+.wg-region-meta,
+.wg-muted {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--wg-muted);
+  line-height: 1.35;
+}
+.wg-map {
+  margin: 0 0 0.85rem;
+  border: 1px solid var(--wg-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3f0e6;
+}
+.wg-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  vertical-align: top;
+}
+.wg-map-svg .wg-map-center {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  fill: #1f211c;
+}
+.wg-map-svg .wg-map-town {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  fill: #8a8c84;
+}
+.wg-map-note {
+  margin: 0;
+  padding: 0.4rem 0.75rem 0.5rem;
+  border-top: 1px solid rgba(225, 221, 210, 0.95);
+  background: #faf8f3;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--wg-muted);
+  line-height: 1.35;
+}
+.wg-question {
+  margin: 0 0 0.55rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--wg-ink);
+  line-height: 1.3;
+}
+.wg-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.wg-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0 0.85rem;
+  border: 1.5px solid rgba(63, 74, 50, 0.2);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--wg-ink);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+.wg-input::placeholder { color: #8a8c84; }
+.wg-input:focus {
+  outline: none;
+  border-color: var(--wg-olive);
+  box-shadow: 0 0 0 3px rgba(63, 74, 50, 0.12);
+}
+.wg-check {
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wg-olive);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.wg-check:hover { background: var(--wg-olive-dark); }
+.wg-form.is-loading .wg-check {
+  opacity: 0.72;
+  pointer-events: none;
+}
+.wg-result {
+  margin: 0.55rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--wg-ink);
+}
+.wg-result.is-ok { color: var(--wg-olive-dark); }
+.wg-result.is-no { color: var(--wg-muted); font-weight: 500; }
+
+/* Inside lab profile: keep card compact, avoid double section chrome */
+.page-vakmannen .lab-profile .wg-section.lab-section {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
+}
+.page-vakmannen .lab-profile .wg-section.lab-section > .wg-card {
+  max-width: 32rem;
+}
+.page-vakmannen .lab-profile .wg-section.lab-section .wg-title {
+  margin-bottom: 0.7rem;
+}
+.page-vakmannen .lab-profile .wg-check {
+  background: var(--l-olive, #3f4a32);
+}
