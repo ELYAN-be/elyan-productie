@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=225">
+<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=228">
 </head>
 <body class="page-vbd">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -159,11 +159,11 @@
       >
         <div class="vbd-band-copy">
           <div class="vbd-sec-head">
-            <p class="vbd-sec-kicker" id="vbdAreaTitle">Werkgebied</p>
+            <h2 class="vbd-sec-kicker" id="vbdAreaTitle">Werkgebied</h2>
           </div>
           <p class="vbd-sec-lead">Werkt dit bedrijf bij jou?</p>
-          <h2 class="vbd-sr">Werkgebied</h2>
-          <p class="vbd-avail-meta">Actief in Antwerpen en omgeving.</p>
+          <!-- Source for overview facts; visible region text lives there to avoid duplication. -->
+          <p class="vbd-avail-meta" hidden>Actief in Antwerpen en omgeving.</p>
         </div>
         <form class="vbd-area-form" id="vbdAreaForm" novalidate>
           <label class="vbd-sr" for="vbdPostcode">Postcode</label>
@@ -1204,7 +1204,7 @@
         return;
       }
       window.__vbdLastPostcode = code;
-      if (inArea(code)) showResult(true, '✓ Dit bedrijf werkt in jouw regio.');
+      if (inArea(code)) showResult(true, 'Dit bedrijf werkt in jouw regio.');
       else showResult(false, 'Buiten het opgegeven werkgebied.');
     });
     input.addEventListener('input', function () {
