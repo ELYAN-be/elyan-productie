@@ -2713,29 +2713,28 @@ button.vbd-rates-row:hover {
   }
 }
 
-/* Werkgebied band hosts shared .wg-* component */
+/* Werkgebied: card is the visual unit (match design reference) */
 .vbd-support-item.vbd-band.vbd-werkgebied,
 body.page-vbd .vbd-support > .vbd-support-item.vbd-band.vbd-werkgebied {
   display: block;
-  padding: 1.35rem 1.15rem 1.45rem;
+  padding: 1.5rem 0 1.65rem;
+  background: transparent !important;
+  border-color: transparent !important;
 }
 body.page-vbd .vbd-werkgebied .wg-section {
   margin: 0;
   padding: 0;
   border: 0;
 }
-body.page-vbd .vbd-werkgebied .wg-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--olive, #3f4a32);
-  letter-spacing: 0.02em;
-  text-transform: none;
-}
-body.page-vbd .vbd-werkgebied .wg-map {
+body.page-vbd .vbd-werkgebied .wg-card {
   max-width: 28rem;
 }
-body.page-vbd .vbd-werkgebied .wg-row {
-  max-width: 22rem;
+body.page-vbd .vbd-werkgebied .wg-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--v2-ink, #1f211c);
+  letter-spacing: -0.02em;
+  text-transform: none;
 }
 
 /* Reviews */

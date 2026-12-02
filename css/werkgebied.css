@@ -3,9 +3,9 @@
   --wg-olive: #3f4a32;
   --wg-olive-dark: #2f3626;
   --wg-ink: #1f211c;
-  --wg-muted: #5c5e56;
-  --wg-line: #e1ddd2;
-  --wg-surface: #f4f2ea;
+  --wg-muted: #6a6c64;
+  --wg-line: #e4e1d8;
+  --wg-surface: #f3f1e9;
 }
 .wg-sr {
   position: absolute;
@@ -18,49 +18,58 @@
   white-space: nowrap;
   border: 0;
 }
+
+/* Compact white card — matches design reference */
+.wg-card {
+  box-sizing: border-box;
+  max-width: 28rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  border: 1px solid var(--wg-line);
+  border-radius: 14px;
+  background: #fff;
+}
 .wg-title {
-  margin: 0 0 0.75rem;
-  font-size: 1.25rem;
+  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
   color: var(--wg-ink);
 }
 .wg-region {
   display: flex;
   align-items: flex-start;
-  gap: 0.55rem;
+  gap: 0.45rem;
   margin: 0 0 0.85rem;
 }
 .wg-pin {
   flex: 0 0 auto;
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-top: 0.15rem;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.12rem;
   color: var(--wg-olive);
 }
 .wg-region-copy { min-width: 0; }
 .wg-region-name {
   margin: 0;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--wg-ink);
   line-height: 1.3;
 }
 .wg-region-meta,
-.wg-muted,
-.wg-map-note {
-  margin: 0.2rem 0 0;
-  font-size: 0.82rem;
+.wg-muted {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--wg-muted);
-  line-height: 1.4;
+  line-height: 1.35;
 }
 .wg-map {
   margin: 0 0 1rem;
   border: 1px solid var(--wg-line);
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--wg-surface);
 }
@@ -68,30 +77,23 @@
   display: block;
   width: 100%;
   height: auto;
-  max-height: 220px;
+  vertical-align: top;
 }
 .wg-map-svg .wg-map-center {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   fill: #1f211c;
 }
 .wg-map-svg .wg-map-town {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  fill: #8a8c84;
-}
-.wg-map-note {
-  margin: 0;
-  padding: 0.45rem 0.75rem 0.55rem;
-  border-top: 1px solid rgba(225, 221, 210, 0.9);
-  background: #faf8f4;
-  font-size: 0.72rem;
+  fill: #8b8d85;
 }
 .wg-question {
   margin: 0 0 0.55rem;
-  font-size: 0.98rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--wg-ink);
@@ -101,14 +103,13 @@
   display: flex;
   gap: 0.5rem;
   align-items: stretch;
-  max-width: 22rem;
 }
 .wg-input {
   flex: 1 1 auto;
   min-width: 0;
   min-height: 42px;
   padding: 0 0.85rem;
-  border: 1.5px solid rgba(63, 74, 50, 0.22);
+  border: 1.5px solid rgba(63, 74, 50, 0.2);
   border-radius: 10px;
   background: #fff;
   color: var(--wg-ink);
@@ -124,7 +125,7 @@
 .wg-check {
   flex: 0 0 auto;
   min-height: 42px;
-  padding: 0 1.05rem;
+  padding: 0 1.1rem;
   border: 0;
   border-radius: 10px;
   background: var(--wg-olive);
@@ -150,12 +151,16 @@
 .wg-result.is-ok { color: var(--wg-olive-dark); }
 .wg-result.is-no { color: var(--wg-muted); font-weight: 500; }
 
-/* Tighten inside lab profile */
-.page-vakmannen .lab-profile .wg-section.lab-section .wg-title {
-  margin-bottom: 0.85rem;
+/* Inside lab profile: keep card compact, avoid double section chrome */
+.page-vakmannen .lab-profile .wg-section.lab-section {
+  padding-top: 1.75rem;
+  padding-bottom: 1.75rem;
 }
-.page-vakmannen .lab-profile .wg-map {
-  border-radius: 8px;
+.page-vakmannen .lab-profile .wg-section.lab-section > .wg-card {
+  max-width: 32rem;
+}
+.page-vakmannen .lab-profile .wg-section.lab-section .wg-title {
+  margin-bottom: 0.7rem;
 }
 .page-vakmannen .lab-profile .wg-check {
   background: var(--l-olive, #3f4a32);
