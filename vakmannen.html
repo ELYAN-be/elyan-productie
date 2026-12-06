@@ -24,8 +24,10 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-public-exp-1">
 <link rel="stylesheet" href="/css/partner-lab.css">
-<link rel="stylesheet" href="/css/vakmannen.css?v=vk-marketplace-3">
+<link rel="stylesheet" href="/css/vakmannen.css?v=vk-hcard-1">
 <link rel="stylesheet" href="/css/public-experience.css?v=px-2">
+<link rel="stylesheet" href="/css/vakmannen-filters.css?v=vk-hcard-3">
+<link rel="stylesheet" href="/css/sort-panel.css?v=sp-2">
 </head>
 <body class="hp-v3 page-vakmannen page-partner-lab">
 <a href="#main" class="skip-link">Ga naar inhoud</a>
@@ -81,14 +83,16 @@
   <div class="vk-lb-counter" id="vkLbCounter" hidden></div>
 </div>
 
-<div class="lab-drawer" id="filtersDrawer" hidden>
+<div class="lab-drawer" id="filtersDrawer" hidden aria-hidden="true">
   <div class="lab-drawer-backdrop" data-close-drawer></div>
-  <div class="lab-drawer-panel" role="dialog" aria-modal="true" aria-label="Filters">
-    <div class="lab-drawer-head">
-      <strong>Filters</strong>
-      <button type="button" class="lab-modal-close" data-close-drawer aria-label="Sluiten"><svg class="icon"><use href="#i-close"></use></svg></button>
+  <div class="lab-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="filtersDrawerTitle">
+    <div class="lab-drawer-head vk-sheet-head">
+      <button type="button" class="vk-sheet-close" data-close-drawer aria-label="Sluiten zonder toe te passen"><svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg></button>
+      <h2 class="vk-sheet-title" id="filtersDrawerTitle">Filters</h2>
+      <button type="button" class="vk-sheet-reset" id="resetFilters">Wis alles</button>
     </div>
-    <div id="filtersDrawerBody"></div>
+    <div class="lab-drawer-scroll" id="filtersDrawerBody"></div>
+    <div class="lab-drawer-foot" id="filtersDrawerFoot"></div>
   </div>
 </div>
 
@@ -133,10 +137,16 @@
 <script src="/shared/vakmannen/locations-be.js"></script>
 <script src="/shared/vakmannen/core.js"></script>
 <script src="/shared/vakmannen/marketplace-ui.js"></script>
+<script src="/shared/vakmannen/taxonomy-provider.js"></script>
+<script src="/shared/vakmannen/search-intent.js"></script>
+<script src="/shared/vakmannen/search-url.js"></script>
+<script src="/shared/vakmannen/sort-registry.js?v=sp-2"></script>
+<script src="/shared/vakmannen/sort-panel.js?v=sp-2"></script>
+<script src="/shared/vakmannen/filter-registry.js?v=sp-2"></script>
 <script src="/js/analytics.js" defer></script>
 <script src="/js/site.js" defer></script>
 <script src="/js/marketplace-nav.js" defer></script>
-<script src="/js/vakmannen-public.js?v=vk-marketplace-1" defer></script>
+<script src="/js/vakmannen-public.js?v=vk-hcard-3" defer></script>
 <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
 </body>
 </html>

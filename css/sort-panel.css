@@ -1,0 +1,156 @@
+/* ELYAN custom sort panel — shared by homepage discovery (.hp-featured) and /vakmannen.
+   Mobile: bottom sheet. Desktop: anchored popover. Never touches the hero. */
+.vk-sortbox {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+}
+
+.vk-sortbox .vk-sort-label::after { content: none; }
+
+/* Homepage discovery: controls appear only when they are meaningful. */
+.hp-compare-tools [hidden] { display: none !important; }
+.hp-compare-tools .vk-sortbox { display: inline-flex; }
+.hp-compare-tools .vk-sortbox .hp-compare-tool { width: 100%; }
+.hp-compare-tools .vk-sortbox .hp-compare-tool svg { width: 1.1rem; height: 1.1rem; }
+
+.vk-sortbox [data-sort-open].is-active {
+  box-shadow: 0 0 0 1.5px var(--vkf-brand, var(--hp-olive, #3f4a32));
+}
+
+.vk-sortpanel[hidden] { display: none; }
+
+.vk-sortpanel {
+  position: fixed;
+  inset: 0;
+  z-index: 1300;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  color: #14150f;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.vk-sortpanel-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 21, 15, 0.46);
+  animation: vkSortFade 0.18s ease-out;
+}
+
+.vk-sortpanel-sheet {
+  position: relative;
+  width: 100%;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 0.5rem 0 calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 4px 4px 0 0;
+  background: #fff;
+  box-shadow: 0 -12px 40px -12px rgba(20, 21, 15, 0.35);
+  animation: vkSortUp 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.vk-sortpanel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 0.75rem 0.5rem 1.25rem;
+}
+
+.vk-sortpanel-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.vk-sortpanel-x {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.vk-sortpanel-x svg { width: 20px; height: 20px; }
+
+.vk-sortpanel-list { margin: 0; padding: 0; list-style: none; }
+
+.vk-sortpanel-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 1.25rem;
+  border: 0;
+  border-top: 1px solid #efece4;
+  background: transparent;
+  color: #14150f;
+  font: 500 0.98rem/1.2 Inter, system-ui, sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.vk-sortpanel-opt.is-selected { font-weight: 700; }
+
+.vk-sortpanel-check {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  color: var(--vkf-brand, var(--hp-olive, #3f4a32));
+}
+
+.vk-sortpanel-opt:hover { background: #F6F6F6; }
+
+.vk-sortpanel-opt:focus-visible {
+  outline: 2px solid var(--vkf-brand, var(--hp-olive, #3f4a32));
+  outline-offset: -2px;
+}
+
+html.vk-sortpanel-lock { overflow: hidden; }
+
+@keyframes vkSortFade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vkSortUp { from { transform: translateY(24px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+
+@media (min-width: 820px) {
+  html.vk-sortpanel-lock { overflow: auto; }
+
+  .vk-sortpanel {
+    position: absolute;
+    inset: auto;
+    top: calc(100% + 8px);
+    right: 0;
+    display: block;
+  }
+
+  .vk-sortpanel-backdrop,
+  .vk-sortpanel-head { display: none; }
+
+  .vk-sortpanel-sheet {
+    width: 272px;
+    max-height: none;
+    padding: 0.35rem 0;
+    border: 1px solid #e6e2d8;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(20, 21, 15, 0.08);
+    animation: vkSortFade 0.14s ease-out;
+  }
+
+  .vk-sortpanel-opt { min-height: 44px; border-top: 0; font-size: 0.92rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-sortpanel-backdrop,
+  .vk-sortpanel-sheet { animation: none; }
+}
+
+/* /vakmannen: results column spans the full width when no filter group is meaningful. */
+@media (min-width: 980px) {
+  .lab-results-layout.lab-results-layout--solo { grid-template-columns: minmax(0, 1fr); }
+}

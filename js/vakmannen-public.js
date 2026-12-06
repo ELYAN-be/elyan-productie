@@ -27,19 +27,34 @@
   var MARKETPLACE_PAGE_SIZE = SearchIntent.DEFAULT_PAGE_SIZE || 12;
 
   /**
-   * Dev-only illustrative cards: only with ?d1cards=1 on localhost.
+   * Dev-only illustrative cards: ?d1cards=1 on safe preview hosts only.
    * Never substitutes sample profiles for real marketplace supply on production hosts.
    */
-  function isExplicitD1Preview() {
+  function isSafeMarketplacePreviewHost() {
     try {
       var host = String(location.hostname || '').toLowerCase();
-      if (host !== 'localhost' && host !== '127.0.0.1' && host !== 'elyan.local') {
-        return false;
-      }
+      if (host === 'localhost' || host === '127.0.0.1' || host === 'elyan.local') return true;
+      if (/^192\.168\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+      if (/^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host)) return true;
+      if (/\.trycloudflare\.com$/i.test(host) || /\.loca\.lt$/i.test(host)) return true;
+      return false;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  /** Latch at boot — SearchUrl sync may drop non-search params like d1cards. */
+  var d1PreviewLatched = (function () {
+    try {
+      if (!isSafeMarketplacePreviewHost()) return false;
       return new URLSearchParams(location.search || '').get('d1cards') === '1';
     } catch (e) {
       return false;
     }
+  })();
+
+  function isExplicitD1Preview() {
+    return d1PreviewLatched;
   }
 
   /** `?filters=1` (homepage "Filters" button) opens the filter sheet once after the first render. */
@@ -111,9 +126,12 @@
   function $all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   function safeUrl(raw) {
-    if (UI && UI.safeHttpsUrl) return UI.safeHttpsUrl(raw);
     var v = String(raw || '').trim();
-    return /^https:\/\//i.test(v) ? v : '';
+    if (/^https:\/\//i.test(v)) return v;
+    // Same-origin marketplace photos (illustrative preview + live CDN-relative paths).
+    if (/^\/assets\/photos\/[a-z0-9._-]+\.(jpg|jpeg|png|webp|avif)$/i.test(v)) return v;
+    if (UI && UI.safeHttpsUrl) return UI.safeHttpsUrl(raw);
+    return '';
   }
 
   function fetchJson(url) {
@@ -360,6 +378,9 @@
     if (route.page === 'profile') return;
     var ser = SearchUrl.serialize(state.applied);
     var full = ser.href;
+    if (d1PreviewLatched) {
+      full += (full.indexOf('?') >= 0 ? '&' : '?') + 'd1cards=1';
+    }
     var current = location.pathname + (location.search || '');
     if (full === current) return;
     if (replace) history.replaceState({ elyanSearch: true }, '', full);
@@ -550,13 +571,15 @@
 
   function googleCompareHtml(g) {
     if (!(g && g.show && g.status === 'live' && g.rating != null && g.count != null)) {
-      return '<p class="vk-google is-missing">Nog geen Google-beoordelingen</p>';
+      return '<p class="vk-google is-missing">Nog geen reviews</p>';
     }
     return (
       '<p class="vk-google">' +
+        '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          '<path fill="currentColor" d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.6-.5L12 3.2l2.4 6.1 6.6.5-4.8 4.2 1.6 6.5z"/>' +
+        '</svg>' +
         '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
-        ' Google · ' + esc(String(g.count)) +
-        (Number(g.count) === 1 ? ' review' : ' reviews') +
+        '<span>(' + esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + ')</span>' +
       '</p>'
     );
   }
@@ -564,12 +587,17 @@
   function visitCompareHtml(card) {
     var visit = String((card && card.visitLabel) || '').trim();
     if (!visit) {
-      return '<p class="vk-avail is-missing">Plaatsbezoekdatum niet opgegeven</p>';
+      return (
+        '<div class="vk-avail is-missing">' +
+          '<span class="vk-avail-label">Eerste plaatsbezoek</span>' +
+          '<span class="vk-avail-value">Niet opgegeven</span>' +
+        '</div>'
+      );
     }
     return (
       '<div class="vk-avail">' +
-      '<span class="vk-avail-label">Eerste plaatsbezoek</span>' +
-      '<span class="vk-avail-value">' + esc(visit.charAt(0).toUpperCase() + visit.slice(1)) + '</span>' +
+        '<span class="vk-avail-label">Eerste plaatsbezoek</span>' +
+        '<span class="vk-avail-value">' + esc(visit.charAt(0).toUpperCase() + visit.slice(1)) + '</span>' +
       '</div>'
     );
   }
@@ -581,12 +609,17 @@
     if (card && card.selectedPricing && card.selectedPricing.unitHint) {
       unit = String(card.selectedPricing.unitHint).trim();
     }
+    if (card && card.illustrative) {
+      unit = unit ? unit.replace(/\s*·\s*indicatie/i, '') + ' · voorbeeldprijs' : 'voorbeeldprijs';
+    }
     if (onRequest) {
       return (
         '<div class="vk-price-block">' +
-          '<span class="vk-price-label">Prijs</span>' +
+          '<span class="vk-price-label">Richtprijs</span>' +
           '<p class="vk-price is-fallback">Op aanvraag</p>' +
-          '<span class="vk-price-unit">geen publieke richtprijs</span>' +
+          '<span class="vk-price-unit">' +
+          esc(card && card.illustrative ? 'geen publieke richtprijs · voorbeeld' : 'geen publieke richtprijs') +
+          '</span>' +
         '</div>'
       );
     }
@@ -600,43 +633,54 @@
   }
 
   /**
-   * D1 V4 marketplace comparison card (Booking-inspired IA).
-   * No fabricated ELYAN scores — empty state until real data exists.
+   * Marketplace results card — compact horizontal listing.
    * Google only when live verified snapshot fields are present.
+   * No fabricated ELYAN quality scores.
    */
   function rowHtml(card) {
     if (!card || !card.slug) return '';
     var href = '/vakmannen/' + encodeURIComponent(card.slug);
     var img = safeUrl(card.coverUrl);
     var media = img
-      ? '<img src="' + esc(img) + '" alt="" loading="lazy">'
+      ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">'
       : '<span class="vk-media-ph" aria-hidden="true">ELYAN</span>';
     var trade = categoryLabel(card.primaryCategoryId) || 'Vakgebied';
     var area = String(card.serviceAreaText || '').trim() || 'Werkgebied niet opgegeven';
     var full = isTemporarilyFull(card);
+    var illustrative = !!(card.illustrative || card.isSample || card.isExample);
+    var meta = trade + ' · ' + area;
     return (
-      '<a class="vk-card' + (full ? ' is-at-capacity' : '') + '" href="' + href + '">' +
-        '<div class="vk-media">' + media + '</div>' +
+      '<a class="vk-card' +
+        (full ? ' is-at-capacity' : '') +
+        (illustrative ? ' is-illustrative' : '') +
+        '" href="' +
+        href +
+        '">' +
+        '<div class="vk-media">' +
+        media +
+        '</div>' +
         '<div class="vk-body">' +
           '<div class="vk-top">' +
-            '<div class="vk-id">' +
-              '<h3 class="vk-name">' + esc(card.displayName || 'Vakbedrijf') + '</h3>' +
-              '<p class="vk-trade">' + esc(trade) + '</p>' +
-              '<p class="vk-area">' + esc(area) + '</p>' +
+            '<div class="vk-name-row">' +
+              '<h3 class="vk-name">' +
+              esc(card.displayName || 'Vakbedrijf') +
+              '</h3>' +
+              (illustrative
+                ? '<span class="vk-sample-badge">Voorbeeldbedrijf</span>'
+                : '') +
             '</div>' +
-            '<div class="vk-score">' +
-              '<span class="vk-score-box is-empty" aria-hidden="true">—</span>' +
-              '<span class="vk-score-label">Nog geen ELYAN-score</span>' +
-            '</div>' +
+            '<p class="vk-meta">' +
+            esc(meta) +
+            '</p>' +
             googleCompareHtml(card.google) +
           '</div>' +
           '<div class="vk-compare">' +
             visitCompareHtml(card) +
             priceCompareHtml(card) +
           '</div>' +
-          '<div class="vk-action">' +
-            '<span class="vk-cta">Bekijk profiel <span aria-hidden="true">→</span></span>' +
-          '</div>' +
+          '<span class="vk-chevron" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>' +
+          '</span>' +
         '</div>' +
       '</a>'
     );
@@ -2329,11 +2373,12 @@
         displayName: 'Noord Dakatelier',
         primaryCategoryId: 'dakwerken',
         coverUrl: '/assets/photos/editorial.jpg',
-        serviceAreaText: 'Antwerpen e.o.',
+        serviceAreaText: 'Antwerpen e.o. · Antwerpen',
         priceLine: '€ 160 – € 230 / m²',
         hasPublicPricing: true,
-        selectedPricing: { unitHint: 'per m² · indicatie' },
+        selectedPricing: { unitHint: 'per m²' },
         visitLabel: 'binnen 2 weken',
+        illustrative: true,
         google: { show: true, status: 'live', rating: 4.9, count: 31 }
       },
       {
@@ -2341,34 +2386,38 @@
         displayName: 'Atelier Badkamer',
         primaryCategoryId: 'badkamer',
         coverUrl: '/assets/photos/why.jpg',
-        serviceAreaText: 'Gent · Oost-Vlaanderen',
-        priceLine: '€ 6.500 – € 18.000',
+        serviceAreaText: 'Gent e.o. · Oost-Vlaanderen',
+        priceLine: '€ 9.500 – € 22.000',
         hasPublicPricing: true,
-        selectedPricing: { unitHint: 'project · indicatie' },
-        visitLabel: 'vanaf 6 oktober',
-        google: null
+        selectedPricing: { unitHint: 'per badkamer' },
+        visitLabel: 'binnen 1 week',
+        illustrative: true,
+        google: { show: true, status: 'live', rating: 4.9, count: 47 }
       },
       {
         slug: 'preview-keukenhuis-rivier',
         displayName: 'Keukenhuis Rivier',
         primaryCategoryId: 'keuken',
-        coverUrl: null,
-        serviceAreaText: 'Leuven e.o.',
-        priceLine: 'Prijs op aanvraag',
-        hasPublicPricing: false,
+        coverUrl: '/assets/photos/about.jpg',
+        serviceAreaText: 'Leuven e.o. · Vlaams-Brabant',
+        priceLine: '€ 12.000 – € 28.000',
+        hasPublicPricing: true,
+        selectedPricing: { unitHint: 'per keuken' },
         visitLabel: 'binnen 3 weken',
+        illustrative: true,
         google: { show: true, status: 'live', rating: 4.6, count: 18 }
       },
       {
         slug: 'preview-schilderwerken-demeester',
         displayName: 'BVBA Schilderwerken De Meester',
         primaryCategoryId: 'schilderwerken',
-        coverUrl: '/assets/photos/about.jpg',
+        coverUrl: '/assets/photos/editorial.jpg',
         serviceAreaText: 'Brussel · Vlaams-Brabant',
         priceLine: '€ 28 – € 45 / m²',
         hasPublicPricing: true,
-        selectedPricing: { unitHint: 'per m² · indicatie' },
-        visitLabel: null,
+        selectedPricing: { unitHint: 'per m²' },
+        visitLabel: 'binnen 10 dagen',
+        illustrative: true,
         google: { show: true, status: 'live', rating: 4.7, count: 42 }
       }
     ];
@@ -2442,12 +2491,13 @@
           state.platformHasSupply = true;
           state.platformSupplyStatus = 'ready';
         }
-        // Dev-only isolated preview — never on production hosts, never on API errors.
-        if (!state.results.length && isExplicitD1Preview()) {
+        // Safe-host illustrative preview (?d1cards=1) — never on production hosts.
+        if (isExplicitD1Preview()) {
           state.results = d1PreviewCards();
           state.resultsTotal = state.results.length;
           state.emptyKind = null;
           state.resultsMessage = '';
+          state.resultsStatus = 'ready';
           render();
           return;
         }
@@ -2461,6 +2511,15 @@
         });
       })
       .catch(function () {
+        if (isExplicitD1Preview()) {
+          state.results = d1PreviewCards();
+          state.resultsTotal = state.results.length;
+          state.resultsStatus = 'ready';
+          state.resultsMessage = '';
+          state.emptyKind = null;
+          render();
+          return;
+        }
         state.results = [];
         state.resultsTotal = 0;
         state.resultsStatus = 'error';
