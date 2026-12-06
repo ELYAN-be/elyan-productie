@@ -1,0 +1,33 @@
+---
+description: ELYAN Business workspace design system is owner-approved and must not be reinterpreted without explicit approval.
+alwaysApply: true
+---
+
+# ELYAN BUSINESS DESIGN SYSTEM — AUTHORITATIVE
+
+The signed-in **ELYAN Business** workspace visual identity is **FINAL and IMMUTABLE** (Dec 2026 owner freeze). It is the foundation for every Business module. Do not reinterpret, polish, or “improve” the look without an explicit owner instruction that names ELYAN Business.
+
+**Canonical docs:** [`docs/elyan-business/DESIGN-SYSTEM.md`](docs/elyan-business/DESIGN-SYSTEM.md)  
+**Tokens / chrome:** `css/elyan-business.css` (`body.page-eb`), `js/professionals/pro-shell.js`  
+**Overview freeze:** [`.cursor/rules/elyan-business-overview-freeze.mdc`](elyan-business-overview-freeze.mdc)
+
+## Scope
+
+Applies to `/professionals/workspace` and all future Business modules (Overview, Requests/Aanvragen, Planning, Customers/Klanten, Projects/Projecten, Quotes, Financial insights, Notifications, Business profile, Availability, Settings).
+
+Does **not** govern the public marketplace, homepage, partner registration (`header.ob-top`), or ELYAN Control.
+
+## Mandatory
+
+- Reuse approved palette, surface hierarchy, typography, spacing, radii, financial metric presentation, chart styling, navigation, buttons, and status indicators.
+- Keep information density compact, calm, and enterprise — not lifestyle or template-dashboard aesthetics.
+- Preserve financial concept separation (potentiële omzet ≠ gewonnen ≠ gerealiseerde omzet). Demo figures only in labelled `?voorbeeld=1` previews.
+- Prefer shared tokens/components over one-off restyles.
+
+## Forbidden without explicit owner approval naming ELYAN Business
+
+- Do not creatively reinterpret, “refresh”, or replace the approved identity.
+- Do not introduce serif display fonts, oversized headings, heavy shadows, neon/glow charts, excessive rounding, decorative icon clutter, or light/medium-grey shells.
+- Do not invent a second Business design language per module.
+
+Only an **explicit owner instruction that names ELYAN Business** (or the ELYAN Business overview / design system) may change this identity.

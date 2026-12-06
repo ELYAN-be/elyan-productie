@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="nl-BE">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Aanvraag | Dakwerken Van Hecke</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#111418">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/elyan-business.css">
+<style>
+  body.eb-booking {
+    margin: 0;
+    min-height: 100vh;
+    background: #111418;
+    color: #f3f4f1;
+    font-family: Inter, sans-serif;
+  }
+  .eb-booking-wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 24px 16px 48px;
+  }
+  .eb-booking-wrap h1 {
+    margin: 8px 0 0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .eb-booking-wrap .lead {
+    margin: 8px 0 18px;
+    color: rgba(243, 244, 241, 0.68);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body class="page-eb eb-booking">
+<div class="eb-booking-wrap">
+  <p class="eb-sample" role="note">Demo-intake — geen echte aanvraag, e-mail of boeking.</p>
+  <p class="eb-meta" style="margin:0;letter-spacing:0.12em;text-transform:uppercase;font-size:11px;font-weight:650;color:rgba(243,244,241,0.7)">Dakwerken Van Hecke</p>
+  <h1>Vraag een plaatsbezoek aan</h1>
+  <p class="lead">Laat uw gegevens achter. De aannemer ontvangt dit in ELYAN Business. Een gewenst moment is nog geen bevestigde afspraak.</p>
+  <form id="ebBookingForm" class="eb-card" novalidate>
+    <label class="eb-label" for="name">Naam</label>
+    <input class="eb-input" id="name" name="name" required autocomplete="name">
+    <label class="eb-label" for="phone">Telefoon</label>
+    <input class="eb-input" id="phone" name="phone" required autocomplete="tel">
+    <label class="eb-label" for="email">E-mail</label>
+    <input class="eb-input" id="email" name="email" type="email" autocomplete="email">
+    <label class="eb-label" for="city">Gemeente / adres</label>
+    <input class="eb-input" id="city" name="city" placeholder="bv. Mechelen">
+    <label class="eb-label" for="service">Gewenste dienst</label>
+    <input class="eb-input" id="service" name="service" placeholder="bv. Dakrenovatie">
+    <label class="eb-label" for="description">Omschrijving</label>
+    <textarea class="eb-input" id="description" name="description" rows="3" placeholder="Korte projectomschrijving"></textarea>
+    <label class="eb-label" for="slot">Voorkeur moment</label>
+    <select class="eb-input" id="slot" name="slot">
+      <option value="">Nog niet zeker</option>
+      <option value="09:00">09:00</option>
+      <option value="11:00">11:00</option>
+      <option value="14:30">14:30</option>
+      <option value="16:00">16:00</option>
+    </select>
+    <div class="eb-actions">
+      <button type="submit" class="eb-btn is-primary">Verstuur aanvraag (simulatie)</button>
+    </div>
+    <p class="eb-hint" id="ebBookingMsg" hidden></p>
+  </form>
+  <p class="eb-hint" style="margin-top:14px"><a class="eb-text-link" href="/professionals/workspace?voorbeeld=1">← Terug naar Business-demo</a></p>
+</div>
+<script src="/js/professionals/business-demo-store.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('ebBookingForm');
+  var msg = document.getElementById('ebBookingMsg');
+  if (!form || !window.ElyanBusinessDemo) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var payload = {
+      name: document.getElementById('name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      city: document.getElementById('city').value.trim(),
+      address: document.getElementById('city').value.trim(),
+      service: document.getElementById('service').value.trim() || 'Nieuwe aanvraag',
+      description: document.getElementById('description').value.trim(),
+      slot: document.getElementById('slot').value
+    };
+    if (!payload.name || !payload.phone) {
+      msg.hidden = false;
+      msg.textContent = 'Naam en telefoon zijn verplicht in deze demo.';
+      return;
+    }
+    window.ElyanBusinessDemo.ingestBooking(payload);
+    msg.hidden = false;
+    msg.textContent = 'Simulatie opgeslagen in deze browser. Open Aanvragen in de workspace — er is geen e-mail verzonden.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>

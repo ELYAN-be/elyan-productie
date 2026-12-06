@@ -1,0 +1,36 @@
+---
+description: ELYAN Business onboarding header is permanently frozen. Do not restyle it.
+alwaysApply: true
+---
+
+# ELYAN BUSINESS ONBOARDING HEADER — DO NOT MODIFY
+
+The charcoal header on `/professionals/onboarding` (`header.ob-top`) is **FINAL and IMMUTABLE**.
+
+The approved reference is the live preview header: dark charcoal bar, original three-bar ELYAN symbol in dark olive, white ELYAN BUSINESS wordmark, vertical divider, “Partnerregistratie”, and the mobile hamburger. Only an **explicit owner instruction that specifically names the ELYAN Business onboarding header** may override this freeze.
+
+## Forbidden
+
+- Do not recreate, recolour, resize, or restyle the header.
+- Do not change its background, logo fill, wordmark colour, font size, letter-spacing, divider, label, hamburger, alignment, or responsive behaviour.
+- Do not replace the three-bar symbol.
+
+## Protected DOM
+
+- `header.ob-top` through the end of that header.
+- Nodes: `.ob-brand`, `.ob-logo`, `.ob-brand-rule`, `.ob-brand-label`, `.ob-top-tools`, `#obHelp`, `#obMenu`.
+
+## Locked values
+
+- Header background `#1c2127`.
+- Symbol fill `#6c7c3b`.
+- Wordmark `#fff`. ELYAN 15px, letter-spacing 0.12em. BUSINESS 10px, letter-spacing 0.16em.
+- Divider 1px by 22px.
+- Label: Partnerregistratie.
+- Desktop shows “Hulp nodig?”. Mobile shows the hamburger and hides that text button.
+
+Welcome-page content below the header may change. The header may not.
+
+## Regression
+
+`npm run test:onboarding-header-freeze`

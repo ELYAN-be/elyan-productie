@@ -1,0 +1,38 @@
+---
+description: ELYAN Business overview visual direction is frozen — no redesign without explicit owner override naming the overview.
+alwaysApply: true
+---
+
+# ELYAN BUSINESS OVERVIEW — VISUAL DIRECTION FROZEN
+
+The signed-in contractor overview (`/professionals/workspace`) and its shared ELYAN Business chrome are **FINAL and IMMUTABLE** as the definitive Business foundation (dark enterprise, Dec 2026 — including charcoal `#111418` background and crisp potentiële-omzet chart).
+
+This covers the charcoal business header, deep charcoal workspace surfaces, the primary **Potentiële omzet** panel (focal commercial opportunity block + crisp olive area chart), commercial metrics strip, today schedule, attention banner, KPI strip, bedrijfsvoering shortcuts, desktop sidebar, and the fixed mobile navigation. Only an **explicit owner instruction that names the ELYAN Business overview** may change that visual direction. Approved dark mobile references are authoritative — including the potentiële-omzet enhancement and precision refinements.
+
+Design system reference: [`docs/elyan-business/DESIGN-SYSTEM.md`](../../docs/elyan-business/DESIGN-SYSTEM.md) and [`.cursor/rules/elyan-business-design-system.mdc`](elyan-business-design-system.mdc).
+
+## Allowed
+
+- Data wiring, empty states, and later phases that reuse the chrome without restyling it.
+- A bug fix that restores the approved look, including all six mobile labels fully visible: Overzicht, Aanvragen, Planning, Klanten, Projecten, Meer. The active item is olive with a top accent bar.
+- Demo financial/illustrative metrics only inside the clearly labelled sample preview (`?voorbeeld=1` on safe preview hosts).
+
+## Forbidden without that explicit instruction
+
+- Do not restyle colors, type scale, spacing, radius, icons, charcoal header, sidebar, or bottom navigation.
+- Do not restore the light page background, oversized greeting, cover-photo card, or unavailable quick-action strip.
+- Do not put illustrative numbers on a real contractor account.
+- Do not modify the partner-registration onboarding header (`header.ob-top`) when working on Business chrome.
+
+## Locked direction
+
+- Deep charcoal page `--eb-bg: #111418`, elevated `#161a1f`, surfaces `#1a1e24` / `#1f242b`, olive accents `#6c7c3b` / `#84934c`.
+- Charcoal business header `#1c2127`, olive three-bar mark `#6c7c3b`, white ELYAN / BUSINESS wordmark (15px / 10px, letter-spacing 0.12em / 0.16em).
+- Subtle architectural diagonal texture under the overview content; keep text contrast high. No new textures or decorative effects.
+- Compact intro: company name + **Overzicht** + period pill.
+- Primary panel: **Potentiële omzet** (€ amount, opportunity basis line, MoM trend badge, compact crisp olive SVG area chart on the right — ~1.75px stroke, ~4.5px endpoint, no blur/glow). Keep it the visual focal point.
+- Metrics: Gewonnen opdrachten · Totale omzet (YTD) · Conversie.
+- Vandaag appointments + attention banner; KPI strip; Bedrijfsvoering shortcuts.
+- Restrained radii (~8–10px), hairline borders, no decorative icon clutter.
+- Copy: professional Dutch with consistent **u/uw**.
+- One demo disclaimer on the localhost/LAN/tunnel `?voorbeeld=1` sample only.

@@ -10,3 +10,4 @@ node_modules/
 .e2e-browser-trace.json
 .e2e-claim-invite.json
 .e2e-claim-trace.json
+.env*
