@@ -169,9 +169,6 @@
       inner =
         '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"' + a + '/>' +
         '<path d="m9 12 2 2 4-4"' + a + '/>';
-    } else if (name === 'calendar-days') {
-      inner =
-        '<rect x="3" y="4" width="18" height="18" rx="2"' + a + '/><path d="M16 2v4M8 2v4M3 10h18"' + a + '/>';
     } else if (name === 'award') {
       inner =
         '<circle cx="12" cy="8" r="6"' + a + '/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"' + a + '/>';
@@ -179,18 +176,89 @@
       inner =
         '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"' + a + '/><circle cx="9" cy="7" r="4"' + a + '/>' +
         '<path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"' + a + '/>';
+    } else if (name === 'clock') {
+      inner = '<circle cx="12" cy="12" r="9"' + a + '/><path d="M12 7v5l3 2"' + a + '/>';
+    } else if (name === 'list-checks') {
+      inner =
+        '<path d="m3 6 1.5 1.5L7 5"' + a + '/><path d="m3 12 1.5 1.5L7 11"' + a + '/>' +
+        '<path d="m3 18 1.5 1.5L7 17"' + a + '/><path d="M12 6h9M12 12h9M12 18h9"' + a + '/>';
+    } else if (name === 'wrench') {
+      inner =
+        '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"' + a + '/>';
+    } else if (name === 'house') {
+      inner =
+        '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"' + a + '/>' +
+        '<polyline points="9 22 9 12 15 12 15 22"' + a + '/>';
+    } else if (name === 'paintbrush') {
+      inner =
+        '<path d="m14.5 4.5 5 5"' + a + '/><path d="M12.5 6.5 5 14v5h5l7.5-7.5"' + a + '/>' +
+        '<path d="M9 18h.01"' + a + '/>';
+    } else if (name === 'bath') {
+      inner =
+        '<path d="M10 4 8 6"' + a + '/><path d="M17 20v-3"' + a + '/>' +
+        '<path d="M2 12h20"' + a + '/><path d="M7 12v8a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-8"' + a + '/>';
+    } else if (name === 'ruler') {
+      inner =
+        '<path d="M21.3 8.7 8.7 21.3a2.1 2.1 0 0 1-3-3L18.3 5.7a2.1 2.1 0 0 1 3 3Z"' + a + '/>' +
+        '<path d="m14.5 7.5 3 3M11.5 10.5l3 3M8.5 13.5l3 3"' + a + '/>';
+    } else if (name === 'zap') {
+      inner = '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"' + a + '/>';
+    } else if (name === 'shield-check') {
+      inner =
+        '<path d="M12 3 4 6v6c0 5 3.4 8.4 8 9.5 4.6-1.1 8-4.5 8-9.5V6l-8-3z"' + a + '/>' +
+        '<path d="m9 12 2 2 4-4"' + a + '/>';
+    } else if (name === 'door') {
+      inner =
+        '<path d="M13 4h3a2 2 0 0 1 2 2v14H4V6a2 2 0 0 1 2-2h3"' + a + '/>' +
+        '<path d="M9 22V4"' + a + '/><path d="M14 12h.01"' + a + '/>';
+    } else if (name === 'radiator') {
+      inner =
+        '<path d="M2 12h20"' + a + '/><path d="M4 8v8"' + a + '/><path d="M8 6v12"' + a + '/>' +
+        '<path d="M12 6v12"' + a + '/><path d="M16 6v12"' + a + '/><path d="M20 8v8"' + a + '/>';
+    } else if (name === 'layers') {
+      inner =
+        '<path d="m12.83 2.18 8 4.2a1 1 0 0 1 0 1.8l-8 4.2a2 2 0 0 1-1.66 0l-8-4.2a1 1 0 0 1 0-1.8l8-4.2a2 2 0 0 1 1.66 0z"' + a + '/>' +
+        '<path d="m2.17 12.18 8 4.2a2 2 0 0 0 1.66 0l8-4.2"' + a + '/>' +
+        '<path d="m2.17 17.18 8 4.2a2 2 0 0 0 1.66 0l8-4.2"' + a + '/>';
     } else {
       inner = '<circle cx="12" cy="12" r="9"' + a + '/>';
     }
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
   }
 
-  function featureIcon(label) {
+  function specialtyIcon(catId) {
+    if (catId === 'dakwerken') return lucide('house');
+    if (catId === 'badkamer') return lucide('bath');
+    if (catId === 'keuken') return lucide('wrench');
+    if (catId === 'ramen-deuren') return lucide('door');
+    if (catId === 'isolatie') return lucide('layers');
+    if (catId === 'verwarming') return lucide('radiator');
+    if (catId === 'elektriciteit') return lucide('zap');
+    if (catId === 'schilderwerken') return lucide('paintbrush');
+    if (catId === 'gevel') return lucide('layers');
+    if (catId === 'vloeren') return lucide('ruler');
+    return lucide('wrench');
+  }
+
+  function featureIcon(label, catId) {
     var s = String(label || '').toLowerCase();
     if (s.indexOf('geverifieerd') >= 0) return lucide('badge-check');
     if (s.indexOf('ervaring') >= 0) return lucide('award');
     if (s.indexOf('team') >= 0) return lucide('users');
-    return lucide('calendar-days');
+    if (s.indexOf('planning') >= 0 || s.indexOf('stappen') >= 0) return lucide('list-checks');
+    if (s.indexOf('montage') >= 0 || s.indexOf('plaatsing') >= 0) return lucide('wrench');
+    if (s.indexOf('keuring') >= 0) return lucide('shield-check');
+    if (s.indexOf('afwerking') >= 0 || s.indexOf('schilder') >= 0 || s.indexOf('binnen') >= 0) {
+      return lucide('paintbrush');
+    }
+    if (s.indexOf('douche') >= 0 || s.indexOf('badkamer') >= 0) return lucide('bath');
+    if (s.indexOf('maatwerk') >= 0) return lucide('ruler');
+    if (s.indexOf('laad') >= 0 || s.indexOf('elektr') >= 0) return lucide('zap');
+    if (s.indexOf('dak') >= 0) return lucide('house');
+    if (s.indexOf('isolatie') >= 0) return lucide('layers');
+    if (s.indexOf('verwarming') >= 0 || s.indexOf('warmte') >= 0) return lucide('radiator');
+    if (s.indexOf('renovatie') >= 0 || s.indexOf('woning') >= 0) return lucide('house');
+    return specialtyIcon(catId);
   }
 
   function availText(visit) {
@@ -292,7 +360,7 @@
       ? '<span class="vk-media-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Topkeuze</span>'
       : '<span class="vk-demo-chip">Voorbeeld</span>';
     var feats = (card.features || []).map(function (f) {
-      return '<li>' + featureIcon(f) + '<span>' + esc(f) + '</span></li>';
+      return '<li>' + featureIcon(f, card.primaryCategoryId) + '<span>' + esc(f) + '</span></li>';
     }).join('');
 
     return (
@@ -320,7 +388,7 @@
             '</div>' +
             '<div class="vk-body-foot">' +
               (avail
-                ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
+                ? '<p class="vk-avail">' + lucide('clock') + '<span>' + esc(avail) + '</span></p>'
                 : '<span class="vk-avail-spacer" aria-hidden="true"></span>') +
               '<div class="vk-foot-right">' +
                 '<div class="vk-deal">' +
