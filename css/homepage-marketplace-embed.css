@@ -12,6 +12,19 @@
   --hp-mp-white: #ffffff;
 }
 
+/* Subtiel meer ademruimte t.o.v. schermranden (cards + titel). */
+#vakbedrijven-bij-elyan > .hp-container {
+  padding-left: 1.55rem;
+  padding-right: 1.55rem;
+}
+
+@media (min-width: 900px) {
+  #vakbedrijven-bij-elyan > .hp-container {
+    padding-left: 2.1rem;
+    padding-right: 2.1rem;
+  }
+}
+
 #vakbedrijven-bij-elyan .hp-featured-head {
   display: flex;
   align-items: baseline;
