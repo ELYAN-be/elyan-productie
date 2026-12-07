@@ -1,9 +1,9 @@
 /**
  * Homepage V6 — search, mobile nav, featured professional rows, subtle motion.
- * Homepage-only. Does not touch Marketplace shell or calculator logic.
+ * Homepage-only. Does not touch Marketplace shell, calculator logic, or the frozen hero.
  *
- * Demo professionals: only via js/demo-professionals.js when
- * localhost + ?demoProfessionals=1. Never on production hosts.
+ * When live discovery has no published supply and HP_MARKETPLACE_DEMO_EMBED is on,
+ * the labeled marketplace demo embed mounts in #vakbedrijven-bij-elyan only.
  */
 (function () {
   'use strict';
@@ -23,8 +23,22 @@
     { id: 'zonnepanelen', label: 'Zonnepanelen', icon: 'i-solar' }
   ];
 
-  var FEATURE_CATS = ['dakwerken', 'badkamer', 'keuken', 'ramen-deuren', 'isolatie', 'verwarming'];
-  var MAX_FEATURED = 3;
+  /** Preview size for homepage discovery — not the full marketplace dataset. */
+  var MAX_FEATURED = 4;
+  var DISCOVERY_PAGE_SIZE = 4;
+
+  var discoveryState = {
+    categoryId: null,
+    serviceId: null,
+    /** { postcode?, gemeente?, provincieId?, label } resolved via resolveHeroLocation; null = everywhere */
+    location: null,
+    sort: 'relevance',
+    total: 0,
+    results: [],
+    status: 'idle',
+    workLabel: 'Alle vakgebieden'
+  };
+  var discoveryFetchGen = 0;
 
   function $(sel, root) {
     return (root || document).querySelector(sel);
@@ -59,24 +73,144 @@
     return '';
   }
 
+  function searchModules() {
+    var EV = window.ElyanVakmannen || {};
+    return {
+      EV: EV,
+      Taxonomy: EV.TaxonomyProvider,
+      SearchIntent: EV.SearchIntent,
+      SearchUrl: EV.SearchUrl
+    };
+  }
+
   function isCategoryId(id) {
+    var idStr = String(id || '').trim();
+    if (!idStr) return false;
+    var mods = searchModules();
+    if (mods.Taxonomy && mods.Taxonomy.isCategoryId) {
+      return mods.Taxonomy.isCategoryId(idStr);
+    }
     return CATEGORIES.some(function (c) {
-      return c.id === id;
+      return c.id === idStr;
     });
   }
 
-  function buildMarketplaceSearchUrl(categoryId, locationRaw) {
-    if (!isCategoryId(categoryId)) return null;
-    var path = '/vakmannen/' + encodeURIComponent(categoryId);
-    var loc = String(locationRaw || '').trim().replace(/\s+/g, ' ');
-    if (!loc) return null;
-    var params = [];
-    if (/^\d{4}$/.test(loc)) {
-      params.push('postcode=' + encodeURIComponent(loc));
-    } else {
-      params.push('gemeente=' + encodeURIComponent(loc));
+  function listTaxonomyCategories() {
+    var mods = searchModules();
+    if (mods.Taxonomy && mods.Taxonomy.listCategories) {
+      return mods.Taxonomy.listCategories();
     }
-    return path + '?' + params.join('&');
+    return CATEGORIES.map(function (c) {
+      return { id: c.id, label: c.label };
+    });
+  }
+
+  function listTaxonomyServices(categoryId) {
+    var mods = searchModules();
+    if (!categoryId) return [];
+    if (mods.Taxonomy && mods.Taxonomy.listServices) {
+      return mods.Taxonomy.listServices(categoryId);
+    }
+    return [];
+  }
+
+  /**
+   * Resolve free-text location into SearchIntent location fields.
+   * Does not invent a municipality for unresolved text that looks like a bad postcode.
+   * @returns {{ ok: true, postcode?: string, gemeente?: string, provincieId?: string }|{ ok: false, message: string }}
+   */
+  function resolveHeroLocation(locationRaw) {
+    var loc = String(locationRaw || '').trim().replace(/\s+/g, ' ');
+    if (!loc) return { ok: true };
+
+    if (/^\d+$/.test(loc) && !/^[1-9][0-9]{3}$/.test(loc)) {
+      return { ok: false, message: 'Gebruik een geldige Belgische postcode (4 cijfers).' };
+    }
+
+    var mods = searchModules();
+    var suggest = mods.EV.suggestLocations;
+    if (typeof suggest === 'function') {
+      var hits = suggest(loc, 8) || [];
+      var i;
+      for (i = 0; i < hits.length; i++) {
+        var h = hits[i];
+        if (!h) continue;
+        if (/^[1-9][0-9]{3}$/.test(loc) && String(h.postcode) === loc) {
+          return {
+            ok: true,
+            postcode: String(h.postcode),
+            gemeente: h.name || undefined,
+            provincieId: undefined
+          };
+        }
+        if (String(h.name || '').toLowerCase() === loc.toLowerCase()) {
+          return {
+            ok: true,
+            postcode: h.postcode ? String(h.postcode) : undefined,
+            gemeente: h.name,
+            provincieId: undefined
+          };
+        }
+      }
+    }
+
+    if (/^[1-9][0-9]{3}$/.test(loc)) {
+      return { ok: true, postcode: loc };
+    }
+
+    return { ok: true, gemeente: loc };
+  }
+
+  /**
+   * Canonical /vakmannen href via SearchIntent + SearchUrl.
+   * All fields optional — empty → browse-all.
+   * @param {{ categoryId?: string, serviceId?: string, locationRaw?: string }} opts
+   * @returns {{ ok: true, href: string, intent: object }|{ ok: false, message: string, field?: string }}
+   */
+  function buildHeroSearch(opts) {
+    opts = opts || {};
+    var mods = searchModules();
+    if (!mods.SearchIntent || !mods.SearchUrl) {
+      return { ok: false, message: 'Zoekmodules niet geladen.', field: 'form' };
+    }
+
+    var categoryId = String(opts.categoryId || '').trim();
+    var serviceId = String(opts.serviceId || '').trim();
+    if (categoryId && !isCategoryId(categoryId)) {
+      return { ok: false, message: 'Kies een geldig vakgebied.', field: 'category' };
+    }
+    if (serviceId && !categoryId) {
+      serviceId = '';
+    }
+    if (serviceId && categoryId && mods.Taxonomy && !mods.Taxonomy.isServiceId(categoryId, serviceId)) {
+      serviceId = '';
+    }
+
+    var locRes = resolveHeroLocation(opts.locationRaw);
+    if (!locRes.ok) {
+      return { ok: false, message: locRes.message, field: 'location' };
+    }
+
+    var input = {
+      categoryId: categoryId || null,
+      serviceId: serviceId || null,
+      postcode: locRes.postcode || null,
+      gemeente: locRes.gemeente || null,
+      provincieId: locRes.provincieId || null
+    };
+    var intent = mods.SearchIntent.createIntent(input);
+    var ser = mods.SearchUrl.serialize(intent);
+    return { ok: true, href: ser.href, intent: intent };
+  }
+
+  /** @deprecated Use buildHeroSearch — kept for tests/compat; returns href string or null */
+  function buildMarketplaceSearchUrl(categoryId, locationRaw, serviceId) {
+    var built = buildHeroSearch({
+      categoryId: categoryId,
+      locationRaw: locationRaw,
+      serviceId: serviceId
+    });
+    return built.ok ? built.href : null;
   }
 
   function setFieldInvalid(field, invalid, message) {
@@ -150,65 +284,161 @@
     });
   }
 
+  function populateCategoryControls() {
+    var select = $('#hpCategory');
+    var list = $('#hpCategoryList');
+    if (!select || !list) return;
+    var cats = listTaxonomyCategories();
+    var selectHtml = '<option value="">Alle vakgebieden</option>';
+    var listHtml = '<li role="option" tabindex="-1" data-value="" aria-selected="true">Alle vakgebieden</li>';
+    cats.forEach(function (c) {
+      selectHtml += '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.label) + '</option>';
+      listHtml +=
+        '<li role="option" tabindex="-1" data-value="' +
+        escapeHtml(c.id) +
+        '" aria-selected="false">' +
+        escapeHtml(c.label) +
+        '</li>';
+    });
+    select.innerHTML = selectHtml;
+    list.innerHTML = listHtml;
+  }
+
+  function syncServiceField() {
+    var cat = $('#hpCategory');
+    var serviceField = $('#hpFieldService');
+    var service = $('#hpService');
+    var row = $('#hpSearchRow');
+    if (!cat || !serviceField || !service) return;
+    var categoryId = String(cat.value || '').trim();
+    var prev = String(service.value || '').trim();
+    var services = listTaxonomyServices(categoryId);
+    if (!categoryId || !services.length) {
+      service.innerHTML = '<option value="">Alle specialisaties</option>';
+      service.value = '';
+      serviceField.hidden = true;
+      if (row) row.classList.remove('has-service');
+      return;
+    }
+    var html = '<option value="">Alle specialisaties</option>';
+    var keep = false;
+    services.forEach(function (s) {
+      html += '<option value="' + escapeHtml(s.id) + '">' + escapeHtml(s.label) + '</option>';
+      if (s.id === prev) keep = true;
+    });
+    service.innerHTML = html;
+    service.value = keep ? prev : '';
+    serviceField.hidden = false;
+    if (row) row.classList.add('has-service');
+  }
+
+  function initLocationSuggest() {
+    var input = $('#hpLocation');
+    var box = $('#hpLocSuggest');
+    if (!input || !box) return;
+    var mods = searchModules();
+    if (typeof mods.EV.suggestLocations !== 'function') return;
+
+    function hide() {
+      box.hidden = true;
+      box.innerHTML = '';
+    }
+
+    function update() {
+      var q = String(input.value || '').trim();
+      if (!q || document.activeElement !== input) {
+        hide();
+        return;
+      }
+      var items = mods.EV.suggestLocations(q, 6) || [];
+      if (!items.length) {
+        hide();
+        return;
+      }
+      box.hidden = false;
+      box.innerHTML = items
+        .map(function (l, i) {
+          return (
+            '<button type="button" data-pick="' +
+            i +
+            '"><strong>' +
+            escapeHtml(l.name) +
+            '</strong><em>' +
+            escapeHtml(l.postcode) +
+            '</em></button>'
+          );
+        })
+        .join('');
+      $all('[data-pick]', box).forEach(function (btn) {
+        btn.addEventListener('mousedown', function (e) {
+          e.preventDefault();
+          var item = items[Number(btn.getAttribute('data-pick'))];
+          if (!item) return;
+          input.value = item.name;
+          hide();
+          clearFieldInvalid($('#hpFieldLocation'));
+        });
+      });
+    }
+
+    input.addEventListener('input', update);
+    input.addEventListener('focus', update);
+    input.addEventListener('blur', function () {
+      setTimeout(hide, 150);
+    });
+  }
+
   function initSearchForm() {
     var form = $('#hpSearchForm');
     if (!form) return;
     var catField = $('#hpFieldCategory');
     var locField = $('#hpFieldLocation');
     var cat = $('#hpCategory');
+    var service = $('#hpService');
     var loc = $('#hpLocation');
 
+    populateCategoryControls();
     clearFieldInvalid(catField);
     clearFieldInvalid(locField);
+    syncServiceField();
+    initLocationSuggest();
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var categoryId = cat ? String(cat.value || '').trim() : '';
-      var locationRaw = loc ? String(loc.value || '').trim() : '';
-      var ok = true;
+      clearFieldInvalid(catField);
+      clearFieldInvalid(locField);
 
-      if (!isCategoryId(categoryId)) {
-        setFieldInvalid(catField, true, 'Kies een vakgebied.');
-        ok = false;
-      } else {
-        clearFieldInvalid(catField);
-      }
+      var built = buildHeroSearch({
+        categoryId: cat ? cat.value : '',
+        serviceId: service ? service.value : '',
+        locationRaw: loc ? loc.value : ''
+      });
 
-      if (!locationRaw) {
-        setFieldInvalid(locField, true, 'Vul een gemeente of postcode in.');
-        ok = false;
-      } else {
-        clearFieldInvalid(locField);
-      }
-
-      if (!ok) {
-        if (catField && catField.classList.contains('is-invalid')) {
+      if (!built.ok) {
+        if (built.field === 'category') {
+          setFieldInvalid(catField, true, built.message);
           var trigger = $('#hpCategoryTrigger');
-          if (trigger) {
-            trigger.focus();
-          } else if (cat) {
-            cat.focus();
-          }
-        } else {
-          var firstInvalid = form.querySelector('.hp-field.is-invalid input');
-          if (firstInvalid) firstInvalid.focus();
+          if (trigger) trigger.focus();
+          else if (cat) cat.focus();
+        } else if (built.field === 'location') {
+          setFieldInvalid(locField, true, built.message);
+          if (loc) loc.focus();
         }
         return;
       }
 
-      var url = buildMarketplaceSearchUrl(categoryId, locationRaw);
-      if (!url) return;
-      window.location.href = url;
+      window.location.href = built.href;
     });
 
     if (cat) {
       cat.addEventListener('change', function () {
-        if (isCategoryId(cat.value)) clearFieldInvalid(catField);
+        clearFieldInvalid(catField);
+        syncServiceField();
       });
     }
     if (loc) {
       loc.addEventListener('input', function () {
-        if (String(loc.value || '').trim()) clearFieldInvalid(locField);
+        clearFieldInvalid(locField);
       });
     }
 
@@ -247,11 +477,11 @@
       var value = String(select.value || '');
       var matched = null;
       options.forEach(function (opt) {
-        var selected = opt.getAttribute('data-value') === value && value !== '';
+        var selected = (opt.getAttribute('data-value') || '') === value;
         opt.setAttribute('aria-selected', selected ? 'true' : 'false');
         if (selected) matched = opt;
       });
-      triggerText.textContent = matched ? matched.textContent : 'Kies een vakgebied';
+      triggerText.textContent = matched ? matched.textContent : 'Alle vakgebieden';
       if (matched) setActiveIndex(options.indexOf(matched));
     }
 
@@ -377,140 +607,428 @@
       };
     }
 
-    if (rawLine && rawLine !== 'Prijs op aanvraag') {
+    if (rawLine) {
       return {
-        label: rawLabel || '',
+        label: rawLabel || (rawLine === 'Prijs op aanvraag' ? '' : 'Prijsindicatie'),
         price: rawLine,
-        context: rawContext || 'ELYAN marktindicatie · geen offerte'
+        context: rawContext || ''
       };
     }
 
-    return {
-      label: '',
-      price: 'Prijsinformatie beschikbaar',
-      context: 'Bekijk prijscontext →'
-    };
+    return { label: '', price: '', context: '' };
+  }
+
+  function isDiscoveryLive() {
+    var flags = window.ElyanFeatureFlags;
+    return !flags || flags.HP_DISCOVERY_LIVE !== false;
+  }
+
+  function marketplaceDemoEmbedEnabled() {
+    var flags = window.ElyanFeatureFlags;
+    return !!(flags && flags.HP_MARKETPLACE_DEMO_EMBED);
+  }
+
+  function mountMarketplaceDemoEmbed() {
+    var embed = window.ElyanHomepageMarketplaceEmbed;
+    if (!embed || typeof embed.mount !== 'function') return false;
+    return !!embed.mount();
+  }
+
+  function unmountMarketplaceDemoEmbed() {
+    var embed = window.ElyanHomepageMarketplaceEmbed;
+    if (embed && typeof embed.unmount === 'function') embed.unmount();
   }
 
   /**
-   * Google reviews only when API proves live Google data.
-   * Never treat demo/synthetic ratings as Google.
+   * Local-only fixtures. Never on www.elyan.be / elyan.be / vercel production hosts.
+   * Requires explicit ?d1cards=1 or ?demoProfessionals=1 on localhost.
    */
-  function googleReviewHtml(card) {
-    var g = card && card.google;
-    if (
-      !(
-        g &&
-        g.show &&
-        g.status === 'live' &&
-        !g.demo &&
-        g.rating != null &&
-        g.count != null
-      )
-    ) {
-      return '';
+  function allowLocalDiscoveryFixtures() {
+    try {
+      var host = String(location.hostname || '').toLowerCase();
+      if (
+        host !== 'localhost' &&
+        host !== '127.0.0.1' &&
+        host !== 'elyan.local'
+      ) {
+        return false;
+      }
+      var sp = new URLSearchParams(location.search || '');
+      return sp.get('d1cards') === '1' || sp.get('demoProfessionals') === '1';
+    } catch (e) {
+      return false;
     }
-    var rating = String(g.rating).replace('.', ',');
-    var count = String(g.count);
+  }
+
+  function discoveryWorkLabel() {
+    return discoveryState.workLabel || 'Alle vakgebieden';
+  }
+
+  /** @returns {import('../shared/vakmannen/search-intent').SearchIntent|null} */
+  function buildDiscoveryIntent() {
+    var mods = searchModules();
+    if (!mods.SearchIntent) return null;
+    var sort = 'relevance';
+    if (window.ElyanVakmannen && window.ElyanVakmannen.SortRegistry) {
+      sort = window.ElyanVakmannen.SortRegistry.toApiSort(discoveryState.sort);
+    } else if (discoveryState.sort === 'newest') {
+      sort = 'newest';
+    }
+    var loc = discoveryState.location || {};
+    return mods.SearchIntent.createIntent({
+      categoryId: discoveryState.categoryId,
+      serviceId: discoveryState.serviceId,
+      postcode: loc.postcode || null,
+      gemeente: loc.gemeente || null,
+      provincieId: loc.provincieId || null,
+      sort: sort,
+      page: 1,
+      pageSize: DISCOVERY_PAGE_SIZE
+    });
+  }
+
+  function discoveryFullHref() {
+    var mods = searchModules();
+    var intent = buildDiscoveryIntent();
+    if (!mods.SearchUrl || !intent) return '/vakmannen';
+    // Full-results link uses marketplace default pageSize — not the preview size.
+    var defaultSize =
+      mods.SearchIntent && mods.SearchIntent.DEFAULT_PAGE_SIZE
+        ? mods.SearchIntent.DEFAULT_PAGE_SIZE
+        : 12;
+    intent.pageSize = defaultSize;
+    return mods.SearchUrl.serialize(intent).href;
+  }
+
+  function parseDiscoveryWorkValue(raw) {
+    var value = String(raw || '').trim();
+    if (!value) {
+      return { categoryId: null, serviceId: null, label: 'Alle vakgebieden' };
+    }
+    var parts = value.split(':');
+    if (parts.length === 1) {
+      var catOnly = parts[0];
+      if (!isCategoryId(catOnly)) {
+        return { categoryId: null, serviceId: null, label: 'Alle vakgebieden' };
+      }
+      var cats = listTaxonomyCategories();
+      var catMeta = cats.filter(function (c) { return c.id === catOnly; })[0];
+      return {
+        categoryId: catOnly,
+        serviceId: null,
+        label: (catMeta && catMeta.label) || catOnly
+      };
+    }
+    var categoryId = parts[0];
+    var serviceId = parts.slice(1).join(':');
+    var mods = searchModules();
+    if (!isCategoryId(categoryId)) {
+      return { categoryId: null, serviceId: null, label: 'Alle vakgebieden' };
+    }
+    if (!mods.Taxonomy || !mods.Taxonomy.isServiceId(categoryId, serviceId)) {
+      return {
+        categoryId: categoryId,
+        serviceId: null,
+        label: categoryId
+      };
+    }
+    var svc = listTaxonomyServices(categoryId).filter(function (s) {
+      return s.id === serviceId;
+    })[0];
+    return {
+      categoryId: categoryId,
+      serviceId: serviceId,
+      label: (svc && svc.label) || serviceId
+    };
+  }
+
+  /** Canonical categories only — specialisation is chosen in the filters on /vakmannen. */
+  function populateDiscoveryWorkSelect() {
+    var select = $('#hpWorkSelect');
+    if (!select) return;
+    var html = '<option value="">Alle vakgebieden</option>';
+    listTaxonomyCategories().forEach(function (c) {
+      html +=
+        '<option value="' +
+        escapeHtml(c.id) +
+        '">' +
+        escapeHtml(c.label) +
+        '</option>';
+    });
+    select.innerHTML = html;
+  }
+
+  /** Search context (category + location, no sort): decides which sorts / filters are meaningful. */
+  var discoveryContext = { cards: [], caps: null };
+  var discoveryContextGen = 0;
+
+  function discoverySortCtx() {
+    var SR = window.ElyanVakmannen && window.ElyanVakmannen.SortRegistry;
+    return {
+      support: SR ? SR.supportFromCards(discoveryContext.cards) : {},
+      caps: discoveryContext.caps
+    };
+  }
+
+  /** Custom sort panel (no native select). Hidden unless at least two orderings are backed by reliable data. */
+  function renderDiscoverySort() {
+    var host = $('#hpSortHost');
+    var EV = window.ElyanVakmannen || {};
+    var SR = EV.SortRegistry;
+    var filtersBtn = $('#hpCompareFilters');
+    if (host && SR && EV.SortPanel) {
+      var ctx = discoverySortCtx();
+      discoveryState.sort = SR.toConsumerSort(discoveryState.sort, ctx);
+      var opts = SR.listOptions(ctx);
+      host.innerHTML = EV.SortPanel.html({
+        options: opts,
+        value: discoveryState.sort,
+        id: 'hpSortPanel',
+        btnClass: 'hp-compare-tool hp-compare-sort-btn'
+      });
+      host.hidden = !opts.length;
+      EV.SortPanel.bind(host, function (value) {
+        discoveryState.sort = SR.toConsumerSort(value, discoverySortCtx());
+        renderDiscoverySort();
+        fetchDiscoveryPreview();
+      });
+    }
+    if (filtersBtn) {
+      var FR = EV.FilterRegistry;
+      var intentForSupport = buildDiscoveryIntent();
+      var sup = FR && intentForSupport
+        ? FR.supportFromCards(discoveryContext.cards, intentForSupport, discoveryContext.caps)
+        : null;
+      filtersBtn.hidden = !(sup && (sup.priced || sup.availability || sup.rating || sup.freeVisit || sup.category));
+    }
+  }
+
+  function fetchDiscoveryContext() {
+    var mods = searchModules();
+    if (!mods.SearchIntent || !isDiscoveryLive()) return;
+    var gen = ++discoveryContextGen;
+    var intent = buildDiscoveryIntent();
+    if (!intent) return;
+    intent.sort = 'relevance';
+    var q = mods.SearchIntent.toApiQuery(intent);
+    var params = new URLSearchParams();
+    Object.keys(q).forEach(function (k) {
+      if (q[k] != null && q[k] !== '') params.set(k, String(q[k]));
+    });
+    params.set('page', '1');
+    params.set('pageSize', '24');
+    fetch('/api/public/v1/search?' + params.toString(), {
+      credentials: 'omit',
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http_' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (gen !== discoveryContextGen) return;
+        var cards = data && data.ok && Array.isArray(data.results) ? data.results : [];
+        discoveryContext = { cards: cards, caps: (data && data.capabilities) || null };
+        renderDiscoverySort();
+      })
+      .catch(function () {
+        if (gen !== discoveryContextGen) return;
+        discoveryContext = { cards: [], caps: null };
+        renderDiscoverySort();
+      });
+  }
+
+  /** Category / location changed: the previous sort may no longer be backed by data. */
+  function resetDiscoveryContext() {
+    discoveryState.sort = 'relevance';
+    discoveryContext = { cards: [], caps: null };
+    renderDiscoverySort();
+    fetchDiscoveryContext();
+  }
+
+  function googleCompareHtml(card) {
+    var g = card && card.google;
+    if (!(g && g.show && g.status === 'live' && g.rating != null && g.count != null)) {
+      return '<p class="vk-google is-missing">Nog geen Google-beoordelingen</p>';
+    }
     return (
-      '<p class="hp-pro-rating" data-review-state="live">' +
-      '★ ' +
-      escapeHtml(rating) +
-      ' · ' +
-      escapeHtml(count) +
-      ' Google-beoordelingen</p>'
+      '<p class="vk-google">' +
+      '<strong>' +
+      escapeHtml(String(g.rating).replace('.', ',')) +
+      '</strong> Google · ' +
+      escapeHtml(String(g.count)) +
+      (Number(g.count) === 1 ? ' review' : ' reviews') +
+      '</p>'
     );
   }
 
-  /** Demo-only layout ratings — never labeled as Google. */
-  function demoRatingHtml(card) {
-    if (!(card && (card.is_demo || card._localPreview))) return '';
-    var dr = card.demoRating;
-    if (!(dr && dr.rating != null && dr.count != null)) return '';
+  function visitCompareHtml(card) {
+    var visit = String((card && card.visitLabel) || '').trim();
+    if (!visit) {
+      return '<p class="vk-avail is-missing">Plaatsbezoekdatum niet opgegeven</p>';
+    }
     return (
-      '<p class="hp-pro-rating" data-review-state="demo">' +
-      '★ ' +
-      escapeHtml(String(dr.rating).replace('.', ',')) +
-      ' · ' +
-      escapeHtml(String(dr.count)) +
-      ' beoordelingen</p>'
+      '<div class="vk-avail">' +
+      '<span class="vk-avail-label">Eerste plaatsbezoek</span>' +
+      '<span class="vk-avail-value">' + escapeHtml(visit.charAt(0).toUpperCase() + visit.slice(1)) + '</span>' +
+      '</div>'
     );
   }
 
+  function priceCompareHtml(card) {
+    var line = String((card && card.priceLine) || '').trim() || 'Prijs op aanvraag';
+    var onRequest = /aanvraag/i.test(line) || card.hasPublicPricing === false;
+    var unit = '';
+    if (card && card.selectedPricing && card.selectedPricing.unitHint) {
+      unit = String(card.selectedPricing.unitHint).trim();
+    }
+    if (onRequest) {
+      return (
+        '<div class="vk-price-block">' +
+        '<span class="vk-price-label">Prijs</span>' +
+        '<p class="vk-price is-fallback">Op aanvraag</p>' +
+        '<span class="vk-price-unit">geen publieke richtprijs</span>' +
+        '</div>'
+      );
+    }
+    return (
+      '<div class="vk-price-block">' +
+      '<span class="vk-price-label">Richtprijs</span>' +
+      '<p class="vk-price">' +
+      escapeHtml(line) +
+      '</p>' +
+      '<span class="vk-price-unit">' +
+      escapeHtml(unit || 'indicatie · geen offerte') +
+      '</span>' +
+      '</div>'
+    );
+  }
+
+  function categoryLabelForCard(card) {
+    var id = card && card.primaryCategoryId;
+    if (window.ElyanVakmannen && window.ElyanVakmannen.TaxonomyProvider && id) {
+      var cat = window.ElyanVakmannen.TaxonomyProvider.getCategory(id);
+      if (cat && cat.label) return cat.label;
+    }
+    var specialty = String((card && card.specialtyLine) || card.selectedServiceLabel || '').trim();
+    if (specialty) return specialty.split('·')[0].trim();
+    var work = discoveryWorkLabel();
+    return work && work !== 'Alle vakgebieden' ? work : 'Vakgebied';
+  }
+
+  /** D1 V4 comparison card — same IA as /vakmannen (below hero only). */
   function cardHtml(card) {
     card = card || {};
     var slug = String(card.slug || '').trim();
     if (!slug) return '';
     var href = '/vakmannen/' + encodeURIComponent(slug);
-    var nameRaw = String(card.displayName || 'Vakbedrijf').trim();
-    var name = escapeHtml(nameRaw);
-    var specialty = escapeHtml(card.specialtyLine || '');
-    var area = escapeHtml(card.serviceAreaText || '');
-    var avail = escapeHtml(card.availabilityLabel || '');
-    var reviewHtml = googleReviewHtml(card) || demoRatingHtml(card);
-    var priced = resolvePriceDisplay(card);
-    var priceLabel = escapeHtml(priced.label || '');
-    var price = escapeHtml(priced.price);
-    var priceContext = escapeHtml(priced.context);
+    var name = escapeHtml(String(card.displayName || 'Vakbedrijf').trim());
+    var trade = escapeHtml(categoryLabelForCard(card));
+    var area = escapeHtml(String(card.serviceAreaText || '').trim() || 'Werkgebied niet opgegeven');
     var image = safeCoverUrl(card.coverUrl);
-    var alt = escapeHtml('Foto van ' + nameRaw);
     var media = image
-      ? '<img src="' + escapeHtml(image) + '" alt="' + alt + '" loading="lazy" decoding="async" width="160" height="140">'
-      : '<span aria-hidden="true">ELYAN</span>';
-    /* Badge only when publish/verify signal exists (public badge) or demo fixture exercises UI */
-    var showBadge = !!(card.badge || card.is_demo || card._localPreview);
-    var badgeHtml = showBadge
-      ? '<span class="hp-pro-badge">Gecontroleerd door ELYAN</span>'
-      : '';
-
-    var metaSecondary = [];
-    if (reviewHtml) metaSecondary.push(reviewHtml);
-    if (area) metaSecondary.push('<p class="hp-pro-meta hp-pro-loc">' + area + '</p>');
-    if (avail) metaSecondary.push('<p class="hp-pro-meta hp-pro-avail">' + avail + '</p>');
+      ? '<img src="' +
+        escapeHtml(image) +
+        '" alt="" loading="lazy" decoding="async">'
+      : '<span class="vk-media-ph" aria-hidden="true">ELYAN</span>';
 
     return (
-      '<article class="hp-pro-row">' +
-      '<a class="hp-pro-row-link" href="' +
+      '<article class="hp-pro-card">' +
+      '<a class="vk-card" href="' +
       escapeHtml(href) +
       '">' +
-      '<div class="hp-pro-thumb">' +
+      '<div class="vk-media">' +
       media +
       '</div>' +
-      '<div class="hp-pro-body">' +
-      badgeHtml +
-      '<h3 class="hp-pro-name">' +
+      '<div class="vk-body">' +
+      '<div class="vk-top">' +
+      '<div class="vk-id">' +
+      '<h3 class="vk-name">' +
       name +
       '</h3>' +
-      (specialty ? '<p class="hp-pro-meta hp-pro-specialty">' + specialty + '</p>' : '') +
-      (metaSecondary.length ? '<div class="hp-pro-secondary">' + metaSecondary.join('') + '</div>' : '') +
+      '<p class="vk-trade">' +
+      trade +
+      '</p>' +
+      '<p class="vk-area">' +
+      area +
+      '</p>' +
       '</div>' +
-      '<div class="hp-pro-aside">' +
-      '<div class="hp-pro-price-block">' +
-      (priceLabel ? '<span class="hp-pro-price-label">' + priceLabel + '</span>' : '') +
-      '<span class="hp-pro-price">' +
-      price +
-      '</span>' +
-      (priceContext ? '<span class="hp-pro-price-context">' + priceContext + '</span>' : '') +
+      '<div class="vk-score">' +
+      '<span class="vk-score-box is-empty" aria-hidden="true">—</span>' +
+      '<span class="vk-score-label">Nog geen ELYAN-score</span>' +
       '</div>' +
-      '<span class="hp-pro-cta">Bekijk profiel <span aria-hidden="true">→</span></span>' +
+      googleCompareHtml(card) +
+      '</div>' +
+      '<div class="vk-compare">' +
+      visitCompareHtml(card) +
+      priceCompareHtml(card) +
+      '</div>' +
+      '<div class="vk-action">' +
+      '<span class="vk-cta">Bekijk profiel <span aria-hidden="true">→</span></span>' +
+      '</div>' +
       '</div>' +
       '</a>' +
       '</article>'
     );
   }
 
+  function d1PreviewCards() {
+    return [
+      {
+        slug: 'preview-noord-dakatelier',
+        displayName: 'Noord Dakatelier',
+        primaryCategoryId: 'dakwerken',
+        coverUrl: '/assets/photos/editorial.jpg',
+        serviceAreaText: 'Antwerpen e.o.',
+        priceLine: '€ 160 – € 230 / m²',
+        hasPublicPricing: true,
+        selectedPricing: { unitHint: 'per m² · indicatie' },
+        visitLabel: 'binnen 2 weken',
+        google: { show: true, status: 'live', rating: 4.9, count: 31 }
+      },
+      {
+        slug: 'preview-atelier-badkamer',
+        displayName: 'Atelier Badkamer',
+        primaryCategoryId: 'badkamer',
+        coverUrl: '/assets/photos/why.jpg',
+        serviceAreaText: 'Gent · Oost-Vlaanderen',
+        priceLine: '€ 6.500 – € 18.000',
+        hasPublicPricing: true,
+        selectedPricing: { unitHint: 'project · indicatie' },
+        visitLabel: 'vanaf 6 oktober',
+        google: null
+      },
+      {
+        slug: 'preview-keukenhuis-rivier',
+        displayName: 'Keukenhuis Rivier',
+        primaryCategoryId: 'keuken',
+        coverUrl: null,
+        serviceAreaText: 'Leuven e.o.',
+        priceLine: 'Prijs op aanvraag',
+        hasPublicPricing: false,
+        visitLabel: 'binnen 3 weken',
+        google: { show: true, status: 'live', rating: 4.6, count: 18 }
+      },
+      {
+        slug: 'preview-schilderwerken-demeester',
+        displayName: 'BVBA Schilderwerken De Meester',
+        primaryCategoryId: 'schilderwerken',
+        coverUrl: '/assets/photos/about.jpg',
+        serviceAreaText: 'Brussel · Vlaams-Brabant',
+        priceLine: '€ 28 – € 45 / m²',
+        hasPublicPricing: true,
+        selectedPricing: { unitHint: 'per m² · indicatie' },
+        visitLabel: null,
+        google: { show: true, status: 'live', rating: 4.7, count: 42 }
+      }
+    ];
+  }
+
   function setDemoFlag(visible) {
     var flag = $('#hpDemoFlag');
-    if (!flag) {
-      if (!visible) return;
-      flag = document.createElement('p');
-      flag.id = 'hpDemoFlag';
-      flag.className = 'hp-demo-flag';
-      flag.textContent = 'DEMO';
-      flag.setAttribute('aria-hidden', 'true');
-      document.body.appendChild(flag);
-    }
-    flag.hidden = !visible;
+    if (flag) flag.hidden = !visible;
+    // Never inject a DEMO flag for production discovery.
+    if (visible) return;
   }
 
   function setFeaturedSectionVisible(visible) {
@@ -528,7 +1046,12 @@
     if (empty) empty.hidden = !visible;
   }
 
-  function showProState(section, state, html, isPreview) {
+  function setErrorVisible(visible) {
+    var err = $('#hpProError');
+    if (err) err.hidden = !visible;
+  }
+
+  function showProState(section, state, html) {
     var loading = $('#hpProLoading', section);
     var grid = $('#hpProGrid', section);
     if (loading) loading.hidden = state !== 'loading';
@@ -538,99 +1061,406 @@
       else grid.innerHTML = '';
     }
     setEmptyVisible(state === 'empty');
-    setDemoFlag(!!(isPreview && state === 'ready'));
-    setFootVisible(state === 'ready');
-    /* Section stays visible for ready / loading / empty — never hide for zero supply */
+    setErrorVisible(state === 'error');
+    setDemoFlag(false);
+    setFootVisible(state === 'ready' || state === 'empty');
     setFeaturedSectionVisible(true);
   }
 
-  function getDemoCardsSafe() {
-    var api = window.ElyanDemoProfessionals;
-    if (!api || typeof api.getDemoCards !== 'function') return [];
-    if (typeof api.isDemoModeEnabled === 'function' && !api.isDemoModeEnabled()) return [];
-    return api.getDemoCards() || [];
+  function setFeaturedFootHref(href, total) {
+    var link = document.querySelector('#hpProAllLink') || document.querySelector('#hpProFoot .hp-market-pros-link');
+    if (!link) return;
+    if (href) link.setAttribute('href', href);
+    if (total != null && total > 0) {
+      link.innerHTML =
+        'Toon alle ' +
+        escapeHtml(String(total)) +
+        ' vakbedrijven <span aria-hidden="true">→</span>';
+    } else {
+      link.innerHTML = 'Toon alle vakbedrijven <span aria-hidden="true">→</span>';
+    }
   }
 
-  function renderDemoCards(section) {
-    var cards = getDemoCardsSafe().slice(0, MAX_FEATURED);
-    var html = cards.map(cardHtml).filter(Boolean).join('');
-    if (!html) {
+  function setDiscoveryCount(shown, total) {
+    var el = $('#hpCompareCount');
+    if (!el) return;
+    if (total == null || total < 1) {
+      el.hidden = true;
+      el.textContent = '';
+      return;
+    }
+    el.hidden = false;
+    var n = shown != null ? shown : 0;
+    el.textContent =
+      n +
+      ' van ' +
+      total +
+      (total === 1 ? ' vakbedrijf' : ' vakbedrijven');
+  }
+
+  function applyDiscoveryWorkFromSelect() {
+    var workSelect = $('#hpWorkSelect');
+    var parsed = parseDiscoveryWorkValue(workSelect ? workSelect.value : '');
+    discoveryState.categoryId = parsed.categoryId;
+    discoveryState.serviceId = parsed.serviceId;
+    discoveryState.workLabel = parsed.label;
+  }
+
+  function renderFeaturedCards(cards, total, href) {
+    var section = $('#hpProfessionals');
+    if (!section) return;
+    var list = (cards || []).slice(0, MAX_FEATURED);
+    discoveryState.results = list;
+    discoveryState.total = total != null ? total : list.length;
+    discoveryState.status = list.length ? 'ready' : 'empty';
+    setFeaturedFootHref(href || '/vakmannen', discoveryState.total > 0 ? discoveryState.total : null);
+    setDiscoveryCount(list.length, discoveryState.total);
+    if (!list.length) {
       showProState(section, 'empty');
       return;
     }
-    showProState(section, 'ready', html, true);
+    showProState(section, 'ready', list.map(cardHtml).filter(Boolean).join(''));
   }
 
-  function fetchJson(url) {
-    return fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
-      if (!r.ok) throw new Error('http_' + r.status);
-      return r.json();
-    });
+  var DISCOVERY_EMPTY_COPY = {
+    A: ['Binnenkort ontdek je hier vakbedrijven.', 'We bouwen ons netwerk zorgvuldig op.'],
+    B: ['Nog geen vakbedrijven voor deze zoekopdracht', 'Kies een ander vakgebied of een andere gemeente, of bekijk alle vakbedrijven.'],
+    neutral: ['Geen vakbedrijven gevonden', 'Pas je zoekopdracht aan of bekijk alle vakbedrijven.']
+  };
+
+  function setDiscoveryEmptyCopy(kind) {
+    var copy = DISCOVERY_EMPTY_COPY[kind] || DISCOVERY_EMPTY_COPY.neutral;
+    var title = $('#hpProEmptyTitle');
+    var text = $('#hpProEmptyText');
+    var box = $('#hpProEmpty');
+    if (title) title.textContent = copy[0];
+    if (text) text.textContent = copy[1];
+    if (box) box.setAttribute('data-empty', kind || 'neutral');
   }
 
-  function loadProfessionals() {
+  /**
+   * A = no published contractors at all; B = supply exists but not for this category/location;
+   * neutral = the baseline could not be established. Never invents a cause.
+   */
+  function classifyDiscoveryEmpty(total) {
+    var hasCriteria = !!(discoveryState.categoryId || discoveryState.location);
+    if (!hasCriteria) return Promise.resolve(total > 0 ? 'neutral' : 'A');
+    return fetch('/api/public/v1/search?page=1&pageSize=1&sort=relevance', {
+      credentials: 'omit',
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http_' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || !data.ok || data.total == null) return 'neutral';
+        return Number(data.total) > 0 ? 'B' : 'A';
+      })
+      .catch(function () {
+        return 'neutral';
+      });
+  }
+
+  function fetchDiscoveryPreview() {
     var section = $('#hpProfessionals');
     if (!section) return;
 
-    var demoApi = window.ElyanDemoProfessionals;
-    if (demoApi && typeof demoApi.isDemoModeEnabled === 'function' && demoApi.isDemoModeEnabled()) {
-      renderDemoCards(section);
+    var fullHref = discoveryFullHref();
+
+    if (!isDiscoveryLive()) {
+      if (allowLocalDiscoveryFixtures()) {
+        unmountMarketplaceDemoEmbed();
+        renderFeaturedCards(d1PreviewCards(), d1PreviewCards().length, '/vakmannen');
+        return;
+      }
+      if (marketplaceDemoEmbedEnabled() && mountMarketplaceDemoEmbed()) {
+        discoveryState.status = 'ready';
+        discoveryState.results = [];
+        discoveryState.total = 0;
+        return;
+      }
+      discoveryState.status = 'empty';
+      discoveryState.results = [];
+      discoveryState.total = 0;
+      setFeaturedFootHref('/vakmannen', null);
+      showProState(section, 'empty');
       return;
     }
 
-    showProState(section, 'loading');
-
-    var requests = FEATURE_CATS.map(function (cat) {
-      return fetchJson(
-        '/api/public/v1/search?category=' +
-          encodeURIComponent(cat) +
-          '&page=1&pageSize=2&sort=newest&includeUnpriced=true'
-      )
-        .then(function (data) {
-          return (data && data.results) || [];
-        })
-        .catch(function () {
-          return null;
-        });
-    });
-
-    Promise.all(requests).then(function (batches) {
-      var failedAll = batches.every(function (b) {
-        return b === null;
-      });
-
-      var seen = Object.create(null);
-      var cards = [];
-      batches.forEach(function (batch) {
-        if (!batch) return;
-        batch.forEach(function (card) {
-          var slug = card && card.slug ? String(card.slug) : '';
-          if (!slug || seen[slug]) return;
-          seen[slug] = true;
-          cards.push(card);
-        });
-      });
-
-      cards.sort(function (a, b) {
-        var at = String((a && a.publishedAt) || '');
-        var bt = String((b && b.publishedAt) || '');
-        if (at !== bt) return bt.localeCompare(at);
-        return String((a && a.slug) || '').localeCompare(String((b && b.slug) || ''));
-      });
-
-      var selected = cards.slice(0, MAX_FEATURED);
-      var html = selected.map(cardHtml).filter(Boolean).join('');
-      if (html) {
-        showProState(section, 'ready', html, false);
+    var mods = searchModules();
+    if (!mods.SearchIntent || !mods.SearchUrl) {
+      if (allowLocalDiscoveryFixtures()) {
+        renderFeaturedCards(d1PreviewCards(), d1PreviewCards().length, '/vakmannen');
         return;
       }
+      discoveryState.status = 'error';
+      setFeaturedFootHref('/vakmannen', null);
+      showProState(section, 'error');
+      return;
+    }
 
-      if (failedAll && typeof console !== 'undefined' && console.warn) {
-        console.warn('[ELYAN] Featured professionals unavailable');
-      }
-      /* Premium empty state — section remains visible */
-      showProState(section, 'empty');
+    var gen = ++discoveryFetchGen;
+    discoveryState.status = 'loading';
+    showProState(section, 'loading');
+
+    var intent = buildDiscoveryIntent();
+    var q = mods.SearchIntent.toApiQuery(intent);
+    // Only send a sort the backend advertises; anything else falls back to relevance.
+    var SRwire = mods.EV && mods.EV.SortRegistry;
+    var wireSort = SRwire ? SRwire.toWireSort(intent.sort, discoveryContext.caps) : 'relevance';
+    if (wireSort === 'relevance') delete q.sort; else q.sort = wireSort;
+    var params = new URLSearchParams();
+    Object.keys(q).forEach(function (k) {
+      if (q[k] != null && q[k] !== '') params.set(k, String(q[k]));
     });
+    if (!params.get('page')) params.set('page', '1');
+    if (!params.get('pageSize')) params.set('pageSize', String(DISCOVERY_PAGE_SIZE));
+
+    setFeaturedFootHref(fullHref, null);
+
+    fetch('/api/public/v1/search?' + params.toString(), {
+      credentials: 'omit',
+      headers: { Accept: 'application/json' }
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('http_' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (gen !== discoveryFetchGen) return;
+        if (!data || !data.ok || !Array.isArray(data.results)) throw new Error('bad_payload');
+
+        // Never accept demo-marked cards from any source as live supply.
+        var results = data.results.filter(function (card) {
+          return card && card.slug && !card.is_demo && !card._localPreview;
+        });
+        var total = data.total != null ? Number(data.total) : results.length;
+        results = results.slice(0, MAX_FEATURED);
+
+        if (!results.length) {
+          if (allowLocalDiscoveryFixtures()) {
+            unmountMarketplaceDemoEmbed();
+            var samples = d1PreviewCards().slice(0, MAX_FEATURED);
+            renderFeaturedCards(samples, samples.length, '/vakmannen');
+            return;
+          }
+          discoveryState.status = 'empty';
+          discoveryState.results = [];
+          discoveryState.total = isFinite(total) ? total : 0;
+          setDiscoveryCount(0, 0);
+          return classifyDiscoveryEmpty(discoveryState.total).then(function (kind) {
+            if (gen !== discoveryFetchGen) return;
+            // No live network yet: show labeled marketplace demo in this section only.
+            if (kind === 'A' && marketplaceDemoEmbedEnabled() && mountMarketplaceDemoEmbed()) {
+              discoveryState.status = 'ready';
+              return;
+            }
+            unmountMarketplaceDemoEmbed();
+            setDiscoveryEmptyCopy(kind);
+            setFeaturedFootHref(kind === 'B' ? '/vakmannen' : fullHref || '/vakmannen', null);
+            showProState(section, 'empty');
+            if (kind === 'A') setFootVisible(false);
+          });
+        }
+        unmountMarketplaceDemoEmbed();
+        renderFeaturedCards(results, isFinite(total) ? total : results.length, fullHref);
+      })
+      .catch(function () {
+        if (gen !== discoveryFetchGen) return;
+        if (allowLocalDiscoveryFixtures()) {
+          unmountMarketplaceDemoEmbed();
+          var samples = d1PreviewCards().slice(0, MAX_FEATURED);
+          renderFeaturedCards(samples, samples.length, '/vakmannen');
+          return;
+        }
+        if (marketplaceDemoEmbedEnabled() && mountMarketplaceDemoEmbed()) {
+          discoveryState.status = 'ready';
+          discoveryState.results = [];
+          discoveryState.total = 0;
+          return;
+        }
+        discoveryState.status = 'error';
+        discoveryState.results = [];
+        discoveryState.total = 0;
+        setFeaturedFootHref(fullHref || '/vakmannen', null);
+        showProState(section, 'error');
+      });
+  }
+
+  /** Optional location for discovery: suggestions, Enter/blur commit, clear. Searching without location stays possible. */
+  function initDiscoveryLocation() {
+    var input = $('#hpCompareLoc');
+    var list = $('#hpCompareLocList');
+    var clear = $('#hpCompareLocClear');
+    if (!input || !list) return;
+    var mods = searchModules();
+    var items = [];
+    var active = -1;
+    var committed = '';
+
+    function close() {
+      list.hidden = true;
+      list.innerHTML = '';
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      active = -1;
+    }
+
+    function commit(raw) {
+      var text = String(raw || '').trim();
+      if (text === committed) return;
+      var res = resolveHeroLocation(text);
+      if (!res.ok) {
+        input.setAttribute('aria-invalid', 'true');
+        return;
+      }
+      input.removeAttribute('aria-invalid');
+      committed = text;
+      discoveryState.location = text
+        ? {
+            postcode: res.postcode || null,
+            gemeente: res.gemeente || null,
+            provincieId: res.provincieId || null,
+            label: res.gemeente || res.postcode || text
+          }
+        : null;
+      if (clear) clear.hidden = !text;
+      resetDiscoveryContext();
+      fetchDiscoveryPreview();
+    }
+
+    function setActive(i) {
+      var opts = $all('[role="option"]', list);
+      opts.forEach(function (o) { o.classList.remove('is-active'); });
+      if (!opts.length) return;
+      active = (i + opts.length) % opts.length;
+      opts[active].classList.add('is-active');
+      input.setAttribute('aria-activedescendant', opts[active].id);
+    }
+
+    function pick(i) {
+      var it = items[i];
+      if (!it) return;
+      input.value = it.name;
+      close();
+      commit(it.name);
+    }
+
+    function update() {
+      var q = String(input.value || '').trim();
+      items = q && typeof mods.EV.suggestLocations === 'function' ? mods.EV.suggestLocations(q, 6) || [] : [];
+      if (!items.length || document.activeElement !== input) {
+        close();
+        return;
+      }
+      list.innerHTML = items
+        .map(function (l, i) {
+          return (
+            '<li role="option" id="hpCompareLocOpt' + i + '" data-pick="' + i + '" aria-selected="false">' +
+            '<strong>' + escapeHtml(l.name) + '</strong>' +
+            '<span>' + escapeHtml(l.postcode) + '</span>' +
+            '</li>'
+          );
+        })
+        .join('');
+      $all('[data-pick]', list).forEach(function (li) {
+        li.addEventListener('mousedown', function (e) { e.preventDefault(); });
+        li.addEventListener('click', function () { pick(Number(li.getAttribute('data-pick'))); });
+      });
+      list.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+    }
+
+    input.addEventListener('input', function () {
+      if (clear) clear.hidden = !input.value;
+      update();
+    });
+    input.addEventListener('focus', update);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!list.hidden && active >= 0) pick(active);
+        else {
+          close();
+          commit(input.value);
+        }
+      } else if (e.key === 'ArrowDown' && !list.hidden) {
+        e.preventDefault();
+        setActive(active + 1);
+      } else if (e.key === 'ArrowUp' && !list.hidden) {
+        e.preventDefault();
+        setActive(active - 1);
+      } else if (e.key === 'Escape' && !list.hidden) {
+        e.preventDefault();
+        close();
+      }
+    });
+    input.addEventListener('blur', function () {
+      setTimeout(function () {
+        close();
+        commit(input.value);
+      }, 150);
+    });
+    if (clear) {
+      clear.addEventListener('click', function () {
+        input.value = '';
+        clear.hidden = true;
+        close();
+        commit('');
+        input.focus();
+      });
+    }
+  }
+
+  function initDiscoveryBar() {
+    var form = $('#hpCompareBar');
+    var workSelect = $('#hpWorkSelect');
+    var retry = $('#hpProRetry');
+
+    populateDiscoveryWorkSelect();
+
+    if (workSelect) {
+      applyDiscoveryWorkFromSelect();
+      workSelect.addEventListener('change', function () {
+        applyDiscoveryWorkFromSelect();
+        resetDiscoveryContext();
+        fetchDiscoveryPreview();
+      });
+    }
+    renderDiscoverySort();
+    fetchDiscoveryContext();
+
+    initDiscoveryLocation();
+
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        applyDiscoveryWorkFromSelect();
+        window.location.href = discoveryFullHref();
+      });
+    }
+
+    var filtersBtn = $('#hpCompareFilters');
+    if (filtersBtn) {
+      filtersBtn.addEventListener('click', function () {
+        applyDiscoveryWorkFromSelect();
+        var href = discoveryFullHref();
+        window.location.href = href + (href.indexOf('?') >= 0 ? '&' : '?') + 'filters=1';
+      });
+    }
+
+    if (retry) {
+      retry.addEventListener('click', function () {
+        fetchDiscoveryPreview();
+      });
+    }
+
+    fetchDiscoveryPreview();
+  }
+
+  function loadProfessionals() {
+    initDiscoveryBar();
   }
 
   function initReportVisual() {
@@ -771,8 +1601,25 @@
 
   window.ElyanHomepageV3 = {
     buildMarketplaceSearchUrl: buildMarketplaceSearchUrl,
+    buildHeroSearch: buildHeroSearch,
+    resolveHeroLocation: resolveHeroLocation,
+    buildDiscoveryIntent: buildDiscoveryIntent,
+    discoveryFullHref: discoveryFullHref,
+    parseDiscoveryWorkValue: parseDiscoveryWorkValue,
     CATEGORIES: CATEGORIES,
     isLocalPreviewHost: isLocalPreviewHost,
-    MAX_FEATURED: MAX_FEATURED
+    MAX_FEATURED: MAX_FEATURED,
+    DISCOVERY_PAGE_SIZE: DISCOVERY_PAGE_SIZE,
+    getDiscoveryState: function () {
+      return {
+        categoryId: discoveryState.categoryId,
+        serviceId: discoveryState.serviceId,
+        location: discoveryState.location,
+        sort: discoveryState.sort,
+        total: discoveryState.total,
+        status: discoveryState.status,
+        resultCount: (discoveryState.results || []).length
+      };
+    }
   };
 })();

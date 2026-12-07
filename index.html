@@ -34,7 +34,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/calculator2.css?v=6.5-polish">
-<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-public-exp-3">
+<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-filters-1">
+<link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-1">
+<link rel="stylesheet" href="/css/sort-panel.css?v=sp-2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ELYAN","url":"https://www.elyan.be/"}
 </script>
@@ -54,6 +56,10 @@
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8.5 12.2l2.4 2.4 4.6-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 7.5v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24">
+  <rect x="3.5" y="5" width="17" height="15.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M3.5 10h17M8 3.5v3M16 3.5v3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+</symbol>
 <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M11.5 3c.4 3 1.7 5 5 5.5-3.3.5-4.6 2.5-5 5.5-.4-3-1.7-5-5-5.5 3.3-.5 4.6-2.5 5-5.5z" fill="currentColor"/><path d="M18.5 14.5c.25 1.6.9 2.6 2.5 2.9-1.6.3-2.25 1.3-2.5 2.9-.25-1.6-.9-2.6-2.5-2.9 1.6-.3 2.25-1.3 2.5-2.9z" fill="currentColor"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24">
   <rect x="4" y="10.5" width="16" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
@@ -75,6 +81,16 @@
 <symbol id="i-pin" viewBox="0 0 24 24">
   <path d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
   <circle cx="12" cy="9" r="2.4" fill="none" stroke="currentColor" stroke-width="1.75"/>
+</symbol>
+<symbol id="i-search" viewBox="0 0 24 24">
+  <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+  <path d="M16.2 16.2L20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24">
+  <path d="M4 7h10M18 7h2M4 17h4M12 17h8M14 7v0a2 2 0 1 0 0.01 0M8 17v0a2 2 0 1 0 0.01 0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+</symbol>
+<symbol id="i-sort" viewBox="0 0 24 24">
+  <path d="M8 4v16M5 7l3-3 3 3M16 20V4M13 17l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
 </symbol>
 <symbol id="i-layers" viewBox="0 0 24 24">
   <path d="M12 3l9 5-9 5-9-5 9-5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
@@ -161,7 +177,7 @@
     <a href="/" class="logo"><svg class="icon" aria-hidden="true"><use href="#i-logo"></use></svg>ELYAN</a>
     <nav class="hp-nav" aria-label="Hoofdnavigatie">
       <a href="/vakmannen">Vakmannen</a>
-      <a href="/vakbedrijf-demo">Demo profiel</a>
+      <a href="/vakmannen/noord-dakatelier">Voorbeeldprofiel</a>
       <a href="/partners">Voor vakbedrijven</a>
       <a href="/over-ons.html">Over ELYAN</a>
     </nav>
@@ -177,7 +193,7 @@
   <div class="hp-mobile-nav" id="hpMobileNav">
     <a href="/">Home</a>
     <a href="/vakmannen">Vakmannen</a>
-    <a href="/vakbedrijf-demo">Demo profiel</a>
+    <a href="/vakmannen/noord-dakatelier">Voorbeeldprofiel</a>
     <a href="/partners">Voor vakbedrijven</a>
     <a href="/over-ons.html">Over ELYAN</a>
     <a href="/professionals/login">Inloggen</a>
@@ -215,23 +231,11 @@
 
         <form class="hp-search" id="hpSearchForm" novalidate>
           <div class="hp-search-unit">
-            <div class="hp-search-row">
+            <div class="hp-search-row" id="hpSearchRow">
               <div class="hp-field hp-field--category" id="hpFieldCategory">
                 <label id="hpCategoryLabel">Vakgebied</label>
-                <select id="hpCategory" name="category" required class="hp-category-native" aria-labelledby="hpCategoryLabel">
-                  <option value="">Kies een vakgebied</option>
-                  <option value="dakwerken">Dakwerken</option>
-                  <option value="badkamer">Badkamer</option>
-                  <option value="keuken">Keuken</option>
-                  <option value="ramen-deuren">Ramen &amp; deuren</option>
-                  <option value="isolatie">Isolatie</option>
-                  <option value="verwarming">Verwarming</option>
-                  <option value="elektriciteit">Elektriciteit</option>
-                  <option value="gevel">Gevel</option>
-                  <option value="vloeren">Vloeren</option>
-                  <option value="schilderwerken">Schilderwerken</option>
-                  <option value="ventilatie">Ventilatie</option>
-                  <option value="zonnepanelen">Zonnepanelen</option>
+                <select id="hpCategory" name="category" class="hp-category-native" aria-labelledby="hpCategoryLabel">
+                  <option value="">Alle vakgebieden</option>
                 </select>
                 <button
                   type="button"
@@ -241,28 +245,24 @@
                   aria-expanded="false"
                   aria-controls="hpCategoryList"
                   aria-labelledby="hpCategoryLabel hpCategoryTriggerText">
-                  <span class="hp-category-trigger-text" id="hpCategoryTriggerText">Kies een vakgebied</span>
+                  <span class="hp-category-trigger-text" id="hpCategoryTriggerText">Alle vakgebieden</span>
                 </button>
                 <ul class="hp-category-list" id="hpCategoryList" role="listbox" aria-labelledby="hpCategoryLabel" hidden>
-                  <li role="option" tabindex="-1" data-value="dakwerken" aria-selected="false">Dakwerken</li>
-                  <li role="option" tabindex="-1" data-value="badkamer" aria-selected="false">Badkamer</li>
-                  <li role="option" tabindex="-1" data-value="keuken" aria-selected="false">Keuken</li>
-                  <li role="option" tabindex="-1" data-value="ramen-deuren" aria-selected="false">Ramen &amp; deuren</li>
-                  <li role="option" tabindex="-1" data-value="isolatie" aria-selected="false">Isolatie</li>
-                  <li role="option" tabindex="-1" data-value="verwarming" aria-selected="false">Verwarming</li>
-                  <li role="option" tabindex="-1" data-value="elektriciteit" aria-selected="false">Elektriciteit</li>
-                  <li role="option" tabindex="-1" data-value="gevel" aria-selected="false">Gevel</li>
-                  <li role="option" tabindex="-1" data-value="vloeren" aria-selected="false">Vloeren</li>
-                  <li role="option" tabindex="-1" data-value="schilderwerken" aria-selected="false">Schilderwerken</li>
-                  <li role="option" tabindex="-1" data-value="ventilatie" aria-selected="false">Ventilatie</li>
-                  <li role="option" tabindex="-1" data-value="zonnepanelen" aria-selected="false">Zonnepanelen</li>
+                  <li role="option" tabindex="-1" data-value="" aria-selected="true">Alle vakgebieden</li>
                 </ul>
-                <p class="hp-field-error" id="hpCategoryError" role="alert" aria-hidden="true">Kies een vakgebied.</p>
+                <p class="hp-field-error" id="hpCategoryError" role="alert" aria-hidden="true">Kies een geldig vakgebied.</p>
+              </div>
+              <div class="hp-field hp-field--service" id="hpFieldService" hidden>
+                <label for="hpService">Specialisatie</label>
+                <select id="hpService" name="service" aria-label="Specialisatie">
+                  <option value="">Alle specialisaties</option>
+                </select>
               </div>
               <div class="hp-field hp-field--location" id="hpFieldLocation">
                 <label for="hpLocation">Locatie</label>
-                <input id="hpLocation" name="location" type="text" inputmode="text" autocomplete="address-level2" placeholder="Gemeente of postcode" required size="28">
-                <p class="hp-field-error" id="hpLocationError" role="alert" aria-hidden="true">Vul een gemeente of postcode in.</p>
+                <input id="hpLocation" name="location" type="text" inputmode="text" autocomplete="address-level2" placeholder="Gemeente of postcode" size="28" aria-autocomplete="list">
+                <div class="hp-loc-suggest" id="hpLocSuggest" hidden></div>
+                <p class="hp-field-error" id="hpLocationError" role="alert" aria-hidden="true">Gebruik een geldige postcode of gemeente.</p>
               </div>
               <div class="hp-search-actions">
                 <button type="submit" class="btn btn-primary hp-search-cta">Vind vakmannen <span class="hp-cta-arrow" aria-hidden="true">→</span></button>
@@ -278,8 +278,42 @@
 <section class="hp-section hp-featured" id="vakbedrijven-bij-elyan" aria-labelledby="hpProTitle" data-hp-reveal>
   <div class="hp-container">
     <div class="hp-featured-head">
-      <h2 id="hpProTitle">Vakbedrijven</h2>
+      <h2 id="hpProTitle">Ontdek jouw vakman</h2>
     </div>
+
+    <p class="hp-mp-demo-banner" id="hpMpDemoBanner" hidden role="status">
+      <strong>Voorbeeldweergave.</strong>
+      Deze vakbedrijven, beoordelingen, prijzen en beschikbaarheden zijn illustratief en geen live gegevens.
+      Via deze voorbeelden kun je geen echte offerteaanvraag versturen.
+    </p>
+    <div id="hpMpCats" class="hp-mp-cats" hidden></div>
+
+    <form class="hp-compare-bar" id="hpCompareBar" action="/vakmannen" method="get" autocomplete="off">
+      <div class="hp-compare-search">
+        <div class="hp-compare-field hp-compare-field--work">
+          <svg class="hp-compare-search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <label class="hp-sr-only" for="hpWorkSelect">Vakgebied</label>
+          <select class="hp-compare-select" id="hpWorkSelect" name="work">
+            <option value="">Alle vakgebieden</option>
+          </select>
+        </div>
+        <div class="hp-compare-field hp-compare-field--loc">
+          <label class="hp-sr-only" for="hpCompareLoc">Locatie</label>
+          <input class="hp-compare-loc" id="hpCompareLoc" name="location" type="text" placeholder="Gemeente of postcode" role="combobox" aria-expanded="false" aria-controls="hpCompareLocList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button type="button" class="hp-compare-loc-clear" id="hpCompareLocClear" aria-label="Wis locatie" hidden>×</button>
+          <ul class="hp-compare-loc-list" id="hpCompareLocList" role="listbox" aria-label="Locaties" hidden></ul>
+        </div>
+      </div>
+      <div class="hp-compare-tools">
+        <div class="hp-compare-sortbox" id="hpSortHost" hidden></div>
+        <button type="button" class="hp-compare-tool hp-compare-filters" id="hpCompareFilters" hidden aria-label="Filters openen op de resultatenpagina">
+          <svg aria-hidden="true"><use href="#i-sliders"></use></svg>
+          Filters
+        </button>
+      </div>
+    </form>
+    <p class="hp-compare-count" id="hpCompareCount" hidden></p>
+
     <div id="hpProfessionals">
       <div id="hpProLoading" class="hp-pro-list" hidden>
         <div class="hp-pro-skeleton" aria-hidden="true"></div>
@@ -288,11 +322,16 @@
       </div>
       <div id="hpProGrid" class="hp-pro-list" hidden></div>
       <div id="hpProEmpty" class="hp-pro-empty" hidden>
-        <h3>We bouwen ons netwerk zorgvuldig op.</h3>
-        <p>Binnenkort vind je hier gecontroleerde vakbedrijven die passen bij verschillende renovatieprojecten.</p>
+        <h3 id="hpProEmptyTitle">Geen vakbedrijven gevonden</h3>
+        <p id="hpProEmptyText">Pas je zoekopdracht aan of bekijk alle vakbedrijven.</p>
+      </div>
+      <div id="hpProError" class="hp-pro-empty" hidden>
+        <h3>Vakbedrijven kunnen nu niet geladen worden</h3>
+        <p>Probeer het zo meteen opnieuw.</p>
+        <button type="button" class="btn btn-ghost btn-sm" id="hpProRetry">Opnieuw proberen</button>
       </div>
       <div class="hp-featured-foot" id="hpProFoot" hidden>
-        <a class="hp-market-pros-link" href="/vakmannen">Bekijk alle vakbedrijven <span aria-hidden="true">→</span></a>
+        <a class="hp-market-pros-link" href="/vakmannen" id="hpProAllLink">Toon alle vakbedrijven <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
@@ -637,7 +676,16 @@
 <script src="/js/site.js" defer></script>
 <script src="/shared/feature-flags.js" defer></script>
 <script src="/js/demo-professionals.js" defer></script>
-<script src="/js/homepage-v3.js" defer></script>
+<script src="/shared/vakmannen/intelligence.js" defer></script>
+<script src="/shared/vakmannen/locations-be.js" defer></script>
+<script src="/shared/vakmannen/taxonomy-provider.js" defer></script>
+<script src="/shared/vakmannen/search-intent.js" defer></script>
+<script src="/shared/vakmannen/search-url.js" defer></script>
+<script src="/shared/vakmannen/sort-registry.js?v=sp-2" defer></script>
+<script src="/shared/vakmannen/sort-panel.js?v=sp-2" defer></script>
+<script src="/shared/vakmannen/filter-registry.js?v=sp-2" defer></script>
+<script src="/js/homepage-marketplace-embed.js?v=hp-mp-1" defer></script>
+<script src="/js/homepage-v3.js?v=hp-mp-1" defer></script>
 <script src="/shared/market-data-2026.js" defer></script>
 <script src="/shared/pricing.js" defer></script>
 <script src="/shared/questions.js" defer></script>
