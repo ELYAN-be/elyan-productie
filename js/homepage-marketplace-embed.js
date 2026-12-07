@@ -153,8 +153,6 @@
     }
   ];
 
-  var state = { categoryId: '', bound: false };
-
   function esc(s) {
     return String(s == null ? '' : s)
       .replace(/&/g, '&amp;')
@@ -167,21 +165,7 @@
   function lucide(name) {
     var a = ' fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
     var inner = '';
-    if (name === 'wrench') {
-      inner = '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"' + a + '/>';
-    } else if (name === 'house') {
-      inner = '<path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"' + a + '/><polyline points="9 22 9 12 15 12 15 22"' + a + '/>';
-    } else if (name === 'radiator') {
-      inner =
-        '<path d="M2 12h20"' + a + '/><path d="M4 8v8"' + a + '/><path d="M8 6v12"' + a + '/>' +
-        '<path d="M12 6v12"' + a + '/><path d="M16 6v12"' + a + '/><path d="M20 8v8"' + a + '/>';
-    } else if (name === 'zap') {
-      inner = '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"' + a + '/>';
-    } else if (name === 'paint-roller') {
-      inner =
-        '<rect x="3" y="3" width="12" height="6" rx="1"' + a + '/><path d="M15 6h2a2 2 0 0 1 2 2v2"' + a + '/>' +
-        '<path d="M9 11v8a1 1 0 0 0 1 1h1"' + a + '/>';
-    } else if (name === 'badge-check') {
+    if (name === 'badge-check') {
       inner =
         '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"' + a + '/>' +
         '<path d="m9 12 2 2 4-4"' + a + '/>';
@@ -199,15 +183,6 @@
       inner = '<circle cx="12" cy="12" r="9"' + a + '/>';
     }
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
-  }
-
-  function chipIcon(id) {
-    if (id === 'all') return lucide('wrench');
-    if (id === 'isolatie') return lucide('house');
-    if (id === 'verwarming') return lucide('radiator');
-    if (id === 'elektriciteit') return lucide('zap');
-    if (id === 'schilderwerken') return lucide('paint-roller');
-    return lucide('wrench');
   }
 
   function featureIcon(label) {
@@ -240,7 +215,7 @@
   }
 
   function cards() {
-    return DEFS.map(function (def) {
+    return DEFS.slice(0, MAX_CARDS).map(function (def) {
       return {
         illustrative: true,
         isSample: true,
@@ -259,12 +234,6 @@
         priceLine: priceText(def.primaryCategoryId)
       };
     });
-  }
-
-  function filteredCards() {
-    var all = cards();
-    if (!state.categoryId) return all.slice(0, MAX_CARDS);
-    return all.filter(function (c) { return c.primaryCategoryId === state.categoryId; }).slice(0, MAX_CARDS);
   }
 
   function ratingHtml(card) {
@@ -370,30 +339,6 @@
     );
   }
 
-  function catsHtml() {
-    var featured = [
-      { id: '', label: 'Alle vakmannen', icon: 'all' },
-      { id: 'isolatie', label: 'Isolatie', icon: 'isolatie' },
-      { id: 'verwarming', label: 'Verwarming', icon: 'verwarming' },
-      { id: 'elektriciteit', label: 'Elektriciteit', icon: 'elektriciteit' },
-      { id: 'schilderwerken', label: 'Schilderwerk', icon: 'schilderwerken' }
-    ];
-    return (
-      '<div class="vk-cats" role="tablist" aria-label="Voorbeeldvakgebieden">' +
-        featured.map(function (t) {
-          var selected = state.categoryId === t.id;
-          return (
-            '<button type="button" class="vk-cat-tile' + (selected ? ' is-selected' : '') + '" data-hp-mp-cat="' + esc(t.id) + '"' +
-              (selected ? ' aria-current="true"' : '') + '>' +
-              '<span class="vk-cat-ico">' + chipIcon(t.icon) + '</span>' +
-              '<span class="vk-cat-label">' + esc(t.label) + '</span>' +
-            '</button>'
-          );
-        }).join('') +
-      '</div>'
-    );
-  }
-
   function bindCarousel(root) {
     root.querySelectorAll('[data-card-carousel]').forEach(function (media) {
       var slides = media.querySelectorAll('.vk-slide');
@@ -416,83 +361,65 @@
     var section = document.querySelector(ROOT);
     if (!section) return;
     section.classList.toggle('is-mp-demo', !!on);
-    var banner = document.querySelector('#hpMpDemoBanner');
-    if (banner) banner.hidden = !on;
+
+    var note = document.querySelector('#hpMpDemoNote');
+    if (note) note.hidden = !on;
+
     var cats = document.querySelector('#hpMpCats');
-    if (cats) cats.hidden = !on;
-    var compareWork = document.querySelector('#hpCompareBar .hp-compare-field--work');
-    if (compareWork) compareWork.hidden = !!on;
+    if (cats) {
+      cats.hidden = true;
+      if (!on) cats.innerHTML = '';
+    }
+
+    var compare = document.querySelector('#hpCompareBar');
+    if (compare) compare.hidden = !!on;
+
+    var count = document.querySelector('#hpCompareCount');
+    if (count) {
+      count.hidden = true;
+      if (on) count.textContent = '';
+    }
+
     var filtersBtn = document.querySelector('#hpCompareFilters');
     if (filtersBtn) filtersBtn.hidden = true;
     var sortHost = document.querySelector('#hpSortHost');
     if (sortHost) sortHost.hidden = true;
+
+    var foot = document.querySelector('#hpProFoot');
+    if (foot) foot.hidden = true;
   }
 
   function render() {
-    var catsHost = document.querySelector('#hpMpCats');
     var grid = document.querySelector('#hpProGrid');
     var loading = document.querySelector('#hpProLoading');
     var empty = document.querySelector('#hpProEmpty');
     var err = document.querySelector('#hpProError');
-    var foot = document.querySelector('#hpProFoot');
-    var count = document.querySelector('#hpCompareCount');
-    var list = filteredCards();
+    var list = cards();
 
     setDemoChrome(true);
     if (loading) loading.hidden = true;
     if (empty) empty.hidden = true;
     if (err) err.hidden = true;
-    if (catsHost) {
-      catsHost.hidden = false;
-      catsHost.innerHTML = catsHtml();
-    }
     if (grid) {
       grid.hidden = false;
       grid.classList.add('hp-mp-list');
       grid.innerHTML = list.map(cardHtml).join('');
       bindCarousel(grid);
     }
-    if (count) {
-      count.hidden = false;
-      count.textContent = list.length + ' voorbeeld' + (list.length === 1 ? '' : 'en') + ' · geen live vakbedrijven';
-    }
-    if (foot) {
-      foot.hidden = false;
-      var link = document.querySelector('#hpProAllLink');
-      if (link) {
-        link.setAttribute('href', '/vakbedrijf-demo');
-        link.innerHTML = 'Bekijk volledig voorbeeldprofiel <span aria-hidden="true">→</span>';
-      }
-    }
-  }
-
-  function bind() {
-    if (state.bound) return;
-    state.bound = true;
-    var section = document.querySelector(ROOT);
-    if (!section) return;
-    section.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-hp-mp-cat]');
-      if (!btn || !section.contains(btn)) return;
-      state.categoryId = btn.getAttribute('data-hp-mp-cat') || '';
-      render();
-    });
   }
 
   function mount() {
     if (!document.querySelector(ROOT)) return false;
-    bind();
     render();
     return true;
   }
 
   function unmount() {
     setDemoChrome(false);
-    var catsHost = document.querySelector('#hpMpCats');
-    if (catsHost) {
-      catsHost.hidden = true;
-      catsHost.innerHTML = '';
-    }
+    var compare = document.querySelector('#hpCompareBar');
+    if (compare) compare.hidden = false;
+    var grid = document.querySelector('#hpProGrid');
+    if (grid) grid.classList.remove('hp-mp-list');
   }
 
   global.ElyanHomepageMarketplaceEmbed = {
