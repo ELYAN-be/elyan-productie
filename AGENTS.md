@@ -8,6 +8,14 @@ The production homepage hero (`section.hp-hero` on `/`) is **owner-frozen and mu
 
 Regression: `npm run test:homepage-hero-freeze`. Only an explicit owner instruction that **names the homepage hero** may override this.
 
+## Homepage marketplace cards freeze
+
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` (left brand glow, photo bleed on left/top/bottom, near-edge mobile width) are **owner-frozen**.
+
+**→ [`.cursor/rules/homepage-marketplace-cards-freeze.mdc`](.cursor/rules/homepage-marketplace-cards-freeze.mdc)** (`alwaysApply`)
+
+Regression: `npm run test:homepage-marketplace-cards-freeze`. Only an explicit owner instruction that **names the homepage marketplace cards** may change that look.
+
 ## ELYAN Business onboarding header freeze
 
 The charcoal header on `/professionals/onboarding` (`header.ob-top`) is **approved and frozen**.
