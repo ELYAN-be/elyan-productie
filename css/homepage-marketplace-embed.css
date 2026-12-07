@@ -104,8 +104,9 @@
   border-radius: 10px;
   overflow: visible;
   background: #FFFFFF;
-  border: 1px solid #E5E5E5;
-  border-left: 0;
+  /* Geen kader rond de foto; alleen rechts een haarlijn op de body. */
+  border: 0;
+  border-right: 1px solid #E5E5E5;
   /* Links: merkgloed die rechtstreeks in de foto overgaat. */
   box-shadow: -8px 0 18px -2px rgba(61, 72, 50, 0.38);
 }
