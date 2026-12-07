@@ -78,10 +78,11 @@
 
   #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list,
   #vakbedrijven-bij-elyan .hp-mp-list {
-    width: calc(100vw - 12px);
-    max-width: calc(100vw - 12px);
+    width: calc(100vw - 20px);
+    max-width: calc(100vw - 20px);
     margin-left: calc(50% - 50vw + 6px);
     margin-right: 0;
+    padding-right: 8px;
     box-sizing: border-box;
   }
 
