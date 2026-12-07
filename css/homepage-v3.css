@@ -1775,10 +1775,10 @@ body.hp-v3 .hp-featured-head {
 
 body.hp-v3 .hp-featured-head h2 {
   margin: 0;
-  font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+  font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 700;
-  letter-spacing: -0.04em;
+  font-weight: 650;
+  letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--hp-olive-dark);
 }
@@ -3513,10 +3513,11 @@ body.hp-v3 .hp-featured .vk-price-unit {
    Scope: .hp-featured ("Ontdek jouw vakman") only. Hero and global type untouched.
    -------------------------------------------------------------------------- */
 body.hp-v3 .hp-featured .hp-featured-head h2 {
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
+  /* Same typeface treatment as hero H1 (--font-display / Inter). */
+  font-family: var(--font-display);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
 body.hp-v3 .hp-featured .hp-compare-tool {

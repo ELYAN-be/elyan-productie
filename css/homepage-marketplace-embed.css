@@ -24,6 +24,14 @@
   margin-bottom: 0.35rem;
 }
 
+#vakbedrijven-bij-elyan .hp-featured-head h2,
+#vakbedrijven-bij-elyan #hpProTitle {
+  font-family: var(--font-display, Inter, sans-serif);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
 #vakbedrijven-bij-elyan .hp-mp-all-link {
   flex: 0 0 auto;
   font-size: 13px;
