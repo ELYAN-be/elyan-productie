@@ -81,6 +81,30 @@
   grid-template-columns: none !important;
 }
 
+/* Mobiel: kaarten bijna schermbreed — 4px buitenmarge L/R (390→382). Titel blijft in container. */
+@media (max-width: 767px) {
+  #vakbedrijven-bij-elyan.is-mp-demo,
+  #vakbedrijven-bij-elyan.is-mp-demo > .hp-container,
+  #vakbedrijven-bij-elyan.is-mp-demo #hpProfessionals {
+    overflow: visible;
+  }
+
+  #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list,
+  #vakbedrijven-bij-elyan .hp-mp-list {
+    width: calc(100vw - 8px);
+    max-width: calc(100vw - 8px);
+    margin-left: calc(50% - 50vw + 4px);
+    margin-right: 0;
+    box-sizing: border-box;
+  }
+
+  #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list .vk-card,
+  #vakbedrijven-bij-elyan .hp-mp-list .vk-card {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 #vakbedrijven-bij-elyan .vk-card {
   position: relative;
   width: 100%;
