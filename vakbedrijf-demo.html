@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=312">
+<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=306">
 </head>
 <body class="page-vbd">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -241,7 +241,7 @@
           <div class="vbd-sec-head">
             <h2 class="vbd-sec-kicker" id="vbdReviewsTitle">Beoordelingen</h2>
           </div>
-          <div class="vbd-reviews-score" aria-label="4,9 van 5">
+          <div class="vbd-reviews-score">
             <span class="vbd-reviews-stars" aria-hidden="true">
               <svg><use href="#i-star"></use></svg>
               <svg><use href="#i-star"></use></svg>
@@ -249,9 +249,9 @@
               <svg><use href="#i-star"></use></svg>
               <svg><use href="#i-star"></use></svg>
             </span>
-            <strong>4,9/5</strong>
+            <strong></strong>
           </div>
-          <p class="vbd-reviews-source">31 voorbeeldbeoordelingen ter illustratie.</p>
+          <p class="vbd-reviews-source"></p>
         </div>
         <details class="vbd-fold vbd-fold-nested" open>
           <summary>
@@ -260,7 +260,7 @@
           <div class="vbd-fold-body vbd-reviews-list">
             <article class="vbd-review">
               <header class="vbd-review-meta">
-                <p class="vbd-review-name">Sofie D.</p>
+                <p class="vbd-review-name"></p>
                 <p class="vbd-review-stars" aria-label="5 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
@@ -269,11 +269,11 @@
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                 </p>
               </header>
-              <p class="vbd-review-text">Nette oplevering en duidelijke planning. Het dak ziet er strak uit.</p>
+              <p class="vbd-review-text"></p>
             </article>
             <article class="vbd-review">
               <header class="vbd-review-meta">
-                <p class="vbd-review-name">Kevin M.</p>
+                <p class="vbd-review-name"></p>
                 <p class="vbd-review-stars" aria-label="5 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
@@ -282,11 +282,11 @@
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                 </p>
               </header>
-              <p class="vbd-review-text">Prijsindicatie klopte goed. Goede opvolging tijdens de werken.</p>
+              <p class="vbd-review-text"></p>
             </article>
             <article class="vbd-review">
               <header class="vbd-review-meta">
-                <p class="vbd-review-name">Hanne V.</p>
+                <p class="vbd-review-name"></p>
                 <p class="vbd-review-stars" aria-label="4 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
@@ -295,7 +295,7 @@
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                 </p>
               </header>
-              <p class="vbd-review-text">Professioneel team. Eén detail werd snel bijgewerkt na oplevering.</p>
+              <p class="vbd-review-text"></p>
             </article>
           </div>
         </details>
@@ -2399,20 +2399,6 @@
     if (match) paint(row, parseFloat(match[1].replace(',', '.')));
   });
 })();
-
-/* Voorbeeldbeoordelingen voor dit demo-profiel (geen live Google-bron). */
-window.ELYAN_PROFILE_REVIEWS = {
-  source: 'example',
-  rating: '4,9',
-  count: 31,
-  googleUrl: '',
-  distribution: null,
-  reviews: [
-    { name: 'Sofie D.', stars: 5, text: 'Nette oplevering en duidelijke planning. Het dak ziet er strak uit.', source: 'example', date: '', order: 0 },
-    { name: 'Kevin M.', stars: 5, text: 'Prijsindicatie klopte goed. Goede opvolging tijdens de werken.', source: 'example', date: '', order: 1 },
-    { name: 'Hanne V.', stars: 4, text: 'Professioneel team. Eén detail werd snel bijgewerkt na oplevering.', source: 'example', date: '', order: 2 }
-  ]
-};
 
 /* Alle beoordelingen: alleen beschikbare reviews, geen aangevulde lijst. */
 (function () {
