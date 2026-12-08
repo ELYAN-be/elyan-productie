@@ -343,9 +343,9 @@
   column-gap: 0;
   row-gap: 6px;
   flex: 1 1 auto;
-  align-content: center;
+  align-content: end;
   margin: 0;
-  padding: 0;
+  padding: 0 0 2px;
   list-style: none;
 }
 #vakbedrijven-bij-elyan .vk-features li {
