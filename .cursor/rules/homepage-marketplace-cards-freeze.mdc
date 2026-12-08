@@ -22,7 +22,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Card min-height ~280px mobile / ~300px desktop (owner screen match — taller body, no richtprijs).
 - Title + company names: hero display typeface (`var(--font-display)` / Inter); name ~19–20px / 700, loc ~14px, features ~13px, CTA ~14px / 40–42px tall.
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
-- Specialties include **Geverifieerd**; rows sit low in the body (`align-content: end`) with opened spacing / breathing room.
+- Specialties include **Geverifieerd**; rows sit centered in the body (`align-content: center`) with opened spacing / breathing room.
 - Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, one line on the left of the foot.
 - Foot layout: availability above a full-width `.vk-foot-right` (`Bekijk voorbeeld` only, no richtprijs) — **not** a side-by-side avail+CTA row that truncates the button, and not a dual-column meta row with hairlines.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
