@@ -187,10 +187,20 @@
 
   function featureIcon(label) {
     var s = String(label || '').toLowerCase();
-    if (s.indexOf('geverifieerd') >= 0) return lucide('badge-check');
     if (s.indexOf('ervaring') >= 0) return lucide('award');
     if (s.indexOf('team') >= 0) return lucide('users');
     return lucide('calendar-days');
+  }
+
+  function verifiedBadgeHtml() {
+    return (
+      '<span class="vk-verified" title="Geverifieerd" aria-label="Geverifieerd">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>' +
+          '<path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+      '</span>'
+    );
   }
 
   function availText(visit) {
@@ -214,7 +224,7 @@
   }
 
   function featuresFor(def) {
-    var items = ['Geverifieerd'];
+    var items = [];
     if (def.prefer) items.push(def.prefer);
     if (def.yearsActive) items.push(def.yearsActive + ' j. ervaring');
     if (def.teamSize) items.push(def.teamSize);
@@ -316,9 +326,7 @@
                 '<div class="vk-title-block">' +
                   '<h3 class="vk-name">' +
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                    '<span class="vk-verified" title="Voorbeeld · geverifieerd in demo" aria-label="Voorbeeld">' +
-                      '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.2 12.2 2.4 2.4 5.2-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-                    '</span>' +
+                    verifiedBadgeHtml() +
                   '</h3>' +
                   (loc ? '<p class="vk-loc">' + esc(loc) + '</p>' : '') +
                 '</div>' +
