@@ -5776,15 +5776,31 @@ body.page-vbd .vbd-hero .vbd-meta .vbd-place {
 body.page-vbd .vbd-hero .vbd-google,
 body.page-vbd .vbd-hero .vbd-google strong,
 body.page-vbd .vbd-hero .vbd-google-count {
-  color: #292929 !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
   letter-spacing: 0;
+}
+body.page-vbd .vbd-hero .vbd-google {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  color: #656565 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
+  white-space: nowrap;
+}
+body.page-vbd .vbd-hero .vbd-google strong {
+  color: #292929 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+}
+body.page-vbd .vbd-hero .vbd-google-count {
+  color: #656565 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 500 !important;
 }
 body.page-vbd .vbd-hero .vbd-google svg {
   width: 13px;
   height: 13px;
-  color: #292929;
+  color: #c4a35a !important;
 }
 body.page-vbd .vbd-gallery-open {
   right: 10px;
