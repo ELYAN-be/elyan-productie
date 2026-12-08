@@ -50,6 +50,13 @@
   }
 
   function pickPartner() {
+    // Demo seeds are only defined by the local demo layer (never present in production).
+    var demoSeeds = window.__ELYAN_DEMO_PARTNERS;
+    if (demoSeeds) {
+      var m = location.pathname.match(/\/vakmannen\/([^/?#]+)/);
+      var key = m ? decodeURIComponent(m[1]) : '';
+      if (key && demoSeeds[key]) return demoSeeds[key];
+    }
     if (EV.partnerBySlug) {
       return EV.partnerBySlug('atelier-dak-antwerpen') ||
         (EV.publishedPartners && EV.publishedPartners()[0]) ||

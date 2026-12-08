@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=295">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=305">
 </head>
 <body class="page-vbd">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -44,16 +45,24 @@
 <!-- 01. Bedrijfsidentiteit -->
 <section class="vbd-hero" id="vbd-content">
   <div class="vbd-hero-inner">
-    <a class="vbd-back" href="/ontdek-vakmannen-demo">← Terug naar ontdekken</a>
+    <a class="vbd-back" href="/#vakbedrijven-bij-elyan">← Terug naar vakmannen</a>
 
     <header class="vbd-identity">
+      <div class="vbd-logo-tile" role="img" aria-label="Voorbeeldlogo Noord Dakatelier">
+        <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 27 L20 10 L36 27"/>
+          <path d="M11 27 L20 18 L29 27"/>
+        </svg>
+        <span class="vbd-logo-l1">NOORD</span>
+        <span class="vbd-logo-l2">DAKATELIER</span>
+      </div>
       <div class="vbd-identity-copy">
         <h1 class="vbd-title">Noord Dakatelier</h1>
         <p class="vbd-meta"><span class="vbd-cat-pill">Dakwerken</span><span class="vbd-place">Antwerpen</span></p>
-        <a class="vbd-google" href="#vbdReviews">
+        <a class="vbd-google" href="#vbdReviews" hidden>
           <svg aria-hidden="true"><use href="#i-star"></use></svg>
-          <strong>4,8</strong>
-          <span class="vbd-google-count">· 47 Google-beoordelingen</span>
+          <strong></strong>
+          <span class="vbd-google-count"></span>
         </a>
         <div class="vbd-trust">
           <button type="button" class="vbd-trust-btn" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop">
@@ -112,7 +121,7 @@
   <nav class="vbd-subnav" id="vbdSubnav" aria-label="Secties van dit profiel">
     <a href="#vbdOverview" class="is-on" aria-current="true">Overzicht</a>
     <a href="#vbdServices">Diensten &amp; prijzen</a>
-    <a href="#vbdReviews">Reviews</a>
+    <a href="#vbdReviews" hidden>Reviews</a>
     <a href="#vbdAvail">Beschikbaarheid</a>
   </nav>
 
@@ -222,14 +231,12 @@
 
       </section>
 
-      <section class="vbd-support-item vbd-reviews-band" id="vbdReviews" aria-labelledby="vbdReviewsLead">
+      <section class="vbd-support-item vbd-reviews-band" id="vbdReviews" aria-labelledby="vbdReviewsTitle" hidden>
         <div class="vbd-reviews-head">
           <div class="vbd-sec-head">
-            <p class="vbd-sec-kicker">Beoordelingen</p>
+            <h2 class="vbd-sec-kicker" id="vbdReviewsTitle">Beoordelingen</h2>
           </div>
-          <p class="vbd-sec-lead" id="vbdReviewsLead">Wat eerdere klanten zeggen</p>
-          <h2 class="vbd-sr">Beoordelingen</h2>
-          <div class="vbd-reviews-score" aria-label="4,8 van 5">
+          <div class="vbd-reviews-score">
             <span class="vbd-reviews-stars" aria-hidden="true">
               <svg><use href="#i-star"></use></svg>
               <svg><use href="#i-star"></use></svg>
@@ -237,9 +244,9 @@
               <svg><use href="#i-star"></use></svg>
               <svg><use href="#i-star"></use></svg>
             </span>
-            <strong>4,8/5</strong>
+            <strong></strong>
           </div>
-          <p class="vbd-reviews-source">Gebaseerd op 47 Google-beoordelingen</p>
+          <p class="vbd-reviews-source"></p>
         </div>
         <details class="vbd-fold vbd-fold-nested" open>
           <summary>
@@ -248,7 +255,7 @@
           <div class="vbd-fold-body vbd-reviews-list">
             <article class="vbd-review">
               <header class="vbd-review-meta">
-                <p class="vbd-review-name">Annelies V.</p>
+                <p class="vbd-review-name"></p>
                 <p class="vbd-review-stars" aria-label="5 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
@@ -257,11 +264,11 @@
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                 </p>
               </header>
-              <p class="vbd-review-text">Nette werf, duidelijke planning en nette afwerking van het hellend dak.</p>
+              <p class="vbd-review-text"></p>
             </article>
             <article class="vbd-review">
               <header class="vbd-review-meta">
-                <p class="vbd-review-name">Pieter D.</p>
+                <p class="vbd-review-name"></p>
                 <p class="vbd-review-stars" aria-label="5 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
@@ -270,23 +277,27 @@
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                 </p>
               </header>
-              <p class="vbd-review-text">Goede uitleg over isolatieopties. Prijs bleef dicht bij de indicatie.</p>
+              <p class="vbd-review-text"></p>
             </article>
             <article class="vbd-review">
               <header class="vbd-review-meta">
-                <p class="vbd-review-name">Sofie M.</p>
+                <p class="vbd-review-name"></p>
                 <p class="vbd-review-stars" aria-label="4 van 5">
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
                   <svg aria-hidden="true"><use href="#i-star"></use></svg>
+                  <svg aria-hidden="true"><use href="#i-star"></use></svg>
                 </p>
               </header>
-              <p class="vbd-review-text">Correcte oplevering en snelle opvolging bij een kleine herstelling.</p>
+              <p class="vbd-review-text"></p>
             </article>
           </div>
         </details>
-        <a class="vbd-reviews-link" href="https://www.google.com/maps/search/?api=1&amp;query=Noord+Dakatelier+Antwerpen" target="_blank" rel="noopener noreferrer">
+        <button type="button" class="vbd-rates-more" id="vbdReviewsMore">
+          <span>Bekijk alle beoordelingen</span>
+        </button>
+        <a class="vbd-reviews-link" hidden>
           Bekijk beoordelingen op Google
           <svg class="vbd-reviews-ext" aria-hidden="true" focusable="false"><use href="#i-ext"></use></svg>
         </a>
@@ -314,7 +325,7 @@
             </div>
           </div>
         </div>
-        <div class="vbd-area-map" id="vbdAreaMap" role="img" aria-label="Kaart van het werkgebied Antwerpen en omgeving"></div>
+        <div class="vbd-area-map" id="vbdAreaMap" role="region" aria-label="Kaart van het werkgebied Antwerpen en omgeving"></div>
         <form class="vbd-area-form" id="vbdAreaForm" novalidate>
           <p class="vbd-sec-lead">Werkt dit vakbedrijf bij jou?</p>
           <label class="vbd-sr" for="vbdPostcode">Jouw postcode</label>
@@ -600,6 +611,19 @@
 
 <div class="vbd-toast" id="vbdToast" role="status" aria-live="polite">Aanvraag verstuurd.</div>
 
+<div class="vbd-reviews-sheet" id="vbdReviewsSheet" hidden role="dialog" aria-modal="true" aria-labelledby="vbdReviewsSheetTitle">
+  <button type="button" class="vbd-rates-sheet-back" id="vbdReviewsSheetClose">← Terug</button>
+  <h2 class="vbd-rates-sheet-title" id="vbdReviewsSheetTitle">Beoordelingen</h2>
+  <div class="vbd-reviews-score" id="vbdReviewsSheetScore"></div>
+  <p class="vbd-reviews-source" id="vbdReviewsSheetSource"></p>
+  <ol class="vbd-reviews-dist" id="vbdReviewsDist" hidden></ol>
+  <div class="vbd-reviews-sheet-list" id="vbdReviewsSheetList"></div>
+  <button type="button" class="vbd-rates-more" id="vbdReviewsLoad" hidden>
+    <span>Meer beoordelingen</span>
+  </button>
+  <a class="vbd-reviews-sheet-google" id="vbdReviewsSheetGoogle" hidden target="_blank" rel="noopener noreferrer">Bekijk beoordelingen op Google</a>
+</div>
+
 <div class="vbd-rates-sheet" id="vbdRatesSheet" hidden role="dialog" aria-modal="true" aria-labelledby="vbdRatesSheetTitle">
   <button type="button" class="vbd-rates-sheet-back" id="vbdRatesSheetClose">← Terug</button>
   <h2 class="vbd-rates-sheet-title" id="vbdRatesSheetTitle">Alle richtprijzen</h2>
@@ -612,7 +636,9 @@
 </div>
 
 <script src="/js/be-postcodes.js?v=1"></script>
-<script src="/js/vbd-area-geo.js?v=1"></script>
+<script src="/js/vbd-area-geo.js?v=2"></script>
+<script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+<script src="/js/vbd-area-map.js?v=5"></script>
 <script>
 (function () {
   var MONTHS_NL = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
@@ -1285,234 +1311,22 @@
         return { zip: zip, lat: lat, lng: lng, city: bits[3], main: bits[4] === '1' };
       }).filter(Boolean);
     }
-    function esc(s) {
-      return String(s).replace(/[&<>"]/g, function (ch) {
-        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch];
-      });
-    }
+    var areaMap = null;
     function drawMap(markZip) {
       if (!mapHost) return;
-      var geo = window.ELYAN_AREA_GEO;
-      var pcs = loadPcs();
-      var inside = pcs.filter(function (p) { return inArea(p.zip); });
-      if (!inside.length || !geo || !geo.areas) {
+      if (!window.ELYANAreaMap) {
         mapHost.hidden = true;
         return;
       }
-      var cssW = mapHost.clientWidth;
-      if (!cssW) {
-        requestAnimationFrame(function () { drawMap(markZip); });
-        return;
-      }
-      mapHost.hidden = false;
-      var cityInside = {};
-      inside.forEach(function (p) { cityInside[p.city.toLowerCase()] = true; });
-      var areas = geo.areas.filter(function (a) { return cityInside[String(a[0]).toLowerCase()]; });
-      var minLon = Infinity;
-      var maxLon = -Infinity;
-      var minLat = Infinity;
-      var maxLat = -Infinity;
-      function grow(lon, lat) {
-        if (lon < minLon) minLon = lon;
-        if (lon > maxLon) maxLon = lon;
-        if (lat < minLat) minLat = lat;
-        if (lat > maxLat) maxLat = lat;
-      }
-      areas.forEach(function (a) {
-        a[2].forEach(function (ring) {
-          ring.forEach(function (p) { grow(p[0], p[1]); });
-        });
-      });
-      if (!isFinite(minLon)) {
-        inside.forEach(function (p) { grow(p.lng, p.lat); });
-      }
-      var lat0 = (minLat + maxLat) / 2;
-      var cos = Math.cos(lat0 * Math.PI / 180);
-      function xOf(lon) { return lon * cos; }
-      var minX = xOf(minLon);
-      var maxX = xOf(maxLon);
-      var minY = minLat;
-      var maxY = maxLat;
-      var padX = Math.max(0.008 * cos, (maxX - minX) * 0.045);
-      var padY = Math.max(0.008, (maxY - minY) * 0.045);
-      minX -= padX; maxX += padX; minY -= padY; maxY += padY;
-      var gw = maxX - minX;
-      var gh = maxY - minY;
-      var aspect = 1.5;
-      if (gw / gh < aspect) {
-        var extra = (aspect * gh - gw) / 2;
-        minX -= extra; maxX += extra;
-      } else {
-        var extraY = (gw / aspect - gh) / 2;
-        minY -= extraY; maxY += extraY;
-      }
-      var vbW = 740;
-      var vbH = vbW / aspect;
-      function project(lon, lat) {
-        return [
-          ((xOf(lon) - minX) / (maxX - minX)) * vbW,
-          ((maxY - lat) / (maxY - minY)) * vbH
-        ];
-      }
-      function inFrame(pt) {
-        return pt[0] >= -20 && pt[1] >= -20 && pt[0] <= vbW + 20 && pt[1] <= vbH + 20;
-      }
-      function linePath(line) {
-        var started = false;
-        var d = '';
-        line.forEach(function (p) {
-          var q = project(p[0], p[1]);
-          if (!started) { d += 'M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1); started = true; }
-          else d += 'L' + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
-        });
-        return d;
-      }
-      function ringPath(ring) {
-        return ring.map(function (p, i) {
-          var q = project(p[0], p[1]);
-          return (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1);
-        }).join('') + 'Z';
-      }
-      var unit = vbW / cssW;
-      var cover = [];
-      areas.forEach(function (a) {
-        a[2].forEach(function (ring) { cover.push(ringPath(ring)); });
-      });
-      var coverD = cover.join('');
-      function lineHits(line) {
-        var i;
-        for (i = 0; i < line.length; i++) {
-          if (inFrame(project(line[i][0], line[i][1]))) return true;
-        }
-        return false;
-      }
-      function strokes(lines, width) {
-        return lines.map(function (line) {
-          if (!line || line.length < 2 || !lineHits(line)) return '';
-          return '<path d="' + linePath(line) + '" fill="none" stroke="#ffffff" stroke-width="' + width.toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
-        }).join('');
-      }
-      var water = (geo.water || []).map(function (item) {
-        var name = item[0];
-        var width = 1.8;
-        if (name === 'Beneden-Zeeschelde') width = 5.4;
-        else if (name === 'Rupel' || name === 'Albertkanaal') width = 3.2;
-        if (!lineHits(item[1])) return '';
-        return '<path d="' + linePath(item[1]) + '" fill="none" stroke="#8eb4c6" stroke-width="' + (width * unit).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round"/>';
-      }).join('');
-      var grid = '';
-      var step = 46 * unit;
-      var g;
-      for (g = step; g < vbW; g += step) {
-        grid += '<line x1="' + g.toFixed(1) + '" y1="0" x2="' + g.toFixed(1) + '" y2="' + vbH.toFixed(1) + '"/>';
-      }
-      for (g = step; g < vbH; g += step) {
-        grid += '<line x1="0" y1="' + g.toFixed(1) + '" x2="' + vbW.toFixed(1) + '" y2="' + g.toFixed(1) + '"/>';
-      }
-      var regionL = region.toLowerCase();
-      function ringCentroid(ring) {
-        var lon = 0;
-        var lat = 0;
-        var n = ring.length > 1 ? ring.length - 1 : ring.length;
-        var i;
-        for (i = 0; i < n; i++) { lon += ring[i][0]; lat += ring[i][1]; }
-        return [lon / n, lat / n];
-      }
-      var home = null;
-      pcs.forEach(function (p) {
-        if (regionL.indexOf(p.city.toLowerCase()) < 0) return;
-        if (!home || p.main) home = [p.lng, p.lat];
-      });
-      var primary = null;
-      var rest = [];
-      areas.forEach(function (a) {
-        var name = String(a[0]);
-        var item = { city: name, at: ringCentroid(a[2][0]), primary: regionL.indexOf(name.toLowerCase()) >= 0 };
-        if (item.primary) primary = item;
-        else rest.push(item);
-      });
-      if (primary && home) primary.at = home;
-      var chosen = [];
-      var gap = 62 * unit;
-      function tryPlace(l, force) {
-        var pos = project(l.at[0], l.at[1]);
-        var edge = l.primary ? 18 : 34;
-        if (pos[0] < edge * unit || pos[1] < 18 * unit || pos[0] > vbW - edge * unit || pos[1] > vbH - 12 * unit) return false;
-        var hit = chosen.some(function (o) {
-          var dx = o.pos[0] - pos[0];
-          var dy = o.pos[1] - pos[1];
-          return dx * dx + dy * dy < gap * gap;
-        });
-        if (hit && !force) return false;
-        chosen.push({ city: l.city, pos: pos, primary: l.primary });
-        return true;
-      }
-      if (primary) tryPlace(primary, true);
-      while (chosen.length < 6 && rest.length) {
-        var best = 0;
-        var bestD = -1;
-        var i;
-        for (i = 0; i < rest.length; i++) {
-          var pos = project(rest[i].at[0], rest[i].at[1]);
-          var minD = Infinity;
-          chosen.forEach(function (o) {
-            var dx = o.pos[0] - pos[0];
-            var dy = o.pos[1] - pos[1];
-            var d = Math.sqrt(dx * dx + dy * dy);
-            if (d < minD) minD = d;
-          });
-          if (minD > bestD) { bestD = minD; best = i; }
-        }
-        if (bestD < gap) break;
-        var placed = tryPlace(rest[best], false);
-        rest.splice(best, 1);
-        if (!placed && !rest.length) break;
-      }
-      var names = chosen.map(function (l) {
-        var size = (l.primary ? 14.5 : 12) * unit;
-        var weight = l.primary ? 650 : 560;
-        var fill = l.primary ? '#2a2a2a' : '#5e635c';
-        var ty = l.pos[1] - (l.primary ? 11 : 8) * unit;
-        return '<text x="' + l.pos[0].toFixed(1) + '" y="' + ty.toFixed(1) + '" text-anchor="middle" fill="' + fill + '" font-family="Inter,system-ui,sans-serif" font-size="' + size.toFixed(1) + '" font-weight="' + weight + '">' + esc(l.city) + '</text>';
-      }).join('');
-      if (!home) {
-        inside.forEach(function (p) {
-          if (p.main && !home) home = [p.lng, p.lat];
+      if (!areaMap) {
+        areaMap = window.ELYANAreaMap.create(mapHost, {
+          ranges: ranges,
+          postcodes: loadPcs()
         });
       }
-      function dot(lon, lat, r, fill, stroke, sw) {
-        var q = project(lon, lat);
-        if (!inFrame(q)) return '';
-        return '<circle cx="' + q[0].toFixed(1) + '" cy="' + q[1].toFixed(1) + '" r="' + r.toFixed(2) + '" fill="' + fill + '"' + (stroke ? ' stroke="' + stroke + '" stroke-width="' + sw.toFixed(2) + '"' : '') + '/>';
-      }
-      var marker = home ? dot(home[0], home[1], 6.2 * unit, '#2f3626', '#f3f1ea', 1.6 * unit) : '';
-      if (markZip) {
-        pcs.forEach(function (p) {
-          if (p.zip !== markZip) return;
-          if (home && Math.abs(p.lng - home[0]) < 0.012 && Math.abs(p.lat - home[1]) < 0.012) return;
-          marker += dot(p.lng, p.lat, 5.2 * unit, '#ffffff', '#2f3626', 1.7 * unit);
-        });
-      }
-      var dash = (5.2 * unit).toFixed(2);
-      var gapDash = (4.0 * unit).toFixed(2);
-      var roadW = (1.45 * unit).toFixed(2);
-      var motorW = (2.7 * unit).toFixed(2);
-      mapHost.innerHTML = '<svg viewBox="0 0 ' + vbW.toFixed(1) + ' ' + vbH.toFixed(1) + '" role="presentation" aria-hidden="true">' +
-        '<rect width="' + vbW.toFixed(1) + '" height="' + vbH.toFixed(1) + '" fill="#e5e2da"/>' +
-        '<g stroke="rgba(255,255,255,0.42)" stroke-width="' + unit.toFixed(2) + '">' + grid + '</g>' +
-        '<path d="' + coverD + '" fill="rgba(136,152,104,0.30)" stroke="none"/>' +
-        water +
-        strokes(geo.roads || [], parseFloat(roadW)) +
-        strokes(geo.motor || [], parseFloat(motorW)) +
-        '<mask id="vbdCovMask" maskUnits="userSpaceOnUse">' +
-          '<rect width="' + vbW.toFixed(1) + '" height="' + vbH.toFixed(1) + '" fill="white"/>' +
-          '<path d="' + coverD + '" fill="black"/>' +
-        '</mask>' +
-        '<path d="' + coverD + '" fill="none" stroke="#3f4a32" stroke-width="' + (1.8 * unit).toFixed(2) + '" stroke-dasharray="' + dash + ' ' + gapDash + '" stroke-linejoin="round" mask="url(#vbdCovMask)"/>' +
-        names + marker +
-      '</svg>';
+      areaMap.resize();
+      areaMap.mark(markZip);
     }
-
     var marked = null;
     function showResult(ok, text) {
       if (!result) return;
@@ -2533,15 +2347,366 @@
   host.appendChild(ul);
 })();
 
-/* Sterren volgen de gemiddelde score (geen vaste 5 sterren). */
+/* Sterren volgen de score, inclusief een gedeeltelijke ster. */
 (function () {
-  var strong = document.querySelector('.vbd-reviews-score strong');
-  var stars = document.querySelectorAll('.vbd-reviews-stars svg');
-  if (!strong || !stars.length) return;
-  var v = parseFloat(String(strong.textContent).replace(',', '.'));
-  if (!isFinite(v)) return;
-  var full = Math.round(v);
-  Array.prototype.forEach.call(stars, function (s, i) { if (i >= full) s.classList.add('is-empty'); });
+  function paint(host, value) {
+    if (!host || !isFinite(value)) return;
+    var nodes = Array.prototype.filter.call(host.children, function (el) {
+      return el.tagName === 'svg' || (el.classList && el.classList.contains('vbd-star'));
+    });
+    if (!nodes.length) return;
+    while (nodes.length < 5) {
+      var seed = nodes[0].tagName === 'svg' ? nodes[0] : nodes[0].querySelector('svg');
+      host.appendChild(seed.cloneNode(true));
+      nodes = Array.prototype.filter.call(host.children, function (el) {
+        return el.tagName === 'svg' || (el.classList && el.classList.contains('vbd-star'));
+      });
+    }
+    var whole = Math.floor(value + 0.001);
+    var frac = Math.max(0, Math.min(1, value - whole));
+    if (frac < 0.04) frac = 0;
+    if (whole >= 5) { whole = 5; frac = 0; }
+    nodes.forEach(function (node, i) {
+      var slot = node;
+      if (node.tagName === 'svg') {
+        slot = document.createElement('span');
+        slot.className = 'vbd-star';
+        node.parentNode.insertBefore(slot, node);
+        slot.appendChild(node);
+        var fill = node.cloneNode(true);
+        fill.removeAttribute('class');
+        slot.appendChild(fill);
+      }
+      var shown = i < whole ? 1 : (i === whole ? frac : 0);
+      slot.style.setProperty('--star', Math.round(shown * 100) + '%');
+      slot.classList.toggle('is-empty', shown === 0);
+      slot.classList.toggle('is-partial', shown > 0 && shown < 1);
+    });
+  }
+  var strong = document.querySelector('#vbdReviews .vbd-reviews-score strong');
+  var summary = document.querySelector('#vbdReviews .vbd-reviews-stars');
+  if (strong && summary) {
+    paint(summary, parseFloat(String(strong.textContent).replace(',', '.')));
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#vbdReviews .vbd-review-stars'), function (row) {
+    var label = row.getAttribute('aria-label') || '';
+    var match = label.match(/(\d+(?:[.,]\d+)?)/);
+    if (match) paint(row, parseFloat(match[1].replace(',', '.')));
+  });
+})();
+
+/* Alle beoordelingen: alleen beschikbare reviews, geen aangevulde lijst. */
+(function () {
+  var PAGE = 10;
+  var more = document.getElementById('vbdReviewsMore');
+  var sheet = document.getElementById('vbdReviewsSheet');
+  var list = document.getElementById('vbdReviewsSheetList');
+  var closeBtn = document.getElementById('vbdReviewsSheetClose');
+  var loadBtn = document.getElementById('vbdReviewsLoad');
+  if (!more || !sheet || !list) return;
+
+  function num(value) {
+    var n = parseFloat(String(value == null ? '' : value).replace(',', '.'));
+    return isFinite(n) ? n : NaN;
+  }
+  function starSvg() {
+    var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    var use = document.createElementNS('http://www.w3.org/2000/svg', 'use');
+    use.setAttribute('href', '#i-star');
+    svg.appendChild(use);
+    return svg;
+  }
+  function paint(host, value) {
+    host.textContent = '';
+    var whole = Math.floor(value + 0.001);
+    var frac = Math.max(0, Math.min(1, value - whole));
+    if (frac < 0.04) frac = 0;
+    if (whole >= 5) { whole = 5; frac = 0; }
+    var i;
+    for (i = 0; i < 5; i++) {
+      var slot = document.createElement('span');
+      slot.className = 'vbd-star';
+      slot.appendChild(starSvg());
+      slot.appendChild(starSvg());
+      var shown = i < whole ? 1 : (i === whole ? frac : 0);
+      slot.style.setProperty('--star', Math.round(shown * 100) + '%');
+      host.appendChild(slot);
+    }
+  }
+  function readFallback() {
+    var strong = document.querySelector('#vbdReviews .vbd-reviews-score strong');
+    var sourceEl = document.querySelector('#vbdReviews .vbd-reviews-source');
+    var sourceText = sourceEl ? sourceEl.textContent.trim() : '';
+    var link = document.querySelector('#vbdReviews > .vbd-reviews-link');
+    var source = /voorbeeld/i.test(sourceText) ? 'example' : (/google/i.test(sourceText) ? 'google' : 'elyan');
+    var countMatch = sourceText.match(/(\d+)/);
+    var reviews = [];
+    Array.prototype.forEach.call(document.querySelectorAll('#vbdReviews .vbd-reviews-list .vbd-review'), function (art, index) {
+      if (art.style.display === 'none') return;
+      var name = art.querySelector('.vbd-review-name');
+      var text = art.querySelector('.vbd-review-text');
+      var stars = art.querySelector('.vbd-review-stars');
+      var label = stars ? stars.getAttribute('aria-label') || '' : '';
+      var starMatch = label.match(/(\d+(?:[.,]\d+)?)/);
+      var reviewName = name ? name.textContent.trim() : '';
+      var reviewText = text ? text.textContent.trim() : '';
+      if (!reviewName || !reviewText) return;
+      reviews.push({
+        name: reviewName,
+        stars: starMatch ? num(starMatch[1]) : 0,
+        text: reviewText,
+        source: source,
+        date: '',
+        order: index
+      });
+    });
+    return {
+      source: source,
+      rating: strong ? strong.textContent.replace('/5', '').trim() : '',
+      count: countMatch ? parseInt(countMatch[1], 10) : reviews.length,
+      googleUrl: source === 'google' && link ? link.href : '',
+      distribution: null,
+      reviews: reviews
+    };
+  }
+  function data() {
+    var given = window.ELYAN_PROFILE_REVIEWS;
+    if (given && Array.isArray(given.reviews)) return given;
+    return readFallback();
+  }
+  function distribution(pack) {
+    var bins = pack.distribution;
+    if (Array.isArray(bins) && bins.length === 5) {
+      var sum = bins.reduce(function (total, n) { return total + Number(n || 0); }, 0);
+      return sum === Number(pack.count) && sum > 0 ? bins : null;
+    }
+    if (pack.reviews.length && pack.reviews.length === Number(pack.count)) {
+      bins = [0, 0, 0, 0, 0];
+      pack.reviews.forEach(function (review) {
+        var star = Math.round(review.stars);
+        if (star >= 1 && star <= 5) bins[5 - star] += 1;
+      });
+      return bins;
+    }
+    return null;
+  }
+  function sourceLabel(source) {
+    if (source === 'google') return 'Google';
+    if (source === 'elyan') return 'ELYAN';
+    return 'Voorbeeld';
+  }
+  function validPlaceUrl(raw) {
+    var value = String(raw || '').trim();
+    if (!value || value.charAt(0) === '#') return '';
+    var url;
+    try { url = new URL(value); } catch (e) { return ''; }
+    if (url.protocol !== 'https:') return '';
+    var host = url.hostname.toLowerCase().replace(/^www\./, '');
+    var path = url.pathname;
+    var placeId = url.searchParams.get('place_id') || url.searchParams.get('query_place_id') || url.searchParams.get('placeid');
+    var cid = url.searchParams.get('cid');
+    if (host === 'maps.app.goo.gl' || host === 'g.page') return url.href;
+    if (host === 'goo.gl') return path.indexOf('/maps') === 0 ? url.href : '';
+    if (!/(^|\.)google\.(com|be)$/.test(host)) return '';
+    if (path.indexOf('/maps/search') >= 0) return '';
+    if (path.indexOf('/maps/place/') >= 0) return url.href;
+    if (path.indexOf('/local/reviews') >= 0 && placeId) return url.href;
+    if (placeId || cid) return url.href;
+    return '';
+  }
+  function hideStrayGoogleLink() {
+    var stray = document.querySelector('#vbdReviews > .vbd-reviews-link');
+    if (!stray) return;
+    stray.hidden = true;
+    stray.style.display = 'none';
+  }
+  function capProfile(max) {
+    var arts = document.querySelectorAll('#vbdReviews .vbd-reviews-list .vbd-review');
+    var n = 0;
+    Array.prototype.forEach.call(arts, function (art) {
+      if (art.style.display === 'none') return;
+      n += 1;
+      if (n > max) art.style.display = 'none';
+    });
+    if (n > max) {
+      var title = document.querySelector('#vbdReviews .vbd-fold-title');
+      if (title) title.textContent = max + ' recente beoordelingen';
+    }
+  }
+  function rowsOf(pack) {
+    return pack.reviews.map(function (review, index) {
+      return {
+        name: review.name || '',
+        stars: num(review.stars) || 0,
+        text: review.text || '',
+        source: review.source || pack.source || 'elyan',
+        date: review.date || '',
+        order: review.order == null ? index : review.order
+      };
+    });
+  }
+
+  var shown = PAGE;
+  var scrollY = 0;
+  var closeTimer = null;
+
+  function render() {
+    var pack = data();
+    var rows = rowsOf(pack);
+    var score = document.getElementById('vbdReviewsSheetScore');
+    var source = document.getElementById('vbdReviewsSheetSource');
+    var dist = document.getElementById('vbdReviewsDist');
+    var google = document.getElementById('vbdReviewsSheetGoogle');
+    if (score) {
+      score.innerHTML = '<span class="vbd-reviews-stars" aria-hidden="true"></span><strong></strong>';
+      score.setAttribute('aria-label', String(pack.rating).replace('.', ',') + ' van 5');
+      paint(score.querySelector('.vbd-reviews-stars'), num(pack.rating));
+      score.querySelector('strong').textContent = String(pack.rating).replace('.', ',') + (String(pack.rating).indexOf('/5') >= 0 ? '' : '/5');
+    }
+    if (source) {
+      source.textContent = document.querySelector('#vbdReviews .vbd-reviews-source')
+        ? document.querySelector('#vbdReviews .vbd-reviews-source').textContent.trim()
+        : '';
+    }
+    var bins = distribution(pack);
+    if (dist) {
+      dist.hidden = !bins;
+      dist.textContent = '';
+      if (bins) {
+        var max = Math.max.apply(null, bins.concat([1]));
+        bins.forEach(function (count, index) {
+          var li = document.createElement('li');
+          var label = document.createElement('span');
+          label.textContent = String(5 - index);
+          var track = document.createElement('span');
+          track.className = 'vbd-reviews-dist-track';
+          var bar = document.createElement('span');
+          bar.style.width = Math.round((count / max) * 100) + '%';
+          track.appendChild(bar);
+          var value = document.createElement('span');
+          value.textContent = String(count);
+          li.appendChild(label);
+          li.appendChild(track);
+          li.appendChild(value);
+          dist.appendChild(li);
+        });
+      }
+    }
+    list.textContent = '';
+    rows.slice(0, shown).forEach(function (review) {
+      var art = document.createElement('article');
+      art.className = 'vbd-review';
+      var meta = document.createElement('header');
+      meta.className = 'vbd-review-meta';
+      var name = document.createElement('p');
+      name.className = 'vbd-review-name';
+      name.textContent = review.name;
+      var stars = document.createElement('p');
+      stars.className = 'vbd-review-stars';
+      stars.setAttribute('aria-label', review.stars + ' van 5');
+      paint(stars, review.stars);
+      meta.appendChild(name);
+      meta.appendChild(stars);
+      var origin = document.createElement('p');
+      origin.className = 'vbd-review-origin';
+      origin.textContent = sourceLabel(review.source);
+      var text = document.createElement('p');
+      text.className = 'vbd-review-text';
+      text.textContent = review.text;
+      art.appendChild(meta);
+      art.appendChild(origin);
+      art.appendChild(text);
+      list.appendChild(art);
+    });
+    if (loadBtn) loadBtn.hidden = shown >= rows.length;
+    if (google) google.hidden = true;
+  }
+
+  function openSheet() {
+    shown = PAGE;
+    render();
+    scrollY = window.scrollY || window.pageYOffset || 0;
+    clearTimeout(closeTimer);
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+    document.body.classList.add('vbd-reviews-sheet-open');
+    requestAnimationFrame(function () { sheet.classList.add('is-open'); });
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeSheet() {
+    if (sheet.hidden) return;
+    sheet.classList.remove('is-open');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      if (sheet.classList.contains('is-open')) return;
+      sheet.hidden = true;
+      document.body.classList.remove('vbd-reviews-sheet-open');
+      window.scrollTo(0, scrollY);
+      more.focus();
+    }, 320);
+  }
+
+  function present(on) {
+    [document.getElementById('vbdReviews'), document.querySelector('#vbdSubnav a[href="#vbdReviews"]')].forEach(function (el) {
+      if (!el) return;
+      el.hidden = !on;
+      el.style.display = on ? '' : 'none';
+    });
+    var chip = document.querySelector('.vbd-google');
+    var chipText = chip && chip.querySelector('strong') ? chip.querySelector('strong').textContent.trim() : '';
+    if (chip) {
+      chip.hidden = !(on && chipText);
+      chip.style.display = on && chipText ? '' : 'none';
+    }
+  }
+  function authentic(pack) {
+    var rows = (pack.reviews || []).filter(function (review) {
+      return review && String(review.name || '').trim() && String(review.text || '').trim();
+    });
+    if (!rows.length) return false;
+    if (pack.source === 'example' || pack.source === 'elyan') return true;
+    if (pack.source === 'google') {
+      return !!(validPlaceUrl(pack.googleUrl) && pack.rating != null && String(pack.rating).trim() && pack.count != null);
+    }
+    return false;
+  }
+
+  var pack = data();
+  if (!authentic(pack)) {
+    present(false);
+    return;
+  }
+  present(true);
+  var googleHref = pack.source === 'google' ? validPlaceUrl(pack.googleUrl) : '';
+  hideStrayGoogleLink();
+  if (pack.source === 'google') capProfile(3);
+  if (googleHref) {
+    var link = document.createElement('a');
+    link.className = 'vbd-rates-more is-external';
+    link.id = 'vbdReviewsMore';
+    link.href = googleHref;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    var label = document.createElement('span');
+    label.textContent = 'Bekijk alle beoordelingen op Google';
+    link.appendChild(label);
+    more.replaceWith(link);
+    return;
+  }
+  if (pack.source === 'google') {
+    more.hidden = true;
+    return;
+  }
+  more.addEventListener('click', openSheet);
+  if (closeBtn) closeBtn.addEventListener('click', closeSheet);
+  if (loadBtn) loadBtn.addEventListener('click', function () {
+    shown += PAGE;
+    render();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !sheet.hidden) closeSheet();
+  });
 })();
 
 /* Sectienavigatie: actieve sectie volgen. */
