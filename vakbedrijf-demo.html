@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=305">
+<link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=306">
 </head>
 <body class="page-vbd">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -38,14 +38,14 @@
       <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><use href="#i-logo"></use></svg>
       ELYAN
     </a>
-    <a class="vbd-top-demo" href="/ontdek-vakmannen-demo">Vakmannen</a>
+    <a class="vbd-top-demo" href="/vakmannen">Vakmannen</a>
   </div>
 </header>
 
-<!-- 01. Bedrijfsidentiteit -->
+<!-- 01. Bedrijfsidentiteit — matches published stage84 / approved live header -->
 <section class="vbd-hero" id="vbd-content">
   <div class="vbd-hero-inner">
-    <a class="vbd-back" href="/#vakbedrijven-bij-elyan">← Terug naar vakmannen</a>
+    <a class="vbd-back" href="/vakmannen">← Terug naar vakmannen</a>
 
     <header class="vbd-identity">
       <div class="vbd-logo-tile" role="img" aria-label="Voorbeeldlogo Noord Dakatelier">
@@ -57,15 +57,20 @@
         <span class="vbd-logo-l2">DAKATELIER</span>
       </div>
       <div class="vbd-identity-copy">
-        <h1 class="vbd-title">Noord Dakatelier</h1>
+        <h1 class="vbd-title">
+          Noord Dakatelier
+          <button type="button" class="vbd-trust-mark" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" aria-label="Bedrijfsgegevens gecontroleerd">
+            <span class="vbd-trust-check" aria-hidden="true"></span>
+          </button>
+        </h1>
         <p class="vbd-meta"><span class="vbd-cat-pill">Dakwerken</span><span class="vbd-place">Antwerpen</span></p>
-        <a class="vbd-google" href="#vbdReviews" hidden>
+        <a class="vbd-google" href="#vbdReviews">
           <svg aria-hidden="true"><use href="#i-star"></use></svg>
-          <strong></strong>
-          <span class="vbd-google-count"></span>
+          <strong>4,9</strong>
+          <span class="vbd-google-count">· 31 voorbeeldbeoordelingen</span>
         </a>
-        <div class="vbd-trust">
-          <button type="button" class="vbd-trust-btn" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop">
+        <div class="vbd-trust" hidden>
+          <button type="button" class="vbd-trust-btn" aria-hidden="true" tabindex="-1">
             <span class="vbd-trust-check" aria-hidden="true">✓</span>
             Bedrijfsgegevens gecontroleerd
           </button>
@@ -73,7 +78,7 @@
       </div>
     </header>
 
-    <div class="vbd-actions">
+    <div class="vbd-actions" hidden>
       <a class="vbd-btn vbd-btn-call" href="tel:+3230000000">Bel vakman</a>
       <button type="button" class="vbd-btn vbd-btn-primary" data-vbd-open-book>Plan plaatsbezoek</button>
     </div>
