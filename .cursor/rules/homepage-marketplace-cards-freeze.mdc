@@ -14,7 +14,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 ## Locked visual direction
 
 - Wide near-edge mobile cards with room for the **left** brand glow (`#3D4832`).
-- Left-only brand shadow/glow (harder): `box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62)`.
+- Left-only brand shadow/glow (subtle): `box-shadow: -8px 0 14px -2px rgba(61, 72, 50, 0.4)`.
 - Photo **bleeds** flush on left, top, and bottom (no white frame around the photo).
 - Shell padding `0 … 0` on left/top/bottom; media `border-radius: 10px 0 0 10px`.
 - Card: white body, **no** full surround border; optional right hairline only (`border-right: 1px solid #E5E5E5`).
@@ -23,7 +23,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Title + company names: hero display typeface (`var(--font-display)` / Inter).
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
 - Specialties include **Geverifieerd**; rows sit low in the body (`align-content: end`) with slightly opened spacing.
-- Availability + richtprijs in a two-column meta row (subtle top hairline + vertical divider); short green availability `#2F7A3E`; CTA `Bekijk voorbeeld` full-width below that row.
+- Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, one line; CTA `Bekijk voorbeeld` sized to coexist.
 - Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
 - Demo cards stay labelled; CTAs stay `Bekijk voorbeeld` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
 

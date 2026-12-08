@@ -28,8 +28,8 @@ assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked')
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
 assert.ok(
-  css.indexOf('box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62)') >= 0,
-  'left brand glow locked (harder)'
+  css.indexOf('box-shadow: -8px 0 14px -2px rgba(61, 72, 50, 0.4)') >= 0,
+  'left brand glow locked (subtle)'
 );
 assert.ok(css.indexOf('border: 0') >= 0, 'no full surround border');
 assert.ok(css.indexOf('border-right: 1px solid #E5E5E5') >= 0, 'right hairline only');
@@ -43,13 +43,9 @@ assert.ok(css.indexOf('min-height: 186px') >= 0, 'shipped card height');
 assert.ok(css.indexOf('color: #2F7A3E') >= 0, 'availability clear green');
 assert.ok(css.indexOf('align-content: end') >= 0, 'specialties low in body');
 assert.ok(css.indexOf('font-family: var(--font-display') >= 0, 'display font on titles/names');
-assert.ok(css.indexOf('.vk-meta-row') >= 0, 'avail+price meta row');
-assert.ok(css.indexOf('border-top: 1px solid #E5E5E5') >= 0, 'meta row top hairline');
-assert.ok(css.indexOf('border-left: 1px solid #E5E5E5') >= 0, 'meta row vertical divider');
 
 assert.ok(js.indexOf('ElyanHomepageMarketplaceEmbed') >= 0, 'embed API present');
 assert.ok(js.indexOf('Bekijk voorbeeld') >= 0, 'demo CTA copy');
-assert.ok(js.indexOf('vk-meta-row') >= 0, 'meta row markup');
 assert.ok(js.indexOf('/vakbedrijf-demo') >= 0, 'demo profile path');
 assert.ok(js.indexOf('isSample: true') >= 0 || js.indexOf('illustrative: true') >= 0, 'demo labelling');
 assert.ok(js.indexOf('verifiedBadgeHtml') >= 0 || js.indexOf('M3.85 8.62a4 4 0 0 1 4.78-4.77') >= 0, 'BadgeCheck verify mark');
