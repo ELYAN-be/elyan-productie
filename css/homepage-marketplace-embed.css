@@ -247,14 +247,22 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  height: 100%;
   padding: 10px 6px 10px 0;
 }
-#vakbedrijven-bij-elyan .vk-body-main { flex: 1 1 auto; min-width: 0; }
+#vakbedrijven-bij-elyan .vk-body-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
 #vakbedrijven-bij-elyan .vk-body-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   column-gap: 8px;
   align-items: start;
+  flex: 0 0 auto;
 }
 #vakbedrijven-bij-elyan .vk-title-block { min-width: 0; }
 
@@ -334,7 +342,9 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   column-gap: 0;
   row-gap: 6px;
-  margin: 8px 0 0;
+  flex: 1 1 auto;
+  align-content: center;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
