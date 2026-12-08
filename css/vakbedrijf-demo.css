@@ -6736,14 +6736,27 @@ body.page-vbd .vbd-support-item .vbd-sec-kicker::before {
   border-radius: 1px;
 }
 
-/* About: kicker quiet, lead is the section title */
-body.page-vbd #vbdOverview .vbd-sec-lead {
-  margin: 0 0 0.85rem !important;
+/* About: company name as section title, soft facts pill */
+body.page-vbd #vbdOverview .vbd-ov-main .vbd-sec-kicker,
+body.page-vbd #vbdOverview .vbd-sec-kicker {
+  display: block !important;
+  margin: 0 0 0.75rem !important;
   font-size: 1.3rem !important;
   font-weight: 700 !important;
   letter-spacing: -0.028em !important;
+  text-transform: none !important;
   color: var(--ink) !important;
+  gap: 0 !important;
 }
+body.page-vbd #vbdOverview .vbd-sec-kicker::before {
+  display: none !important;
+  content: none !important;
+}
+body.page-vbd #vbdOverview .vbd-ov-main .vbd-sec-lead,
+body.page-vbd #vbdOverview .vbd-sec-lead {
+  display: none !important;
+}
+body.page-vbd #vbdOverview .vbd-ov-main .vbd-fold-hint,
 body.page-vbd #vbdOverview .vbd-fold-hint {
   display: inline-flex !important;
   margin: 0 0 0.9rem !important;
@@ -6762,37 +6775,112 @@ body.page-vbd #vbdOverview .vbd-about {
   color: #3b3d36 !important;
 }
 
-/* Availability card emphasis */
-body.page-vbd .vbd-bookblock-card,
+/* Availability: calm date row + olive CTA (replace diagonal olive bar) */
 body.page-vbd #vbdAvail .vbd-bookblock-card {
-  max-width: 34rem;
+  max-width: 34rem !important;
   border: 1px solid var(--line) !important;
   border-radius: var(--radius-sm) !important;
-  overflow: hidden;
-  background: #FAFAF8 !important;
+  overflow: hidden !important;
+  background: #fff !important;
   box-shadow: none !important;
 }
-body.page-vbd .vbd-bookblock-cta,
-body.page-vbd #vbdAvail .vbd-bookblock-cta {
+body.page-vbd #vbdAvail .vbd-bookblock-slot,
+body.page-vbd #vbdAvail .vbd-bookblock-slot:hover,
+body.page-vbd #vbdAvail .vbd-bookblock-slot:focus-visible {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 1rem 1.05rem !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: #FAFAF8 !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  color: var(--ink) !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-slot::before {
+  display: none !important;
+  content: none !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-icon {
+  position: static !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 2.4rem !important;
+  width: 2.4rem !important;
+  height: 2.4rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--line) !important;
+  border-right: 1px solid var(--line) !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: var(--olive) !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-icon svg {
+  width: 1.05rem !important;
+  height: 1.05rem !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-slot-copy {
+  position: static !important;
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.12rem !important;
+  padding: 0 !important;
+  text-align: left !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-slot-label {
+  color: var(--ink-soft) !important;
+  font-size: 0.78rem !important;
+  font-weight: 500 !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-date {
+  color: var(--ink) !important;
+  font-size: 1.05rem !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-status,
+body.page-vbd #vbdAvail[data-avail="limited"] .vbd-bookblock-status {
+  position: static !important;
+  align-self: center !important;
+  gap: 0.4rem !important;
+  padding: 0.28rem 0.65rem !important;
+  border-radius: 999px !important;
+  background: rgba(47, 107, 58, 0.1) !important;
+  color: #2F6B3A !important;
+  font-size: 0.78rem !important;
+  font-weight: 650 !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-dot,
+body.page-vbd #vbdAvail[data-avail="limited"] .vbd-bookblock-dot {
+  background: #2F6B3A !important;
+}
+body.page-vbd #vbdAvail .vbd-bookblock-cta,
+body.page-vbd #vbdAvail .vbd-bookblock-cta:hover,
+body.page-vbd #vbdAvail .vbd-bookblock-cta:focus-visible {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  min-height: 48px !important;
+  padding: 0 1rem !important;
   background: var(--olive) !important;
   color: #fff !important;
+  font-size: 0.95rem !important;
   font-weight: 650 !important;
   border-radius: 0 !important;
 }
-body.page-vbd .vbd-bookblock-cta:hover,
-body.page-vbd .vbd-bookblock-cta:focus-visible,
-body.page-vbd #vbdAvail .vbd-bookblock-cta:hover,
-body.page-vbd #vbdAvail .vbd-bookblock-cta:focus-visible {
-  background: var(--olive-dark) !important;
+body.page-vbd #vbdAvail .vbd-bookblock-cta::after {
+  content: "\2192" !important;
   color: #fff !important;
-}
-body.page-vbd .vbd-bookblock-status,
-body.page-vbd #vbdAvail .vbd-bookblock-status {
-  color: #2F6B3A !important;
-  font-weight: 600 !important;
-}
-body.page-vbd .vbd-bookblock-dot {
-  background: #2F6B3A !important;
 }
 
 /* Services / rates rhythm inside offer card */
