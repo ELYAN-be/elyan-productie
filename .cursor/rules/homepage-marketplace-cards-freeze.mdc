@@ -22,7 +22,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Card min-height ~186px mobile / ~200px desktop (shipped size bump).
 - Title + company names: hero display typeface (`var(--font-display)` / Inter).
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
-- Specialties do **not** repeat **Geverifieerd** (verify mark beside the name covers that); rows sit low in the body (`align-content: end`) with slightly opened spacing.
+- Specialties include **Geverifieerd**; rows sit low in the body (`align-content: end`) with slightly opened spacing.
 - Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, one line; CTA `Bekijk voorbeeld` sized to coexist.
 - Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
 - Demo cards stay labelled; CTAs stay `Bekijk voorbeeld` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
