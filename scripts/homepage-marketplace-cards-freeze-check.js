@@ -44,7 +44,8 @@ assert.ok(css.indexOf('color: #2F7A3E') >= 0, 'availability clear green');
 assert.ok(css.indexOf('justify-content: space-between') >= 0, 'breathing room between blocks');
 assert.ok(css.indexOf('font-family: var(--font-display') >= 0, 'display font on titles/names');
 assert.ok(css.indexOf('.vk-foot-right') >= 0, 'classic foot-right chrome');
-assert.ok(css.indexOf('.vk-deal { display: none') >= 0, 'richtprijs hidden');
+assert.ok(css.indexOf('.vk-deal-price') >= 0, 'richtprijs deal chrome');
+assert.ok(css.indexOf('.vk-deal { display: none') < 0, 'richtprijs not hidden');
 assert.ok(css.indexOf('.vk-meta-row') < 0, 'no meta-row divider layout');
 
 assert.ok(js.indexOf('ElyanHomepageMarketplaceEmbed') >= 0, 'embed API present');
@@ -56,8 +57,8 @@ assert.ok(js.indexOf("'Geverifieerd'") >= 0, 'Geverifieerd specialty retained');
 assert.ok(js.indexOf('Binnen 2 weken') >= 0, 'short availability labels');
 assert.ok(js.indexOf('Direct beschikbaar') >= 0, 'direct availability label');
 assert.ok(js.indexOf('vk-foot-right') >= 0, 'foot-right markup retained');
-assert.ok(js.indexOf('vk-deal-price') < 0, 'no richtprijs markup');
-assert.ok(js.indexOf('Richtprijs') < 0, 'no richtprijs label');
+assert.ok(js.indexOf('vk-deal-price') >= 0, 'richtprijs markup retained');
+assert.ok(js.indexOf('Richtprijs') >= 0, 'richtprijs label retained');
 assert.ok(js.indexOf('vk-meta-row') < 0, 'no meta-row markup');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');

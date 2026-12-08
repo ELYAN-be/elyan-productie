@@ -340,6 +340,10 @@
             '</div>' +
             '<div class="vk-body-foot">' +
               '<div class="vk-foot-right">' +
+                '<div class="vk-deal">' +
+                  '<span class="vk-deal-label">Richtprijs</span>' +
+                  '<span class="vk-deal-price">' + esc(card.priceLine) + '</span>' +
+                '</div>' +
                 '<a class="vk-profile-btn" href="' + esc(href) + '">' +
                   'Bekijk voorbeeld' +
                   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +

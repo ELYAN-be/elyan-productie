@@ -429,7 +429,29 @@
   gap: 6px;
   min-width: 0;
 }
-#vakbedrijven-bij-elyan .vk-deal { display: none !important; }
+#vakbedrijven-bij-elyan .vk-deal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 1px;
+}
+#vakbedrijven-bij-elyan .vk-deal-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 450;
+  color: #656565;
+  line-height: 1.2;
+}
+#vakbedrijven-bij-elyan .vk-deal-price {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+  white-space: nowrap;
+  line-height: 1.2;
+}
 #vakbedrijven-bij-elyan .vk-profile-btn {
   display: inline-flex;
   align-items: center;
@@ -472,6 +494,7 @@
   #vakbedrijven-bij-elyan .vk-features svg { width: 13px; height: 13px; }
   #vakbedrijven-bij-elyan .vk-features { row-gap: 12px; }
   #vakbedrijven-bij-elyan .vk-body-foot { padding-top: 13px; }
+  #vakbedrijven-bij-elyan .vk-deal-price { font-size: 15px; }
   #vakbedrijven-bij-elyan .vk-avail { font-size: 13px; margin-top: 7px; }
   #vakbedrijven-bij-elyan .vk-avail svg { width: 13px; height: 13px; }
   #vakbedrijven-bij-elyan .vk-profile-btn {
