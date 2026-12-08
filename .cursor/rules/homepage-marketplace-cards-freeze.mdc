@@ -14,7 +14,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 ## Locked visual direction
 
 - Wide near-edge mobile cards with room for the **left** brand glow (`#3D4832`).
-- Left-only brand shadow/glow: `box-shadow: -8px 0 15px -2px rgba(61, 72, 50, 0.44)`.
+- Left-only brand shadow/glow (harder): `box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62)`.
 - Photo **bleeds** flush on left, top, and bottom (no white frame around the photo).
 - Shell padding `0 … 0` on left/top/bottom; media `border-radius: 10px 0 0 10px`.
 - Card: white body, **no** full surround border; optional right hairline only (`border-right: 1px solid #E5E5E5`).

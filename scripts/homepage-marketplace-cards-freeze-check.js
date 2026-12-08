@@ -28,8 +28,8 @@ assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked')
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
 assert.ok(
-  css.indexOf('box-shadow: -8px 0 15px -2px rgba(61, 72, 50, 0.44)') >= 0,
-  'left brand glow locked'
+  css.indexOf('box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62)') >= 0,
+  'left brand glow locked (harder)'
 );
 assert.ok(css.indexOf('border: 0') >= 0, 'no full surround border');
 assert.ok(css.indexOf('border-right: 1px solid #E5E5E5') >= 0, 'right hairline only');
