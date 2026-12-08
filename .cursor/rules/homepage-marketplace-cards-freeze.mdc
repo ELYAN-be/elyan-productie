@@ -24,7 +24,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
 - Specialties include **Geverifieerd**; rows sit low in the body (`align-content: end`) with slightly opened spacing.
 - Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, one line on the left of the foot.
-- Foot layout: availability left + `.vk-foot-right` (richtprijs above `Bekijk voorbeeld`) — **not** a two-column meta row with hairlines/dividers.
+- Foot layout: availability left + `.vk-foot-right` (`Bekijk voorbeeld` only, no richtprijs) — **not** a two-column meta row with hairlines/dividers.
 - Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
 - Demo cards stay labelled; CTAs stay `Bekijk voorbeeld` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
 
@@ -33,6 +33,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Do not restyle card colors, shadows, borders, radii, photo crop/bleed, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
 - Do not soften/remove the left glow, move it to the right, or wrap the card in a full grey surround shadow.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
+- Do not put richtprijs back on the card foot.
 - Do not restore white padding around the photo (left/top/bottom).
 - Do not redesign card structure or replace the card component chrome.
 - Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
