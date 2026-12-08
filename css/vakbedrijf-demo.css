@@ -5781,7 +5781,7 @@ body.page-vbd .vbd-hero .vbd-google-count {
 body.page-vbd .vbd-hero .vbd-google {
   display: inline-flex !important;
   flex-direction: column !important;
-  align-items: flex-start !important;
+  align-items: center !important;
   gap: 2px !important;
   color: #656565 !important;
   font-size: 10px !important;
@@ -5795,7 +5795,7 @@ body.page-vbd .vbd-hero .vbd-google-badge {
   height: 20px !important;
   padding: 0 8px !important;
   border-radius: 999px !important;
-  background: #FFF4D2 !important;
+  background: #F0F0F0 !important;
   color: #292929 !important;
   font-size: 12.5px !important;
   font-weight: 700 !important;
@@ -5811,11 +5811,12 @@ body.page-vbd .vbd-hero .vbd-google-count {
   font-size: 10px !important;
   font-weight: 400 !important;
   line-height: 1.2 !important;
+  text-align: center !important;
 }
 body.page-vbd .vbd-hero .vbd-google svg {
   width: 9px !important;
   height: 9px !important;
-  color: #C4A000 !important;
+  color: #FCC018 !important;
 }
 body.page-vbd .vbd-gallery-open {
   right: 10px;
