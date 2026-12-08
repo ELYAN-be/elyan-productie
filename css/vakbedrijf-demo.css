@@ -6412,3 +6412,315 @@ body.page-vbd .vbd-reviews-sheet-google::after {
   content: " \2192";
 }
 
+
+/* ============================================================
+   ELYAN profile architecture - modern hierarchy (Dec 2026)
+   Public marketplace tone: light page, olive accents, Inter.
+   Does not touch homepage hero / marketplace cards.
+   ============================================================ */
+
+body.page-vbd {
+  --olive: #3D4832;
+  --olive-dark: #2F3626;
+  --olive-soft: #5A6748;
+  --page: #F4F4F2;
+  --white: #FFFFFF;
+  --ink: #1C1D1A;
+  --ink-soft: #5C5E56;
+  --line: #E2E2DE;
+  --radius: 12px;
+  --radius-sm: 8px;
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* Undo the flat 15px lock - restore real type hierarchy */
+body.page-vbd,
+body.page-vbd *:not(svg):not(svg *) {
+  font-size: inherit !important;
+}
+body.page-vbd {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.5;
+}
+body.page-vbd .vbd-logo-tile span {
+  font-size: 0.48rem !important;
+  letter-spacing: 0.12em;
+}
+
+/* -- Top bar -- */
+body.page-vbd .vbd-top {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+body.page-vbd .vbd-top-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0.85rem 1.15rem;
+}
+body.page-vbd .vbd-logo {
+  font-size: 0.95rem !important;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+body.page-vbd .vbd-top-demo {
+  font-size: 0.88rem !important;
+  font-weight: 500;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.85rem;
+}
+
+/* -- Identity: primary focal block -- */
+body.page-vbd .vbd-hero {
+  background: transparent;
+  padding: 0;
+}
+body.page-vbd .vbd-hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem 1.15rem 0.35rem;
+  display: block !important;
+}
+body.page-vbd .vbd-back {
+  display: inline-flex;
+  margin: 0 0 1.1rem;
+  font-size: 0.88rem !important;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+body.page-vbd .vbd-hero .vbd-identity {
+  display: grid !important;
+  grid-template-columns: 88px minmax(0, 1fr) !important;
+  gap: 0 1.1rem !important;
+  align-items: center !important;
+  margin: 0 0 1.25rem !important;
+}
+body.page-vbd .vbd-hero .vbd-logo-tile {
+  width: 88px;
+  height: 88px;
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--line);
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(28, 29, 26, 0.04);
+}
+body.page-vbd .vbd-hero .vbd-title {
+  margin: 0 0 0.28rem !important;
+  font-size: clamp(1.55rem, 5.2vw, 2.05rem) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1.12 !important;
+  color: var(--ink) !important;
+}
+body.page-vbd .vbd-hero .vbd-meta {
+  margin: 0 0 0.4rem !important;
+  font-size: 0.98rem !important;
+  font-weight: 450 !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.35 !important;
+}
+body.page-vbd .vbd-hero .vbd-google {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.92rem !important;
+  color: var(--ink-soft) !important;
+  text-decoration: none;
+}
+body.page-vbd .vbd-hero .vbd-google[hidden] { display: none !important; }
+body.page-vbd .vbd-hero .vbd-google strong {
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+body.page-vbd .vbd-hero .vbd-google svg {
+  width: 14px;
+  height: 14px;
+  color: #C4A000;
+}
+body.page-vbd .vbd-hero .vbd-actions { display: none !important; }
+
+@media (min-width: 600px) {
+  body.page-vbd .vbd-hero .vbd-identity {
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    gap: 0 1.35rem !important;
+  }
+  body.page-vbd .vbd-hero .vbd-logo-tile { width: 104px; height: 104px; }
+  body.page-vbd .vbd-hero .vbd-title { font-size: 2.15rem !important; }
+}
+
+/* -- Gallery: secondary hero plane -- */
+body.page-vbd .vbd-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.15rem 5.5rem;
+}
+body.page-vbd .vbd-gallery {
+  margin: 0 0 1.15rem;
+}
+body.page-vbd .vbd-gallery-main,
+body.page-vbd #vbdPhotos .vbd-gallery-main {
+  border-radius: var(--radius) !important;
+  overflow: hidden;
+  min-height: clamp(220px, 52vw, 420px);
+  background: #e8e8e4;
+}
+body.page-vbd .vbd-gallery-rail {
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+body.page-vbd .vbd-rail-tile {
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+}
+
+/* -- Section nav -- */
+body.page-vbd .vbd-subnav {
+  position: sticky;
+  top: 3.4rem;
+  z-index: 20;
+  display: flex;
+  gap: 0.15rem;
+  margin: 0 0 1.35rem;
+  padding: 0.15rem 0;
+  background: color-mix(in srgb, var(--page) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+body.page-vbd .vbd-subnav a {
+  padding: 0.7rem 0.85rem 0.65rem;
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: var(--ink-soft) !important;
+  border-bottom: 2px solid transparent;
+}
+body.page-vbd .vbd-subnav a.is-on {
+  color: var(--ink) !important;
+  font-weight: 650 !important;
+  border-bottom-color: var(--olive);
+}
+
+/* -- Content sections: one job, clear head -- */
+body.page-vbd .vbd-support {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+body.page-vbd .vbd-support-item,
+body.page-vbd .vbd-bookblock,
+body.page-vbd .vbd-about-block,
+body.page-vbd #vbdServices,
+body.page-vbd #vbdArea,
+body.page-vbd .vbd-contact-bar {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius) !important;
+  padding: 1.15rem 1.1rem 1.2rem;
+  box-shadow: 0 1px 2px rgba(28, 29, 26, 0.03);
+}
+body.page-vbd .vbd-bookblock-title,
+body.page-vbd .vbd-sec-lead,
+body.page-vbd #vbdBookBlockTitle,
+body.page-vbd .vbd-about-block .vbd-sec-lead,
+body.page-vbd .vbd-offer .vbd-sec-lead,
+body.page-vbd #vbdArea h2,
+body.page-vbd .vbd-contact-bar .vbd-sec-lead {
+  margin: 0 0 0.25rem !important;
+  font-size: 1.28rem !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
+  color: var(--ink) !important;
+}
+body.page-vbd .vbd-sec-kicker,
+body.page-vbd .vbd-bookblock-lead,
+body.page-vbd .vbd-fold-hint {
+  margin: 0 0 0.85rem !important;
+  font-size: 0.92rem !important;
+  font-weight: 500 !important;
+  color: var(--ink-soft) !important;
+  line-height: 1.4 !important;
+}
+body.page-vbd .vbd-sec-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase;
+  color: var(--olive) !important;
+}
+body.page-vbd .vbd-sec-kicker::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--olive);
+  border-radius: 1px;
+}
+
+/* Availability card emphasis */
+body.page-vbd .vbd-bookblock-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm) !important;
+  overflow: hidden;
+  background: #FAFAF8;
+}
+body.page-vbd .vbd-bookblock-cta,
+body.page-vbd #vbdAvail .vbd-bookblock-cta {
+  background: var(--olive) !important;
+  color: #fff !important;
+  font-weight: 650 !important;
+  border-radius: 0 !important;
+}
+body.page-vbd .vbd-bookblock-cta:hover,
+body.page-vbd .vbd-bookblock-cta:focus-visible,
+body.page-vbd #vbdAvail .vbd-bookblock-cta:hover,
+body.page-vbd #vbdAvail .vbd-bookblock-cta:focus-visible {
+  background: var(--olive-dark) !important;
+  color: #fff !important;
+}
+
+/* Map panel */
+body.page-vbd #vbdArea .vbd-area-map {
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--line);
+  min-height: 220px;
+  overflow: hidden;
+}
+
+/* Sticky CTA */
+body.page-vbd .vbd-sticky {
+  background: rgba(244, 244, 242, 0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 1rem calc(0.65rem + env(safe-area-inset-bottom));
+}
+body.page-vbd .vbd-sticky .vbd-cta,
+body.page-vbd .vbd-sticky [data-vbd-open-book] {
+  background: var(--olive) !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-weight: 650 !important;
+  font-size: 0.95rem !important;
+}
+
+@media (min-width: 900px) {
+  body.page-vbd .vbd-hero-inner,
+  body.page-vbd .vbd-shell {
+    padding-left: 1.75rem;
+    padding-right: 1.75rem;
+  }
+  body.page-vbd .vbd-support { gap: 1.35rem; }
+  body.page-vbd .vbd-support-item,
+  body.page-vbd .vbd-bookblock,
+  body.page-vbd .vbd-about-block,
+  body.page-vbd #vbdServices,
+  body.page-vbd #vbdArea,
+  body.page-vbd .vbd-contact-bar {
+    padding: 1.35rem 1.35rem 1.4rem;
+  }
+}
