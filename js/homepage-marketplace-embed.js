@@ -278,7 +278,8 @@
 
   function cardHtml(card) {
     var href = card.profilePath || '/vakbedrijf-demo';
-    var loc = [card.categoryLabel, card.city, card.province].filter(Boolean).join(' · ');
+    var trade = card.categoryLabel || '';
+    var place = [card.city, card.province].filter(Boolean).join(' · ');
     var avail = availText(card.visitLabel);
     var gallery = card.gallery || [];
     var slides = gallery.length
@@ -332,7 +333,8 @@
                   (avail
                     ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
                     : '') +
-                  (loc ? '<p class="vk-loc">' + esc(loc) + '</p>' : '') +
+                  (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
+                  (place ? '<p class="vk-loc">' + esc(place) + '</p>' : '') +
                 '</div>' +
                 ratingHtml(card) +
               '</div>' +
