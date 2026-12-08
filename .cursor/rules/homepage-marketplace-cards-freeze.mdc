@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (owner re-freeze Dec 2026 — current live look, including the **harder** left glow).
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (owner re-freeze Dec 2026 — definitive live look after glow tuning; keep the **harder** left glow `-10px 0 22px -1px rgba(61, 72, 50, 0.62)`).
 
 This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
