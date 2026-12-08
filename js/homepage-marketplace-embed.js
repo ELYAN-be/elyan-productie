@@ -187,6 +187,7 @@
 
   function featureIcon(label) {
     var s = String(label || '').toLowerCase();
+    if (s.indexOf('geverifieerd') >= 0) return lucide('badge-check');
     if (s.indexOf('ervaring') >= 0) return lucide('award');
     if (s.indexOf('team') >= 0) return lucide('users');
     return lucide('calendar-days');
@@ -224,15 +225,12 @@
   }
 
   function featuresFor(def) {
-    // Same specialty order/cap as before; only drop "Geverifieerd" (shown via name badge).
     var items = ['Geverifieerd'];
     if (def.prefer) items.push(def.prefer);
     if (def.yearsActive) items.push(def.yearsActive + ' j. ervaring');
     if (def.teamSize) items.push(def.teamSize);
     if (def.strength && items.indexOf(def.strength) < 0) items.push(def.strength);
-    return items.slice(0, 4).filter(function (label) {
-      return String(label).toLowerCase() !== 'geverifieerd';
-    });
+    return items.slice(0, 4);
   }
 
   function cards() {
