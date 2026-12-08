@@ -5780,27 +5780,42 @@ body.page-vbd .vbd-hero .vbd-google-count {
 }
 body.page-vbd .vbd-hero .vbd-google {
   display: inline-flex !important;
-  align-items: center !important;
-  gap: 0.25rem !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
   color: #656565 !important;
-  font-size: 0.8125rem !important;
-  font-weight: 500 !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
   white-space: nowrap;
 }
-body.page-vbd .vbd-hero .vbd-google strong {
-  color: #292929 !important;
-  font-size: 0.8125rem !important;
+body.page-vbd .vbd-hero .vbd-google-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  height: 20px !important;
+  padding: 0 7px !important;
+  border-radius: 4px !important;
+  background: #3D4832 !important;
+  color: #fff !important;
+  font-size: 12.5px !important;
   font-weight: 700 !important;
+  line-height: 1 !important;
+}
+body.page-vbd .vbd-hero .vbd-google strong {
+  color: inherit !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
 }
 body.page-vbd .vbd-hero .vbd-google-count {
   color: #656565 !important;
-  font-size: 0.8125rem !important;
-  font-weight: 500 !important;
+  font-size: 10px !important;
+  font-weight: 400 !important;
+  line-height: 1.2 !important;
 }
 body.page-vbd .vbd-hero .vbd-google svg {
-  width: 13px;
-  height: 13px;
-  color: #c4a35a !important;
+  width: 8px !important;
+  height: 8px !important;
+  color: #f5c518 !important;
 }
 body.page-vbd .vbd-gallery-open {
   right: 10px;
