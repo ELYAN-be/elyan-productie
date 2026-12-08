@@ -116,7 +116,7 @@
   border: 0;
   border-right: 1px solid #E5E5E5;
   /* Links: merkgloed die rechtstreeks in de foto overgaat. */
-  box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62);
+  box-shadow: -6px 0 12px -2px rgba(61, 72, 50, 0.36);
 }
 
 #vakbedrijven-bij-elyan .vk-card-shell {
