@@ -340,8 +340,8 @@
 #vakbedrijven-bij-elyan .vk-features {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 0;
-  row-gap: 6px;
+  column-gap: 6px;
+  row-gap: 9px;
   flex: 1 1 auto;
   align-content: end;
   margin: 0;
@@ -358,8 +358,8 @@
   color: #292929;
   line-height: 1.2;
 }
-#vakbedrijven-bij-elyan .vk-features li:nth-child(odd) { padding-right: 2px; }
-#vakbedrijven-bij-elyan .vk-features li:nth-child(even) { margin-left: -28px; }
+#vakbedrijven-bij-elyan .vk-features li:nth-child(odd) { padding-right: 4px; }
+#vakbedrijven-bij-elyan .vk-features li:nth-child(even) { margin-left: -16px; }
 #vakbedrijven-bij-elyan .vk-features svg {
   width: 11px;
   height: 11px;
