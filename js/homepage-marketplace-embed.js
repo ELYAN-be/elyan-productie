@@ -330,15 +330,15 @@
                     verifiedBadgeHtml() +
                   '</h3>' +
                   (loc ? '<p class="vk-loc">' + esc(loc) + '</p>' : '') +
+                  (avail
+                    ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
+                    : '') +
                 '</div>' +
                 ratingHtml(card) +
               '</div>' +
               (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
             '</div>' +
             '<div class="vk-body-foot">' +
-              (avail
-                ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
-                : '<span class="vk-avail-spacer" aria-hidden="true"></span>') +
               '<div class="vk-foot-right">' +
                 '<div class="vk-deal">' +
                   '<span class="vk-deal-label">Richtprijs</span>' +
