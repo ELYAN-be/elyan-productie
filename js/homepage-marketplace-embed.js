@@ -329,10 +329,10 @@
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                     verifiedBadgeHtml() +
                   '</h3>' +
-                  (loc ? '<p class="vk-loc">' + esc(loc) + '</p>' : '') +
                   (avail
                     ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
                     : '') +
+                  (loc ? '<p class="vk-loc">' + esc(loc) + '</p>' : '') +
                 '</div>' +
                 ratingHtml(card) +
               '</div>' +

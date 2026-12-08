@@ -23,7 +23,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Title + company names: hero display typeface (`var(--font-display)` / Inter); name ~17.5–19px / 700, loc ~14px, features ~12.5–13.5px, CTA ~14px / 40–42px tall.
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
 - Specialties include **Geverifieerd**; rows sit centered in the body (`align-content: center`) with opened spacing / breathing room.
-- Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, under the title block (below loc).
+- Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, directly under the company name (above loc).
 - Foot layout: `.vk-foot-right` with **Richtprijs** (`.vk-deal`) above `Bekijk voorbeeld` — right-aligned, not a dual-column meta row with hairlines.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
 - Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
