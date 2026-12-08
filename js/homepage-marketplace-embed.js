@@ -224,12 +224,15 @@
   }
 
   function featuresFor(def) {
-    var items = [];
+    // Same specialty order/cap as before; only drop "Geverifieerd" (shown via name badge).
+    var items = ['Geverifieerd'];
     if (def.prefer) items.push(def.prefer);
     if (def.yearsActive) items.push(def.yearsActive + ' j. ervaring');
     if (def.teamSize) items.push(def.teamSize);
     if (def.strength && items.indexOf(def.strength) < 0) items.push(def.strength);
-    return items.slice(0, 4);
+    return items.slice(0, 4).filter(function (label) {
+      return String(label).toLowerCase() !== 'geverifieerd';
+    });
   }
 
   function cards() {
