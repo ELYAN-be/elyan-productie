@@ -43,6 +43,8 @@ assert.ok(css.indexOf('min-height: 186px') >= 0, 'shipped card height');
 assert.ok(css.indexOf('color: #2F7A3E') >= 0, 'availability clear green');
 assert.ok(css.indexOf('align-content: end') >= 0, 'specialties low in body');
 assert.ok(css.indexOf('font-family: var(--font-display') >= 0, 'display font on titles/names');
+assert.ok(css.indexOf('.vk-foot-right') >= 0, 'classic foot-right chrome');
+assert.ok(css.indexOf('.vk-meta-row') < 0, 'no meta-row divider layout');
 
 assert.ok(js.indexOf('ElyanHomepageMarketplaceEmbed') >= 0, 'embed API present');
 assert.ok(js.indexOf('Bekijk voorbeeld') >= 0, 'demo CTA copy');
@@ -52,5 +54,7 @@ assert.ok(js.indexOf('verifiedBadgeHtml') >= 0 || js.indexOf('M3.85 8.62a4 4 0 0
 assert.ok(js.indexOf("'Geverifieerd'") >= 0, 'Geverifieerd specialty retained');
 assert.ok(js.indexOf('Binnen 2 weken') >= 0, 'short availability labels');
 assert.ok(js.indexOf('Direct beschikbaar') >= 0, 'direct availability label');
+assert.ok(js.indexOf('vk-foot-right') >= 0, 'foot-right markup retained');
+assert.ok(js.indexOf('vk-meta-row') < 0, 'no meta-row markup');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');
