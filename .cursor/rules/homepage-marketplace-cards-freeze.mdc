@@ -19,7 +19,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Shell padding `0 … 0` on left/top/bottom; media `border-radius: 10px 0 0 10px`.
 - Card: white body, **no** full surround border; optional right hairline only (`border-right: 1px solid #E5E5E5`).
 - Grid `34%` media / remainder body; section surface `#F6F6F6`.
-- Card min-height ~186px mobile / ~200px desktop (shipped size bump).
+- Card min-height ~220px mobile / ~240px desktop (shipped size bump).
 - Title + company names: hero display typeface (`var(--font-display)` / Inter).
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
 - Specialties include **Geverifieerd**; rows sit low in the body (`align-content: end`) with slightly opened spacing.

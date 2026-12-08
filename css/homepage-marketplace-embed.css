@@ -124,7 +124,7 @@
   grid-template-columns: 34% minmax(0, 1fr);
   align-items: stretch;
   gap: 12px;
-  min-height: 186px;
+  min-height: 220px;
   /* Foto snijdt links/boven/onder; alleen rechts wit voor de body. */
   padding: 0 6px 0 0;
   box-sizing: border-box;
@@ -135,7 +135,7 @@
 
 #vakbedrijven-bij-elyan .vk-media {
   position: relative;
-  min-height: 186px;
+  min-height: 220px;
   height: 100%;
   align-self: stretch;
   /* Foto snijdt de kaartrand: geen witte strook boven/onder/links. */
@@ -442,12 +442,12 @@
 
 @media (min-width: 768px) {
   #vakbedrijven-bij-elyan .vk-card-shell {
-    min-height: 200px;
+    min-height: 240px;
     padding: 0 7px 0 0;
     gap: 14px;
   }
   #vakbedrijven-bij-elyan .vk-media {
-    min-height: 200px;
+    min-height: 240px;
     border-radius: 10px 0 0 10px;
   }
   #vakbedrijven-bij-elyan .vk-body {
