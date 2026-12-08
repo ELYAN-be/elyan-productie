@@ -131,7 +131,7 @@
 
 #vakbedrijven-bij-elyan .vk-card-shell {
   display: grid;
-  grid-template-columns: 40% minmax(0, 1fr);
+  grid-template-columns: 34% minmax(0, 1fr);
   align-items: stretch;
   gap: 11px;
   min-height: 248px;
