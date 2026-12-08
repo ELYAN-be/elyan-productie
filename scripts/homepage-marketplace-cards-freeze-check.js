@@ -49,7 +49,8 @@ assert.ok(js.indexOf('Bekijk voorbeeld') >= 0, 'demo CTA copy');
 assert.ok(js.indexOf('/vakbedrijf-demo') >= 0, 'demo profile path');
 assert.ok(js.indexOf('isSample: true') >= 0 || js.indexOf('illustrative: true') >= 0, 'demo labelling');
 assert.ok(js.indexOf('verifiedBadgeHtml') >= 0 || js.indexOf('M3.85 8.62a4 4 0 0 1 4.78-4.77') >= 0, 'BadgeCheck verify mark');
-assert.ok(js.indexOf("'Geverifieerd'") >= 0, 'Geverifieerd specialty retained');
+assert.ok(js.indexOf('geverifieerd') >= 0, 'Geverifieerd still filtered from specialties');
+assert.ok(js.indexOf("toLowerCase() !== 'geverifieerd'") >= 0, 'duplicate Geverifieerd specialty removed');
 assert.ok(js.indexOf('Binnen 2 weken') >= 0, 'short availability labels');
 assert.ok(js.indexOf('Direct beschikbaar') >= 0, 'direct availability label');
 

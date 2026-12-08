@@ -225,12 +225,16 @@
   }
 
   function featuresFor(def) {
+    // Build the same capped list as before, then drop "Geverifieerd"
+    // (already shown via the name BadgeCheck — avoid the duplicate specialty).
     var items = ['Geverifieerd'];
     if (def.prefer) items.push(def.prefer);
     if (def.yearsActive) items.push(def.yearsActive + ' j. ervaring');
     if (def.teamSize) items.push(def.teamSize);
     if (def.strength && items.indexOf(def.strength) < 0) items.push(def.strength);
-    return items.slice(0, 4);
+    return items.slice(0, 4).filter(function (label) {
+      return String(label).toLowerCase() !== 'geverifieerd';
+    });
   }
 
   function cards() {
