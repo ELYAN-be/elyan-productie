@@ -27,7 +27,10 @@ assert.ok(html.indexOf('homepage-marketplace-embed.css') >= 0, 'embed CSS linked
 assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked');
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
-assert.ok(css.indexOf('box-shadow: -8px 0 18px -2px rgba(61, 72, 50, 0.38)') >= 0, 'left brand glow locked');
+assert.ok(
+  css.indexOf('box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62)') >= 0,
+  'left brand glow locked (harder)'
+);
 assert.ok(css.indexOf('border: 0') >= 0, 'no full surround border');
 assert.ok(css.indexOf('border-right: 1px solid #E5E5E5') >= 0, 'right hairline only');
 assert.ok(css.indexOf('padding: 0 6px 0 0') >= 0, 'photo bleed shell padding');
@@ -36,10 +39,18 @@ assert.ok(css.indexOf('grid-template-columns: 34% minmax(0, 1fr)') >= 0, '34/66 
 assert.ok(css.indexOf('calc(100vw - 14px)') >= 0, 'mobile near-edge width');
 assert.ok(css.indexOf('50% - 50vw + 10px') >= 0, 'mobile left inset for glow');
 assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface');
+assert.ok(css.indexOf('min-height: 186px') >= 0, 'shipped card height');
+assert.ok(css.indexOf('color: #2F7A3E') >= 0, 'availability clear green');
+assert.ok(css.indexOf('align-content: end') >= 0, 'specialties low in body');
+assert.ok(css.indexOf('font-family: var(--font-display') >= 0, 'display font on titles/names');
 
 assert.ok(js.indexOf('ElyanHomepageMarketplaceEmbed') >= 0, 'embed API present');
 assert.ok(js.indexOf('Bekijk voorbeeld') >= 0, 'demo CTA copy');
 assert.ok(js.indexOf('/vakbedrijf-demo') >= 0, 'demo profile path');
 assert.ok(js.indexOf('isSample: true') >= 0 || js.indexOf('illustrative: true') >= 0, 'demo labelling');
+assert.ok(js.indexOf('verifiedBadgeHtml') >= 0 || js.indexOf('M3.85 8.62a4 4 0 0 1 4.78-4.77') >= 0, 'BadgeCheck verify mark');
+assert.ok(js.indexOf("'Geverifieerd'") >= 0, 'Geverifieerd specialty retained');
+assert.ok(js.indexOf('Binnen 2 weken') >= 0, 'short availability labels');
+assert.ok(js.indexOf('Direct beschikbaar') >= 0, 'direct availability label');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');

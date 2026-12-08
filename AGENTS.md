@@ -10,7 +10,7 @@ Regression: `npm run test:homepage-hero-freeze`. Only an explicit owner instruct
 
 ## Homepage marketplace cards freeze
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` (left brand glow, photo bleed on left/top/bottom, near-edge mobile width) are **owner-frozen**.
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` (harder left brand glow, photo bleed, BadgeCheck verify mark, short green availability, near-edge mobile width) are **owner-frozen** as the current live look (Dec 2026 re-freeze).
 
 **→ [`.cursor/rules/homepage-marketplace-cards-freeze.mdc`](.cursor/rules/homepage-marketplace-cards-freeze.mdc)** (`alwaysApply`)
 
