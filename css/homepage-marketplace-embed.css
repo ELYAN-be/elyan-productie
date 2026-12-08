@@ -283,9 +283,9 @@
   gap: 5px;
   margin: 0;
   font-family: var(--font-display, Inter, sans-serif);
-  font-size: 18px;
+  font-size: 17.5px;
   font-weight: 700;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.04em;
   line-height: 1.12;
   color: #111111;
   overflow: hidden;
@@ -372,17 +372,17 @@
   gap: 6px;
   min-width: 0;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: #4a4a4a;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
   line-height: 1.25;
 }
-#vakbedrijven-bij-elyan .vk-features li:nth-child(odd) { padding-right: 4px; }
-#vakbedrijven-bij-elyan .vk-features li:nth-child(even) { margin-left: -12px; }
+#vakbedrijven-bij-elyan .vk-features li:nth-child(odd) { padding-right: 2px; }
+#vakbedrijven-bij-elyan .vk-features li:nth-child(even) { margin-left: -8px; }
 #vakbedrijven-bij-elyan .vk-features svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   flex: 0 0 auto;
   color: #3D4832;
   margin: 0;
