@@ -394,10 +394,10 @@
 }
 
 #vakbedrijven-bij-elyan .vk-body-foot {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: end;
+  column-gap: 10px;
   margin-top: auto;
   padding-top: 14px;
 }
@@ -414,7 +414,7 @@
   overflow: visible;
   line-height: 1.25;
 }
-#vakbedrijven-bij-elyan .vk-avail-spacer { display: none; }
+#vakbedrijven-bij-elyan .vk-avail-spacer { display: block; }
 #vakbedrijven-bij-elyan .vk-avail span {
   white-space: nowrap;
 }
@@ -427,18 +427,39 @@
 #vakbedrijven-bij-elyan .vk-foot-right {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 0;
+  align-items: flex-end;
+  gap: 6px;
   min-width: 0;
-  width: 100%;
+  justify-self: end;
 }
-#vakbedrijven-bij-elyan .vk-deal { display: none !important; }
+#vakbedrijven-bij-elyan .vk-deal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 1px;
+}
+#vakbedrijven-bij-elyan .vk-deal-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 450;
+  color: #656565;
+  line-height: 1.2;
+}
+#vakbedrijven-bij-elyan .vk-deal-price {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #111111;
+  white-space: nowrap;
+  line-height: 1.2;
+}
 #vakbedrijven-bij-elyan .vk-profile-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 5px;
-  width: 100%;
   height: 40px;
   padding: 0 16px;
   border-radius: 999px;
@@ -450,7 +471,7 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
-  max-width: none;
+  max-width: 100%;
   box-sizing: border-box;
 }
 #vakbedrijven-bij-elyan .vk-profile-btn svg { width: 14px; height: 14px; flex: 0 0 auto; }
@@ -475,9 +496,10 @@
   #vakbedrijven-bij-elyan .vk-features li { font-size: 13.5px; }
   #vakbedrijven-bij-elyan .vk-features svg { width: 14px; height: 14px; }
   #vakbedrijven-bij-elyan .vk-features { row-gap: 16px; }
-  #vakbedrijven-bij-elyan .vk-body-foot { gap: 12px; padding-top: 16px; }
+  #vakbedrijven-bij-elyan .vk-body-foot { column-gap: 12px; padding-top: 16px; }
   #vakbedrijven-bij-elyan .vk-avail { font-size: 14px; }
   #vakbedrijven-bij-elyan .vk-avail svg { width: 14px; height: 14px; }
+  #vakbedrijven-bij-elyan .vk-deal-price { font-size: 16px; }
   #vakbedrijven-bij-elyan .vk-profile-btn {
     height: 42px;
     font-size: 14.5px;
