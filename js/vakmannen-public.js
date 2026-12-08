@@ -47,7 +47,10 @@
   var d1PreviewLatched = (function () {
     try {
       if (!isSafeMarketplacePreviewHost()) return false;
-      return new URLSearchParams(location.search || '').get('d1cards') === '1';
+      if (new URLSearchParams(location.search || '').get('d1cards') === '1') return true;
+      // Deep links into demo profile slugs keep the illustrative path without API supply.
+      var m = String(location.pathname || '').match(/^\/vakmannen\/(preview-[^/]+)\/?$/i);
+      return !!(m && m[1]);
     } catch (e) {
       return false;
     }
@@ -55,6 +58,13 @@
 
   function isExplicitD1Preview() {
     return d1PreviewLatched;
+  }
+
+  function withD1Query(href) {
+    if (!isExplicitD1Preview()) return href;
+    var s = String(href || '');
+    if (/[?&]d1cards=1(?:&|$)/.test(s)) return s;
+    return s + (s.indexOf('?') >= 0 ? '&' : '?') + 'd1cards=1';
   }
 
   /** `?filters=1` (homepage "Filters" button) opens the filter sheet once after the first render. */
@@ -69,11 +79,54 @@
   /** Capacity options exposed in the UI — real API states only (unknown capacity is never inferred). */
   var VISIBLE_CAPACITY = ['', 'available', 'limited'];
 
+  var FAV_STORAGE_KEY = 'elyan.vk.favorites.v1';
+  var VIEW_STORAGE_KEY = 'elyan.vk.view.v1';
+
+  function readFavoriteSlugs() {
+    try {
+      var raw = localStorage.getItem(FAV_STORAGE_KEY);
+      var parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(function (s) { return typeof s === 'string' && s; }) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function writeFavoriteSlugs(list) {
+    try {
+      localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list.slice(0, 200)));
+    } catch (e) { /* ignore */ }
+  }
+
+  function isFavoriteSlug(slug) {
+    return readFavoriteSlugs().indexOf(slug) >= 0;
+  }
+
+  function toggleFavoriteSlug(slug) {
+    if (!slug) return false;
+    var list = readFavoriteSlugs();
+    var i = list.indexOf(slug);
+    if (i >= 0) list.splice(i, 1);
+    else list.push(slug);
+    writeFavoriteSlugs(list);
+    return list.indexOf(slug) >= 0;
+  }
+
+  function readViewMode() {
+    try {
+      var v = sessionStorage.getItem(VIEW_STORAGE_KEY);
+      if (v === 'list' || v === 'cards') return v;
+    } catch (e) { /* ignore */ }
+    return 'list';
+  }
+
   var state = {
     mode: 'marketplace',
     applied: SearchIntent.emptyIntent(),
     draft: null,
     locationQuery: '',
+    freeQuery: '',
+    viewMode: readViewMode(),
     sheetOpen: false,
     sheetReturnFocus: null,
     results: [],
@@ -569,120 +622,457 @@
     );
   }
 
-  function googleCompareHtml(g) {
-    if (!(g && g.show && g.status === 'live' && g.rating != null && g.count != null)) {
-      return '<p class="vk-google is-missing">Nog geen reviews</p>';
+  function specialtyLineHtml(card) {
+    var parts = [];
+    if (card && Array.isArray(card.serviceChips)) {
+      card.serviceChips.forEach(function (c) {
+        var t = String(c || '').trim();
+        if (t) parts.push(t);
+      });
     }
+    if (!parts.length && card && card.specialtyLine) {
+      String(card.specialtyLine)
+        .split(/[·•|,]/)
+        .forEach(function (p) {
+          var t = String(p || '').trim();
+          if (t) parts.push(t);
+        });
+    }
+    if (!parts.length) {
+      var trade = categoryLabel(card && card.primaryCategoryId);
+      if (trade) parts.push(trade);
+    }
+    if (!parts.length) return '';
     return (
-      '<p class="vk-google">' +
-        '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-          '<path fill="currentColor" d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.6-.5L12 3.2l2.4 6.1 6.6.5-4.8 4.2 1.6 6.5z"/>' +
-        '</svg>' +
-        '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
-        '<span>(' + esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + ')</span>' +
+      '<p class="vk-specs">' +
+      parts
+        .slice(0, 4)
+        .map(function (p) {
+          return '<span>' + esc(p) + '</span>';
+        })
+        .join('<span class="vk-dot" aria-hidden="true">•</span>') +
       '</p>'
     );
   }
 
-  function visitCompareHtml(card) {
-    var visit = String((card && card.visitLabel) || '').trim();
-    if (!visit) {
+  function cardCategoryLabel(card) {
+    return categoryLabel(card && card.primaryCategoryId) || 'Renovatie';
+  }
+
+  function cardLocationText(card) {
+    var city = String((card && card.city) || '').trim();
+    var province = String((card && card.province) || '').trim();
+    if (city && province && city !== province) return city + ' · ' + province;
+    if (city) return city;
+    var area = String((card && card.serviceAreaText) || '').trim();
+    return area || '';
+  }
+
+  function cardGalleryUrls(card) {
+    var out = [];
+    var seen = {};
+    function push(url) {
+      var safe = safeUrl(url);
+      if (!safe || seen[safe]) return;
+      seen[safe] = true;
+      out.push(safe);
+    }
+    push(card && card.coverUrl);
+    (card && card.gallery || []).forEach(push);
+    (card && card.assets || []).forEach(function (a) { push(a && a.url); });
+    return out.slice(0, 5);
+  }
+
+  function cardRatingHtml(card) {
+    var g = card && card.google;
+    var hasRating = !!(g && g.show && g.status === 'live' && g.rating != null && g.count != null);
+    if (!hasRating) {
       return (
-        '<div class="vk-avail is-missing">' +
-          '<span class="vk-avail-label">Eerste plaatsbezoek</span>' +
-          '<span class="vk-avail-value">Niet opgegeven</span>' +
+        '<div class="vk-rating is-missing">' +
+          '<span class="vk-rating-badge">Nieuw</span>' +
+          '<span class="vk-rating-count">Nog geen reviews</span>' +
         '</div>'
       );
     }
     return (
-      '<div class="vk-avail">' +
-        '<span class="vk-avail-label">Eerste plaatsbezoek</span>' +
-        '<span class="vk-avail-value">' + esc(visit.charAt(0).toUpperCase() + visit.slice(1)) + '</span>' +
+      '<div class="vk-rating">' +
+        '<span class="vk-rating-badge">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z" fill="currentColor"/></svg>' +
+          esc(String(g.rating).replace('.', ',')) +
+        '</span>' +
+        '<span class="vk-rating-count">' +
+          esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') +
+        '</span>' +
       '</div>'
     );
   }
 
-  function priceCompareHtml(card) {
-    var line = String((card && card.priceLine) || '').trim() || 'Prijs op aanvraag';
-    var onRequest = !hasPublicPricing(card) || /aanvraag/i.test(line);
-    var unit = '';
-    if (card && card.selectedPricing && card.selectedPricing.unitHint) {
-      unit = String(card.selectedPricing.unitHint).trim();
+  function cardAvailValue(card) {
+    var visit = String((card && card.visitLabel) || '').trim();
+    if (!visit) return '';
+    var core = visit.replace(/^beschikbaar\s+/i, '').trim();
+    if (!core) return '';
+    if (/^binnen\s/i.test(core)) {
+      return 'Beschikbaar ' + core.charAt(0).toLowerCase() + core.slice(1);
     }
-    if (card && card.illustrative) {
-      unit = unit ? unit.replace(/\s*·\s*indicatie/i, '') + ' · voorbeeldprijs' : 'voorbeeldprijs';
+    return core.charAt(0).toUpperCase() + core.slice(1);
+  }
+
+  function cardPriceValue(card) {
+    var raw = '';
+    if (card && card.priceLine && String(card.priceLine).trim()) raw = String(card.priceLine).trim();
+    else if (card && card.pricing && card.pricing[0] && card.pricing[0].displayString) {
+      raw = String(card.pricing[0].displayString).trim();
     }
-    if (onRequest) {
-      return (
-        '<div class="vk-price-block">' +
-          '<span class="vk-price-label">Richtprijs</span>' +
-          '<p class="vk-price is-fallback">Op aanvraag</p>' +
-          '<span class="vk-price-unit">' +
-          esc(card && card.illustrative ? 'geen publieke richtprijs · voorbeeld' : 'geen publieke richtprijs') +
-          '</span>' +
-        '</div>'
-      );
+    if (!raw) return '';
+    return raw
+      .replace(/\s*[–—-]\s*/g, '\u00a0–\u00a0')
+      .replace(/€\s+/g, '€\u00a0');
+  }
+
+  function shortenFeatureLabel(label) {
+    var s = String(label || '').trim();
+    if (s === 'Geverifieerd' || s === 'Geverifieerd vakman') return 'Geverifieerd';
+    if (/^geverifieerde?\s+vakman$/i.test(s)) return 'Geverifieerd';
+    if (/ jaar ervaring$/i.test(s)) return s.replace(' jaar ervaring', ' j. ervaring');
+    if (/ j\. erv\.?$/i.test(s)) return s.replace(/ j\. erv\.?$/i, ' j. ervaring');
+    return s;
+  }
+
+  function featureOverlapsCategory(label, cat) {
+    var low = String(label || '').toLowerCase();
+    if (!cat || !low) return false;
+    if (low === cat || cat.indexOf(low) >= 0 || low.indexOf(cat) >= 0) return true;
+    var stems = ['dak', 'bad', 'keuk', 'raam', 'rame', 'deur', 'isol', 'verw', 'warm', 'elek', 'gevel', 'vloer', 'parket', 'tegel', 'schild'];
+    for (var i = 0; i < stems.length; i++) {
+      var st = stems[i];
+      if (cat.indexOf(st) >= 0 && low.indexOf(st) >= 0) return true;
     }
+    return false;
+  }
+
+  function cardFeatureItems(card) {
+    var items = [];
+    var cat = String(cardCategoryLabel(card) || '').toLowerCase();
+    function add(raw) {
+      var label = shortenFeatureLabel(raw);
+      if (!label) return;
+      if (items.indexOf(label) >= 0) return;
+      if (label !== 'Geverifieerd' && featureOverlapsCategory(label, cat)) return;
+      items.push(label);
+    }
+    if (isPublishedVerified(card)) items.push('Geverifieerd');
+    if (card && card.prefer) add(card.prefer);
+    if (card && card.strength) add(card.strength);
+    ((card && (card.serviceChips || card.specialisations)) || []).forEach(add);
+    if (card && card.yearsActive && Number(card.yearsActive) > 0) {
+      add(String(card.yearsActive) + ' j. ervaring');
+    }
+    if (card && card.teamSize) add(card.teamSize);
+    return items.slice(0, 4);
+  }
+
+  /** Lucide-style outline icons (24×24, stroke 1.75) — one consistent set for card traits. */
+  function lucideSvg(name) {
+    var sw = '1.75';
+    var a = ' fill="none" stroke="currentColor" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"';
+    var inner = '';
+    switch (name) {
+      case 'badge-check':
+        inner =
+          '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"' + a + '/>' +
+          '<path d="m9 12 2 2 4-4"' + a + '/>';
+        break;
+      case 'shield-check':
+        inner =
+          '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"' + a + '/>' +
+          '<path d="m9 12 2 2 4-4"' + a + '/>';
+        break;
+      case 'award':
+        inner =
+          '<path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"' + a + '/>' +
+          '<circle cx="12" cy="8" r="6"' + a + '/>';
+        break;
+      case 'leaf':
+        inner =
+          '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"' + a + '/>' +
+          '<path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"' + a + '/>';
+        break;
+      case 'zap':
+        inner = '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"' + a + '/>';
+        break;
+      case 'wrench':
+        inner =
+          '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"' + a + '/>';
+        break;
+      case 'sprout':
+        inner =
+          '<path d="M7 20h10"' + a + '/>' +
+          '<path d="M10 20c5.5-2.5.8-6.4 3-10"' + a + '/>' +
+          '<path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"' + a + '/>' +
+          '<path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"' + a + '/>';
+        break;
+      case 'users':
+        inner =
+          '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"' + a + '/>' +
+          '<circle cx="9" cy="7" r="4"' + a + '/>' +
+          '<path d="M22 21v-2a4 4 0 0 0-3-3.87"' + a + '/>' +
+          '<path d="M16 3.13a4 4 0 0 1 0 7.75"' + a + '/>';
+        break;
+      case 'calendar-check':
+        inner =
+          '<path d="M8 2v4"' + a + '/>' +
+          '<path d="M16 2v4"' + a + '/>' +
+          '<rect width="18" height="18" x="3" y="4" rx="2"' + a + '/>' +
+          '<path d="M3 10h18"' + a + '/>' +
+          '<path d="m9 16 2 2 4-4"' + a + '/>';
+        break;
+      case 'calendar-days':
+        inner =
+          '<path d="M8 2v4"' + a + '/>' +
+          '<path d="M16 2v4"' + a + '/>' +
+          '<rect width="18" height="18" x="3" y="4" rx="2"' + a + '/>' +
+          '<path d="M3 10h18"' + a + '/>' +
+          '<path d="M8 14h.01"' + a + '/>' +
+          '<path d="M12 14h.01"' + a + '/>' +
+          '<path d="M16 14h.01"' + a + '/>' +
+          '<path d="M8 18h.01"' + a + '/>' +
+          '<path d="M12 18h.01"' + a + '/>' +
+          '<path d="M16 18h.01"' + a + '/>';
+        break;
+      case 'sparkles':
+        inner =
+          '<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"' + a + '/>' +
+          '<path d="M20 2v4"' + a + '/>' +
+          '<path d="M22 4h-4"' + a + '/>' +
+          '<circle cx="4" cy="20" r="2"' + a + '/>';
+        break;
+      case 'ruler':
+        inner =
+          '<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"' + a + '/>' +
+          '<path d="m14.5 12.5 2-2"' + a + '/>' +
+          '<path d="m11.5 9.5 2-2"' + a + '/>' +
+          '<path d="m8.5 6.5 2-2"' + a + '/>' +
+          '<path d="m17.5 15.5 2-2"' + a + '/>';
+        break;
+      case 'hammer':
+        inner =
+          '<path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"' + a + '/>' +
+          '<path d="m18 15 4-4"' + a + '/>' +
+          '<path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586l.814.814"' + a + '/>';
+        break;
+      case 'house':
+        inner =
+          '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"' + a + '/>' +
+          '<path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"' + a + '/>';
+        break;
+      case 'shower-head':
+        inner =
+          '<path d="m4 4 2.5 2.5"' + a + '/>' +
+          '<path d="M13.5 6.5a4.95 4.95 0 0 0-7 7"' + a + '/>' +
+          '<path d="M15 5 5 15"' + a + '/>' +
+          '<path d="M14 17v.01"' + a + '/>' +
+          '<path d="M10 16v.01"' + a + '/>' +
+          '<path d="M13 13v.01"' + a + '/>' +
+          '<path d="M16 10v.01"' + a + '/>' +
+          '<path d="M11 20v.01"' + a + '/>' +
+          '<path d="M17 14v.01"' + a + '/>' +
+          '<path d="M20 11v.01"' + a + '/>';
+        break;
+      case 'paint-roller':
+        inner =
+          '<rect width="16" height="6" x="2" y="2" rx="2"' + a + '/>' +
+          '<path d="M10 16v-2a2 2 0 0 1 2-2h8a2 2 0 0 0 2-2V7"' + a + '/>' +
+          '<path d="M14 18v2a2 2 0 0 1-2 2H8"' + a + '/>';
+        break;
+      case 'radiator':
+        inner =
+          '<path d="M2 12h20"' + a + '/>' +
+          '<path d="M4 6v12"' + a + '/>' +
+          '<path d="M8 6v12"' + a + '/>' +
+          '<path d="M12 6v12"' + a + '/>' +
+          '<path d="M16 6v12"' + a + '/>' +
+          '<path d="M20 6v12"' + a + '/>' +
+          '<path d="M6 4h.01"' + a + '/>' +
+          '<path d="M10 4h.01"' + a + '/>' +
+          '<path d="M14 4h.01"' + a + '/>' +
+          '<path d="M18 4h.01"' + a + '/>';
+        break;
+      case 'grid-2x2':
+        inner =
+          '<rect width="18" height="18" x="3" y="3" rx="2"' + a + '/>' +
+          '<path d="M3 12h18"' + a + '/>' +
+          '<path d="M12 3v18"' + a + '/>';
+        break;
+      default:
+        inner = '<path d="M20 6 9 17l-5-5"' + a + '/>';
+    }
+    return '<svg class="vk-feat-ico" viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
+  }
+
+  function featureIconName(label) {
+    var s = String(label || '').toLowerCase();
+    if (/geverifieerd|verified|badge/.test(s)) return 'badge-check';
+    if (/garantie|veilig|keuring|shield/.test(s)) return 'shield-check';
+    if (/ervaring|jaar|award|j\.\s*erv/.test(s)) return 'award';
+    if (/energie-expert|energie\b|leaf/.test(s)) return 'leaf';
+    if (/inloop|douche|shower/.test(s)) return 'shower-head';
+    if (/schilder|verf|paint/.test(s)) return 'paint-roller';
+    if (/verwarming|warmtepomp|radiator|centrale verw/.test(s)) return 'radiator';
+    if (/snelle|offerte|laadpa|zap|bliksem|elektr/.test(s)) return 'zap';
+    if (/onderhoud|voeg|wrench|techniek/.test(s)) return 'wrench';
+    if (/duurzaam|sprout|milieu|materiaal/.test(s)) return 'sprout';
+    if (/eigen team|team|users|ploeg/.test(s)) return 'users';
+    if (/planning|stappen|calendar-check|duidelijke/.test(s)) return 'calendar-check';
+    if (/afwerking|nette|strakke|sparkle|plaatsing|werf/.test(s)) return 'sparkles';
+    if (/maatwerk|ruler|parket|tegel/.test(s)) return 'ruler';
+    if (/montage|hammer/.test(s)) return 'hammer';
+    if (/domotica|woning|huis|binnen|buiten|renovatie/.test(s)) return 'house';
+    if (/beschikbaar|calendar/.test(s)) return 'calendar-days';
+    return 'check';
+  }
+
+  function cardFeaturesHtml(card) {
+    var items = cardFeatureItems(card);
+    if (!items.length) return '';
     return (
-      '<div class="vk-price-block">' +
-        '<span class="vk-price-label">Richtprijs</span>' +
-        '<p class="vk-price">' + esc(line) + '</p>' +
-        '<span class="vk-price-unit">' + esc(unit || 'indicatie · geen offerte') + '</span>' +
-      '</div>'
+      '<ul class="vk-features">' +
+        items.map(function (label) {
+          return (
+            '<li>' +
+              lucideSvg(featureIconName(label)) +
+              '<span>' + esc(label) + '</span>' +
+            '</li>'
+          );
+        }).join('') +
+      '</ul>'
     );
+  }
+
+  function isPublishedVerified(card) {
+    if (!card) return false;
+    if (card.elyanVerified === false || card.verified === false) return false;
+    // Published marketplace supply is ELYAN-checked.
+    // Illustrative ?d1cards=1 previews mirror the verified chrome for UI review only.
+    if (card.illustrative || card.isSample || card.isExample) return isExplicitD1Preview();
+    return true;
   }
 
   /**
-   * Marketplace results card — compact horizontal listing.
-   * Google only when live verified snapshot fields are present.
-   * No fabricated ELYAN quality scores.
+   * Premium marketplace card — screenshot layout, ELYAN palette.
+   * Fav + carousel independent. No invented ratings/prices/certs.
+   * Topkeuze only when card.topChoice is explicitly set (demo chrome).
    */
   function rowHtml(card) {
     if (!card || !card.slug) return '';
-    var href = '/vakmannen/' + encodeURIComponent(card.slug);
-    var img = safeUrl(card.coverUrl);
-    var media = img
-      ? '<img src="' + esc(img) + '" alt="" loading="lazy" decoding="async">'
-      : '<span class="vk-media-ph" aria-hidden="true">ELYAN</span>';
-    var trade = categoryLabel(card.primaryCategoryId) || 'Vakgebied';
-    var area = String(card.serviceAreaText || '').trim() || 'Werkgebied niet opgegeven';
-    var full = isTemporarilyFull(card);
+    var href = card.profilePath
+      ? card.profilePath
+      : withD1Query('/vakmannen/' + encodeURIComponent(card.slug));
+    var gallery = cardGalleryUrls(card);
     var illustrative = !!(card.illustrative || card.isSample || card.isExample);
-    var meta = trade + ' · ' + area;
+    var topChoice = !!(card.topChoice && (illustrative || card.topChoice === true));
+    var full = isTemporarilyFull(card);
+    var favOn = isFavoriteSlug(card.slug);
+    var verified = isPublishedVerified(card);
+    var cat = cardCategoryLabel(card);
+    var loc = cardLocationText(card);
+    var avail = cardAvailValue(card);
+    var price = cardPriceValue(card);
+    var metaLine = loc || '';
+    var slides = gallery.length
+      ? gallery.map(function (src, i) {
+          return (
+            '<div class="vk-slide' + (i === 0 ? ' is-active' : '') + '" data-slide="' + i + '">' +
+              '<img src="' + esc(src) + '" alt="' + esc((card.displayName || 'Vakbedrijf') + ' — projectfoto ' + (i + 1)) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">' +
+            '</div>'
+          );
+        }).join('')
+      : '<div class="vk-slide is-active"><span class="vk-media-ph" aria-hidden="true">ELYAN</span></div>';
+    var dots = gallery.length > 1
+      ? (
+          '<div class="vk-dots" aria-hidden="true">' +
+            gallery.map(function (_, i) {
+              return '<span class="vk-dot' + (i === 0 ? ' is-active' : '') + '"></span>';
+            }).join('') +
+          '</div>'
+        )
+      : '';
+    var mediaBadge = topChoice
+      ? '<span class="vk-media-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Topkeuze</span>'
+      : (illustrative ? '<span class="vk-demo-chip">Voorbeeld</span>' : '');
+    var mediaNav = gallery.length > 1
+      ? (
+          '<button type="button" class="vk-media-nav vk-media-prev" data-carousel-prev aria-label="Vorige foto">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>' +
+          '<button type="button" class="vk-media-nav vk-media-next" data-carousel-next aria-label="Volgende foto">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</button>'
+        )
+      : '';
     return (
-      '<a class="vk-card' +
+      '<article class="vk-card' +
         (full ? ' is-at-capacity' : '') +
         (illustrative ? ' is-illustrative' : '') +
-        '" href="' +
-        href +
-        '">' +
-        '<div class="vk-media">' +
-        media +
-        '</div>' +
-        '<div class="vk-body">' +
-          '<div class="vk-top">' +
-            '<div class="vk-name-row">' +
-              '<h3 class="vk-name">' +
-              esc(card.displayName || 'Vakbedrijf') +
-              '</h3>' +
-              (illustrative
-                ? '<span class="vk-sample-badge">Voorbeeldbedrijf</span>'
-                : '') +
+        (topChoice ? ' is-top-choice' : '') +
+        '" data-slug="' + esc(card.slug) + '">' +
+        '<div class="vk-card-shell">' +
+          '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
+            '<div class="vk-slides">' + slides + '</div>' +
+            mediaNav +
+            dots +
+            mediaBadge +
+            '<button type="button" class="vk-fav' + (favOn ? ' is-on' : '') + '" data-fav-slug="' + esc(card.slug) + '"' +
+              ' aria-pressed="' + (favOn ? 'true' : 'false') + '"' +
+              ' aria-label="' + (favOn ? 'Verwijder uit favorieten' : 'Bewaar als favoriet') + '">' +
+              '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+                (favOn
+                  ? '<path fill="currentColor" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>'
+                  : '<path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>') +
+              '</svg>' +
+            '</button>' +
+          '</div>' +
+          '<div class="vk-body">' +
+            '<div class="vk-body-main">' +
+              '<div class="vk-body-head">' +
+                '<div class="vk-title-block">' +
+                  '<h3 class="vk-name">' +
+                    '<a class="vk-name-text" href="' + href + '">' + esc(card.displayName || 'Vakbedrijf') + '</a>' +
+                    (verified
+                      ? '<span class="vk-verified" title="Geverifieerd op ELYAN" aria-label="Geverifieerd">' +
+                          '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.2 12.2 2.4 2.4 5.2-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                        '</span>'
+                      : '') +
+                  '</h3>' +
+                  (metaLine || cat
+                    ? '<p class="vk-loc">' + esc(cat && metaLine ? (cat + ' · ' + metaLine) : (metaLine || cat)) + '</p>'
+                    : '') +
+                '</div>' +
+                cardRatingHtml(card) +
+              '</div>' +
+              cardFeaturesHtml(card) +
             '</div>' +
-            '<p class="vk-meta">' +
-            esc(meta) +
-            '</p>' +
-            googleCompareHtml(card.google) +
+            '<div class="vk-body-foot">' +
+              (avail
+                ? '<p class="vk-avail">' +
+                    lucideSvg('calendar-days') +
+                    '<span>' + esc(avail) + '</span>' +
+                  '</p>'
+                : '<span class="vk-avail-spacer" aria-hidden="true"></span>') +
+              '<div class="vk-foot-right">' +
+                '<div class="vk-deal">' +
+                  '<span class="vk-deal-label">Richtprijs</span>' +
+                  '<span class="vk-deal-price">' + esc(price || 'Op aanvraag') + '</span>' +
+                '</div>' +
+                '<a class="vk-profile-btn" href="' + href + '">' +
+                  'Bekijk profiel' +
+                  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+                '</a>' +
+              '</div>' +
+            '</div>' +
           '</div>' +
-          '<div class="vk-compare">' +
-            visitCompareHtml(card) +
-            priceCompareHtml(card) +
-          '</div>' +
-          '<span class="vk-chevron" aria-hidden="true">' +
-          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 5 7 7-7 7"/></svg>' +
-          '</span>' +
         '</div>' +
-      '</a>'
+      '</article>'
     );
   }
 
@@ -1206,58 +1596,172 @@
     return { work: work, loc: loc };
   }
 
-  /** Mobile: one compact bar instead of the full form; tapping it opens the filter screen. */
-  function searchSummaryHtml() {
-    var parts = searchSummaryParts();
+  function chipIcon(id) {
+    if (id === 'all') return lucideSvg('wrench');
+    if (id === 'isolatie') return lucideSvg('house');
+    if (id === 'verwarming') return lucideSvg('radiator');
+    if (id === 'elektriciteit') return lucideSvg('zap');
+    if (id === 'schilderwerken') return lucideSvg('paint-roller');
+    if (id === 'dakwerken') return lucideSvg('house');
+    if (id === 'meer') return lucideSvg('grid-2x2');
+    return lucideSvg('wrench');
+  }
+
+  /** Horizontal category tiles — real taxonomy, selected state. */
+  function categoryChipsHtml() {
+    var active = (state.applied.work && state.applied.work.categoryId) || '';
+    var n = activeRefinementCount(state.applied);
+    var featured = ['isolatie', 'verwarming', 'elektriciteit', 'schilderwerken'];
+    var tiles = [
+      { id: '', label: 'Alle vakmannen', icon: 'all', selected: !active }
+    ];
+    featured.forEach(function (id) {
+      var label = categoryLabel(id) || id;
+      if (id === 'schilderwerken') label = 'Schilderwerk';
+      tiles.push({ id: id, label: label, icon: id, selected: active === id });
+    });
     return (
-      '<button type="button" class="vk-search-summary" id="vkSearchSummary" aria-haspopup="dialog" aria-controls="filtersDrawer"' +
-        ' aria-label="Zoekopdracht wijzigen: ' + esc(parts.work) + (parts.loc ? ', ' + esc(parts.loc) : '') + '">' +
-        '<svg class="vk-tool-ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
-        '<span class="vk-search-summary-text">' +
-          '<span class="vk-search-summary-work">' + esc(parts.work) + '</span>' +
-          '<span class="vk-search-summary-loc">' + esc(parts.loc || 'Alle locaties') + '</span>' +
-        '</span>' +
-        '<span class="vk-search-summary-edit" aria-hidden="true">Wijzig</span>' +
-      '</button>'
+      '<div class="vk-cats" aria-label="Vakgebieden">' +
+        tiles.map(function (t) {
+          return (
+            '<button type="button" class="vk-cat-tile' + (t.selected ? ' is-selected' : '') + '" data-cat-chip="' + esc(t.id) + '"' +
+              (t.selected ? ' aria-current="true"' : '') + '>' +
+              '<span class="vk-cat-ico">' + chipIcon(t.icon) + '</span>' +
+              '<span class="vk-cat-label">' + esc(t.label) + '</span>' +
+            '</button>'
+          );
+        }).join('') +
+        '<button type="button" class="vk-cat-tile" id="vkCatMore" aria-haspopup="dialog">' +
+          '<span class="vk-cat-ico">' + chipIcon('meer') + '</span>' +
+          '<span class="vk-cat-label">Meer</span>' +
+        '</button>' +
+        '<button type="button" class="vk-cat-tile vk-cat-tile--filters" id="toggleFilters" aria-haspopup="dialog" aria-controls="filtersDrawer"' +
+          (n ? ' aria-label="Filters, ' + n + ' actief"' : ' aria-label="Filters openen"') + '>' +
+          '<span class="vk-cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>' +
+          '<span class="vk-cat-label">Filters' + (n ? ' (' + n + ')' : '') + '</span>' +
+        '</button>' +
+      '</div>'
     );
   }
 
-  /** Desktop: Vakgebied + Locatie inline above the results. */
-  function searchFormHtml() {
-    var catId = state.applied.work.categoryId || '';
-    var catOptions = '<option value="">Alle vakgebieden</option>' +
-      categoryList().map(function (c) {
-        return '<option value="' + esc(c.id) + '"' + (c.id === catId ? ' selected' : '') + '>' + esc(c.label) + '</option>';
-      }).join('');
+  function marketplaceSearchBarHtml() {
+    var q = state.freeQuery || '';
+    var loc = state.locationQuery || '';
     return (
-      '<form class="lab-search vk-mp-search vk-search-desktop" id="vkSearch" autocomplete="off">' +
-        '<label>Vakgebied<select name="category">' + catOptions + '</select></label>' +
-        '<label class="lab-loc">Locatie' +
-          '<input name="location" id="locInput" value="' + esc(state.locationQuery || '') + '" placeholder="Gemeente of postcode" aria-autocomplete="list" autocomplete="off">' +
-          '<div class="lab-suggest" id="locSuggest" hidden></div>' +
-        '</label>' +
-        '<button type="submit" class="btn btn-primary">Zoeken</button>' +
+      '<form class="vk-find" id="vkFind" autocomplete="off" role="search">' +
+        '<div class="vk-find-shell">' +
+          '<label class="vk-find-field vk-find-field--q">' +
+            '<span class="vk-sr">Zoeken</span>' +
+            '<svg class="vk-find-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>' +
+            '<input id="vkFindInput" name="q" type="search" value="' + esc(q) + '" placeholder="Welke klus of vakman zoek je?" aria-label="Welke klus of vakman zoek je?" enterkeyhint="search">' +
+          '</label>' +
+          '<span class="vk-find-rule" aria-hidden="true"></span>' +
+          '<label class="vk-find-field vk-find-field--loc">' +
+            '<span class="vk-sr">Locatie</span>' +
+            '<svg class="vk-find-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>' +
+            '<input id="vkFindLoc" name="location" type="search" value="' + esc(loc) + '" placeholder="Locatie" enterkeyhint="search">' +
+          '</label>' +
+          '<button type="submit" class="vk-find-go">Zoeken</button>' +
+        '</div>' +
+        '<input type="hidden" id="locInput" value="' + esc(loc) + '">' +
       '</form>'
     );
+  }
+
+  function viewToggleHtml() {
+    return '';
   }
 
   function resultsContextHtml() {
     if (state.resultsStatus !== 'ready') return '';
     var total = state.resultsTotal != null ? state.resultsTotal : 0;
     return (
-      '<p class="lab-hint vk-mp-context" data-results-total="' + total + '" aria-live="polite">' +
-        '<strong>' + total + '</strong> ' +
-        (total === 1 ? 'vakbedrijf' : 'vakbedrijven') +
-      '</p>'
+      '<div class="vk-mp-toolbar-inner">' +
+        '<h2 class="vk-section-title">Aanbevolen vakmannen</h2>' +
+        '<a class="vk-mp-all" href="/vakmannen" data-results-total="' + total + '">Bekijk alle <span aria-hidden="true">→</span></a>' +
+      '</div>'
+    );
+  }
+
+  function marketplaceHeroHtml() {
+    return (
+      '<section class="vk-mp-hero" aria-label="Intro">' +
+        '<div class="vk-mp-hero-media" aria-hidden="true">' +
+          '<img src="/assets/photos/elyan-business-residence.jpg" alt="" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high">' +
+        '</div>' +
+        '<div class="vk-mp-hero-shade" aria-hidden="true"></div>' +
+        '<div class="vk-mp-hero-inner">' +
+          '<div class="vk-mp-hero-copy">' +
+            '<h1>Vind de perfecte vakman<br>voor jouw project</h1>' +
+            '<ul class="vk-trust-list">' +
+              '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geverifieerde vakmannen</li>' +
+              '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Echte reviews</li>' +
+              '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Transparante prijzen</li>' +
+            '</ul>' +
+          '</div>' +
+          marketplaceSearchBarHtml() +
+        '</div>' +
+      '</section>'
+    );
+  }
+
+  function marketplaceBottomNavHtml() {
+    return (
+      '<nav class="vk-bnav" aria-label="Marketplace">' +
+        '<a class="vk-bnav-item is-active" href="/vakmannen" aria-current="page">' +
+          '<span class="vk-bnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4v-9.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg></span>' +
+          '<span>Overzicht</span>' +
+        '</a>' +
+        '<a class="vk-bnav-item" href="/vakmannen#favorieten">' +
+          '<span class="vk-bnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></span>' +
+          '<span>Favorieten</span>' +
+        '</a>' +
+        '<a class="vk-bnav-item" href="/vakmannen-aanvraag">' +
+          '<span class="vk-bnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M8 3v4M16 3v4M4 10h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>' +
+          '<span>Aanvragen</span>' +
+        '</a>' +
+        '<a class="vk-bnav-item" href="/berichten">' +
+          '<span class="vk-bnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 6.5h15v9.5H9.2L4.5 19.5V6.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg></span>' +
+          '<span>Berichten</span>' +
+        '</a>' +
+        '<a class="vk-bnav-item" href="/professionals/login">' +
+          '<span class="vk-bnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M5.5 19.2c1.6-3 4-4.5 6.5-4.5s4.9 1.5 6.5 4.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>' +
+          '<span>Profiel</span>' +
+        '</a>' +
+        '<button type="button" class="vk-bnav-item" id="vkBnavMore" aria-haspopup="true">' +
+          '<span class="vk-bnav-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.35" fill="currentColor"/><circle cx="12" cy="12" r="1.35" fill="currentColor"/><circle cx="18" cy="12" r="1.35" fill="currentColor"/></svg></span>' +
+          '<span>Meer</span>' +
+        '</button>' +
+      '</nav>'
+    );
+  }
+
+  function resultsSkeletonHtml() {
+    return (
+      '<div class="vk-list" aria-busy="true" aria-label="Vakbedrijven laden">' +
+        [0, 1, 2].map(function () {
+          return (
+            '<div class="vk-card vk-card--skeleton" aria-hidden="true">' +
+              '<div class="vk-card-shell">' +
+                '<div class="vk-media vk-skel"></div>' +
+                '<div class="vk-body">' +
+                  '<div class="vk-skel vk-skel-line" style="width:34%"></div>' +
+                  '<div class="vk-skel vk-skel-line" style="width:72%;height:18px"></div>' +
+                  '<div class="vk-skel vk-skel-line" style="width:55%"></div>' +
+                  '<div class="vk-skel vk-skel-line" style="width:40%;margin-top:auto"></div>' +
+                '</div>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('') +
+      '</div>'
     );
   }
 
   function resultsBodyHtml() {
     var list = state.results || [];
     var status = state.resultsStatus;
-    if (status === 'loading') {
-      return '<div class="vk-empty"><p class="lab-hint">Vakbedrijven laden…</p></div>';
-    }
+    if (status === 'loading') return resultsSkeletonHtml();
     if (status === 'error') return errorStateHtml();
     if (!list.length) {
       if (state.emptyKind === 'A') return emptyPlatformHtml();
@@ -1266,48 +1770,50 @@
       return emptyGenericHtml();
     }
     return (
-      '<div class="lab-list">' +
-        list.map(rowHtml).join('') +
+      '<div class="lab-list vk-list">' +
+        list.map(function (card) { return rowHtml(card); }).join('') +
       '</div>' +
       paginationHtml()
     );
   }
 
+  function matchCategoryFromQuery(raw) {
+    var q = String(raw || '').trim().toLowerCase();
+    if (!q) return null;
+    if (q === 'afwerking' || q.indexOf('schilder') >= 0) return 'schilderwerken';
+    var cats = categoryList();
+    for (var i = 0; i < cats.length; i++) {
+      var c = cats[i];
+      if (!c || !c.id) continue;
+      var label = String(c.label || '').toLowerCase();
+      var plural = String(c.plural || '').toLowerCase();
+      if (q === c.id || q === label || q === plural || label.indexOf(q) === 0) return c.id;
+    }
+    return null;
+  }
+
   function renderMarketplace() {
-    var n = activeRefinementCount(state.applied);
     var showFilters = state.resultsStatus === 'loading' ? !!state.filtersShown : filtersAvailable();
     state.filtersShown = showFilters;
     return (
-      '<div class="lab-wrap vk-marketplace lab-results">' +
-        '<header class="vk-mp-head" id="vk-search">' +
-          '<h1>Vind een vakbedrijf voor je renovatie</h1>' +
-          '<p class="lead">Zoek op vakgebied en de regio waar vakbedrijven werken.</p>' +
-        '</header>' +
-        searchSummaryHtml() +
-        searchFormHtml() +
-        '<div class="vk-mp-toolbar">' +
-          resultsContextHtml() +
-          '<div class="vk-mp-toolbar-actions">' +
-            sortSelectHtml() +
+      '<div class="vk-marketplace lab-results">' +
+        marketplaceHeroHtml() +
+        '<div class="lab-wrap vk-mp-panel" id="vk-search">' +
+          categoryChipsHtml() +
+          '<div class="vk-mp-toolbar">' +
+            resultsContextHtml() +
+          '</div>' +
+          activeFilterChipsHtml() +
+          '<div class="lab-results-layout' + (showFilters ? '' : ' lab-results-layout--solo') + '">' +
             (showFilters
-              ? '<button type="button" class="vk-tool-btn lab-mobile-filters" id="toggleFilters" aria-haspopup="dialog" aria-controls="filtersDrawer"' +
-                (n ? ' aria-label="Filters, ' + n + ' actief"' : '') + '>' +
-                '<svg class="vk-tool-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M6 10h8M8.5 15h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
-                '<span>Filters</span>' +
-                (n ? '<span class="vk-filter-count" aria-hidden="true">' + n + '</span>' : '') +
-              '</button>'
+              ? '<aside class="lab-filters lab-filters-desktop" aria-label="Aanvullende filters">' +
+                  filtersDesktopHtml() +
+                '</aside>'
               : '') +
+            '<div class="vk-results-col">' + resultsBodyHtml() + '</div>' +
           '</div>' +
         '</div>' +
-        activeFilterChipsHtml() +
-        '<div class="lab-results-layout' + (showFilters ? '' : ' lab-results-layout--solo') + '">' +
-          (showFilters
-            ? '<aside class="lab-filters lab-filters-desktop" aria-label="Aanvullende filters">' +
-                filtersDesktopHtml() +
-              '</aside>'
-            : '') +
-          '<div class="vk-results-col">' + resultsBodyHtml() + '</div>' +
-        '</div>' +
+        marketplaceBottomNavHtml() +
       '</div>'
     );
   }
@@ -1326,29 +1832,40 @@
     return out.slice(0, 5);
   }
 
-  function galleryHtml(p) {
+  function galleryHtml(p, opts) {
+    opts = opts || {};
     var imgs = gallerySources(p);
     if (!imgs.length) return '';
-    var desktop = '<div class="lab-gallery vk-gallery-desktop">' +
-      imgs.slice(0, 3).map(function (src, i) {
-        return '<button type="button" data-gallery-open="' + i + '"><img src="' + esc(src) + '" alt="Projectfoto ' + (i + 1) + '" loading="lazy"></button>';
+    var start = opts.skipFirst ? 1 : 0;
+    var deskImgs = imgs.slice(start, start + 3);
+    if (!deskImgs.length && imgs.length) deskImgs = imgs.slice(0, 3);
+    var mobileImgs = opts.skipFirst && imgs.length > 1 ? imgs.slice(1) : imgs;
+    if (!mobileImgs.length) mobileImgs = imgs;
+    var desktop = '<div class="lab-gallery vk-gallery-desktop vk-pro-mosaic">' +
+      deskImgs.map(function (src, i) {
+        var idx = imgs.indexOf(src);
+        if (idx < 0) idx = i;
+        return '<button type="button" data-gallery-open="' + idx + '"><img src="' + esc(src) + '" alt="Projectfoto ' + (idx + 1) + '" loading="lazy"></button>';
       }).join('') +
       '</div>';
-    var mobile = '<div class="vk-gallery-mobile" data-gallery-root>' +
+    var mobile = '<div class="vk-gallery-mobile vk-pro-mosaic-mobile" data-gallery-root>' +
       '<div class="vk-gallery-scroller" id="vkGalleryScroll">' +
-        imgs.map(function (src, i) {
-          return '<button type="button" data-gallery-open="' + i + '"><img src="' + esc(src) + '" alt="Projectfoto ' + (i + 1) + '" loading="lazy"></button>';
+        mobileImgs.map(function (src) {
+          var idx = imgs.indexOf(src);
+          if (idx < 0) idx = 0;
+          return '<button type="button" data-gallery-open="' + idx + '"><img src="' + esc(src) + '" alt="Projectfoto ' + (idx + 1) + '" loading="lazy"></button>';
         }).join('') +
       '</div>' +
       '<div class="vk-gallery-bar">' +
         '<span class="vk-gallery-count" id="vkGalleryCount">1 / ' + imgs.length + '</span>' +
         '<button type="button" class="lab-link" id="vkGalleryAll">Bekijk alle foto’s</button>' +
       '</div></div>';
-    return desktop + mobile;
+    return '<div class="vk-pro-gallery">' + desktop + mobile + '</div>';
   }
 
   function introText(p) {
     var story = p.story || {};
+    if (story.intro) return story.intro;
     if (story.whyChoose) return story.whyChoose;
     if (story.care) return story.care;
     if (p.specialtyLine) return (p.displayName || 'Dit vakbedrijf') + ' is gespecialiseerd in ' + p.specialtyLine + '.';
@@ -1394,7 +1911,7 @@
     }
 
     document.title = (p.displayName || 'Vakman') + ' | ELYAN';
-    var cover = safeUrl(p.coverUrl);
+    var cover = safeUrl(p.coverUrl) || (gallerySources(p)[0] || '');
     var place = (p.location && (p.location.gemeente || p.location.provincieLabel)) || '';
     var area = (p.serviceArea && p.serviceArea.publicText) || '—';
     var start = (p.availability && p.availability.startMonthLabel) || 'Op aanvraag';
@@ -1426,67 +1943,116 @@
     }
     var servicesHtml = (p.services || []).map(function (sv) { return '<span class="lab-strength">' + esc(sv.label || sv.id) + '</span>'; }).join('');
     var hasReviews = !!googleSection(p.google);
-    var media = cover
-      ? '<img src="' + esc(cover) + '" alt="">'
-      : '<span class="lab-row-placeholder" aria-hidden="true">ELYAN</span>';
+    var verified = !(p.elyanVerified === false || p.verified === false);
+    if (p.illustrative || p.isSample || p.isExample) verified = isExplicitD1Preview();
+    var g = p.google;
+    var hasRating = !!(g && g.show && g.status === 'live' && g.rating != null && g.count != null);
+    var metaBits = [];
+    if (place) {
+      metaBits.push(
+        '<li class="vk-pro-meta-item">' +
+          '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s5-4.2 5-8a5 5 0 1 0-10 0c0 3.8 5 8 5 8z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="9" r="1.6" fill="currentColor"/></svg>' +
+          '<span>' + esc(place) + '</span></li>'
+      );
+    }
+    if (hasRating) {
+      metaBits.push(
+        '<li class="vk-pro-meta-item">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 17.3 6.2 20.5l1.6-6.5L3 9.8l6.6-.5L12 3.2l2.4 6.1 6.6.5-4.8 4.2 1.6 6.5z"/></svg>' +
+          '<span><strong>' + esc(String(g.rating).replace('.', ',')) + '</strong> · ' +
+          esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + '</span></li>'
+      );
+    }
+    if (capacity) {
+      metaBits.push(
+        '<li class="vk-pro-meta-item' + (full ? ' is-full' : '') + '">' +
+          '<span class="vk-pro-dot" aria-hidden="true"></span>' +
+          '<span>' + esc(capacity) + '</span></li>'
+      );
+    }
+    var heroMedia = cover
+      ? '<img src="' + esc(cover) + '" alt="" fetchpriority="high" decoding="async">'
+      : '<span class="vk-pro-hero-ph" aria-hidden="true">ELYAN</span>';
+    var heroCta = full
+      ? '<p class="vk-capacity-note" role="status"><strong>Tijdelijk volzet</strong></p>' +
+        '<button type="button" class="btn btn-ghost" disabled aria-disabled="true">Vraag via ELYAN aan</button>'
+      : '<button type="button" class="btn btn-primary vk-pro-cta" id="startQuote">Vraag via ELYAN aan <span aria-hidden="true">→</span></button>';
 
     return (
-      '<div class="lab-wrap lab-profile">' +
-        '<a class="lab-link vk-back" href="/vakmannen">← Terug naar vakmannen</a>' +
-        '<header class="lab-identity">' +
-          '<div class="lab-identity-copy">' +
-            '<p class="lab-kicker">' + esc(categoryLabel(p.primaryCategoryId)) + '</p>' +
-            '<h1>' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
-            (p.specialtyLine ? '<p class="lab-identity-place">' + esc(p.specialtyLine) + '</p>' : '') +
-            (place ? '<p class="lab-identity-place">' + esc(place) + '</p>' : '') +
-            (capacity ? '<p class="vk-availability-pill' + (full ? ' is-full' : '') + '" role="status">' + esc(capacity) + '</p>' : '') +
-            starsLive(p.google) +
-          '</div>' +
-          '<div class="lab-identity-actions">' +
-            (full
-              ? '<p class="vk-capacity-note" role="status"><strong>Tijdelijk volzet</strong></p>' +
-                '<button type="button" class="btn btn-ghost" disabled aria-disabled="true">Vraag via ELYAN aan</button>'
-              : '<button type="button" class="btn btn-primary" id="startQuote">Vraag via ELYAN aan <span aria-hidden="true">→</span></button>') +
-          '</div>' +
-        '</header>' +
-        galleryHtml(p) +
-        '<nav class="lab-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
-          '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
-          '<a href="#lab-offer">Diensten &amp; prijzen</a>' +
-          (hasReviews ? '<a href="#lab-reviews">Reviews</a>' : '') +
-          '<a href="#lab-availability">Beschikbaarheid</a>' +
-        '</nav>' +
-        '<div class="lab-profile-grid"><div>' +
-          '<section class="lab-section" id="lab-overview"><h2>Over ' + esc(p.displayName || 'dit vakbedrijf') + '</h2><p>' + esc(introText(p)) + '</p>' +
-            (optionalFacts ? '<div class="lab-facts">' + optionalFacts + '</div>' : '') +
-            (strengths.length
-              ? '<div class="lab-strengths">' + strengths.map(function (s) { return '<span class="lab-strength">' + esc(s) + '</span>'; }).join('') + '</div>'
-              : '') +
-            '<div class="lab-glance">' +
-              '<div><span>Werkgebied</span><strong>' + esc(area) + '</strong></div>' +
-              '<div><span>Eerste mogelijke start</span><strong>' + esc(start) + '</strong></div>' +
-              '<div class="is-price"><span>Prijsindicatie</span><strong>' + esc(priceDisplay(p)) + '</strong></div>' +
-              '<div><span>Plaatsbezoek</span><strong>' + esc(visit) + '</strong></div>' +
+      '<div class="lab-profile vk-pro">' +
+        '<section class="vk-pro-hero" aria-label="Profiel">' +
+          '<a class="vk-pro-back" href="' + esc(withD1Query('/vakmannen')) + '">' +
+            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6 9 12l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+            'Vakmannen' +
+          '</a>' +
+          '<button type="button" class="vk-pro-hero-media" data-gallery-open="0" aria-label="Open projectfoto’s">' +
+            heroMedia +
+            '<span class="vk-pro-hero-shade" aria-hidden="true"></span>' +
+          '</button>' +
+          '<div class="vk-pro-hero-panel">' +
+            '<div class="vk-pro-eyebrow-row">' +
+              '<p class="vk-pro-eyebrow">' + esc(categoryLabel(p.primaryCategoryId) || 'Vakbedrijf') + '</p>' +
+              (verified
+                ? '<span class="vk-pro-verified"><span class="vk-pro-verified-mark" aria-hidden="true"></span>Geverifieerd</span>'
+                : '') +
             '</div>' +
-          '</section>' +
-          '<section class="lab-section" id="lab-offer"><h2>Diensten en prijzen</h2>' +
-            (servicesHtml ? '<h3 class="lab-subhead">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
-            '<h3 class="lab-subhead" id="lab-prices">Prijzen</h3>' + priceIntro + '<div class="lab-price-table">' +
-              priceRows +
-            '</div></section>' +
-          (hasReviews ? googleSection(p.google).replace('<section class="lab-section">', '<section class="lab-section" id="lab-reviews">') : '') +
-          '<section class="lab-section" id="lab-availability"><h2>Beschikbaarheid</h2><div class="lab-facts">' +
-            '<div class="lab-fact"><span>Eerste mogelijkheid</span><strong>' + esc(start) + '</strong></div>' +
-            (capacity ? '<div class="lab-fact"><span>Beschikbaarheid</span><strong>' + esc(capacity) + '</strong></div>' : '') +
-            '<div class="lab-fact"><span>Plaatsbezoek</span><strong>' + esc(visit) + '</strong></div>' +
-          '</div></section>' +
+            '<h1>' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
+            (p.specialtyLine ? '<p class="vk-pro-specialty">' + esc(p.specialtyLine) + '</p>' : '') +
+            (metaBits.length ? '<ul class="vk-pro-meta">' + metaBits.join('') + '</ul>' : '') +
+            '<div class="vk-pro-actions">' + heroCta + '</div>' +
+          '</div>' +
+        '</section>' +
+        '<div class="lab-wrap vk-pro-body">' +
+          galleryHtml(p, { skipFirst: gallerySources(p).length > 3 }) +
+          '<nav class="lab-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
+            '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
+            '<a href="#lab-offer">Diensten &amp; prijzen</a>' +
+            (hasReviews ? '<a href="#lab-reviews">Reviews</a>' : '') +
+            '<a href="#lab-availability">Beschikbaarheid</a>' +
+          '</nav>' +
+          '<div class="lab-profile-grid"><div>' +
+            '<section class="lab-section" id="lab-overview">' +
+              '<p class="vk-pro-section-kicker">Het vakbedrijf</p>' +
+              '<h2>Over ' + esc(p.displayName || 'dit vakbedrijf') + '</h2>' +
+              '<p class="vk-pro-lead">' + esc(introText(p)) + '</p>' +
+              (optionalFacts ? '<div class="lab-facts">' + optionalFacts + '</div>' : '') +
+              (strengths.length
+                ? '<div class="lab-strengths">' + strengths.map(function (s) { return '<span class="lab-strength">' + esc(s) + '</span>'; }).join('') + '</div>'
+                : '') +
+              '<div class="lab-glance">' +
+                '<div><span>Werkgebied</span><strong>' + esc(area) + '</strong></div>' +
+                '<div><span>Eerste start</span><strong>' + esc(start) + '</strong></div>' +
+                '<div class="is-price"><span>Prijsindicatie</span><strong>' + esc(priceDisplay(p)) + '</strong></div>' +
+                '<div><span>Plaatsbezoek</span><strong>' + esc(visit) + '</strong></div>' +
+              '</div>' +
+            '</section>' +
+            '<section class="lab-section" id="lab-offer">' +
+              '<p class="vk-pro-section-kicker">Aanbod</p>' +
+              '<h2>Diensten en prijzen</h2>' +
+              (servicesHtml ? '<h3 class="lab-subhead">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
+              '<h3 class="lab-subhead" id="lab-prices">Prijzen</h3>' + priceIntro +
+              '<div class="lab-price-table">' + priceRows + '</div>' +
+            '</section>' +
+            (hasReviews ? googleSection(p.google).replace('<section class="lab-section">', '<section class="lab-section" id="lab-reviews"><p class="vk-pro-section-kicker">Vertrouwen</p>') : '') +
+            '<section class="lab-section" id="lab-availability">' +
+              '<p class="vk-pro-section-kicker">Planning</p>' +
+              '<h2>Beschikbaarheid</h2>' +
+              '<div class="lab-facts">' +
+                '<div class="lab-fact"><span>Eerste mogelijkheid</span><strong>' + esc(start) + '</strong></div>' +
+                (capacity ? '<div class="lab-fact"><span>Beschikbaarheid</span><strong>' + esc(capacity) + '</strong></div>' : '') +
+                '<div class="lab-fact"><span>Plaatsbezoek</span><strong>' + esc(visit) + '</strong></div>' +
+              '</div>' +
+            '</section>' +
+          '</div>' +
+          '<aside class="lab-side-sticky" id="vk-next-step">' +
+            '<p class="vk-pro-side-kicker">Via ELYAN</p>' +
+            '<h3>Volgende stap</h3>' +
+            '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
+            requestCtaHtml(full) +
+            '<p class="lab-hint" id="vk-aanvraag-note" hidden>Je aanvraag loopt via ELYAN. Er wordt geen telefoon of e-mail van het vakbedrijf gedeeld.</p>' +
+          '</aside></div>' +
         '</div>' +
-        '<aside class="lab-side-sticky" id="vk-next-step">' +
-          '<h3>Volgende stap</h3>' +
-          '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
-          requestCtaHtml(full) +
-          '<p class="lab-hint" id="vk-aanvraag-note" hidden>Je aanvraag loopt via ELYAN. Er wordt geen telefoon of e-mail van het vakbedrijf gedeeld.</p>' +
-        '</aside></div></div>'
+      '</div>'
     );
   }
 
@@ -2103,7 +2669,7 @@
 
   function applySearchFromForm(searchForm) {
     if (state.sheetOpen) return;
-    var catVal = String(searchForm.category.value || '').trim();
+    var catVal = String((searchForm.category && searchForm.category.value) || '').trim();
     var locInput = $('#locInput');
     var locRaw = String((locInput && locInput.value) || '').trim();
     var input = intentToCreateInput(state.applied);
@@ -2124,6 +2690,62 @@
     loadResults();
   }
 
+  function applyFindQuery() {
+    if (state.sheetOpen) return;
+    var findInput = $('#vkFindInput');
+    var locField = $('#vkFindLoc') || $('#locInput');
+    var raw = String((findInput && findInput.value) || '').trim();
+    var locRaw = String((locField && locField.value) || '').trim();
+    state.freeQuery = raw;
+    var input = intentToCreateInput(state.applied);
+    input.page = 1;
+    input.pageSize = MARKETPLACE_PAGE_SIZE;
+    var matchedCat = matchCategoryFromQuery(raw);
+    if (matchedCat) {
+      input.categoryId = matchedCat;
+      if (input.serviceId && !Taxonomy.isServiceId(matchedCat, input.serviceId)) input.serviceId = null;
+    }
+    state.locationQuery = resolveLocationInput(locRaw, input);
+    if (!locRaw) {
+      input.postcode = null;
+      input.gemeente = null;
+      input.provincieId = null;
+      state.locationQuery = '';
+    }
+    var locHidden = $('#locInput');
+    if (locHidden) locHidden.value = state.locationQuery || '';
+    state.applied = coerceConsumerSort(ensureMarketplacePaging(SearchIntent.createIntent(input)));
+    syncDraftFromApplied();
+    trackAnalyticsOnce('mp_find_' + ((state.applied.work && state.applied.work.categoryId) || 'all'), 'marketplace_search', {
+      category: (state.applied.work && state.applied.work.categoryId) || 'all'
+    });
+    syncAppliedUrl(false);
+    render();
+    loadResults();
+  }
+
+  function applyCategoryChip(categoryId) {
+    if (state.sheetOpen) return;
+    var input = intentToCreateInput(state.applied);
+    input.categoryId = categoryId || null;
+    input.serviceId = null;
+    input.page = 1;
+    input.pageSize = MARKETPLACE_PAGE_SIZE;
+    state.applied = coerceConsumerSort(ensureMarketplacePaging(SearchIntent.createIntent(input)));
+    syncDraftFromApplied();
+    syncAppliedUrl(false);
+    render();
+    loadResults();
+  }
+
+  function setViewMode(mode) {
+    state.viewMode = mode === 'list' ? 'list' : 'cards';
+    try {
+      sessionStorage.setItem(VIEW_STORAGE_KEY, state.viewMode);
+    } catch (e) { /* ignore */ }
+    render();
+  }
+
   function applySort(sortId) {
     if (state.sheetOpen) return;
     var api = SortRegistry.toConsumerSort(sortId, sortCtx());
@@ -2135,18 +2757,127 @@
     loadResults();
   }
 
-  function bindCommon() {
-    var summary = $('#vkSearchSummary');
-    if (summary) summary.addEventListener('click', function () { openFilterSheet('search'); });
+  function syncFindPlaceholders() {
+    var findInput = $('#vkFindInput');
+    if (!findInput) return;
+    var full = 'Welke klus of vakman zoek je?';
+    var mid = 'Welke klus of vakman?';
+    var short = 'Welke klus?';
+    findInput.placeholder = full;
+    var room = findInput.clientWidth || 0;
+    var narrow = window.matchMedia('(max-width: 430px)').matches;
+    if (narrow || (room > 0 && room < 180)) findInput.placeholder = mid;
+    if (room > 0 && room < 128) findInput.placeholder = short;
+  }
 
-    var search = $('#vkSearch');
-    if (search) {
-      search.addEventListener('submit', function (e) {
+  function bindCommon() {
+    var find = $('#vkFind');
+    if (find) {
+      find.addEventListener('submit', function (e) {
         e.preventDefault();
-        applySearchFromForm(search);
+        applyFindQuery();
       });
     }
-    bindLoc();
+    syncFindPlaceholders();
+    if (!window.__vkFindPhBound) {
+      window.__vkFindPhBound = true;
+      window.addEventListener('resize', syncFindPlaceholders);
+    }
+
+    $all('[data-cat-chip]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyCategoryChip(btn.getAttribute('data-cat-chip') || '');
+      });
+    });
+    var moreCat = $('#vkCatMore');
+    if (moreCat) {
+      moreCat.addEventListener('click', function () {
+        openFilterSheet('search');
+      });
+    }
+
+    $all('[data-open-filter]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-open-filter') || 'filters';
+        if (mode === 'location') openFilterSheet('search');
+        else if (mode === 'availability') openFilterSheet('filters');
+        else openFilterSheet(mode);
+      });
+    });
+
+    $all('[data-view-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        setViewMode(btn.getAttribute('data-view-mode'));
+      });
+    });
+
+    $all('[data-fav-slug]').forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var slug = btn.getAttribute('data-fav-slug');
+        var on = toggleFavoriteSlug(slug);
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on ? 'Verwijder uit favorieten' : 'Bewaar als favoriet');
+        btn.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          (on
+            ? '<path fill="currentColor" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>'
+            : '<path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>') +
+          '</svg>';
+      });
+    });
+
+    $all('[data-card-carousel]').forEach(function (root) {
+      var slides = $all('.vk-slide', root);
+      var dots = $all('.vk-dot', root);
+      if (slides.length < 2) return;
+      var idx = 0;
+      var startX = 0;
+      var swiped = false;
+      function show(next) {
+        idx = (next + slides.length) % slides.length;
+        slides.forEach(function (s, i) { s.classList.toggle('is-active', i === idx); });
+        dots.forEach(function (d, i) { d.classList.toggle('is-active', i === idx); });
+      }
+      var prevBtn = root.querySelector('[data-carousel-prev]');
+      var nextBtn = root.querySelector('[data-carousel-next]');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          show(idx - 1);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          show(idx + 1);
+        });
+      }
+      root.addEventListener('pointerdown', function (e) {
+        if (e.target.closest && (e.target.closest('.vk-fav') || e.target.closest('.vk-media-nav'))) return;
+        startX = e.clientX || 0;
+        swiped = false;
+      });
+      root.addEventListener('pointerup', function (e) {
+        if (e.target.closest && (e.target.closest('.vk-fav') || e.target.closest('.vk-media-nav'))) return;
+        var dx = (e.clientX || 0) - startX;
+        if (Math.abs(dx) < 36) return;
+        swiped = true;
+        e.preventDefault();
+        e.stopPropagation();
+        show(idx + (dx < 0 ? 1 : -1));
+      });
+      root.addEventListener('click', function (e) {
+        if (!swiped) return;
+        e.preventDefault();
+        e.stopPropagation();
+        swiped = false;
+      });
+    });
 
     EV.SortPanel.bind(document.getElementById('vk-app') || document, applySort);
 
@@ -2208,6 +2939,14 @@
     if (toggle) {
       toggle.addEventListener('click', function () {
         openFilterSheet();
+      });
+    }
+
+    var bnavMore = $('#vkBnavMore');
+    if (bnavMore) {
+      bnavMore.addEventListener('click', function () {
+        var menuBtn = document.getElementById('hpMenuBtn');
+        if (menuBtn) menuBtn.click();
       });
     }
     $all('[data-close-drawer]').forEach(function (el) {
@@ -2363,64 +3102,311 @@
   }
 
   /**
-   * Illustrative cards for localhost ?d1cards=1 only.
-   * Must never inject into www.elyan.be / elyan.be search results.
+   * Official demo contractors from js/demo-professionals.js
+   * (same set used on elyan.be homepage demo + Noord Dakatelier profile).
+   * Injected for localhost / safe-host ?d1cards=1 only — never on production hosts.
    */
-  function d1PreviewCards() {
-    return [
+  function d1OfficialDemoSeed() {
+    var COVERS = {
+      dak: '/assets/photos/demo-roof-1.jpg',
+      dak2: '/assets/photos/demo-roof-2.jpg',
+      dak3: '/assets/photos/demo-roof-3.jpg',
+      bath: '/assets/photos/demo-bath-1.jpg',
+      bath2: '/assets/photos/demo-bath-2.jpg',
+      bath3: '/assets/photos/demo-bath-3.jpg',
+      kitchen: '/assets/photos/demo-kitchen-1.jpg',
+      kitchen2: '/assets/photos/demo-kitchen-2.jpg',
+      kitchen3: '/assets/photos/demo-kitchen-3.jpg',
+      facade: '/assets/photos/elyan-business-facade.jpg',
+      residence: '/assets/photos/elyan-business-residence.jpg'
+    };
+    var MARKET = {
+      dakwerken: '€ 160 – € 230 / m²',
+      badkamer: '€ 6.500 – € 18.000',
+      keuken: '€ 8.000 – € 22.000',
+      'ramen-deuren': '€ 600 – € 1.200 / m²',
+      isolatie: '€ 25 – € 120 / m²',
+      verwarming: '€ 15.000 – € 25.000',
+      elektriciteit: 'Prijs op aanvraag',
+      gevel: '€ 80 – € 220 / m²',
+      vloeren: '€ 45 – € 140 / m²',
+      schilderwerken: '€ 18 – € 45 / m²'
+    };
+    var defs = [
       {
-        slug: 'preview-noord-dakatelier',
+        slug: 'noord-dakatelier',
+        profilePath: '/vakbedrijf-demo',
         displayName: 'Noord Dakatelier',
         primaryCategoryId: 'dakwerken',
-        coverUrl: '/assets/photos/editorial.jpg',
-        serviceAreaText: 'Antwerpen e.o. · Antwerpen',
-        priceLine: '€ 160 – € 230 / m²',
-        hasPublicPricing: true,
-        selectedPricing: { unitHint: 'per m²' },
+        specialisations: ['Dakrenovatie', 'Platte daken'],
+        city: 'Antwerpen',
+        province: 'Antwerpen',
         visitLabel: 'binnen 2 weken',
-        illustrative: true,
-        google: { show: true, status: 'live', rating: 4.9, count: 31 }
+        capacityLabel: 'Nieuwe projecten mogelijk',
+        capacityId: 'available',
+        topChoice: true,
+        demoRating: { rating: 4.9, count: 31 },
+        coverUrl: COVERS.dak,
+        gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
+        yearsActive: 18,
+        teamSize: 'Eigen team',
+        strength: 'Dakrenovatie',
+        prefer: 'Heldere planning',
+        intro: 'Noord Dakatelier is gespecialiseerd in dakrenovaties en dakisolatie in Antwerpen en omgeving. Met 18 jaar ervaring en een eigen team begeleiden ze projecten van de eerste inspectie tot de uiteindelijke oplevering.'
       },
       {
-        slug: 'preview-atelier-badkamer',
+        slug: 'demo-atelier-badkamer',
         displayName: 'Atelier Badkamer',
         primaryCategoryId: 'badkamer',
-        coverUrl: '/assets/photos/why.jpg',
-        serviceAreaText: 'Gent e.o. · Oost-Vlaanderen',
-        priceLine: '€ 9.500 – € 22.000',
-        hasPublicPricing: true,
-        selectedPricing: { unitHint: 'per badkamer' },
-        visitLabel: 'binnen 1 week',
-        illustrative: true,
-        google: { show: true, status: 'live', rating: 4.9, count: 47 }
+        specialisations: ['Badkamerrenovatie', 'Inloopdouches'],
+        city: 'Mechelen',
+        province: 'Antwerpen',
+        visitLabel: 'vanaf oktober',
+        capacityLabel: 'Beperkt beschikbaar',
+        capacityId: 'limited',
+        demoRating: { rating: 4.8, count: 18 },
+        coverUrl: COVERS.bath,
+        gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
+        intro: 'Badkamerrenovaties met heldere keuzes in sanitair, betegeling en waterdichte afwerking.',
+        strength: 'Inloopdouches',
+        prefer: 'Nette afwerking'
       },
       {
-        slug: 'preview-keukenhuis-rivier',
+        slug: 'demo-keukenhuis-rivier',
         displayName: 'Keukenhuis Rivier',
         primaryCategoryId: 'keuken',
-        coverUrl: '/assets/photos/about.jpg',
-        serviceAreaText: 'Leuven e.o. · Vlaams-Brabant',
-        priceLine: '€ 12.000 – € 28.000',
-        hasPublicPricing: true,
-        selectedPricing: { unitHint: 'per keuken' },
-        visitLabel: 'binnen 3 weken',
-        illustrative: true,
-        google: { show: true, status: 'live', rating: 4.6, count: 18 }
+        specialisations: ['Keukenrenovatie', 'Maatwerk'],
+        city: 'Gent',
+        province: 'Oost-Vlaanderen',
+        visitLabel: 'op aanvraag',
+        capacityLabel: 'Op aanvraag',
+        capacityId: 'limited',
+        demoRating: { rating: 4.7, count: 42 },
+        coverUrl: COVERS.kitchen,
+        gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
+        intro: 'Maatwerkkeukens en renovatieprojecten met aandacht voor indeling, materiaalkeuze en montage.',
+        strength: 'Maatwerk',
+        prefer: 'Montage inbegrepen'
       },
       {
-        slug: 'preview-schilderwerken-demeester',
-        displayName: 'BVBA Schilderwerken De Meester',
+        slug: 'demo-raam-en-vorm',
+        displayName: 'Raam & Vorm',
+        primaryCategoryId: 'ramen-deuren',
+        specialisations: ['Ramen', 'Buitendeuren'],
+        city: 'Leuven',
+        province: 'Vlaams-Brabant',
+        visitLabel: 'op afspraak',
+        capacityLabel: 'Nieuwe projecten mogelijk',
+        capacityId: 'available',
+        demoRating: { rating: 4.9, count: 12 },
+        coverUrl: COVERS.facade,
+        gallery: [COVERS.facade, COVERS.residence, COVERS.dak2],
+        intro: 'Vervanging en plaatsing van ramen en buitendeuren met focus op isolatie en afwerking.',
+        strength: 'Isolerende ramen',
+        prefer: 'Nette plaatsing'
+      },
+      {
+        slug: 'demo-therma-isolatie',
+        displayName: 'Therma Isolatie',
+        primaryCategoryId: 'isolatie',
+        specialisations: ['Dakisolatie', 'Muurisolatie'],
+        city: 'Hasselt',
+        province: 'Limburg',
+        visitLabel: 'binnen 2 weken',
+        capacityLabel: 'Nieuwe projecten mogelijk',
+        capacityId: 'available',
+        demoRating: null,
+        coverUrl: COVERS.dak2,
+        gallery: [COVERS.dak2, COVERS.dak3, COVERS.dak],
+        intro: 'Isolatieprojecten voor dak en muren, gericht op comfortverbetering en duidelijke uitvoeringsstappen.',
+        strength: 'Dakisolatie',
+        prefer: 'Duidelijke stappen'
+      },
+      {
+        slug: 'demo-warmte-atelier',
+        displayName: 'Warmte Atelier',
+        primaryCategoryId: 'verwarming',
+        specialisations: ['Warmtepompen', 'Centrale verwarming'],
+        city: 'Brugge',
+        province: 'West-Vlaanderen',
+        visitLabel: 'vanaf oktober',
+        capacityLabel: 'Beperkt beschikbaar',
+        capacityId: 'limited',
+        demoRating: { rating: 4.8, count: 27 },
+        coverUrl: COVERS.residence,
+        gallery: [COVERS.residence, COVERS.facade, COVERS.kitchen2],
+        intro: 'Installatie en vernieuwing van verwarmingssystemen, inclusief warmtepomptrajecten.',
+        strength: 'Warmtepompen',
+        prefer: 'Woningrenovatie'
+      },
+      {
+        slug: 'demo-volt-en-woning',
+        displayName: 'Volt & Woning',
+        primaryCategoryId: 'elektriciteit',
+        specialisations: ['Elektrische renovatie', 'Laadpalen'],
+        city: 'Aalst',
+        province: 'Oost-Vlaanderen',
+        visitLabel: 'op aanvraag',
+        capacityLabel: 'Op aanvraag',
+        capacityId: 'limited',
+        demoRating: { rating: 4.6, count: 15 },
+        coverUrl: COVERS.residence,
+        gallery: [COVERS.residence, COVERS.kitchen3, COVERS.facade],
+        intro: 'Elektrische renovatie en laadinfra voor woningen, met aandacht voor keuring en veiligheid.',
+        strength: 'Laadpalen',
+        prefer: 'Keuring inbegrepen'
+      },
+      {
+        slug: 'demo-gevelwerk-studio',
+        displayName: 'Gevelwerk Studio',
+        primaryCategoryId: 'gevel',
+        specialisations: ['Gevelrenovatie', 'Voegwerken'],
+        city: 'Sint-Niklaas',
+        province: 'Oost-Vlaanderen',
+        visitLabel: 'op afspraak',
+        capacityLabel: 'Nieuwe projecten mogelijk',
+        capacityId: 'available',
+        demoRating: null,
+        coverUrl: COVERS.facade,
+        gallery: [COVERS.facade, COVERS.residence, COVERS.dak3],
+        intro: 'Gevelrenovatie en voegwerken met zorg voor uitstraling, bescherming en nette werfafwerking.',
+        strength: 'Voegwerken',
+        prefer: 'Nette werf'
+      },
+      {
+        slug: 'demo-vloer-en-materie',
+        displayName: 'Vloer & Materie',
+        primaryCategoryId: 'vloeren',
+        specialisations: ['Tegelvloeren', 'Parket'],
+        city: 'Kortrijk',
+        province: 'West-Vlaanderen',
+        visitLabel: 'binnen 2 weken',
+        capacityLabel: 'Nieuwe projecten mogelijk',
+        capacityId: 'available',
+        demoRating: { rating: 4.7, count: 22 },
+        coverUrl: COVERS.kitchen2,
+        gallery: [COVERS.kitchen2, COVERS.bath2, COVERS.kitchen3],
+        intro: 'Plaatsing van tegelvloeren en parket met focus op ondergrond, afwerking en duurzame materialen.',
+        strength: 'Parket',
+        prefer: 'Duurzame materialen'
+      },
+      {
+        slug: 'demo-lijn-schilderwerken',
+        displayName: 'Lijn Schilderwerken',
         primaryCategoryId: 'schilderwerken',
-        coverUrl: '/assets/photos/editorial.jpg',
-        serviceAreaText: 'Brussel · Vlaams-Brabant',
-        priceLine: '€ 28 – € 45 / m²',
-        hasPublicPricing: true,
-        selectedPricing: { unitHint: 'per m²' },
-        visitLabel: 'binnen 10 dagen',
-        illustrative: true,
-        google: { show: true, status: 'live', rating: 4.7, count: 42 }
+        specialisations: ['Binnenschilderwerk', 'Buitenschilderwerk'],
+        city: 'Brussel',
+        province: 'Brussel',
+        visitLabel: 'op aanvraag',
+        capacityLabel: 'Op aanvraag',
+        capacityId: 'limited',
+        demoRating: { rating: 4.9, count: 36 },
+        coverUrl: COVERS.residence,
+        gallery: [COVERS.residence, COVERS.facade, COVERS.kitchen],
+        intro: 'Binnen- en buitenschilderwerk met nette voorbereiding, duurzame producten en strakke afwerking.',
+        strength: 'Strakke afwerking',
+        prefer: 'Binnen & buiten'
       }
     ];
+
+    return defs.map(function (d) {
+      var chips = (d.specialisations || []).slice();
+      var priceLine = MARKET[d.primaryCategoryId] || 'Prijs op aanvraag';
+      var google = null;
+      if (d.demoRating && d.demoRating.rating != null && d.demoRating.count != null) {
+        google = {
+          show: true,
+          status: 'live',
+          rating: d.demoRating.rating,
+          count: d.demoRating.count
+        };
+      }
+      return {
+        slug: d.slug,
+        profilePath: d.profilePath || null,
+        displayName: d.displayName,
+        primaryCategoryId: d.primaryCategoryId,
+        coverUrl: d.coverUrl,
+        serviceChips: chips,
+        serviceAreaText: d.city + (d.province ? ' · ' + d.province : ''),
+        visitLabel: d.visitLabel,
+        illustrative: true,
+        isSample: true,
+        topChoice: !!d.topChoice,
+        google: google,
+        city: d.city,
+        province: d.province || '',
+        intro: d.intro || '',
+        strength: d.strength || '',
+        prefer: d.prefer || '',
+        yearsActive: d.yearsActive || null,
+        teamSize: d.teamSize || null,
+        capacityId: d.capacityId || 'available',
+        capacityLabel: d.capacityLabel || 'Nieuwe projecten mogelijk',
+        gallery: d.gallery || [d.coverUrl],
+        priceLine: priceLine,
+        pricing: priceLine === 'Prijs op aanvraag'
+          ? [{ serviceLabel: 'Richtprijs', displayString: 'Prijs op aanvraag', priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }]
+          : [{ serviceLabel: 'Richtprijs', displayString: priceLine, priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }],
+        services: chips.map(function (label, i) {
+          return { id: 'svc-' + i, label: label };
+        })
+      };
+    });
+  }
+
+  function d1PreviewCards() {
+    return d1OfficialDemoSeed();
+  }
+
+  function d1PreviewProfile(slug) {
+    var key = String(slug || '');
+    if (key === 'demo-noord-dakatelier') key = 'noord-dakatelier';
+    var card = null;
+    d1PreviewCards().some(function (c) {
+      if (c.slug === key) {
+        card = c;
+        return true;
+      }
+      return false;
+    });
+    if (!card) return null;
+    var chips = card.serviceChips || [];
+    return {
+      slug: card.slug,
+      displayName: card.displayName,
+      primaryCategoryId: card.primaryCategoryId,
+      specialtyLine: chips.join(' • '),
+      coverUrl: card.coverUrl,
+      illustrative: true,
+      isSample: true,
+      location: { gemeente: card.city || '', provincieLabel: card.province || '' },
+      serviceArea: { publicText: card.serviceAreaText },
+      availability: {
+        visitLabel: card.visitLabel,
+        startMonthLabel: 'Op afspraak',
+        capacityLabel: card.capacityLabel || 'Nieuwe projecten mogelijk',
+        capacityId: card.capacityId || 'available'
+      },
+      story: {
+        strength: card.strength || '',
+        prefer: card.prefer || '',
+        intro: card.intro || '',
+        yearsActive: card.yearsActive || null,
+        teamSize: card.teamSize || null
+      },
+      services: card.services || chips.map(function (label, i) {
+        return { id: 'svc-' + i, label: label };
+      }),
+      pricing: card.pricing && card.pricing.length
+        ? card.pricing
+        : [{ serviceLabel: 'Richtprijs', displayString: 'Prijs op aanvraag', priceSource: 'partner' }],
+      assets: (card.gallery || [card.coverUrl]).filter(Boolean).map(function (url) {
+        return { url: url };
+      }),
+      google: card.google || null,
+      profilePath: card.profilePath || null
+    };
   }
 
   /** Active sheet filters (availability / pricing / rating) — decides whether a separate context request is needed. */
@@ -2533,6 +3519,32 @@
     state.profile = null;
     state.aanvraagNote = false;
     render();
+
+    // Safe-host illustrative profiles for ?d1cards=1 / official demo slugs only.
+    if (isExplicitD1Preview()) {
+      var demo = d1PreviewProfile(slug);
+      if (demo && demo.profilePath) {
+        window.location.replace(demo.profilePath);
+        return;
+      }
+      if (demo) {
+        state.profile = demo;
+        state.profileStatus = 'ready';
+        trackAnalyticsOnce('profile_demo_' + slug, 'profile_opened', {
+          category: demo.primaryCategoryId || 'all',
+          demo: true
+        });
+        updateSeoMeta({
+          title: (demo.displayName || 'Vakman') + ' | ELYAN demo',
+          description: 'Illustratief demoprofiel — geen live vakbedrijf.',
+          canonical: 'https://www.elyan.be/vakmannen',
+          robots: 'noindex, nofollow'
+        });
+        render();
+        return;
+      }
+    }
+
     fetchJson('/api/public/v1/professionals/' + encodeURIComponent(slug))
       .then(function (data) {
         if (!data || !data.ok || !data.professional) throw new Error('not_found');
