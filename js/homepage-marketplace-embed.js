@@ -55,7 +55,7 @@
       displayName: 'Noord Dakatelier',
       primaryCategoryId: 'dakwerken',
       city: 'Antwerpen',
-      visitLabel: 'binnen 2 weken',
+      visitLabel: 'Binnen 2 weken',
       topChoice: true,
       demoRating: { rating: 4.9, count: 31 },
       gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
@@ -71,7 +71,7 @@
       primaryCategoryId: 'badkamer',
       city: 'Mechelen',
       province: 'Antwerpen',
-      visitLabel: 'vanaf oktober',
+      visitLabel: 'Vanaf oktober',
       demoRating: { rating: 4.8, count: 18 },
       gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
       prefer: 'Nette afwerking',
@@ -84,7 +84,7 @@
       primaryCategoryId: 'keuken',
       city: 'Gent',
       province: 'Oost-Vlaanderen',
-      visitLabel: 'op aanvraag',
+      visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.7, count: 42 },
       gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
       prefer: 'Montage inbegrepen',
@@ -97,7 +97,7 @@
       primaryCategoryId: 'ramen-deuren',
       city: 'Leuven',
       province: 'Vlaams-Brabant',
-      visitLabel: 'op afspraak',
+      visitLabel: 'Op afspraak',
       demoRating: { rating: 4.9, count: 12 },
       gallery: [COVERS.residence, COVERS.facade],
       prefer: 'Nette plaatsing'
@@ -109,7 +109,7 @@
       primaryCategoryId: 'isolatie',
       city: 'Hasselt',
       province: 'Limburg',
-      visitLabel: 'binnen 2 weken',
+      visitLabel: 'Binnen 2 weken',
       demoRating: { rating: 4.8, count: 24 },
       gallery: [COVERS.facade, COVERS.residence],
       prefer: 'Duidelijke stappen'
@@ -121,7 +121,7 @@
       primaryCategoryId: 'verwarming',
       city: 'Brugge',
       province: 'West-Vlaanderen',
-      visitLabel: 'vanaf oktober',
+      visitLabel: 'Vanaf oktober',
       demoRating: { rating: 4.8, count: 27 },
       gallery: [COVERS.residence, COVERS.kitchen2],
       prefer: 'Woningrenovatie'
@@ -133,7 +133,7 @@
       primaryCategoryId: 'elektriciteit',
       city: 'Aalst',
       province: 'Oost-Vlaanderen',
-      visitLabel: 'op aanvraag',
+      visitLabel: 'Direct beschikbaar',
       demoRating: { rating: 4.6, count: 15 },
       gallery: [COVERS.kitchen3, COVERS.residence],
       prefer: 'Keuring inbegrepen',
@@ -145,7 +145,7 @@
       displayName: 'Lijn Schilderwerken',
       primaryCategoryId: 'schilderwerken',
       city: 'Brussel',
-      visitLabel: 'op aanvraag',
+      visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.9, count: 36 },
       gallery: [COVERS.facade, COVERS.bath2],
       prefer: 'Binnen & buiten',
@@ -194,10 +194,18 @@
   }
 
   function availText(visit) {
-    var core = String(visit || '').replace(/^beschikbaar\s+/i, '').trim();
-    if (!core) return '';
-    if (/^binnen\s/i.test(core)) return 'Beschikbaar ' + core.charAt(0).toLowerCase() + core.slice(1);
-    return core.charAt(0).toUpperCase() + core.slice(1);
+    var raw = String(visit || '')
+      .replace(/^beschikbaar\s+/i, '')
+      .trim()
+      .toLowerCase()
+      .replace(/\s+/g, ' ');
+    if (!raw) return '';
+    if (/^binnen\s*2\s*weken/.test(raw) || /^binnen\s*twee\s*weken/.test(raw)) return 'Binnen 2 weken';
+    if (/^vanaf\s+oktober/.test(raw)) return 'Vanaf oktober';
+    if (/^op\s+aanvraag/.test(raw)) return 'Op aanvraag';
+    if (/^op\s+afspraak/.test(raw)) return 'Op afspraak';
+    if (/^direct/.test(raw)) return 'Direct beschikbaar';
+    return raw.charAt(0).toUpperCase() + raw.slice(1);
   }
 
   function priceText(catId) {
