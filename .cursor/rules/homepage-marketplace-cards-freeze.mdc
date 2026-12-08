@@ -19,10 +19,10 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Shell padding `0 … 0` on left/top/bottom; media `border-radius: 10px 0 0 10px`.
 - Card: white body, **no** full surround border; optional right hairline only (`border-right: 1px solid #E5E5E5`).
 - Grid `34%` media / remainder body; section surface `#F6F6F6`.
-- Card min-height ~280px mobile / ~300px desktop (owner screen match — taller body).
-- Title + company names: hero display typeface (`var(--font-display)` / Inter); name ~17.5–19px / 700, loc ~14px, features ~12.5–13.5px, CTA ~14px / 40–42px tall.
+- Card min-height ~248px mobile / ~264px desktop (smaller shell, even breathing room between blocks).
+- Title + company names: hero display typeface (`var(--font-display)` / Inter); name ~17.5–18px / 700, loc ~12.5–13px, features ~12.5–13px, CTA ~12.5–13px / 34px tall.
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
-- Specialties include **Geverifieerd**; rows sit centered in the body (`align-content: center`) with opened spacing / breathing room.
+- Specialties include **Geverifieerd**; body-main uses `space-between` so air sits between title and specialties (not one empty stretch).
 - Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`, directly under the company name (above loc).
 - Foot layout: `.vk-foot-right` with `Bekijk voorbeeld` only (no richtprijs) — right-aligned, not a dual-column meta row with hairlines.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
