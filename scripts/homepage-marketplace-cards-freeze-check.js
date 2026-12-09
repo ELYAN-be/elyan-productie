@@ -64,11 +64,11 @@ assert.ok(js.indexOf('verifiedBadgeHtml') >= 0 || js.indexOf('M3.85 8.62a4 4 0 0
 assert.ok(js.indexOf("'Geverifieerd'") >= 0, 'Geverifieerd specialty retained');
 assert.ok(js.indexOf('Binnen 2 weken') >= 0, 'short availability labels');
 assert.ok(js.indexOf('Direct beschikbaar') >= 0, 'direct availability label');
-assert.ok(js.indexOf('vk-meta') >= 0, 'editorial meta line markup');
-assert.ok(js.indexOf('vk-meta-in') >= 0, 'in separator for trade/place');
-assert.ok(js.indexOf('naam → “vak in plaats” → beschikbaarheid') >= 0 || js.indexOf('vak in plaats') >= 0, 'locked editorial title concept');
-assert.ok(css.indexOf('.vk-meta') >= 0, 'editorial meta chrome');
-assert.ok(css.indexOf('.vk-meta-in') >= 0, 'meta in-separator chrome');
+assert.ok(js.indexOf('vk-meta') >= 0, 'meta line markup');
+assert.ok(js.indexOf('vk-meta-dot') >= 0, 'meta dot separator');
+assert.ok(js.indexOf('vak-eyebrow') >= 0, 'locked eyebrow title concept');
+assert.ok(css.indexOf('text-transform: uppercase') >= 0, 'vak eyebrow uppercase');
+assert.ok(css.indexOf('.vk-meta-dot') >= 0, 'meta dot chrome');
 assert.ok(js.indexOf('vk-foot-right') >= 0, 'foot-right markup retained');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'richtprijs markup retained');
 assert.ok(js.indexOf('Richtprijs') >= 0, 'richtprijs label retained');

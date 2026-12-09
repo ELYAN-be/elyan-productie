@@ -334,20 +334,18 @@
             '<div class="vk-body-main">' +
               '<div class="vk-body-head">' +
                 '<div class="vk-title-block">' +
+                  /* Concept: vak-eyebrow → naam → plaats · beschikbaarheid */
+                  (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                   '<h3 class="vk-name">' +
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                     verifiedBadgeHtml() +
                   '</h3>' +
-                  /* Concept: naam → “vak in plaats” → beschikbaarheid */
-                  ((trade || place)
+                  ((place || avail)
                     ? '<p class="vk-meta">' +
-                        (trade ? '<span class="vk-trade">' + esc(trade) + '</span>' : '') +
-                        (trade && place ? '<span class="vk-meta-in"> in </span>' : '') +
                         (place ? '<span class="vk-loc">' + esc(place) + '</span>' : '') +
+                        (place && avail ? '<span class="vk-meta-dot">·</span>' : '') +
+                        (avail ? '<span class="vk-avail">' + esc(avail) + '</span>' : '') +
                       '</p>'
-                    : '') +
-                  (avail
-                    ? '<p class="vk-avail"><span>' + esc(avail) + '</span></p>'
                     : '') +
                 '</div>' +
                 ratingHtml(card) +
