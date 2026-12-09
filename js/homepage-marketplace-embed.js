@@ -289,7 +289,7 @@
     return (
       '<div class="vk-avail-row">' +
         '<p class="vk-avail">' +
-          '<span class="vk-avail-dot" aria-hidden="true"></span>' +
+          '<span class="vk-avail-label">Beschikbaar</span>' +
           '<span class="vk-avail-text">' + esc(avail) + '</span>' +
         '</p>' +
       '</div>'
