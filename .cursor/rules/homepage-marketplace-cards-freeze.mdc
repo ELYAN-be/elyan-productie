@@ -21,7 +21,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Grid `34%` media / remainder body; section surface `#F6F6F6`.
 - Card min-height ~248px mobile / ~264px desktop; body-main uses `space-between` for even breathing room.
 - Name: Inter ~16–16.5px / 600 / `#141414`; BadgeCheck verify in `#3D4832`.
-- Title concept (always vertical): **naam** → **vak-tag** (`.vk-trade` soft olive rectangle) → **plaats** (`.vk-loc` map-pin + grey) → **statuspill** (`.vk-avail` soft green pill, no calendar icon). Short avail labels only.
+- Title concept: **naam** → editorial meta `.vk-meta` as “Dakwerken in Antwerpen” (`.vk-trade` olive + ` in ` + `.vk-loc` grey) → **beschikbaarheid** as calm green text (no pills/icons in the header stack). Short avail labels only.
 - Specialties as wrapping grey chips (not a 2-column icon grid); opened chip gap (~8×10 / desktop 9×12).
 - Rating: light grey pill `#F0F0F0`, hard gold star `#FFB000` left of score.
 - Foot (right-aligned): subtle grey **Richtprijs** label inline before strong olive price; then soft filled rectangular CTA `Bekijk voorbeeld` (`#5A6848`, `border-radius: 6px`) — not a pill, not a text link.
