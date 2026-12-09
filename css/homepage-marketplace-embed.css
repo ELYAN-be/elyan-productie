@@ -516,38 +516,38 @@
 #vakbedrijven-bij-elyan .vk-profile-btn {
   display: inline-flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 6px;
-  height: auto;
-  padding: 2px 0;
-  border: 0;
-  border-radius: 0;
+  height: 34px;
+  padding: 0 14px;
+  border: 1.5px solid #2F3A28;
+  border-radius: 4px;
   background: transparent;
-  color: #3D4832;
+  color: #2F3A28;
   text-decoration: none;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 650;
-  letter-spacing: -0.015em;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
   white-space: nowrap;
   max-width: 100%;
   box-sizing: border-box;
   box-shadow: none;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 #vakbedrijven-bij-elyan .vk-profile-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   flex: 0 0 auto;
-  transition: transform 0.15s ease;
+  transition: none;
 }
 #vakbedrijven-bij-elyan .vk-profile-btn:hover {
-  color: #2a3324;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  background: transparent;
+  background: #2F3A28;
+  color: #fff;
+  text-decoration: none;
 }
 #vakbedrijven-bij-elyan .vk-profile-btn:hover svg {
-  transform: translateX(2px);
+  transform: none;
 }
 
 @media (min-width: 768px) {
@@ -577,11 +577,11 @@
   #vakbedrijven-bij-elyan .vk-avail { font-size: 13px; margin-top: 7px; }
   #vakbedrijven-bij-elyan .vk-avail svg { width: 13px; height: 13px; }
   #vakbedrijven-bij-elyan .vk-profile-btn {
-    height: auto;
-    font-size: 13.5px;
-    padding: 2px 0;
+    height: 36px;
+    font-size: 13px;
+    padding: 0 16px;
   }
-  #vakbedrijven-bij-elyan .vk-profile-btn svg { width: 15px; height: 15px; }
+  #vakbedrijven-bij-elyan .vk-profile-btn svg { width: 14px; height: 14px; }
   #vakbedrijven-bij-elyan .hp-mp-all-link { height: 34px; font-size: 14px; padding: 0 16px; }
   #vakbedrijven-bij-elyan .hp-mp-demo-note { font-size: 13px; margin-bottom: 16px; }
 }
