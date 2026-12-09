@@ -42,10 +42,7 @@ assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface');
 assert.ok(css.indexOf('min-height: 248px') >= 0, 'shipped card height');
 assert.ok(css.indexOf('color: #2F7A3E') >= 0, 'availability clear green');
 assert.ok(css.indexOf('justify-content: space-between') >= 0, 'breathing room between blocks');
-assert.ok(
-  css.indexOf('font-family: Inter, system-ui, -apple-system, sans-serif') >= 0,
-  'professional Inter type on card titles/meta'
-);
+assert.ok(css.indexOf('font-family: var(--font-display') >= 0, 'display font on titles/names');
 assert.ok(css.indexOf('.vk-foot-right') >= 0, 'classic foot-right chrome');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'richtprijs deal chrome');
 assert.ok(css.indexOf('.vk-deal { display: none') < 0, 'richtprijs not hidden');
