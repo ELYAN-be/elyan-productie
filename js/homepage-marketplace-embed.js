@@ -263,17 +263,13 @@
     });
   }
 
-  function ratingHtml(card, avail) {
-    var availLine = avail
-      ? '<span class="vk-avail">' + esc(avail) + '</span>'
-      : '';
+  function ratingHtml(card) {
     var r = card.demoRating;
     if (!(r && r.rating != null && r.count != null)) {
       return (
         '<div class="vk-rating is-missing">' +
           '<span class="vk-rating-badge">Voorbeeld</span>' +
           '<span class="vk-rating-count">Illustratief</span>' +
-          availLine +
         '</div>'
       );
     }
@@ -284,7 +280,18 @@
           esc(String(r.rating).replace('.', ',')) +
         '</span>' +
         '<span class="vk-rating-count">' + esc(String(r.count)) + ' reviews</span>' +
-        availLine +
+      '</div>'
+    );
+  }
+
+  function availHtml(avail) {
+    if (!avail) return '';
+    return (
+      '<div class="vk-avail-row">' +
+        '<p class="vk-avail">' +
+          '<span class="vk-avail-dot" aria-hidden="true"></span>' +
+          '<span class="vk-avail-text">' + esc(avail) + '</span>' +
+        '</p>' +
       '</div>'
     );
   }
@@ -339,7 +346,7 @@
             '<div class="vk-body-main">' +
               '<div class="vk-body-head">' +
                 '<div class="vk-title-block">' +
-                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid onder rating */
+                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid eigen statusrij */
                   (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                   '<h3 class="vk-name">' +
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
@@ -349,8 +356,9 @@
                     ? '<p class="vk-meta"><span class="vk-loc">' + esc(place) + '</span></p>'
                     : '') +
                 '</div>' +
-                ratingHtml(card, avail) +
+                ratingHtml(card) +
               '</div>' +
+              availHtml(avail) +
               (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
             '</div>' +
             '<div class="vk-body-foot">' +

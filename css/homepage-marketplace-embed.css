@@ -364,7 +364,6 @@
   align-items: center;
   gap: 3px;
   flex: 0 0 auto;
-  max-width: 7.5rem;
 }
 #vakbedrijven-bij-elyan .vk-rating-badge {
   display: inline-flex;
@@ -444,22 +443,45 @@
   white-space: nowrap;
 }
 
-/* Beschikbaarheid onder de rating */
+/* Beschikbaarheid: eigen statusrij met status-pill */
+#vakbedrijven-bij-elyan .vk-avail-row {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  margin: -2px 0 0;
+  min-width: 0;
+}
 #vakbedrijven-bij-elyan .vk-avail {
-  display: block;
-  margin: 2px 0 0;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 5px 10px 5px 9px;
+  max-width: 100%;
+  border-radius: 999px;
+  background: #EAF3EA;
+  border: 1px solid #D5E6D7;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: 11px;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: #2F7A3E;
-  text-align: center;
-  line-height: 1.25;
-  white-space: normal;
-  max-width: 100%;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+#vakbedrijven-bij-elyan .vk-avail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2F7A3E;
+  box-shadow: 0 0 0 3px rgba(47, 122, 62, 0.16);
+  flex: 0 0 auto;
+}
+#vakbedrijven-bij-elyan .vk-avail-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
 }
 #vakbedrijven-bij-elyan .vk-avail svg { display: none; }
 #vakbedrijven-bij-elyan .vk-body-foot {
