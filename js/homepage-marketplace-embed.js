@@ -334,6 +334,7 @@
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                     verifiedBadgeHtml() +
                   '</h3>' +
+                  /* Order: titel → beschikbaarheid → vak → locatie */
                   (avail
                     ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
                     : '') +
