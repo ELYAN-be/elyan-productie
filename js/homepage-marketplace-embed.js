@@ -179,6 +179,10 @@
       inner =
         '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"' + a + '/><circle cx="9" cy="7" r="4"' + a + '/>' +
         '<path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"' + a + '/>';
+    } else if (name === 'map-pin') {
+      inner =
+        '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"' + a + '/>' +
+        '<circle cx="12" cy="10" r="3"' + a + '/>';
     } else {
       inner = '<circle cx="12" cy="12" r="9"' + a + '/>';
     }
@@ -334,7 +338,9 @@
                     ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
                     : '') +
                   (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-                  (place ? '<p class="vk-loc">' + esc(place) + '</p>' : '') +
+                  (place
+                    ? '<p class="vk-loc">' + lucide('map-pin') + '<span>' + esc(place) + '</span></p>'
+                    : '') +
                 '</div>' +
                 ratingHtml(card) +
               '</div>' +
