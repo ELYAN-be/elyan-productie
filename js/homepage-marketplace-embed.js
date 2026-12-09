@@ -229,7 +229,7 @@
   }
 
   function featuresFor(def) {
-    var items = [];
+    var items = ['Geverifieerd'];
     if (def.prefer) items.push(def.prefer);
     if (def.yearsActive) items.push(def.yearsActive + ' j. ervaring');
     if (def.teamSize) items.push(def.teamSize);
