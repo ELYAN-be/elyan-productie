@@ -263,13 +263,17 @@
     });
   }
 
-  function ratingHtml(card) {
+  function ratingHtml(card, avail) {
+    var availLine = avail
+      ? '<span class="vk-avail">' + esc(avail) + '</span>'
+      : '';
     var r = card.demoRating;
     if (!(r && r.rating != null && r.count != null)) {
       return (
         '<div class="vk-rating is-missing">' +
           '<span class="vk-rating-badge">Voorbeeld</span>' +
           '<span class="vk-rating-count">Illustratief</span>' +
+          availLine +
         '</div>'
       );
     }
@@ -280,6 +284,7 @@
           esc(String(r.rating).replace('.', ',')) +
         '</span>' +
         '<span class="vk-rating-count">' + esc(String(r.count)) + ' reviews</span>' +
+        availLine +
       '</div>'
     );
   }
@@ -334,21 +339,17 @@
             '<div class="vk-body-main">' +
               '<div class="vk-body-head">' +
                 '<div class="vk-title-block">' +
-                  /* Concept: vak-eyebrow → naam → plaats · beschikbaarheid */
+                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid onder rating */
                   (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                   '<h3 class="vk-name">' +
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                     verifiedBadgeHtml() +
                   '</h3>' +
-                  ((place || avail)
-                    ? '<p class="vk-meta">' +
-                        (place ? '<span class="vk-loc">' + esc(place) + '</span>' : '') +
-                        (place && avail ? '<span class="vk-meta-dot">·</span>' : '') +
-                        (avail ? '<span class="vk-avail">' + esc(avail) + '</span>' : '') +
-                      '</p>'
+                  (place
+                    ? '<p class="vk-meta"><span class="vk-loc">' + esc(place) + '</span></p>'
                     : '') +
                 '</div>' +
-                ratingHtml(card) +
+                ratingHtml(card, avail) +
               '</div>' +
               (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
             '</div>' +
