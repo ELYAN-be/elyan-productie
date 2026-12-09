@@ -344,21 +344,23 @@
           '</div>' +
           '<div class="vk-body">' +
             '<div class="vk-body-main">' +
-              '<div class="vk-body-head">' +
-                '<div class="vk-title-block">' +
-                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid editorial tussen head en specialties */
-                  (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-                  '<h3 class="vk-name">' +
-                    '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                    verifiedBadgeHtml() +
-                  '</h3>' +
-                  (place
-                    ? '<p class="vk-meta"><span class="vk-loc">' + esc(place) + '</span></p>'
-                    : '') +
+              '<div class="vk-body-top">' +
+                '<div class="vk-body-head">' +
+                  '<div class="vk-title-block">' +
+                    /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid editorial onder head */
+                    (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
+                    '<h3 class="vk-name">' +
+                      '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+                      verifiedBadgeHtml() +
+                    '</h3>' +
+                    (place
+                      ? '<p class="vk-meta"><span class="vk-loc">' + esc(place) + '</span></p>'
+                      : '') +
+                  '</div>' +
+                  ratingHtml(card) +
                 '</div>' +
-                ratingHtml(card) +
+                availHtml(avail) +
               '</div>' +
-              availHtml(avail) +
               (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
             '</div>' +
             '<div class="vk-body-foot">' +

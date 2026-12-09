@@ -21,7 +21,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Grid `34%` media / remainder body; section surface `#F6F6F6`.
 - Card min-height ~248px mobile / ~264px desktop; body-main uses `space-between` for even breathing room.
 - Name: Inter ~16–16.5px / 600 / `#141414`; BadgeCheck verify in `#3D4832`.
-- Title concept: **vak-eyebrow** (`.vk-trade` uppercase, tracking, muted olive) → **naam** → plaats in `.vk-meta` (grey). Beschikbaarheid keeps its own row (`.vk-avail-row`) between head and specialties: editorial stack with uppercase `Beschikbaar` label, green term value, and a left green accent bar — not a round pill, not under rating, not on the title meta line, not in the foot.
+- Title concept: **vak-eyebrow** (`.vk-trade` uppercase, tracking, muted olive) → **naam** → plaats in `.vk-meta` (grey). Beschikbaarheid sits in `.vk-body-top` under the head (`.vk-avail-row`): editorial stack with quiet uppercase `Beschikbaar` label, green term value, left green accent bar, tight optical spacing — not a round pill, not under rating, not on the title meta line, not in the foot.
 - Specialties as wrapping grey chips (not a 2-column icon grid); opened chip gap (~8×10 / desktop 9×12).
 - Rating: light grey pill `#F0F0F0`, hard gold star `#FFB000` left of score.
 - Foot (right-aligned): subtle grey **Richtprijs** label inline before strong olive price; then soft filled rectangular CTA `Bekijk voorbeeld` (`#5A6848`, `border-radius: 6px`) — not a pill, not a text link.
