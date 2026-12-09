@@ -338,15 +338,15 @@
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                     verifiedBadgeHtml() +
                   '</h3>' +
-                  /* Order: titel → beschikbaarheid → vak → locatie */
-                  (avail
-                    ? '<p class="vk-avail">' + lucide('calendar-days') + '<span>' + esc(avail) + '</span></p>'
-                    : '') +
+                  /* Concept: naam → vak-tag → plaats → statuspill */
                   (trade
-                    ? '<p class="vk-trade">' + lucide('briefcase') + '<span>' + esc(trade) + '</span></p>'
+                    ? '<p class="vk-trade"><span>' + esc(trade) + '</span></p>'
                     : '') +
                   (place
                     ? '<p class="vk-loc">' + lucide('map-pin') + '<span>' + esc(place) + '</span></p>'
+                    : '') +
+                  (avail
+                    ? '<p class="vk-avail"><span>' + esc(avail) + '</span></p>'
                     : '') +
                 '</div>' +
                 ratingHtml(card) +
