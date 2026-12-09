@@ -70,7 +70,7 @@ assert.ok(js.indexOf('vak-eyebrow') >= 0, 'locked eyebrow title concept');
 assert.ok(js.indexOf('vk-avail-row') >= 0, 'availability own status row');
 assert.ok(js.indexOf('vk-avail-label') >= 0, 'availability editorial label');
 assert.ok(js.indexOf('Beschikbaar') >= 0, 'availability label copy');
-assert.ok(/vk-body-foot[\s\S]*availHtml\(avail\)[\s\S]*vk-foot-right/.test(js), 'availability in foot left of CTA');
+assert.ok(/availHtml\(avail\)[\s\S]*vk-features/.test(js), 'availability between head and specialties');
 assert.ok(css.indexOf('text-transform: uppercase') >= 0, 'vak eyebrow uppercase');
 assert.ok(css.indexOf('border-left: 2px solid #2F7A3E') >= 0, 'availability left accent');
 assert.ok(css.indexOf('.vk-avail-row') >= 0, 'avail row chrome');

@@ -346,7 +346,7 @@
             '<div class="vk-body-main">' +
               '<div class="vk-body-head">' +
                 '<div class="vk-title-block">' +
-                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid editorial in foot links */
+                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid editorial tussen head en specialties */
                   (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                   '<h3 class="vk-name">' +
                     '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
@@ -358,10 +358,10 @@
                 '</div>' +
                 ratingHtml(card) +
               '</div>' +
+              availHtml(avail) +
               (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
             '</div>' +
             '<div class="vk-body-foot">' +
-              availHtml(avail) +
               '<div class="vk-foot-right">' +
                 '<div class="vk-deal">' +
                   '<span class="vk-deal-label">Richtprijs</span>' +
