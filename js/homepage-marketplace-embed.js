@@ -316,7 +316,7 @@
       ? '<span class="vk-media-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Topkeuze</span>'
       : '<span class="vk-demo-chip">Voorbeeld</span>';
     var feats = (card.features || []).map(function (f) {
-      return '<li>' + featureIcon(f) + '<span>' + esc(f) + '</span></li>';
+      return '<li><span>' + esc(f) + '</span></li>';
     }).join('');
 
     return (
