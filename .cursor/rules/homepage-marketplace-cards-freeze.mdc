@@ -20,8 +20,8 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Card: white body, **no** full surround border; optional right hairline only (`border-right: 1px solid #E5E5E5`).
 - Grid `34%` media / remainder body; section surface `#F6F6F6`.
 - Card min-height ~248px mobile / ~264px desktop; body-main uses `space-between` for even breathing room.
-- Name: display typeface (`var(--font-display)` / Inter), ~15.5–16px / 700; BadgeCheck verify in `#3D4832`.
-- Stack under name (always vertical, never side-by-side): **availability** (green `#2F7A3E`) → **vak** (`.vk-trade`, briefcase icon + olive text) → **plaats** (`.vk-loc`, map-pin + grey text). Short avail labels only.
+- Name: Inter ~16–16.5px / 600 / `#171717`; BadgeCheck verify in `#3D4832`.
+- Title stack (flex column, even 5–6px gap, always vertical): **availability** 12px / 500 green `#2F7A3E` → **vak** `.vk-trade` 12px / 500 olive + briefcase → **plaats** `.vk-loc` 12px / 400 `#737373` + map-pin. Short avail labels only.
 - Specialties as wrapping grey chips (not a 2-column icon grid); opened chip gap (~8×10 / desktop 9×12).
 - Rating: light grey pill `#F0F0F0`, hard gold star `#FFB000` left of score.
 - Foot (right-aligned): subtle grey **Richtprijs** label inline before strong olive price; then soft filled rectangular CTA `Bekijk voorbeeld` (`#5A6848`, `border-radius: 6px`) — not a pill, not a text link.
