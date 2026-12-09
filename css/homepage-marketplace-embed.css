@@ -281,13 +281,13 @@
 #vakbedrijven-bij-elyan .vk-name {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   margin: 0;
   font-family: var(--font-display, Inter, sans-serif);
-  font-size: 17.5px;
+  font-size: 15.5px;
   font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.12;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
   color: #111111;
   overflow: hidden;
 }
@@ -560,7 +560,7 @@
     padding: 15px 12px 15px 0;
   }
   #vakbedrijven-bij-elyan .vk-body-main { gap: 15px; }
-  #vakbedrijven-bij-elyan .vk-name { font-size: 18px; }
+  #vakbedrijven-bij-elyan .vk-name { font-size: 16px; }
   #vakbedrijven-bij-elyan .vk-trade { font-size: 13px; }
   #vakbedrijven-bij-elyan .vk-trade svg { width: 14px; height: 14px; }
   #vakbedrijven-bij-elyan .vk-loc { font-size: 12.5px; }
