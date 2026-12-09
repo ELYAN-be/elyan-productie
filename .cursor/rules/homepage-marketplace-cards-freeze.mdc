@@ -22,7 +22,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Card min-height ~248px mobile / ~264px desktop (smaller shell, even breathing room between blocks).
 - Title + company names: hero display typeface (`var(--font-display)` / Inter); name ~17.5–18px / 700; vak (`.vk-trade`) and plaats (`.vk-loc`) as separate lines; features ~12.5–13px; CTA ~12.5–13px / 34px tall.
 - Name verification: filled serrated BadgeCheck in `#3D4832` with white check (not a round dot).
-- Specialties include **Geverifieerd**; body-main uses `space-between` so air sits between title and specialties (not one empty stretch).
+- Specialties as wrapping grey chips (not a 2-column icon grid); body-main uses `space-between` so air sits between title and specialties.
 - Stack under name: availability → vak pill (`.vk-trade`) → place with map-pin (`.vk-loc`). Availability: short labels (`Binnen 2 weken`, `Vanaf oktober`, `Op aanvraag`, `Op afspraak`, `Direct beschikbaar`), clear green `#2F7A3E`.
 - Foot layout: `.vk-foot-right` with **Richtprijs** (`.vk-deal`) above `Bekijk voorbeeld` — right-aligned, not a dual-column meta row with hairlines.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
