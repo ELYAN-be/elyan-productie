@@ -28,7 +28,7 @@ assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked')
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
 assert.ok(
-  css.indexOf('box-shadow: -10px 0 22px -1px rgba(61, 72, 50, 0.62)') >= 0,
+  css.indexOf('box-shadow: -12px 0 16px -1px rgba(61, 72, 50, 0.82)') >= 0,
   'left brand glow locked (harder)'
 );
 assert.ok(css.indexOf('border: 0') >= 0, 'no full surround border');
