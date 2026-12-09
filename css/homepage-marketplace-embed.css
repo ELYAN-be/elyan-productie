@@ -308,8 +308,9 @@
 #vakbedrijven-bij-elyan .vk-verified svg { width: 15px; height: 15px; }
 
 #vakbedrijven-bij-elyan .vk-trade {
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  width: fit-content;
   max-width: 100%;
   margin: 7px 0 0;
   padding: 3px 9px;
@@ -327,9 +328,10 @@
   box-sizing: border-box;
 }
 #vakbedrijven-bij-elyan .vk-loc {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 4px;
+  width: 100%;
   max-width: 100%;
   margin: 5px 0 0;
   font-family: Inter, system-ui, sans-serif;
