@@ -416,7 +416,7 @@
 #vakbedrijven-bij-elyan .vk-features {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px 10px;
   flex: 0 0 auto;
   align-content: start;
   margin: 0;
@@ -567,7 +567,7 @@
   #vakbedrijven-bij-elyan .vk-trade svg { width: 14px; height: 14px; }
   #vakbedrijven-bij-elyan .vk-loc { font-size: 12.5px; }
   #vakbedrijven-bij-elyan .vk-loc svg { width: 13px; height: 13px; }
-  #vakbedrijven-bij-elyan .vk-features { gap: 7px; }
+  #vakbedrijven-bij-elyan .vk-features { gap: 9px 12px; }
   #vakbedrijven-bij-elyan .vk-features li { font-size: 12px; padding: 4px 10px; }
   #vakbedrijven-bij-elyan .vk-body-foot { padding-top: 13px; }
   #vakbedrijven-bij-elyan .vk-deal-price { font-size: 15px; }
