@@ -361,11 +361,16 @@
   line-height: 1;
 }
 #vakbedrijven-bij-elyan .vk-rating-badge svg {
-  width: 11px;
-  height: 11px;
-  color: #F5B400;
-  fill: #F5B400;
-  filter: drop-shadow(0 0 0.5px rgba(180, 110, 0, 0.55));
+  width: 13px;
+  height: 13px;
+  color: #FFB000;
+  flex: 0 0 auto;
+}
+#vakbedrijven-bij-elyan .vk-rating-badge svg path {
+  fill: #FFB000 !important;
+  stroke: #E09000;
+  stroke-width: 0.6;
+  paint-order: stroke fill;
 }
 #vakbedrijven-bij-elyan .vk-rating-count {
   font-family: Inter, system-ui, sans-serif;

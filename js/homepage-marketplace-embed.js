@@ -268,7 +268,7 @@
     return (
       '<div class="vk-rating">' +
         '<span class="vk-rating-badge">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z" fill="currentColor"/></svg>' +
+          '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB000" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
           esc(String(r.rating).replace('.', ',')) +
         '</span>' +
         '<span class="vk-rating-count">' + esc(String(r.count)) + ' reviews</span>' +
