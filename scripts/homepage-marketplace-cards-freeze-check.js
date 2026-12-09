@@ -43,9 +43,17 @@ assert.ok(css.indexOf('min-height: 248px') >= 0, 'shipped card height');
 assert.ok(css.indexOf('color: #2F7A3E') >= 0, 'availability clear green');
 assert.ok(css.indexOf('justify-content: space-between') >= 0, 'breathing room between blocks');
 assert.ok(css.indexOf('font-family: var(--font-display') >= 0, 'display font on titles/names');
+assert.ok(css.indexOf('.vk-trade') >= 0, 'trade line chrome');
+assert.ok(css.indexOf('.vk-loc') >= 0, 'place line chrome');
+assert.ok(css.indexOf('flex-wrap: wrap') >= 0, 'specialty chips wrap');
+assert.ok(css.indexOf('gap: 8px 10px') >= 0, 'specialty chip gap');
+assert.ok(css.indexOf('#FFB000') >= 0, 'hard gold rating star');
 assert.ok(css.indexOf('.vk-foot-right') >= 0, 'classic foot-right chrome');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'richtprijs deal chrome');
+assert.ok(css.indexOf('flex-direction: row') >= 0, 'richtprijs label inline before price');
 assert.ok(css.indexOf('.vk-deal { display: none') < 0, 'richtprijs not hidden');
+assert.ok(css.indexOf('background: #5A6848') >= 0, 'soft rectangular CTA fill');
+assert.ok(css.indexOf('border-radius: 6px') >= 0, 'rectangular CTA radius');
 assert.ok(css.indexOf('.vk-meta-row') < 0, 'no meta-row divider layout');
 
 assert.ok(js.indexOf('ElyanHomepageMarketplaceEmbed') >= 0, 'embed API present');
@@ -56,6 +64,9 @@ assert.ok(js.indexOf('verifiedBadgeHtml') >= 0 || js.indexOf('M3.85 8.62a4 4 0 0
 assert.ok(js.indexOf("'Geverifieerd'") >= 0, 'Geverifieerd specialty retained');
 assert.ok(js.indexOf('Binnen 2 weken') >= 0, 'short availability labels');
 assert.ok(js.indexOf('Direct beschikbaar') >= 0, 'direct availability label');
+assert.ok(js.indexOf("lucide('briefcase')") >= 0, 'trade briefcase icon');
+assert.ok(js.indexOf("lucide('map-pin')") >= 0, 'place map-pin icon');
+assert.ok(js.indexOf('titel → beschikbaarheid → vak → locatie') >= 0, 'locked title stack order');
 assert.ok(js.indexOf('vk-foot-right') >= 0, 'foot-right markup retained');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'richtprijs markup retained');
 assert.ok(js.indexOf('Richtprijs') >= 0, 'richtprijs label retained');
