@@ -289,6 +289,7 @@
     return (
       '<div class="vk-avail-row">' +
         '<p class="vk-avail">' +
+          '<span class="vk-avail-icon" aria-hidden="true">' + lucide('calendar-days') + '</span>' +
           '<span class="vk-avail-text">' + esc(avail) + '</span>' +
         '</p>' +
       '</div>'
