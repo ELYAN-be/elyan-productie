@@ -24,10 +24,10 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Title concept: **vak-eyebrow** (`.vk-trade` uppercase, tracking, muted olive) → **naam** → plaats in `.vk-meta` (grey). Beschikbaarheid keeps its own row (`.vk-avail-row`) between head and specialties: small green calendar icon + green term value only (no `Beschikbaar` label, no left accent bar) — not a round pill, not under rating, not on the title meta line, not in the foot.
 - Specialties as wrapping grey chips (not a 2-column icon grid); opened chip gap (~8×10 / desktop 9×12).
 - Rating: light grey pill `#F0F0F0`, hard gold star `#FFB000` left of score.
-- Foot (right-aligned): subtle grey **Richtprijs** label inline before strong olive price; then soft filled rectangular CTA `Bekijk profiel` (`#5A6848`, `border-radius: 6px`) — not a pill, not a text link.
+- Foot (right-aligned): subtle grey **Richtprijs** label inline before strong olive price; then soft filled rectangular CTA `Naar profiel` (`#5A6848`, `border-radius: 6px`) — not a pill, not a text link.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
 - Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
-- Demo cards stay labelled; CTAs stay `Bekijk profiel` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
+- Demo cards stay labelled; CTAs stay `Naar profiel` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
 
 ## Forbidden without that explicit instruction
 
