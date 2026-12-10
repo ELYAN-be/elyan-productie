@@ -7,7 +7,6 @@
 
   var ROOT = '#vakbedrijven-bij-elyan';
   var MAX_CARDS = 8;
-  var FAV_KEY = 'elyan.hpMp.favorites';
 
   var COVERS = {
     dak: '/assets/photos/demo-roof-1.jpg',
@@ -185,9 +184,6 @@
       inner =
         '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"' + a + '/>' +
         '<circle cx="12" cy="10" r="3"' + a + '/>';
-    } else if (name === 'heart') {
-      inner =
-        '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"' + a + '/>';
     } else if (name === 'briefcase') {
       inner =
         '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"' + a + '/>' +
@@ -196,35 +192,6 @@
       inner = '<circle cx="12" cy="12" r="9"' + a + '/>';
     }
     return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
-  }
-
-  function readFavorites() {
-    try {
-      var raw = global.localStorage && global.localStorage.getItem(FAV_KEY);
-      var parsed = raw ? JSON.parse(raw) : [];
-      return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
-    } catch (e) {
-      return [];
-    }
-  }
-
-  function writeFavorites(list) {
-    try {
-      if (global.localStorage) global.localStorage.setItem(FAV_KEY, JSON.stringify(list));
-    } catch (e) { /* ignore */ }
-  }
-
-  function isFavorite(slug) {
-    return readFavorites().indexOf(slug) >= 0;
-  }
-
-  function toggleFavorite(slug) {
-    var list = readFavorites();
-    var i = list.indexOf(slug);
-    if (i >= 0) list.splice(i, 1);
-    else list.push(slug);
-    writeFavorites(list);
-    return list.indexOf(slug) >= 0;
   }
 
   function featureIcon(label) {
@@ -325,7 +292,7 @@
           '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB000" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
           esc(String(r.rating).replace('.', ',')) +
         '</span>' +
-        '<span class="vk-rating-count">(' + esc(String(r.count)) + ' reviews)</span>' +
+        '<span class="vk-rating-count">' + esc(String(r.count)) + ' reviews</span>' +
       '</div>'
     );
   }
@@ -339,17 +306,6 @@
           '<span class="vk-avail-text">' + esc(avail) + '</span>' +
         '</p>' +
       '</div>'
-    );
-  }
-
-  function favoriteHtml(slug) {
-    var on = isFavorite(slug);
-    return (
-      '<button type="button" class="vk-fav' + (on ? ' is-active' : '') + '" data-fav-slug="' + esc(slug) + '"' +
-        ' aria-pressed="' + (on ? 'true' : 'false') + '"' +
-        ' aria-label="' + (on ? 'Verwijder uit favorieten' : 'Bewaar als favoriet') + '">' +
-        lucide('heart') +
-      '</button>'
     );
   }
 
@@ -398,33 +354,31 @@
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
             nav + dots + badge +
-            favoriteHtml(card.slug) +
           '</div>' +
           '<div class="vk-body">' +
             '<div class="vk-body-main">' +
-              '<div class="vk-title-block">' +
-                /* Exact screen: naam → vak → plaats(+pin) → rating → tags → avail → prijs → CTA */
-                '<h3 class="vk-name">' +
-                  '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                  verifiedBadgeHtml() +
-                '</h3>' +
-                (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-                (place
-                  ? '<p class="vk-meta"><span class="vk-loc">' +
-                      lucide('map-pin') +
-                      '<span class="vk-loc-text">' + esc(place) + '</span>' +
-                    '</span></p>'
-                  : '') +
+              '<div class="vk-body-head">' +
+                '<div class="vk-title-block">' +
+                  /* Concept: vak-eyebrow → naam → plaats; beschikbaarheid editorial tussen head en specialties */
+                  (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
+                  '<h3 class="vk-name">' +
+                    '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+                    verifiedBadgeHtml() +
+                  '</h3>' +
+                  (place
+                    ? '<p class="vk-meta"><span class="vk-loc">' + esc(place) + '</span></p>'
+                    : '') +
+                '</div>' +
+                ratingHtml(card) +
               '</div>' +
-              ratingHtml(card) +
-              (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
               availHtml(avail) +
+              (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
             '</div>' +
             '<div class="vk-body-foot">' +
               '<div class="vk-foot-right">' +
                 '<div class="vk-deal">' +
                   (card.priceLabel
-                    ? '<span class="vk-deal-label">' + esc(card.priceLabel) + ':</span>'
+                    ? '<span class="vk-deal-label">' + esc(card.priceLabel) + '</span>'
                     : '') +
                   '<span class="vk-deal-price">' + esc(card.priceLine) + '</span>' +
                 '</div>' +
@@ -455,21 +409,6 @@
       var next = media.querySelector('[data-carousel-next]');
       if (prev) prev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); show(i - 1); });
       if (next) next.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); show(i + 1); });
-    });
-  }
-
-  function bindFavorites(root) {
-    root.querySelectorAll('[data-fav-slug]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var slug = btn.getAttribute('data-fav-slug') || '';
-        if (!slug) return;
-        var on = toggleFavorite(slug);
-        btn.classList.toggle('is-active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.setAttribute('aria-label', on ? 'Verwijder uit favorieten' : 'Bewaar als favoriet');
-      });
     });
   }
 
@@ -521,7 +460,6 @@
       grid.classList.add('hp-mp-list');
       grid.innerHTML = list.map(cardHtml).join('');
       bindCarousel(grid);
-      bindFavorites(grid);
     }
   }
 

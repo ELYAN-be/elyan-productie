@@ -10,7 +10,7 @@ Regression: `npm run test:homepage-hero-freeze`. Only an explicit owner instruct
 
 ## Homepage marketplace cards freeze
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` are **owner-frozen** as the definitive live look (Dec 11, 2026 freeze): vertical photo-top cards, favorite heart, name → vak → plaats + pin, inline rating, specialty chips, availability with calendar above price, full-width Naar profiel (`#3D4832`).
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` are **owner-frozen** as the definitive live look (Dec 9, 2026 freeze): harder left glow `-12px 0 16px…0.82`, photo bleed, stack availability → vak → plaats, specialty chips, inline Richtprijs before strong price, soft rectangular Naar profiel (`#5A6848`).
 
 **→ [`.cursor/rules/homepage-marketplace-cards-freeze.mdc`](.cursor/rules/homepage-marketplace-cards-freeze.mdc)** (`alwaysApply`)
 

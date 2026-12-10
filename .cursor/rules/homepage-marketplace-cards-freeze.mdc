@@ -5,32 +5,53 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` are **FINAL and IMMUTABLE** as the vertical screen model (owner Dec 11, 2026): photo top, favorite heart, name→vak→plaats, inline rating, specialty chips, availability with calendar above price, full-width `Naar profiel`.
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (owner freeze Dec 9, 2026 — current live card chrome including harder left glow, trade/place stack, specialty chips, inline Richtprijs, soft rectangular CTA).
 
-This overrides generic redesign. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
+This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
 The homepage **hero** remains separately frozen — do not touch `section.hp-hero`.
 
 ## Locked visual direction
 
-- Vertical cards: photo on top, body below; soft elevation shadow (no left brand glow / no 34/66 split).
-- Photo overlays: Topkeuze/Voorbeeld top-left; **favorite heart** top-right (customer toggle).
-- Body order: **naam** (+ verify) → **vak** uppercase → plaats with map-pin → inline rating `4,9 (N reviews)` → specialty chips → availability (calendar + green term) → price → full-width CTA.
-- CTA: `Naar profiel` filled `#3D4832`, full width.
-- Section “Bekijk alle” olive pill; title `Ontdek jouw vakman`; note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
-- Demo CTAs → `/vakbedrijf-demo` (no real quote requests to fictional firms).
+- Wide near-edge mobile cards with room for the **left** brand glow (`#3D4832`).
+- Left-only brand shadow/glow (harder): `box-shadow: -12px 0 16px -1px rgba(61, 72, 50, 0.82)`.
+- Photo **bleeds** flush on left, top, and bottom (no white frame around the photo).
+- Shell padding `0 … 0` on left/top/bottom; media `border-radius: 10px 0 0 10px`.
+- Card: white body, **no** full surround border; optional right hairline only (`border-right: 1px solid #E5E5E5`).
+- Grid `34%` media / remainder body; section surface `#F6F6F6`.
+- Card min-height ~248px mobile / ~264px desktop; body-main uses `space-between` for even breathing room.
+- Name: Inter ~16–16.5px / 600 / `#141414`; BadgeCheck verify in `#3D4832`.
+- Title concept: **vak-eyebrow** (`.vk-trade` uppercase, tracking, muted olive) → **naam** → plaats in `.vk-meta` (grey). Beschikbaarheid keeps its own row (`.vk-avail-row`) between head and specialties: small green calendar icon + green term value only (no `Beschikbaar` label, no left accent bar) — not a round pill, not under rating, not on the title meta line, not in the foot.
+- Specialties as wrapping grey chips (not a 2-column icon grid); opened chip gap (~8×10 / desktop 9×12).
+- Rating: light grey pill `#F0F0F0`, hard gold star `#FFB000` left of score.
+- Foot (right-aligned): subtle grey **Richtprijs** label inline before strong olive price; then soft filled rectangular CTA `Naar profiel` (`#5A6848`, `border-radius: 6px`) — not a pill, not a text link.
+- Section “Bekijk alle” is an olive pill CTA (not a grey text link).
+- Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
+- Demo cards stay labelled; CTAs stay `Naar profiel` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
 
 ## Forbidden without that explicit instruction
 
-- Do not restore horizontal left-glow 34/66 chrome.
-- Do not remove the favorite heart or change the screen body order.
+- Do not restyle card colors, shadows, borders, radii, photo crop/bleed, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
+- Do not soften/remove the left glow, move it to the right, or wrap the card in a full grey surround shadow.
+- Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
+- Do not remove richtprijs from the card foot.
+- Do not merge vak + plaats onto one line.
+- Do not restore white padding around the photo (left/top/bottom).
 - Do not redesign card structure or replace the card component chrome.
-- Do not reintroduce homepage category chips / compare bar into this section.
+- Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
 
 ## Protected DOM / files
 
-- Region: `section#vakbedrijven-bij-elyan` (`.vk-card`, `.vk-fav`, `.vk-avail-row`, …)
-- `css/homepage-marketplace-embed.css`, `js/homepage-marketplace-embed.js`
+- Region: `section#vakbedrijven-bij-elyan` marketplace embed (demo class `is-mp-demo`, grid `#hpProGrid.hp-mp-list`, `.vk-card` / `.vk-card-shell` / `.vk-media` / `.vk-body`).
+- Primary stylesheet: `css/homepage-marketplace-embed.css`
+- Embed logic: `js/homepage-marketplace-embed.js`
+- Section chrome in `index.html` for title / `Bekijk alle` / `#hpMpDemoNote`
+
+## Allowed
+
+- Non-visual wiring when live supply replaces demo (data, empty states) **without** changing the approved card chrome.
+- Bug fixes that **restore** this frozen look after accidental drift.
+- Shared search modules used elsewhere, as long as this section’s presentation stays unchanged.
 
 ## Regression
 
