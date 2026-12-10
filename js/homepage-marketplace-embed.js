@@ -55,14 +55,13 @@
       displayName: 'Noord Dakatelier',
       primaryCategoryId: 'dakwerken',
       city: 'Antwerpen',
-      visitLabel: 'Binnen 2 weken',
+      visitLabel: 'Binnen 2 weken beschikbaar',
       topChoice: true,
       demoRating: { rating: 4.9, count: 31 },
       gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
-      yearsActive: 18,
-      teamSize: 'Eigen team',
-      prefer: 'Heldere planning',
-      strength: 'Dakrenovatie'
+      features: ['Platte daken', 'Hellende daken', 'Dakisolatie'],
+      priceLabel: 'Richtprijs per m²',
+      priceLine: '€ 160 – € 230'
     },
     {
       slug: 'demo-atelier-badkamer',
@@ -71,11 +70,12 @@
       primaryCategoryId: 'badkamer',
       city: 'Mechelen',
       province: 'Antwerpen',
-      visitLabel: 'Vanaf oktober',
+      visitLabel: 'Vanaf oktober beschikbaar',
       demoRating: { rating: 4.8, count: 18 },
       gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
-      prefer: 'Nette afwerking',
-      strength: 'Inloopdouches'
+      features: ['Totaalrenovatie', 'Inloopdouches', 'Sanitair'],
+      priceLabel: 'Richtprijs per project',
+      priceLine: '€ 6.500 – € 18.000'
     },
     {
       slug: 'demo-keukenhuis-rivier',
@@ -87,8 +87,9 @@
       visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.7, count: 42 },
       gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
-      prefer: 'Montage inbegrepen',
-      strength: 'Maatwerk'
+      features: ['Maatwerk', 'Keukenrenovatie', 'Montage'],
+      priceLabel: '',
+      priceLine: 'Prijs op aanvraag'
     },
     {
       slug: 'demo-raam-en-vorm',
@@ -213,26 +214,31 @@
   }
 
   function availText(visit) {
-    var raw = String(visit || '')
+    var original = String(visit || '').trim().replace(/\s+/g, ' ');
+    var raw = original
       .replace(/^beschikbaar\s+/i, '')
-      .trim()
-      .toLowerCase()
-      .replace(/\s+/g, ' ');
+      .toLowerCase();
     if (!raw) return '';
-    if (/^binnen\s*2\s*weken/.test(raw) || /^binnen\s*twee\s*weken/.test(raw)) return 'Binnen 2 weken';
-    if (/^vanaf\s+oktober/.test(raw)) return 'Vanaf oktober';
-    if (/^op\s+aanvraag/.test(raw)) return 'Op aanvraag';
-    if (/^op\s+afspraak/.test(raw)) return 'Op afspraak';
+    if (/^binnen\s*2\s*weken(\s+beschikbaar)?$/.test(raw) || /^binnen\s*twee\s*weken(\s+beschikbaar)?$/.test(raw)) {
+      return /beschikbaar/.test(raw) ? 'Binnen 2 weken beschikbaar' : 'Binnen 2 weken';
+    }
+    if (/^vanaf\s+oktober(\s+beschikbaar)?$/.test(raw)) {
+      return /beschikbaar/.test(raw) ? 'Vanaf oktober beschikbaar' : 'Vanaf oktober';
+    }
+    if (/^op\s+aanvraag$/.test(raw)) return 'Op aanvraag';
+    if (/^op\s+afspraak$/.test(raw)) return 'Op afspraak';
     if (/^direct/.test(raw)) return 'Direct beschikbaar';
-    return raw.charAt(0).toUpperCase() + raw.slice(1);
+    return original.charAt(0).toUpperCase() + original.slice(1);
   }
 
-  function priceText(catId) {
-    var raw = MARKET[catId] || 'Op aanvraag';
-    return String(raw).replace(/\s*[–—-]\s*/g, '\u00a0–\u00a0').replace(/€\s+/g, '€\u00a0');
+  function priceText(raw) {
+    return String(raw == null ? '' : raw).replace(/\s*[–—-]\s*/g, '\u00a0–\u00a0').replace(/€\s+/g, '€\u00a0');
   }
 
   function featuresFor(def) {
+    if (Array.isArray(def.features) && def.features.length) {
+      return def.features.slice(0, 4);
+    }
     var items = ['Geverifieerd'];
     if (def.prefer) items.push(def.prefer);
     if (def.yearsActive) items.push(def.yearsActive + ' j. ervaring');
@@ -243,6 +249,12 @@
 
   function cards() {
     return DEFS.slice(0, MAX_CARDS).map(function (def) {
+      var priceRaw = Object.prototype.hasOwnProperty.call(def, 'priceLine')
+        ? def.priceLine
+        : (MARKET[def.primaryCategoryId] || 'Op aanvraag');
+      var priceLabel = Object.prototype.hasOwnProperty.call(def, 'priceLabel')
+        ? def.priceLabel
+        : 'Richtprijs';
       return {
         illustrative: true,
         isSample: true,
@@ -258,7 +270,8 @@
         demoRating: def.demoRating || null,
         gallery: def.gallery || [],
         features: featuresFor(def),
-        priceLine: priceText(def.primaryCategoryId)
+        priceLabel: priceLabel,
+        priceLine: priceText(priceRaw)
       };
     });
   }
@@ -364,7 +377,9 @@
             '<div class="vk-body-foot">' +
               '<div class="vk-foot-right">' +
                 '<div class="vk-deal">' +
-                  '<span class="vk-deal-label">Richtprijs</span>' +
+                  (card.priceLabel
+                    ? '<span class="vk-deal-label">' + esc(card.priceLabel) + '</span>'
+                    : '') +
                   '<span class="vk-deal-price">' + esc(card.priceLine) + '</span>' +
                 '</div>' +
                 '<a class="vk-profile-btn" href="' + esc(href) + '">' +
