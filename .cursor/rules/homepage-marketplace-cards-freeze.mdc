@@ -5,18 +5,47 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` are **FINAL and IMMUTABLE** as shipped (owner screenshot match Dec 11, 2026): inset photo ~46%, soft diffuse shadow, radius ~14px, roomy body IA.
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (Dec 11, 2026): prior photo bleed + left glow + ~248px height, with body IA category → name+verify → location → rating → chips → avail → price/CTA foot and restored breathing room.
 
-Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it. Do not touch `section.hp-hero`.
+This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
+
+The homepage **hero** remains separately frozen — do not touch `section.hp-hero`.
 
 ## Locked visual direction
 
-- Soft shadow `0 2px 16px…` (no hard left brand glow).
-- Photo **inset** with ~8px shell padding; **all four** corners ~12px; ~46% width.
-- Card radius ~14px; min-height ~210px mobile.
-- Body IA: category → name+verify → location → rating badge+count → max-3 chips `#F0F0EE` → availability → foot hairline with price left / CTA `#3D4928` right.
-- Favorite heart top-right of text zone.
-- CTAs `Naar profiel` → `/vakbedrijf-demo`.
+- Horizontal 34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
+- Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 6px 0 0`.
+- Card min-height ~248px mobile / ~264px desktop; list gap ~18px; body padding ~14px with roomy stack gaps.
+- Body IA (top → bottom): **category** `.vk-trade` (~10.5px uppercase, dark olive) → **name** bold near-black + BadgeCheck → **location** pin + grey → **rating** light-grey oval badge (gold star + score) with review count beside → **max 3 specialty chips** `#F0F0EE` → **availability** calendar + green (muted for op aanvraag) → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Favorite heart `.vk-fav` top-right of the text zone (not on the photo).
+- Carousel dots centered on photo; arrows only on hover/focus.
+- No team size or years-of-experience on the overview card.
+- Section “Bekijk alle” is an olive pill CTA (not a grey text link).
+- Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
+- Demo cards stay labelled; CTAs stay `Naar profiel` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
+
+## Forbidden without that explicit instruction
+
+- Do not restyle card colors, shadows, borders, radii, photo bleed/crop, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
+- Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
+- Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
+- Do not remove the price zone or CTA from the card foot.
+- Do not put rating top-right or availability above specialties.
+- Do not redesign card structure away from horizontal 34/66 bleed chrome.
+- Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
+
+## Protected DOM / files
+
+- Region: `section#vakbedrijven-bij-elyan` marketplace embed (demo class `is-mp-demo`, grid `#hpProGrid.hp-mp-list`, `.vk-card` / `.vk-card-shell` / `.vk-media` / `.vk-body`).
+- Primary stylesheet: `css/homepage-marketplace-embed.css`
+- Embed logic: `js/homepage-marketplace-embed.js`
+- Section chrome in `index.html` for title / `Bekijk alle` / `#hpMpDemoNote`
+
+## Allowed
+
+- Non-visual wiring when live supply replaces demo (data, empty states) **without** changing the approved card chrome.
+- Bug fixes that **restore** this frozen look after accidental drift.
+- Shared search modules used elsewhere, as long as this section’s presentation stays unchanged.
 
 ## Regression
 
