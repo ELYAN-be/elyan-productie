@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (owner rebuild Dec 11, 2026): compact horizontal cards with inset photo (~39%), soft diffuse shadow, ~196px mobile height, body IA category → name+verify → location → rating → chips → avail → price/CTA foot).
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (Dec 11, 2026): prior photo bleed + left glow + ~248px height, with body IA category → name+verify → location → rating → chips → avail → price/CTA foot and restored breathing room.
 
 This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
@@ -13,10 +13,10 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 ## Locked visual direction
 
-- Compact horizontal ~40/60 split; card radius ~14px; soft shadow `0 2px 14px…` (no hard left brand glow).
-- Photo **inset** with ~5px shell padding; **all four** corners rounded (~10px); `object-fit: cover`.
-- Card min-height ~192px mobile / ~210px desktop; list gap ~12–14px.
-- Body IA (top → bottom): **category** `.vk-trade` (uppercase, semibold, dark olive) → **name** bold near-black + BadgeCheck → **location** pin + grey → **rating** light-grey oval badge (gold star + score) with review count beside → **max 3 specialty chips** `#F0F0EE` → **availability** calendar + green (muted for op aanvraag) → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Horizontal 34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
+- Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 6px 0 0`.
+- Card min-height ~248px mobile / ~264px desktop; list gap ~18px; body padding ~14px with roomy stack gaps.
+- Body IA (top → bottom): **category** `.vk-trade` (~10.5px uppercase, dark olive) → **name** bold near-black + BadgeCheck → **location** pin + grey → **rating** light-grey oval badge (gold star + score) with review count beside → **max 3 specialty chips** `#F0F0EE` → **availability** calendar + green (muted for op aanvraag) → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
 - Favorite heart `.vk-fav` top-right of the text zone (not on the photo).
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.
@@ -26,12 +26,12 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 ## Forbidden without that explicit instruction
 
-- Do not restyle card colors, shadows, borders, radii, photo inset/crop, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
-- Do not restore photo edge-bleed, hard left olive glow, or the tall ~248px card shell.
+- Do not restyle card colors, shadows, borders, radii, photo bleed/crop, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
+- Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
 - Do not remove the price zone or CTA from the card foot.
 - Do not put rating top-right or availability above specialties.
-- Do not redesign card structure away from horizontal inset-photo chrome.
+- Do not redesign card structure away from horizontal 34/66 bleed chrome.
 - Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
 
 ## Protected DOM / files
