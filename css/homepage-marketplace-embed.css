@@ -337,11 +337,11 @@
   gap: 5px;
   margin: 0;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 15px;
-  font-weight: 500;
+  font-size: 15.5px;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.25;
-  color: #1a1a1a;
+  color: #111111;
   max-width: 100%;
 }
 #vakbedrijven-bij-elyan .vk-name-text {
@@ -641,7 +641,7 @@
   }
   #vakbedrijven-bij-elyan .vk-body-main { gap: 6px; }
   #vakbedrijven-bij-elyan .vk-trade { font-size: 10px; }
-  #vakbedrijven-bij-elyan .vk-name { font-size: 15.5px; font-weight: 500; }
+  #vakbedrijven-bij-elyan .vk-name { font-size: 16px; font-weight: 600; }
   #vakbedrijven-bij-elyan .vk-meta { font-size: 13px; }
   #vakbedrijven-bij-elyan .vk-features { gap: 9px 12px; }
   #vakbedrijven-bij-elyan .vk-features li { font-size: 12px; padding: 5px 11px; }
