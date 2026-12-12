@@ -411,15 +411,19 @@
                 '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                 verifiedBadgeHtml() +
               '</h3>' +
-              (place
-                ? '<p class="vk-meta"><span class="vk-loc">' +
-                    lucide('map-pin') +
-                    '<span class="vk-loc-text">' + esc(place) + '</span>' +
-                  '</span></p>'
-                : '') +
-              ratingHtml(card) +
-              (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
-              availHtml(avail) +
+              '<div class="vk-facts">' +
+                '<div class="vk-facts-top">' +
+                  (place
+                    ? '<p class="vk-meta"><span class="vk-loc">' +
+                        lucide('map-pin') +
+                        '<span class="vk-loc-text">' + esc(place) + '</span>' +
+                      '</span></p>'
+                    : '') +
+                  ratingHtml(card) +
+                '</div>' +
+                (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
+                availHtml(avail) +
+              '</div>' +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
