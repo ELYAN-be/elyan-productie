@@ -310,20 +310,28 @@
   stroke: currentColor;
 }
 
-/* Trust head: category left · rating right */
-#vakbedrijven-bij-elyan .vk-head {
+/* Top: vak+titel-stapel | score pill */
+#vakbedrijven-bij-elyan .vk-top {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   width: 100%;
+  min-width: 0;
+}
+#vakbedrijven-bij-elyan .vk-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  flex: 1 1 auto;
   min-width: 0;
 }
 #vakbedrijven-bij-elyan .vk-trade {
   display: block;
   margin: 0;
   padding: 0;
-  min-width: 0;
+  max-width: 100%;
   background: transparent;
   font-family: Inter, system-ui, -apple-system, sans-serif;
   font-size: 9.5px;
@@ -341,11 +349,11 @@
 #vakbedrijven-bij-elyan .vk-rating {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   flex: 0 0 auto;
-  margin: 0;
-  height: 24px;
-  padding: 0 8px 0 7px;
+  margin: 1px 0 0;
+  height: 26px;
+  padding: 0 9px 0 8px;
   border-radius: 999px;
   background: #F0F0EE;
   color: #121212;
@@ -358,15 +366,16 @@
   box-sizing: border-box;
 }
 #vakbedrijven-bij-elyan .vk-rating .vk-star {
-  width: 12px;
-  height: 12px;
-  color: #E8A100;
+  width: 14px;
+  height: 14px;
+  color: #F5A623;
   flex: 0 0 auto;
+  filter: drop-shadow(0 0 0.5px rgba(245, 166, 35, 0.45));
 }
 #vakbedrijven-bij-elyan .vk-rating strong {
   font-weight: 800;
   letter-spacing: -0.03em;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 #vakbedrijven-bij-elyan .vk-rating-n {
   font-weight: 500;
@@ -380,7 +389,7 @@
   content: ")";
 }
 #vakbedrijven-bij-elyan .vk-rating.is-missing {
-  height: 22px;
+  height: 24px;
   padding: 0 8px;
   border-radius: 999px;
   background: #F0F0EE;
@@ -389,7 +398,7 @@
   font-weight: 600;
 }
 
-/* Company name */
+/* Company name — follows category in identity stack */
 #vakbedrijven-bij-elyan .vk-name {
   display: flex;
   align-items: center;
@@ -513,6 +522,7 @@
 #vakbedrijven-bij-elyan .vk-avail-pill,
 #vakbedrijven-bij-elyan .vk-avail-row,
 #vakbedrijven-bij-elyan .vk-title-row,
+#vakbedrijven-bij-elyan .vk-head,
 #vakbedrijven-bij-elyan .vk-body-status,
 #vakbedrijven-bij-elyan .vk-meta-row {
   display: none !important;
@@ -623,9 +633,10 @@
   #vakbedrijven-bij-elyan .vk-trade { font-size: 10px; }
   #vakbedrijven-bij-elyan .vk-name { font-size: 16px; }
   #vakbedrijven-bij-elyan .vk-sub { font-size: 12.5px; }
-  #vakbedrijven-bij-elyan .vk-rating { height: 26px; font-size: 13px; padding: 0 9px 0 8px; }
-  #vakbedrijven-bij-elyan .vk-rating strong { font-size: 13.5px; }
-  #vakbedrijven-bij-elyan .vk-rating .vk-star { width: 13px; height: 13px; }
+  #vakbedrijven-bij-elyan .vk-identity { gap: 4px; }
+  #vakbedrijven-bij-elyan .vk-rating { height: 28px; font-size: 13px; padding: 0 10px 0 9px; }
+  #vakbedrijven-bij-elyan .vk-rating strong { font-size: 14px; }
+  #vakbedrijven-bij-elyan .vk-rating .vk-star { width: 15px; height: 15px; }
   #vakbedrijven-bij-elyan .vk-chip { height: 23px; font-size: 11.5px; padding: 0 9px; }
   #vakbedrijven-bij-elyan .vk-body-foot { padding-top: 13px; margin-top: auto; }
   #vakbedrijven-bij-elyan .vk-deal-price { font-size: 15.5px; }

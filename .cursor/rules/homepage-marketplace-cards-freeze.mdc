@@ -16,7 +16,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~40/60 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 6px 0 0`.
 - Card min-height ~176px mobile / ~188px desktop; photo ~40% width; list gap ~18px; tighter body padding ~8px.
-- Body IA (top → bottom): **trust head** `.vk-head` — category `.vk-trade` left (~9.5px uppercase `#8a8f84`) + **score pill** `.vk-rating` right (light `#F0F0EE` oval, gold star + bold score + count) → **name** bold near-black + BadgeCheck → **subline** `.vk-sub` location pin · availability calendar (green; muted for op aanvraag) → **max 3 specialty chips** `#F0F0EE` → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Body IA (top → bottom): **top** `.vk-top` — **identity stack** `.vk-identity` (category `.vk-trade` then **name** + BadgeCheck, stacked) | **score pill** `.vk-rating` right (light `#F0F0EE` oval, prominent gold star + bold score + count) → **subline** `.vk-sub` location pin · availability calendar (green; muted for op aanvraag) → **max 3 specialty chips** `#F0F0EE` → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
 - Favorite heart `.vk-fav` top-right of the text zone (not on the photo).
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.

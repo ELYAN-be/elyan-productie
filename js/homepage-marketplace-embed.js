@@ -421,15 +421,17 @@
           '<div class="vk-body">' +
             favoriteHtml(card.slug) +
             '<div class="vk-body-main">' +
-              /* Platform IA: trust-head → naam → locatie·beschikbaarheid → specialty chips */
-              '<div class="vk-head">' +
-                (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '<span></span>') +
+              /* Platform IA: vak+titel-stapel | score → locatie·beschikbaarheid → chips */
+              '<div class="vk-top">' +
+                '<div class="vk-identity">' +
+                  (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
+                  '<h3 class="vk-name">' +
+                    '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+                    verifiedBadgeHtml() +
+                  '</h3>' +
+                '</div>' +
                 ratingHtml(card) +
               '</div>' +
-              '<h3 class="vk-name">' +
-                '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                verifiedBadgeHtml() +
-              '</h3>' +
               subMetaHtml(place, avail) +
               featuresHtml(card.features) +
             '</div>' +
