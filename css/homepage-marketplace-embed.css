@@ -267,7 +267,7 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
-  padding: 8px 10px 8px 0;
+  padding: 11px 10px 8px 0;
   box-sizing: border-box;
 }
 #vakbedrijven-bij-elyan .vk-body-main {
@@ -637,7 +637,7 @@
     border-radius: 10px 0 0 10px;
   }
   #vakbedrijven-bij-elyan .vk-body {
-    padding: 9px 12px 9px 0;
+    padding: 12px 12px 9px 0;
   }
   #vakbedrijven-bij-elyan .vk-body-main { gap: 6px; }
   #vakbedrijven-bij-elyan .vk-trade { font-size: 10px; }
