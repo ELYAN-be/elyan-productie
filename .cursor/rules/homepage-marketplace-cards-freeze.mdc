@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (Dec 11, 2026): prior photo bleed + left glow + ~248px height, with body IA category → name+verify → location → rating → chips → avail → price/CTA foot and restored breathing room.
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (Dec 13, 2026): prior photo bleed + left glow + compact ~200px height, with body IA category → name+verify → location → rating → chips → avail → price/CTA foot.
 
 This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
@@ -15,7 +15,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 - Horizontal 34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 6px 0 0`.
-- Card min-height ~248px mobile / ~264px desktop; list gap ~18px; body padding ~14px with roomy stack gaps.
+- Card min-height ~200px mobile / ~210px desktop; list gap ~18px; tighter body padding ~10px.
 - Body IA (top → bottom): **category** `.vk-trade` (~10.5px uppercase, dark olive) → **name** bold near-black + BadgeCheck → **location** pin + grey → **rating** light-grey oval badge (gold star + score) with review count beside → **max 3 specialty chips** `#F0F0EE` → **availability** calendar + green (muted for op aanvraag) → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
 - Favorite heart `.vk-fav` top-right of the text zone (not on the photo).
 - Carousel dots centered on photo; arrows only on hover/focus.
