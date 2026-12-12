@@ -355,13 +355,13 @@
 }
 #vakbedrijven-bij-elyan .vk-verified {
   display: inline-flex;
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   margin-top: 0;
-  color: #3D4832;
+  color: #2B6CB0;
   flex: 0 0 auto;
 }
-#vakbedrijven-bij-elyan .vk-verified svg { width: 13px; height: 13px; }
+#vakbedrijven-bij-elyan .vk-verified svg { width: 14px; height: 14px; display: block; }
 
 /* 3. Locatie */
 #vakbedrijven-bij-elyan .vk-meta {
