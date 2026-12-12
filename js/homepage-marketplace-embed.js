@@ -230,9 +230,9 @@
   function verifiedBadgeHtml() {
     return (
       '<span class="vk-verified" title="Geverifieerd" aria-label="Geverifieerd">' +
-        '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none">' +
-          '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/>' +
-          '<path d="m8.2 12.2 2.5 2.5 5.1-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+          '<path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>' +
+          '<path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>' +
         '</svg>' +
       '</span>'
     );
