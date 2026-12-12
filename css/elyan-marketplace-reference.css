@@ -1,0 +1,582 @@
+/* ==========================================================================
+   ELYAN marketplace — reference screenshot chrome (Dec 2026 owner brief)
+   Loaded after elyan-marketplace.css. Tokens: #354323 / #F6F5F2 / #141414.
+   ========================================================================== */
+
+html:has(body.page-vakmannen),
+body.page-vakmannen.hp-v3,
+body.page-vakmannen {
+  background: #F6F5F2 !important;
+  color: #141414;
+}
+
+.page-vakmannen {
+  --elyan-background: #F6F5F2;
+  --elyan-text: #141414;
+  --elyan-secondary: #5c5c5c;
+  --elyan-brand: #354323;
+  --elyan-brand-hover: #2c3920;
+  --elyan-brand-active: #24301b;
+}
+
+/* —— Olive hero —— */
+.page-vakmannen .vk-mp-hero {
+  min-height: 0 !important;
+  max-height: none;
+  background: linear-gradient(165deg, #3d4a28 0%, #354323 48%, #2f3b20 100%) !important;
+  color: #fff;
+  overflow: hidden;
+}
+.page-vakmannen .vk-mp-hero-media,
+.page-vakmannen .vk-mp-hero-shade,
+.page-vakmannen .vk-trust-list,
+.page-vakmannen .vk-mp-eyebrow,
+.page-vakmannen .vk-mp-lead,
+.page-vakmannen .vk-cats {
+  display: none !important;
+}
+.page-vakmannen .vk-mp-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 16px;
+  min-height: 0 !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 16px 22px !important;
+  box-sizing: border-box;
+}
+.page-vakmannen .vk-mp-hero-copy {
+  max-width: 640px;
+  padding: 0 !important;
+  color: #fff;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.page-vakmannen .vk-mp-hero-copy h1 {
+  margin: 0;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(1.7rem, 6.2vw, 2.35rem) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: #fff !important;
+  text-shadow: none !important;
+}
+.page-vakmannen .vk-mp-sub {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  font-weight: 450;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* —— Search pill + filter pills —— */
+.page-vakmannen .vk-mp-hero .vk-find {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+}
+.page-vakmannen .vk-find-shell {
+  display: flex !important;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 6px 0 14px !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  box-shadow: 0 8px 28px rgba(20, 20, 20, 0.14) !important;
+  border: 0 !important;
+  grid-template-columns: none !important;
+}
+.page-vakmannen .vk-find-field--loc,
+.page-vakmannen .vk-find-rule {
+  display: none !important;
+}
+.page-vakmannen .vk-find-field--q {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.page-vakmannen .vk-find-field input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 14.5px;
+  font-weight: 450;
+  color: #141414;
+  padding: 12px 4px;
+}
+.page-vakmannen .vk-find-field input::placeholder { color: #8a8a8a; }
+.page-vakmannen .vk-find-go.vk-sr,
+.page-vakmannen .vk-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+.page-vakmannen .vk-filter-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.page-vakmannen .vk-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #141414;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  box-shadow: 0 4px 16px rgba(20, 20, 20, 0.1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.page-vakmannen .vk-filter-pill svg {
+  width: 15px;
+  height: 15px;
+  flex: 0 0 auto;
+  color: #354323;
+}
+.page-vakmannen .vk-filter-pill span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.page-vakmannen .vk-filter-pill.is-active {
+  box-shadow: 0 0 0 1.5px #354323, 0 4px 16px rgba(20, 20, 20, 0.1);
+}
+
+/* —— Results toolbar —— */
+.page-vakmannen .vk-mp-toolbar {
+  padding: 14px 16px 6px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.page-vakmannen .vk-mp-toolbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.page-vakmannen .vk-results-count,
+.page-vakmannen .vk-section-title {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #5c5c5c;
+  letter-spacing: -0.01em;
+}
+.page-vakmannen .vk-mp-all { display: none !important; }
+.page-vakmannen .vk-sort-trigger,
+.page-vakmannen .vk-sortbox--static .vk-sort-label,
+.page-vakmannen .vk-sort-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13.5px;
+  font-weight: 450;
+  color: #5c5c5c;
+  cursor: pointer;
+}
+.page-vakmannen .vk-sort-label strong {
+  color: #141414;
+  font-weight: 700;
+}
+
+/* —— Cards —— */
+.page-vakmannen .vk-marketplace .vk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 14px 28px;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+.page-vakmannen .vk-marketplace .vk-card,
+html body.page-vakmannen .vk-marketplace .vk-card {
+  border-radius: 16px !important;
+  overflow: visible !important;
+  background: #fff !important;
+  box-shadow: 0 2px 16px rgba(20, 20, 20, 0.08), 0 1px 3px rgba(20, 20, 20, 0.04) !important;
+  border: 0 !important;
+}
+.page-vakmannen .vk-card-shell {
+  display: grid !important;
+  grid-template-columns: minmax(0, 42%) minmax(0, 1fr) !important;
+  align-items: stretch;
+  gap: 14px !important;
+  min-height: 220px !important;
+  padding: 10px 12px 10px 10px !important;
+  overflow: hidden;
+  border-radius: inherit;
+  background: #fff;
+}
+.page-vakmannen .vk-marketplace .vk-media,
+html body.page-vakmannen .vk-marketplace .vk-media {
+  min-height: 200px !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background: #ececec;
+}
+.page-vakmannen .vk-dots {
+  bottom: 8px;
+  gap: 4px;
+}
+.page-vakmannen .vk-dot {
+  width: 5px;
+  height: 5px;
+}
+.page-vakmannen .vk-media-nav {
+  width: 24px !important;
+  height: 24px !important;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.page-vakmannen .vk-media:hover .vk-media-nav,
+.page-vakmannen .vk-media:focus-within .vk-media-nav,
+.page-vakmannen .vk-media-nav:focus-visible { opacity: 1; }
+.page-vakmannen .vk-media-prev { left: 6px; }
+.page-vakmannen .vk-media-next { right: 6px; }
+.page-vakmannen .vk-media-nav svg { width: 12px !important; height: 12px !important; }
+
+.page-vakmannen .vk-marketplace .vk-demo-chip,
+.page-vakmannen .vk-marketplace .vk-media-badge,
+html body.page-vakmannen .vk-marketplace .vk-demo-chip,
+html body.page-vakmannen .vk-marketplace .vk-media-badge {
+  top: 8px !important;
+  left: 8px !important;
+  height: 20px !important;
+  min-height: 20px !important;
+  padding: 0 8px !important;
+  border-radius: 5px !important;
+  font-size: 10px !important;
+  gap: 3px;
+}
+.page-vakmannen .vk-marketplace .vk-media-badge,
+html body.page-vakmannen .vk-marketplace .vk-media-badge {
+  background: #354323 !important;
+  color: #fff !important;
+}
+.page-vakmannen .vk-marketplace .vk-media-badge svg { width: 9px !important; height: 9px !important; }
+
+.page-vakmannen .vk-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  padding: 6px 4px 6px 2px !important;
+  gap: 0 !important;
+  line-height: inherit;
+}
+.page-vakmannen .vk-body-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px !important;
+  padding-right: 30px;
+}
+.page-vakmannen .vk-body-head,
+.page-vakmannen .vk-title-block,
+.page-vakmannen .vk-body-top,
+.page-vakmannen .vk-cat {
+  display: none !important;
+}
+.page-vakmannen .vk-fav {
+  position: absolute !important;
+  top: 2px !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 30px;
+  height: 30px;
+  color: #6a6a6a !important;
+  background: transparent !important;
+  filter: none !important;
+}
+.page-vakmannen .vk-fav svg { width: 18px !important; height: 18px !important; }
+.page-vakmannen .vk-fav.is-on {
+  color: #c0392b !important;
+  background: transparent !important;
+}
+
+.page-vakmannen .vk-trade {
+  display: block;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  line-height: 1.25;
+  color: #354323;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.page-vakmannen .vk-marketplace .vk-name,
+html body.page-vakmannen .vk-marketplace .vk-name,
+.page-vakmannen .vk-marketplace .vk-card .vk-name {
+  display: flex !important;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  color: #141414 !important;
+  overflow: visible !important;
+}
+.page-vakmannen .vk-name-text,
+.page-vakmannen .vk-name a {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  white-space: normal !important;
+  text-overflow: unset;
+}
+.page-vakmannen .vk-verified {
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+  color: #354323;
+}
+.page-vakmannen .vk-verified svg { width: 15px; height: 15px; }
+
+.page-vakmannen .vk-meta {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  color: #4a4a4a;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+.page-vakmannen .vk-loc {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  color: #4a4a4a !important;
+}
+.page-vakmannen .vk-loc svg,
+.page-vakmannen .vk-loc .vk-feat-ico {
+  width: 12px !important;
+  height: 12px !important;
+  color: #8a8a8a !important;
+  display: block;
+}
+.page-vakmannen .vk-loc-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.page-vakmannen .vk-rating {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 7px;
+  margin: 1px 0 0;
+}
+.page-vakmannen .vk-rating-badge {
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 9px !important;
+  border-radius: 999px;
+  background: #F0F0F0 !important;
+  color: #141414 !important;
+  font-size: 12.5px !important;
+  font-weight: 700;
+}
+.page-vakmannen .vk-rating-badge svg {
+  width: 12px !important;
+  height: 12px !important;
+  color: #FFB000 !important;
+}
+.page-vakmannen .vk-rating-badge svg path { fill: #FFB000 !important; }
+.page-vakmannen .vk-rating-count {
+  display: inline !important;
+  font-size: 12px !important;
+  font-weight: 450;
+  color: #6b6b6b !important;
+  text-align: left !important;
+}
+
+.page-vakmannen .vk-features {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px 7px !important;
+  margin: 2px 0 0 !important;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: none !important;
+}
+.page-vakmannen .vk-features li {
+  display: inline-flex !important;
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border-radius: 999px;
+  background: #F0F0EE !important;
+  font-size: 11px !important;
+  font-weight: 500;
+  color: #303030 !important;
+  line-height: 1.2;
+}
+.page-vakmannen .vk-features li:nth-child(even) { margin-left: 0 !important; }
+.page-vakmannen .vk-features li:nth-child(n + 4) { display: none !important; }
+.page-vakmannen .vk-features svg,
+.page-vakmannen .vk-feat-ico { display: none !important; }
+
+.page-vakmannen .vk-avail-row {
+  display: flex;
+  margin: 2px 0 0;
+  min-width: 0;
+}
+.page-vakmannen .vk-avail {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  margin: 0 !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #2F7A3E !important;
+  white-space: nowrap;
+}
+.page-vakmannen .vk-avail.is-muted,
+.page-vakmannen .vk-avail.is-muted .vk-avail-icon,
+.page-vakmannen .vk-avail.is-muted .vk-avail-text { color: #6a6a6a !important; }
+.page-vakmannen .vk-avail-icon,
+.page-vakmannen .vk-avail svg {
+  width: 13px !important;
+  height: 13px !important;
+  color: inherit !important;
+}
+
+.page-vakmannen .vk-body-foot {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 10px !important;
+  border-top: 1px solid #EEEEEC !important;
+  grid-template-columns: none !important;
+}
+.page-vakmannen .vk-foot-right,
+.page-vakmannen .vk-foot-meta,
+.page-vakmannen .vk-foot-cta,
+.page-vakmannen .vk-avail-spacer {
+  display: contents !important;
+}
+.page-vakmannen .vk-deal {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  gap: 2px;
+  text-align: left !important;
+  margin: 0;
+}
+.page-vakmannen .vk-deal-label {
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+  color: #7a7a7a !important;
+  line-height: 1.2;
+}
+.page-vakmannen .vk-deal-price {
+  font-size: 14.5px !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em;
+  color: #141414 !important;
+  line-height: 1.2;
+}
+.page-vakmannen .vk-profile-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px !important;
+  min-height: 34px !important;
+  max-height: none !important;
+  padding: 0 12px !important;
+  border-radius: 8px !important;
+  background: #354323 !important;
+  color: #fff !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.page-vakmannen .vk-profile-btn svg { width: 13px !important; height: 13px !important; }
+.page-vakmannen .vk-profile-btn:hover { background: #2c3920 !important; color: #fff !important; }
+
+@media (max-width: 360px) {
+  .page-vakmannen .vk-body-foot { flex-wrap: wrap; }
+  .page-vakmannen .vk-profile-btn { margin-left: auto; }
+}
+@media (min-width: 768px) {
+  .page-vakmannen .vk-mp-hero-inner { padding: 88px 32px 28px !important; }
+  .page-vakmannen .vk-mp-sub { font-size: 16px; }
+  .page-vakmannen .vk-find-shell { min-height: 52px; }
+  .page-vakmannen .vk-filter-pill { min-height: 44px; border-radius: 14px; font-size: 13.5px; }
+  .page-vakmannen .vk-mp-toolbar { padding: 18px 32px 8px; }
+  .page-vakmannen .vk-marketplace .vk-list {
+    gap: 16px;
+    padding: 8px 32px 36px;
+  }
+  .page-vakmannen .vk-card-shell {
+    min-height: 228px !important;
+    padding: 10px 14px 10px 10px !important;
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr) !important;
+  }
+  .page-vakmannen .vk-marketplace .vk-media { min-height: 208px !important; }
+  .page-vakmannen .vk-marketplace .vk-name { font-size: 16.5px !important; }
+  .page-vakmannen .vk-trade { font-size: 10.5px; }
+  .page-vakmannen .vk-deal-price { font-size: 15.5px !important; }
+  .page-vakmannen .vk-profile-btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    font-size: 13px !important;
+    padding: 0 14px !important;
+  }
+}
+@media (min-width: 1024px) {
+  .page-vakmannen .vk-card-shell {
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr) !important;
+  }
+}

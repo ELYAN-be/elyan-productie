@@ -23,14 +23,14 @@
   /** Approved consumer order. `needs` = data support key from supportFromCards(). */
   /** @type {SortOption[]} */
   var OPTIONS = [
-    { id: 'relevance', apiValue: 'relevance', label: 'Beste match' },
-    { id: 'rating', apiValue: 'rating', label: 'Hoogst beoordeeld', needs: 'rating' },
-    { id: 'visit', apiValue: 'visit', label: 'Snelste plaatsbezoek', needs: 'visit' },
+    { id: 'relevance', apiValue: 'relevance', label: 'Relevantie' },
+    { id: 'rating', apiValue: 'rating', label: 'Beste beoordeling', needs: 'rating' },
+    { id: 'visit', apiValue: 'visit', label: 'Snelst beschikbaar', needs: 'visit' },
     { id: 'start', apiValue: 'start', label: 'Vroegste projectstart', needs: 'start' },
-    { id: 'price_asc', apiValue: 'price_asc', label: 'Prijs: laag naar hoog', needs: 'price' },
-    { id: 'price_desc', apiValue: 'price_desc', label: 'Prijs: hoog naar laag', needs: 'price' },
-    // API/URL compatible only; never offered in consumer menus.
-    { id: 'distance', apiValue: 'distance', label: 'Beste werkgebiedmatch', consumerVisible: false },
+    { id: 'price_asc', apiValue: 'price_asc', label: 'Laagste prijs', needs: 'price' },
+    { id: 'price_desc', apiValue: 'price_desc', label: 'Hoogste prijs', needs: 'price' },
+    // Offered when the search context carries a reliable location match signal.
+    { id: 'distance', apiValue: 'distance', label: 'Afstand', needs: 'distance' },
     { id: 'newest', apiValue: 'newest', label: 'Nieuwste profielen', consumerVisible: false }
   ];
 
@@ -68,13 +68,14 @@
   /**
    * Which orderings are backed by reliable data in this result set (unfiltered context).
    * @param {Array<object>} cards
-   * @returns {{ rating: boolean, visit: boolean, start: boolean, price: boolean }}
+   * @returns {{ rating: boolean, visit: boolean, start: boolean, price: boolean, distance: boolean }}
    */
   function supportFromCards(cards) {
     cards = Array.isArray(cards) ? cards : [];
     var ratings = [];
     var visits = [];
     var starts = [];
+    var distances = [];
     var priceGroups = {};
     cards.forEach(function (c) {
       var rr = reliableRating(c);
@@ -83,6 +84,8 @@
       if (v != null) visits.push(v);
       var s = dateMs(c && c.earliestStartAt);
       if (s != null) starts.push(s);
+      var d = c && (c.distanceKm != null ? c.distanceKm : c.distanceMeters != null ? Number(c.distanceMeters) / 1000 : null);
+      if (finite(Number(d)) && Number(d) >= 0) distances.push(Number(d));
       var p = c && c.selectedPricing;
       if (p && p.comparisonKey && finite(Number(p.minPrice)) && (p.vat === 'incl' || p.vat === 'excl')) {
         var key = String(p.comparisonKey) + '|' + p.vat;
@@ -96,7 +99,8 @@
       rating: ratings.length >= 2 && distinctCount(ratings) >= 2,
       visit: visits.length >= 2 && distinctCount(visits) >= 2,
       start: starts.length >= 2 && distinctCount(starts) >= 2,
-      price: priceOk
+      price: priceOk,
+      distance: distances.length >= 2 && distinctCount(distances) >= 2
     };
   }
 

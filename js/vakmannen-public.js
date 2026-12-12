@@ -697,12 +697,12 @@
     return (
       '<div class="vk-rating">' +
         '<span class="vk-rating-badge">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z" fill="currentColor"/></svg>' +
+          '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB000" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
           esc(String(g.rating).replace('.', ',')) +
         '</span>' +
-        '<span class="vk-rating-count">' +
+        '<span class="vk-rating-count">(' +
           esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') +
-        '</span>' +
+        ')</span>' +
       '</div>'
     );
   }
@@ -728,6 +728,18 @@
     return raw
       .replace(/\s*[–—-]\s*/g, '\u00a0–\u00a0')
       .replace(/€\s+/g, '€\u00a0');
+  }
+
+  function cardPriceLabel(card) {
+    if (card && card.priceLabel && String(card.priceLabel).trim()) return String(card.priceLabel).trim();
+    var row = card && (card.selectedPricing || (card.pricing && card.pricing[0]));
+    if (!row) return '';
+    if (row.unitLabel) return String(row.unitLabel).trim();
+    var unit = String(row.unit || row.priceUnit || '').toLowerCase();
+    if (unit === 'm2' || unit === 'm²' || unit === 'sqm') return 'Richtprijs per m²';
+    if (unit === 'project' || unit === 'job' || unit === 'lump') return 'Richtprijs per project';
+    if (row.displayString && /m²|m2/i.test(String(row.displayString))) return 'Richtprijs per m²';
+    return 'Richtprijs';
   }
 
   function shortenFeatureLabel(label) {
@@ -757,19 +769,16 @@
     function add(raw) {
       var label = shortenFeatureLabel(raw);
       if (!label) return;
+      if (/^geverifieerd/i.test(label)) return;
+      if (/ervaring|team|ploeg/i.test(label)) return;
       if (items.indexOf(label) >= 0) return;
-      if (label !== 'Geverifieerd' && featureOverlapsCategory(label, cat)) return;
+      if (featureOverlapsCategory(label, cat)) return;
       items.push(label);
     }
-    if (isPublishedVerified(card)) items.push('Geverifieerd');
     if (card && card.prefer) add(card.prefer);
     if (card && card.strength) add(card.strength);
     ((card && (card.serviceChips || card.specialisations)) || []).forEach(add);
-    if (card && card.yearsActive && Number(card.yearsActive) > 0) {
-      add(String(card.yearsActive) + ' j. ervaring');
-    }
-    if (card && card.teamSize) add(card.teamSize);
-    return items.slice(0, 4);
+    return items.slice(0, 3);
   }
 
   /** Lucide-style outline icons (24×24, stroke 1.75) — one consistent set for card traits. */
@@ -904,6 +913,32 @@
           '<path d="M3 12h18"' + a + '/>' +
           '<path d="M12 3v18"' + a + '/>';
         break;
+      case 'map-pin':
+        inner =
+          '<path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"' + a + '/>' +
+          '<circle cx="12" cy="11" r="2.2"' + a + '/>';
+        break;
+      case 'layers':
+        inner =
+          '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"' + a + '/>' +
+          '<path d="m22 12.57-9.17 4.16a2 2 0 0 1-1.66 0L2 12.57"' + a + '/>' +
+          '<path d="m22 17.57-9.17 4.16a2 2 0 0 1-1.66 0L2 17.57"' + a + '/>';
+        break;
+      case 'sliders-horizontal':
+        inner =
+          '<path d="M10 5H3"' + a + '/>' +
+          '<path d="M12 19H3"' + a + '/>' +
+          '<path d="M14 3v4"' + a + '/>' +
+          '<path d="M16 17v4"' + a + '/>' +
+          '<path d="M21 12h-9"' + a + '/>' +
+          '<path d="M21 19h-5"' + a + '/>' +
+          '<path d="M21 5h-7"' + a + '/>' +
+          '<path d="M8 10v4"' + a + '/>' +
+          '<path d="M8 12H3"' + a + '/>';
+        break;
+      case 'chevron-down':
+        inner = '<path d="m6 9 6 6 6-6"' + a + '/>';
+        break;
       default:
         inner = '<path d="M20 6 9 17l-5-5"' + a + '/>';
     }
@@ -938,12 +973,7 @@
     return (
       '<ul class="vk-features">' +
         items.map(function (label) {
-          return (
-            '<li>' +
-              lucideSvg(featureIconName(label)) +
-              '<span>' + esc(label) + '</span>' +
-            '</li>'
-          );
+          return '<li><span>' + esc(label) + '</span></li>';
         }).join('') +
       '</ul>'
     );
@@ -959,7 +989,7 @@
   }
 
   /**
-   * Premium marketplace card — screenshot layout, ELYAN palette.
+   * Premium marketplace card — reference screenshot IA (category → name → loc → rating → chips → avail → price/CTA).
    * Fav + carousel independent. No invented ratings/prices/certs.
    * Topkeuze only when card.topChoice is explicitly set (demo chrome).
    */
@@ -978,7 +1008,8 @@
     var loc = cardLocationText(card);
     var avail = cardAvailValue(card);
     var price = cardPriceValue(card);
-    var metaLine = loc || '';
+    var priceLabel = cardPriceLabel(card);
+    var availMuted = !!(avail && (/^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail)));
     var slides = gallery.length
       ? gallery.map(function (src, i) {
           return (
@@ -1010,6 +1041,18 @@
           '</button>'
         )
       : '';
+    var priceBlock = price
+      ? (
+          '<div class="vk-deal' + (!priceLabel ? ' is-request' : '') + '">' +
+            (priceLabel ? '<span class="vk-deal-label">' + esc(priceLabel) + '</span>' : '') +
+            '<span class="vk-deal-price">' + esc(price) + '</span>' +
+          '</div>'
+        )
+      : (
+          '<div class="vk-deal is-request">' +
+            '<span class="vk-deal-price">Prijs op aanvraag</span>' +
+          '</div>'
+        );
     return (
       '<article class="vk-card' +
         (full ? ' is-at-capacity' : '') +
@@ -1022,6 +1065,8 @@
             mediaNav +
             dots +
             mediaBadge +
+          '</div>' +
+          '<div class="vk-body">' +
             '<button type="button" class="vk-fav' + (favOn ? ' is-on' : '') + '" data-fav-slug="' + esc(card.slug) + '"' +
               ' aria-pressed="' + (favOn ? 'true' : 'false') + '"' +
               ' aria-label="' + (favOn ? 'Verwijder uit favorieten' : 'Bewaar als favoriet') + '">' +
@@ -1031,44 +1076,37 @@
                   : '<path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>') +
               '</svg>' +
             '</button>' +
-          '</div>' +
-          '<div class="vk-body">' +
             '<div class="vk-body-main">' +
-              '<div class="vk-body-head">' +
-                '<div class="vk-title-block">' +
-                  '<h3 class="vk-name">' +
-                    '<a class="vk-name-text" href="' + href + '">' + esc(card.displayName || 'Vakbedrijf') + '</a>' +
-                    (verified
-                      ? '<span class="vk-verified" title="Geverifieerd op ELYAN" aria-label="Geverifieerd">' +
-                          '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m8.2 12.2 2.4 2.4 5.2-5.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-                        '</span>'
-                      : '') +
-                  '</h3>' +
-                  (metaLine || cat
-                    ? '<p class="vk-loc">' + esc(cat && metaLine ? (cat + ' · ' + metaLine) : (metaLine || cat)) + '</p>'
-                    : '') +
-                '</div>' +
-                cardRatingHtml(card) +
-              '</div>' +
+              (cat ? '<p class="vk-trade">' + esc(cat) + '</p>' : '') +
+              '<h3 class="vk-name">' +
+                '<a class="vk-name-text" href="' + href + '">' + esc(card.displayName || 'Vakbedrijf') + '</a>' +
+                (verified
+                  ? '<span class="vk-verified" title="Geverifieerd op ELYAN" aria-label="Geverifieerd">' +
+                      lucideSvg('badge-check') +
+                    '</span>'
+                  : '') +
+              '</h3>' +
+              (loc
+                ? '<p class="vk-meta"><span class="vk-loc">' +
+                    lucideSvg('map-pin') +
+                    '<span class="vk-loc-text">' + esc(loc) + '</span>' +
+                  '</span></p>'
+                : '') +
+              cardRatingHtml(card) +
               cardFeaturesHtml(card) +
+              (avail
+                ? '<div class="vk-avail-row"><p class="vk-avail' + (availMuted ? ' is-muted' : '') + '">' +
+                    '<span class="vk-avail-icon" aria-hidden="true">' + lucideSvg('calendar-days') + '</span>' +
+                    '<span class="vk-avail-text">' + esc(avail) + '</span>' +
+                  '</p></div>'
+                : '') +
             '</div>' +
             '<div class="vk-body-foot">' +
-              (avail
-                ? '<p class="vk-avail">' +
-                    lucideSvg('calendar-days') +
-                    '<span>' + esc(avail) + '</span>' +
-                  '</p>'
-                : '<span class="vk-avail-spacer" aria-hidden="true"></span>') +
-              '<div class="vk-foot-right">' +
-                '<div class="vk-deal">' +
-                  '<span class="vk-deal-label">Richtprijs</span>' +
-                  '<span class="vk-deal-price">' + esc(price || 'Op aanvraag') + '</span>' +
-                '</div>' +
-                '<a class="vk-profile-btn" href="' + href + '">' +
-                  'Bekijk profiel' +
-                  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-                '</a>' +
-              '</div>' +
+              priceBlock +
+              '<a class="vk-profile-btn" href="' + href + '">' +
+                'Naar profiel' +
+                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+              '</a>' +
             '</div>' +
           '</div>' +
         '</div>' +
@@ -1562,11 +1600,18 @@
   function sortSelectHtml() {
     var ctx = sortCtx();
     var opts = SortRegistry.listOptions(ctx);
-    if (!opts.length) return ''; // fewer than two meaningful options → no sort control
+    if (!opts.length) {
+      return (
+        '<div class="vk-sortbox vk-sortbox--static">' +
+          '<span class="vk-sort-label">Sorteren op: <strong>Relevantie</strong></span>' +
+        '</div>'
+      );
+    }
     return EV.SortPanel.html({
       options: opts,
       value: SortRegistry.toConsumerSort(state.applied.sort, ctx),
-      id: 'vkSortPanel'
+      id: 'vkSortPanel',
+      btnClass: 'vk-sort-trigger'
     });
   }
 
@@ -1607,38 +1652,34 @@
     return lucideSvg('wrench');
   }
 
-  /** Horizontal category tiles — real taxonomy, selected state. */
+  /** Reference chrome: Locatie / Categorie / Filters under the search pill. */
   function categoryChipsHtml() {
-    var active = (state.applied.work && state.applied.work.categoryId) || '';
+    return '';
+  }
+
+  function marketplaceFilterPillsHtml() {
     var n = activeRefinementCount(state.applied);
-    var featured = ['isolatie', 'verwarming', 'elektriciteit', 'schilderwerken'];
-    var tiles = [
-      { id: '', label: 'Alle vakmannen', icon: 'all', selected: !active }
-    ];
-    featured.forEach(function (id) {
-      var label = categoryLabel(id) || id;
-      if (id === 'schilderwerken') label = 'Schilderwerk';
-      tiles.push({ id: id, label: label, icon: id, selected: active === id });
-    });
+    var loc = state.locationQuery || locationQueryFromIntent(state.applied) || '';
+    var catId = (state.applied.work && state.applied.work.categoryId) || '';
+    var catLabel = catId ? (categoryLabel(catId) || 'Categorie') : 'Categorie';
+    var locLabel = loc ? loc : 'Locatie';
     return (
-      '<div class="vk-cats" aria-label="Vakgebieden">' +
-        tiles.map(function (t) {
-          return (
-            '<button type="button" class="vk-cat-tile' + (t.selected ? ' is-selected' : '') + '" data-cat-chip="' + esc(t.id) + '"' +
-              (t.selected ? ' aria-current="true"' : '') + '>' +
-              '<span class="vk-cat-ico">' + chipIcon(t.icon) + '</span>' +
-              '<span class="vk-cat-label">' + esc(t.label) + '</span>' +
-            '</button>'
-          );
-        }).join('') +
-        '<button type="button" class="vk-cat-tile" id="vkCatMore" aria-haspopup="dialog">' +
-          '<span class="vk-cat-ico">' + chipIcon('meer') + '</span>' +
-          '<span class="vk-cat-label">Meer</span>' +
+      '<div class="vk-filter-pills" role="group" aria-label="Zoekfilters">' +
+        '<button type="button" class="vk-filter-pill' + (loc ? ' is-active' : '') + '" data-open-filter="location" aria-haspopup="dialog">' +
+          lucideSvg('map-pin') +
+          '<span>' + esc(locLabel) + '</span>' +
+          lucideSvg('chevron-down') +
         '</button>' +
-        '<button type="button" class="vk-cat-tile vk-cat-tile--filters" id="toggleFilters" aria-haspopup="dialog" aria-controls="filtersDrawer"' +
+        '<button type="button" class="vk-filter-pill' + (catId ? ' is-active' : '') + '" data-open-filter="search" id="vkCatMore" aria-haspopup="dialog">' +
+          lucideSvg('layers') +
+          '<span>' + esc(catLabel) + '</span>' +
+          lucideSvg('chevron-down') +
+        '</button>' +
+        '<button type="button" class="vk-filter-pill' + (n ? ' is-active' : '') + '" data-open-filter="filters" id="toggleFilters" aria-haspopup="dialog" aria-controls="filtersDrawer"' +
           (n ? ' aria-label="Filters, ' + n + ' actief"' : ' aria-label="Filters openen"') + '>' +
-          '<span class="vk-cat-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>' +
-          '<span class="vk-cat-label">Filters' + (n ? ' (' + n + ')' : '') + '</span>' +
+          lucideSvg('sliders-horizontal') +
+          '<span>Filters' + (n ? ' (' + n + ')' : '') + '</span>' +
+          lucideSvg('chevron-down') +
         '</button>' +
       '</div>'
     );
@@ -1653,16 +1694,12 @@
           '<label class="vk-find-field vk-find-field--q">' +
             '<span class="vk-sr">Zoeken</span>' +
             '<svg class="vk-find-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m16 16 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>' +
-            '<input id="vkFindInput" name="q" type="search" value="' + esc(q) + '" placeholder="Welke klus of vakman zoek je?" aria-label="Welke klus of vakman zoek je?" enterkeyhint="search">' +
+            '<input id="vkFindInput" name="q" type="search" value="' + esc(q) + '" placeholder="Zoek op specialisatie, locatie of naam…" aria-label="Zoek op specialisatie, locatie of naam" enterkeyhint="search">' +
           '</label>' +
-          '<span class="vk-find-rule" aria-hidden="true"></span>' +
-          '<label class="vk-find-field vk-find-field--loc">' +
-            '<span class="vk-sr">Locatie</span>' +
-            '<svg class="vk-find-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>' +
-            '<input id="vkFindLoc" name="location" type="search" value="' + esc(loc) + '" placeholder="Locatie" enterkeyhint="search">' +
-          '</label>' +
-          '<button type="submit" class="vk-find-go">Zoeken</button>' +
+          '<button type="submit" class="vk-find-go vk-sr">Zoeken</button>' +
         '</div>' +
+        marketplaceFilterPillsHtml() +
+        '<input type="hidden" id="vkFindLoc" name="location" value="' + esc(loc) + '">' +
         '<input type="hidden" id="locInput" value="' + esc(loc) + '">' +
       '</form>'
     );
@@ -1675,29 +1712,22 @@
   function resultsContextHtml() {
     if (state.resultsStatus !== 'ready') return '';
     var total = state.resultsTotal != null ? state.resultsTotal : 0;
+    var noun = Number(total) === 1 ? 'vakman gevonden' : 'vakmannen gevonden';
     return (
       '<div class="vk-mp-toolbar-inner">' +
-        '<h2 class="vk-section-title">Aanbevolen vakmannen</h2>' +
-        '<a class="vk-mp-all" href="/vakmannen" data-results-total="' + total + '">Bekijk alle <span aria-hidden="true">→</span></a>' +
+        '<p class="vk-results-count" data-results-total="' + total + '">' + esc(String(total)) + ' ' + noun + '</p>' +
+        '<div class="vk-results-sort">' + sortSelectHtml() + '</div>' +
       '</div>'
     );
   }
 
   function marketplaceHeroHtml() {
     return (
-      '<section class="vk-mp-hero" aria-label="Intro">' +
-        '<div class="vk-mp-hero-media" aria-hidden="true">' +
-          '<img src="/assets/photos/elyan-business-residence.jpg" alt="" width="1600" height="900" loading="eager" decoding="async" fetchpriority="high">' +
-        '</div>' +
-        '<div class="vk-mp-hero-shade" aria-hidden="true"></div>' +
+      '<section class="vk-mp-hero" aria-label="Marketplace zoeken">' +
         '<div class="vk-mp-hero-inner">' +
           '<div class="vk-mp-hero-copy">' +
-            '<h1>Vind de perfecte vakman<br>voor jouw project</h1>' +
-            '<ul class="vk-trust-list">' +
-              '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Geverifieerde vakmannen</li>' +
-              '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Echte reviews</li>' +
-              '<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Transparante prijzen</li>' +
-            '</ul>' +
+            '<h1>Ontdek jouw vakman</h1>' +
+            '<p class="vk-mp-sub">Geverifieerde vakmannen voor jouw renovatie</p>' +
           '</div>' +
           marketplaceSearchBarHtml() +
         '</div>' +
@@ -2760,14 +2790,7 @@
   function syncFindPlaceholders() {
     var findInput = $('#vkFindInput');
     if (!findInput) return;
-    var full = 'Welke klus of vakman zoek je?';
-    var mid = 'Welke klus of vakman?';
-    var short = 'Welke klus?';
-    findInput.placeholder = full;
-    var room = findInput.clientWidth || 0;
-    var narrow = window.matchMedia('(max-width: 430px)').matches;
-    if (narrow || (room > 0 && room < 180)) findInput.placeholder = mid;
-    if (room > 0 && room < 128) findInput.placeholder = short;
+    findInput.placeholder = 'Zoek op specialisatie, locatie of naam…';
   }
 
   function bindCommon() {
