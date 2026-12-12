@@ -313,7 +313,7 @@
 /* 1. Categorie — vorige grootte */
 #vakbedrijven-bij-elyan .vk-trade {
   display: block;
-  margin: 0;
+  margin: 0 0 -2px;
   padding: 0;
   background: transparent;
   font-family: Inter, system-ui, -apple-system, sans-serif;
@@ -321,7 +321,7 @@
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #8a8f84;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -335,7 +335,7 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  margin: 0;
+  margin: -1px 0 0;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 15px;
   font-weight: 600;
