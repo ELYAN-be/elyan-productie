@@ -31,18 +31,11 @@
     if (options.length < 2) return '';
     var id = cfg.id || 'sortPanel';
     var current = cfg.value || 'relevance';
-    var currentLabel = 'Relevantie';
-    for (var i = 0; i < options.length; i++) {
-      if (options[i].apiValue === current) {
-        currentLabel = options[i].label || currentLabel;
-        break;
-      }
-    }
     return (
       '<div class="vk-sortbox" data-sortbox>' +
         '<button type="button" class="' + esc(cfg.btnClass || 'vk-tool-btn vk-sort') + (current !== 'relevance' ? ' is-active' : '') + '"' +
           ' data-sort-open aria-haspopup="dialog" aria-expanded="false" aria-controls="' + esc(id) + '">' +
-          '<span class="vk-sort-label">Sorteren op: <strong>' + esc(currentLabel) + '</strong></span>' +
+          ICON + '<span class="vk-sort-label">Sorteren</span>' +
         '</button>' +
         '<div class="vk-sortpanel" id="' + esc(id) + '" role="dialog" aria-modal="true" aria-label="Sorteren" hidden>' +
           '<div class="vk-sortpanel-backdrop" data-sort-close></div>' +
