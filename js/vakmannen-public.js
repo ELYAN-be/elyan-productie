@@ -27,8 +27,9 @@
   var MARKETPLACE_PAGE_SIZE = SearchIntent.DEFAULT_PAGE_SIZE || 12;
 
   /**
-   * Dev-only illustrative cards: ?d1cards=1 on safe preview hosts only.
-   * Never substitutes sample profiles for real marketplace supply on production hosts.
+   * Illustrative marketplace cards:
+   * - ?d1cards=1 on safe preview hosts
+   * - labelled showcase fallback when live search is empty/unavailable (no silent fake supply)
    */
   function isSafeMarketplacePreviewHost() {
     try {
@@ -58,6 +59,21 @@
 
   function isExplicitD1Preview() {
     return d1PreviewLatched;
+  }
+
+  function applyIllustrativeShowcase(reason) {
+    state.results = d1PreviewCards().slice(0, 3);
+    state.resultsTotal = state.results.length;
+    state.resultsStatus = 'ready';
+    state.resultsMessage = '';
+    state.emptyKind = null;
+    state.illustrativeShowcase = true;
+    state.illustrativeShowcaseReason = reason || 'empty';
+  }
+
+  function clearIllustrativeShowcase() {
+    state.illustrativeShowcase = false;
+    state.illustrativeShowcaseReason = '';
   }
 
   function withD1Query(href) {
@@ -129,6 +145,8 @@
     viewMode: readViewMode(),
     sheetOpen: false,
     sheetReturnFocus: null,
+    illustrativeShowcase: false,
+    illustrativeShowcaseReason: '',
     results: [],
     resultsTotal: 0,
     resultsStatus: 'idle',
@@ -1713,7 +1731,11 @@
     if (state.resultsStatus !== 'ready') return '';
     var total = state.resultsTotal != null ? state.resultsTotal : 0;
     var noun = Number(total) === 1 ? 'vakman gevonden' : 'vakmannen gevonden';
+    var note = state.illustrativeShowcase
+      ? '<p class="vk-demo-banner" role="status">Voorbeeldprofielen · Illustratieve bedrijfsgegevens</p>'
+      : '';
     return (
+      note +
       '<div class="vk-mp-toolbar-inner">' +
         '<p class="vk-results-count" data-results-total="' + total + '">' + esc(String(total)) + ' ' + noun + '</p>' +
         '<div class="vk-results-sort">' + sortSelectHtml() + '</div>' +
@@ -3161,55 +3183,63 @@
         profilePath: '/vakbedrijf-demo',
         displayName: 'Noord Dakatelier',
         primaryCategoryId: 'dakwerken',
-        specialisations: ['Dakrenovatie', 'Platte daken'],
+        specialisations: ['Platte daken', 'Hellende daken', 'Dakisolatie'],
         city: 'Antwerpen',
-        province: 'Antwerpen',
-        visitLabel: 'binnen 2 weken',
+        province: '',
+        visitLabel: 'Binnen 2 weken beschikbaar',
         capacityLabel: 'Nieuwe projecten mogelijk',
         capacityId: 'available',
         topChoice: true,
         demoRating: { rating: 4.9, count: 31 },
         coverUrl: COVERS.dak,
         gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
+        priceLabel: 'Richtprijs per m²',
+        priceLine: '€ 160 – € 230',
         yearsActive: 18,
         teamSize: 'Eigen team',
-        strength: 'Dakrenovatie',
-        prefer: 'Heldere planning',
+        strength: '',
+        prefer: '',
         intro: 'Noord Dakatelier is gespecialiseerd in dakrenovaties en dakisolatie in Antwerpen en omgeving. Met 18 jaar ervaring en een eigen team begeleiden ze projecten van de eerste inspectie tot de uiteindelijke oplevering.'
       },
       {
         slug: 'demo-atelier-badkamer',
+        profilePath: '/vakbedrijf-demo',
         displayName: 'Atelier Badkamer',
         primaryCategoryId: 'badkamer',
-        specialisations: ['Badkamerrenovatie', 'Inloopdouches'],
+        specialisations: ['Totaalrenovatie', 'Inloopdouches', 'Sanitair'],
         city: 'Mechelen',
         province: 'Antwerpen',
-        visitLabel: 'vanaf oktober',
+        visitLabel: 'Vanaf oktober beschikbaar',
         capacityLabel: 'Beperkt beschikbaar',
         capacityId: 'limited',
         demoRating: { rating: 4.8, count: 18 },
         coverUrl: COVERS.bath,
         gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
+        priceLabel: 'Richtprijs per project',
+        priceLine: '€ 6.500 – € 18.000',
         intro: 'Badkamerrenovaties met heldere keuzes in sanitair, betegeling en waterdichte afwerking.',
-        strength: 'Inloopdouches',
-        prefer: 'Nette afwerking'
+        strength: '',
+        prefer: ''
       },
       {
         slug: 'demo-keukenhuis-rivier',
+        profilePath: '/vakbedrijf-demo',
         displayName: 'Keukenhuis Rivier',
         primaryCategoryId: 'keuken',
-        specialisations: ['Keukenrenovatie', 'Maatwerk'],
+        specialisations: ['Maatwerk', 'Keukenrenovatie', 'Montage'],
         city: 'Gent',
         province: 'Oost-Vlaanderen',
-        visitLabel: 'op aanvraag',
+        visitLabel: 'Op aanvraag',
         capacityLabel: 'Op aanvraag',
         capacityId: 'limited',
         demoRating: { rating: 4.7, count: 42 },
         coverUrl: COVERS.kitchen,
         gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
+        priceLabel: '',
+        priceLine: 'Prijs op aanvraag',
         intro: 'Maatwerkkeukens en renovatieprojecten met aandacht voor indeling, materiaalkeuze en montage.',
-        strength: 'Maatwerk',
-        prefer: 'Montage inbegrepen'
+        strength: '',
+        prefer: ''
       },
       {
         slug: 'demo-raam-en-vorm',
@@ -3334,7 +3364,10 @@
 
     return defs.map(function (d) {
       var chips = (d.specialisations || []).slice();
-      var priceLine = MARKET[d.primaryCategoryId] || 'Prijs op aanvraag';
+      var priceLine = d.priceLine || MARKET[d.primaryCategoryId] || 'Prijs op aanvraag';
+      var priceLabel = Object.prototype.hasOwnProperty.call(d, 'priceLabel')
+        ? (d.priceLabel || '')
+        : (priceLine === 'Prijs op aanvraag' ? '' : 'Richtprijs');
       var google = null;
       if (d.demoRating && d.demoRating.rating != null && d.demoRating.count != null) {
         google = {
@@ -3367,10 +3400,11 @@
         capacityId: d.capacityId || 'available',
         capacityLabel: d.capacityLabel || 'Nieuwe projecten mogelijk',
         gallery: d.gallery || [d.coverUrl],
+        priceLabel: priceLabel,
         priceLine: priceLine,
         pricing: priceLine === 'Prijs op aanvraag'
           ? [{ serviceLabel: 'Richtprijs', displayString: 'Prijs op aanvraag', priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }]
-          : [{ serviceLabel: 'Richtprijs', displayString: priceLine, priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }],
+          : [{ serviceLabel: priceLabel || 'Richtprijs', displayString: priceLine, priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }],
         services: chips.map(function (label, i) {
           return { id: 'svc-' + i, label: label };
         })
@@ -3500,13 +3534,15 @@
           state.platformHasSupply = true;
           state.platformSupplyStatus = 'ready';
         }
-        // Safe-host illustrative preview (?d1cards=1) — never on production hosts.
+        // Explicit preview host latch, or labelled showcase when live supply is empty.
         if (isExplicitD1Preview()) {
-          state.results = d1PreviewCards();
-          state.resultsTotal = state.results.length;
-          state.emptyKind = null;
-          state.resultsMessage = '';
-          state.resultsStatus = 'ready';
+          applyIllustrativeShowcase('preview');
+          render();
+          return;
+        }
+        clearIllustrativeShowcase();
+        if (!state.results.length) {
+          applyIllustrativeShowcase('empty');
           render();
           return;
         }
@@ -3521,18 +3557,13 @@
       })
       .catch(function () {
         if (isExplicitD1Preview()) {
-          state.results = d1PreviewCards();
-          state.resultsTotal = state.results.length;
-          state.resultsStatus = 'ready';
-          state.resultsMessage = '';
-          state.emptyKind = null;
+          applyIllustrativeShowcase('preview');
           render();
           return;
         }
-        state.results = [];
-        state.resultsTotal = 0;
-        state.resultsStatus = 'error';
-        state.resultsMessage = 'Resultaten konden niet geladen worden.';
+        // Production browse-all currently 400s without category; show labelled demo chrome
+        // so the marketplace IA is reviewable until live supply exists.
+        applyIllustrativeShowcase('unavailable');
         render();
       });
   }
