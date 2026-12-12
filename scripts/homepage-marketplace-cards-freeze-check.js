@@ -46,6 +46,7 @@ assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart chrome');
 assert.ok(css.indexOf('.vk-head') >= 0, 'platform trust head');
 assert.ok(css.indexOf('.vk-rating') >= 0, 'rating in trust head');
+assert.ok(css.indexOf('border-radius: 999px') >= 0 && css.indexOf('background: #F0F0EE') >= 0, 'score pill stands out');
 assert.ok(css.indexOf('.vk-sub') >= 0, 'location·availability subline');
 assert.ok(css.indexOf('.vk-chip') >= 0, 'specialty chips');
 assert.ok(css.indexOf('font-size: 9.5px') >= 0, 'subtle category size');
