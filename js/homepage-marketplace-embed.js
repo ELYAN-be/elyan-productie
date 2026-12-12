@@ -302,34 +302,52 @@
   function ratingHtml(card) {
     var r = card.demoRating;
     if (!(r && r.rating != null && r.count != null)) {
-      return '<span class="vk-score is-missing" title="Illustratief">Voorbeeld</span>';
+      return '<span class="vk-rating is-missing" title="Illustratief">Voorbeeld</span>';
     }
     return (
-      '<span class="vk-score" title="' + esc(String(r.count)) + ' reviews">' +
+      '<span class="vk-rating" title="' + esc(String(r.count)) + ' reviews">' +
         '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
         '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
-        '<span class="vk-score-n">(' + esc(String(r.count)) + ')</span>' +
+        '<span class="vk-rating-n">' + esc(String(r.count)) + '</span>' +
       '</span>'
     );
   }
 
-  function specsHtml(features) {
+  function featuresHtml(features) {
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<p class="vk-specs">' +
-        list.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('<span class="vk-specs-sep" aria-hidden="true">·</span>') +
-      '</p>'
+      '<ul class="vk-features" aria-label="Specialisaties">' +
+        list.map(function (f) {
+          return '<li class="vk-chip">' + esc(f) + '</li>';
+        }).join('') +
+      '</ul>'
     );
   }
 
-  function availHtml(avail) {
-    if (!avail) return '';
-    var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
+  function subMetaHtml(place, avail) {
+    if (!place && !avail) return '';
+    var muted = avail && (/^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail));
+    var parts = [];
+    if (place) {
+      parts.push(
+        '<span class="vk-loc">' +
+          lucide('map-pin') +
+          '<span class="vk-loc-text">' + esc(place) + '</span>' +
+        '</span>'
+      );
+    }
+    if (avail) {
+      parts.push(
+        '<span class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+          lucide('calendar-days') +
+          '<span>' + esc(avail) + '</span>' +
+        '</span>'
+      );
+    }
     return (
-      '<p class="vk-avail-pill' + (muted ? ' is-muted' : '') + '">' +
-        lucide('calendar-days') +
-        '<span>' + esc(avail) + '</span>' +
+      '<p class="vk-sub">' +
+        parts.join('<span class="vk-sub-sep" aria-hidden="true">·</span>') +
       '</p>'
     );
   }
@@ -403,25 +421,17 @@
           '<div class="vk-body">' +
             favoriteHtml(card.slug) +
             '<div class="vk-body-main">' +
-              /* IA: categorie → naam+verify+score → locatie → specialisaties (tekst) → beschikbaarheid-pill */
-              (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-              '<div class="vk-title-row">' +
-                '<h3 class="vk-name">' +
-                  '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                  verifiedBadgeHtml() +
-                '</h3>' +
+              /* Platform IA: trust-head → naam → locatie·beschikbaarheid → specialty chips */
+              '<div class="vk-head">' +
+                (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '<span></span>') +
                 ratingHtml(card) +
               '</div>' +
-              (place
-                ? '<p class="vk-meta"><span class="vk-loc">' +
-                    lucide('map-pin') +
-                    '<span class="vk-loc-text">' + esc(place) + '</span>' +
-                  '</span></p>'
-                : '') +
-              specsHtml(card.features) +
-            '</div>' +
-            '<div class="vk-body-status">' +
-              availHtml(avail) +
+              '<h3 class="vk-name">' +
+                '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+                verifiedBadgeHtml() +
+              '</h3>' +
+              subMetaHtml(place, avail) +
+              featuresHtml(card.features) +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
