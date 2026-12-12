@@ -336,10 +336,13 @@
   }
 
   function trustHtml(card, avail) {
+    var availPart = availBesideHtml(avail);
     return (
       '<div class="vk-trust">' +
         ratingHtml(card) +
-        availBesideHtml(avail) +
+        (availPart
+          ? '<span class="vk-trust-sep" aria-hidden="true"></span>' + availPart
+          : '') +
       '</div>'
     );
   }
@@ -425,17 +428,15 @@
           '<div class="vk-body">' +
             favoriteHtml(card.slug) +
             '<div class="vk-body-main">' +
-              /* Platform IA: vak+titel | score+beschikbaarheid → locatie → chips */
-              '<div class="vk-top">' +
-                '<div class="vk-identity">' +
-                  (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-                  '<h3 class="vk-name">' +
-                    '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                    verifiedBadgeHtml() +
-                  '</h3>' +
-                '</div>' +
-                trustHtml(card, avail) +
+              /* Platform IA: vak+titel → trustband (grote ster + datum) → locatie → chips */
+              '<div class="vk-identity">' +
+                (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
+                '<h3 class="vk-name">' +
+                  '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+                  verifiedBadgeHtml() +
+                '</h3>' +
               '</div>' +
+              trustHtml(card, avail) +
               placeHtml(place) +
               featuresHtml(card.features) +
             '</div>' +
