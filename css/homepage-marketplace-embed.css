@@ -317,12 +317,12 @@
   padding: 0;
   background: transparent;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  line-height: 1.3;
-  color: #3D4832;
+  line-height: 1.25;
+  color: #8a8f84;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -640,7 +640,7 @@
     padding: 9px 12px 9px 0;
   }
   #vakbedrijven-bij-elyan .vk-body-main { gap: 6px; }
-  #vakbedrijven-bij-elyan .vk-trade { font-size: 11px; }
+  #vakbedrijven-bij-elyan .vk-trade { font-size: 10px; }
   #vakbedrijven-bij-elyan .vk-name { font-size: 16.5px; }
   #vakbedrijven-bij-elyan .vk-meta { font-size: 13px; }
   #vakbedrijven-bij-elyan .vk-features { gap: 9px 12px; }

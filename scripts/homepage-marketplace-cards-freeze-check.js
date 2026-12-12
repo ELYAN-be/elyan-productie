@@ -45,7 +45,8 @@ assert.ok(css.indexOf('border-top: 1px solid #EEEEEC') >= 0, 'price zone hairlin
 assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart chrome');
 assert.ok(css.indexOf('.vk-rating-badge') >= 0, 'rating badge chrome');
-assert.ok(css.indexOf('font-size: 10.5px') >= 0, 'category size restored');
+assert.ok(css.indexOf('font-size: 9.5px') >= 0, 'subtle category size');
+assert.ok(css.indexOf('color: #8a8f84') >= 0, 'subtle category color');
 assert.ok(css.indexOf('gap: 8px') >= 0 || css.indexOf('gap: 8px;') >= 0, 'body breathing room');
 assert.ok(css.indexOf('.vk-meta-row') < 0, 'no meta-row divider layout');
 assert.ok(css.indexOf('.vk-foot-right') < 0, 'no classic foot-right stack');
