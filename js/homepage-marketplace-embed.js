@@ -244,16 +244,15 @@
       .replace(/^beschikbaar\s+/i, '')
       .toLowerCase();
     if (!raw) return '';
-    if (/^binnen\s*2\s*weken(\s+beschikbaar)?$/.test(raw) || /^binnen\s*twee\s*weken(\s+beschikbaar)?$/.test(raw)) {
-      return /beschikbaar/.test(raw) ? 'Binnen 2 weken beschikbaar' : 'Binnen 2 weken';
-    }
-    if (/^vanaf\s+oktober(\s+beschikbaar)?$/.test(raw)) {
-      return /beschikbaar/.test(raw) ? 'Vanaf oktober beschikbaar' : 'Vanaf oktober';
-    }
+    /* Directe datumlabels naast de score */
+    if (/^binnen\s*2\s*weken/.test(raw) || /^binnen\s*twee\s*weken/.test(raw)) return 'Binnen 2 weken';
+    if (/^vanaf\s+oktober/.test(raw)) return 'Vanaf oktober';
     if (/^op\s+aanvraag$/.test(raw)) return 'Op aanvraag';
     if (/^op\s+afspraak$/.test(raw)) return 'Op afspraak';
-    if (/^direct/.test(raw)) return 'Direct beschikbaar';
-    return original.charAt(0).toUpperCase() + original.slice(1);
+    if (/^direct/.test(raw)) return 'Direct';
+    return original
+      .replace(/\s+beschikbaar$/i, '')
+      .replace(/^./, function (c) { return c.toUpperCase(); });
   }
 
   function priceText(raw) {
@@ -325,29 +324,34 @@
     );
   }
 
-  function subMetaHtml(place, avail) {
-    if (!place && !avail) return '';
-    var muted = avail && (/^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail));
-    var parts = [];
-    if (place) {
-      parts.push(
+  function availBesideHtml(avail) {
+    if (!avail) return '';
+    var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
+    return (
+      '<span class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+        lucide('calendar-days') +
+        '<span>' + esc(avail) + '</span>' +
+      '</span>'
+    );
+  }
+
+  function trustHtml(card, avail) {
+    return (
+      '<div class="vk-trust">' +
+        ratingHtml(card) +
+        availBesideHtml(avail) +
+      '</div>'
+    );
+  }
+
+  function placeHtml(place) {
+    if (!place) return '';
+    return (
+      '<p class="vk-sub">' +
         '<span class="vk-loc">' +
           lucide('map-pin') +
           '<span class="vk-loc-text">' + esc(place) + '</span>' +
-        '</span>'
-      );
-    }
-    if (avail) {
-      parts.push(
-        '<span class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
-          lucide('calendar-days') +
-          '<span>' + esc(avail) + '</span>' +
-        '</span>'
-      );
-    }
-    return (
-      '<p class="vk-sub">' +
-        parts.join('<span class="vk-sub-sep" aria-hidden="true">·</span>') +
+        '</span>' +
       '</p>'
     );
   }
@@ -421,7 +425,7 @@
           '<div class="vk-body">' +
             favoriteHtml(card.slug) +
             '<div class="vk-body-main">' +
-              /* Platform IA: vak+titel-stapel | score → locatie·beschikbaarheid → chips */
+              /* Platform IA: vak+titel | score+beschikbaarheid → locatie → chips */
               '<div class="vk-top">' +
                 '<div class="vk-identity">' +
                   (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
@@ -430,9 +434,9 @@
                     verifiedBadgeHtml() +
                   '</h3>' +
                 '</div>' +
-                ratingHtml(card) +
+                trustHtml(card, avail) +
               '</div>' +
-              subMetaHtml(place, avail) +
+              placeHtml(place) +
               featuresHtml(card.features) +
             '</div>' +
             '<div class="vk-body-foot">' +
