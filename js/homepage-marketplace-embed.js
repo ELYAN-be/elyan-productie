@@ -302,21 +302,24 @@
   function ratingHtml(card) {
     var r = card.demoRating;
     if (!(r && r.rating != null && r.count != null)) {
-      return (
-        '<div class="vk-rating is-missing">' +
-          '<span class="vk-rating-badge">Voorbeeld</span>' +
-          '<span class="vk-rating-count">Illustratief</span>' +
-        '</div>'
-      );
+      return '<span class="vk-score is-missing" title="Illustratief">Voorbeeld</span>';
     }
     return (
-      '<div class="vk-rating">' +
-        '<span class="vk-rating-badge">' +
-          '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFB000" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
-          esc(String(r.rating).replace('.', ',')) +
-        '</span>' +
-        '<span class="vk-rating-count">' + esc(String(r.count)) + ' reviews</span>' +
-      '</div>'
+      '<span class="vk-score" title="' + esc(String(r.count)) + ' reviews">' +
+        '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
+        '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
+        '<span class="vk-score-n">(' + esc(String(r.count)) + ')</span>' +
+      '</span>'
+    );
+  }
+
+  function specsHtml(features) {
+    var list = (features || []).slice(0, 3).filter(Boolean);
+    if (!list.length) return '';
+    return (
+      '<p class="vk-specs">' +
+        list.map(function (f) { return '<span>' + esc(f) + '</span>'; }).join('<span class="vk-specs-sep" aria-hidden="true">·</span>') +
+      '</p>'
     );
   }
 
@@ -324,12 +327,10 @@
     if (!avail) return '';
     var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
     return (
-      '<div class="vk-avail-row">' +
-        '<p class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
-          '<span class="vk-avail-icon" aria-hidden="true">' + lucide('calendar-days') + '</span>' +
-          '<span class="vk-avail-text">' + esc(avail) + '</span>' +
-        '</p>' +
-      '</div>'
+      '<p class="vk-avail-pill' + (muted ? ' is-muted' : '') + '">' +
+        lucide('calendar-days') +
+        '<span>' + esc(avail) + '</span>' +
+      '</p>'
     );
   }
 
@@ -379,9 +380,6 @@
     var badge = card.topChoice
       ? '<span class="vk-media-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Topkeuze</span>'
       : '<span class="vk-demo-chip">Voorbeeld</span>';
-    var feats = (card.features || []).slice(0, 3).map(function (f) {
-      return '<li><span>' + esc(f) + '</span></li>';
-    }).join('');
     var priceBlock = card.priceLabel
       ? (
           '<div class="vk-deal">' +
@@ -405,25 +403,25 @@
           '<div class="vk-body">' +
             favoriteHtml(card.slug) +
             '<div class="vk-body-main">' +
-              /* IA: categorie → naam(+verify) → locatie → reviews → specialisaties → beschikbaarheid */
+              /* IA: categorie → naam+verify+score → locatie → specialisaties (tekst) → beschikbaarheid-pill */
               (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-              '<h3 class="vk-name">' +
-                '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                verifiedBadgeHtml() +
-              '</h3>' +
-              '<div class="vk-facts">' +
-                '<div class="vk-facts-top">' +
-                  (place
-                    ? '<p class="vk-meta"><span class="vk-loc">' +
-                        lucide('map-pin') +
-                        '<span class="vk-loc-text">' + esc(place) + '</span>' +
-                      '</span></p>'
-                    : '') +
-                  ratingHtml(card) +
-                '</div>' +
-                (feats ? '<ul class="vk-features">' + feats + '</ul>' : '') +
-                availHtml(avail) +
+              '<div class="vk-title-row">' +
+                '<h3 class="vk-name">' +
+                  '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+                  verifiedBadgeHtml() +
+                '</h3>' +
+                ratingHtml(card) +
               '</div>' +
+              (place
+                ? '<p class="vk-meta"><span class="vk-loc">' +
+                    lucide('map-pin') +
+                    '<span class="vk-loc-text">' + esc(place) + '</span>' +
+                  '</span></p>'
+                : '') +
+              specsHtml(card.features) +
+            '</div>' +
+            '<div class="vk-body-status">' +
+              availHtml(avail) +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
