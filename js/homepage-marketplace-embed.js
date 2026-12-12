@@ -324,37 +324,30 @@
     );
   }
 
-  function availBesideHtml(avail) {
-    if (!avail) return '';
-    var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
-    return (
-      '<span class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
-        lucide('calendar-days') +
-        '<span>' + esc(avail) + '</span>' +
-      '</span>'
-    );
-  }
-
-  function trustHtml(card, avail) {
-    var availPart = availBesideHtml(avail);
-    return (
-      '<div class="vk-trust">' +
-        ratingHtml(card) +
-        (availPart
-          ? '<span class="vk-trust-sep" aria-hidden="true"></span>' + availPart
-          : '') +
-      '</div>'
-    );
-  }
-
-  function placeHtml(place) {
-    if (!place) return '';
-    return (
-      '<p class="vk-sub">' +
+  function metaLineHtml(card, place, avail) {
+    var parts = [];
+    parts.push(ratingHtml(card));
+    if (avail) {
+      var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
+      parts.push(
+        '<span class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+          lucide('calendar-days') +
+          '<span>' + esc(avail) + '</span>' +
+        '</span>'
+      );
+    }
+    if (place) {
+      parts.push(
         '<span class="vk-loc">' +
           lucide('map-pin') +
           '<span class="vk-loc-text">' + esc(place) + '</span>' +
-        '</span>' +
+        '</span>'
+      );
+    }
+    if (!parts.length) return '';
+    return (
+      '<p class="vk-meta">' +
+        parts.join('<span class="vk-meta-sep" aria-hidden="true">·</span>') +
       '</p>'
     );
   }
@@ -428,7 +421,7 @@
           '<div class="vk-body">' +
             favoriteHtml(card.slug) +
             '<div class="vk-body-main">' +
-              /* Platform IA: vak+titel → trustband (grote ster + datum) → locatie → chips */
+              /* Platform IA: vak+titel → één metaregel (score·beschikbaar·locatie) → chips */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -436,8 +429,7 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
-              trustHtml(card, avail) +
-              placeHtml(place) +
+              metaLineHtml(card, place, avail) +
               featuresHtml(card.features) +
             '</div>' +
             '<div class="vk-body-foot">' +
