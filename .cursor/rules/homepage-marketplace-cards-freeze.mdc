@@ -16,8 +16,8 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~34/66 split (~32/68 desktop); card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0` (more white for info).
 - Card min-height ~176px mobile / ~188px desktop; photo narrower for text air; list gap ~18px.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + BadgeCheck) → **place** `.vk-place` (olive bar + city · province) → **max 3 specialty tags** `.vk-tag` (hairline + `#F0F0EE`) → **availability** `.vk-avail` under tags (calendar + direct date; muted for op aanvraag) → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
-- Score `.vk-score-corner` top-right, slightly lowered (~22–24px): grey `#F0F0EE` pill `.vk-rating-pill` tightly around star + score; subtle review count underneath. Favorite heart helpers kept for later, not rendered.
+- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **place** `.vk-place` (city only, grey) → **availability** `.vk-avail` (calendar + date) → **max 3 soft chips** `.vk-chip` `#F0F0EE` pills → **foot** hairline `#EEEEEC`, `Richtprijs` + price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Score `.vk-score-corner` top-right aligned with category: grey `#EFEFEF` pill `.vk-rating-pill` (star + score) with subtle “N reviews” underneath. Favorite heart helpers kept for later, not rendered.
 
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.
@@ -31,7 +31,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
 - Do not remove the price zone or CTA from the card foot.
-- Do not move the score out of the top-right corner slot; keep availability under specialties.
+- Do not move the score out of the top-right corner slot; keep place → availability → chips order.
 - Do not redesign card structure away from horizontal 34/66 bleed chrome.
 - Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
 

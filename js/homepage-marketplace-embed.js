@@ -56,13 +56,13 @@
       displayName: 'Noord Dakatelier',
       primaryCategoryId: 'dakwerken',
       city: 'Antwerpen',
-      visitLabel: 'Binnen 2 weken beschikbaar',
+      visitLabel: 'Binnen 2 weken',
       topChoice: true,
       demoRating: { rating: 4.9, count: 31 },
       gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
-      features: ['Platte daken', 'Hellende daken', 'Dakisolatie'],
-      priceLabel: 'Richtprijs per m²',
-      priceLine: '€ 160 – € 230'
+      features: ['Geverifieerd', 'Heldere planning', '18 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: '€ 160 – € 230 / m²'
     },
     {
       slug: 'demo-atelier-badkamer',
@@ -70,12 +70,12 @@
       displayName: 'Atelier Badkamer',
       primaryCategoryId: 'badkamer',
       city: 'Mechelen',
-      province: 'Antwerpen',
-      visitLabel: 'Vanaf oktober beschikbaar',
+      visitLabel: 'Vanaf oktober',
+      featured: true,
       demoRating: { rating: 4.8, count: 18 },
       gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
-      features: ['Totaalrenovatie', 'Inloopdouches', 'Sanitair'],
-      priceLabel: 'Richtprijs per project',
+      features: ['Geverifieerd', 'Heldere planning', '12 j. ervaring'],
+      priceLabel: 'Richtprijs',
       priceLine: '€ 6.500 – € 18.000'
     },
     {
@@ -84,13 +84,12 @@
       displayName: 'Keukenhuis Rivier',
       primaryCategoryId: 'keuken',
       city: 'Gent',
-      province: 'Oost-Vlaanderen',
       visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.7, count: 42 },
       gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
-      features: ['Maatwerk', 'Keukenrenovatie', 'Montage'],
-      priceLabel: '',
-      priceLine: 'Prijs op aanvraag'
+      features: ['Geverifieerd', 'Duidelijke stappen', '9 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: '€ 8.000 – € 22.000'
     },
     {
       slug: 'demo-raam-en-vorm',
@@ -98,11 +97,12 @@
       displayName: 'Raam & Vorm',
       primaryCategoryId: 'ramen-deuren',
       city: 'Leuven',
-      province: 'Vlaams-Brabant',
       visitLabel: 'Op afspraak',
       demoRating: { rating: 4.9, count: 12 },
       gallery: [COVERS.residence, COVERS.facade],
-      prefer: 'Nette plaatsing'
+      features: ['Geverifieerd', 'Nette plaatsing', '14 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: '€ 600 – € 1.200 / m²'
     },
     {
       slug: 'demo-therma-isolatie',
@@ -110,11 +110,12 @@
       displayName: 'Therma Isolatie',
       primaryCategoryId: 'isolatie',
       city: 'Hasselt',
-      province: 'Limburg',
       visitLabel: 'Binnen 2 weken',
       demoRating: { rating: 4.8, count: 24 },
       gallery: [COVERS.facade, COVERS.residence],
-      prefer: 'Duidelijke stappen'
+      features: ['Geverifieerd', 'Duidelijke stappen', '11 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: '€ 25 – € 120 / m²'
     },
     {
       slug: 'demo-warmte-atelier',
@@ -122,11 +123,12 @@
       displayName: 'Warmte Atelier',
       primaryCategoryId: 'verwarming',
       city: 'Brugge',
-      province: 'West-Vlaanderen',
       visitLabel: 'Vanaf oktober',
       demoRating: { rating: 4.8, count: 27 },
       gallery: [COVERS.residence, COVERS.kitchen2],
-      prefer: 'Woningrenovatie'
+      features: ['Geverifieerd', 'Woningrenovatie', '16 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: '€ 15.000 – € 25.000'
     },
     {
       slug: 'demo-volt-en-woning',
@@ -134,12 +136,12 @@
       displayName: 'Volt & Woning',
       primaryCategoryId: 'elektriciteit',
       city: 'Aalst',
-      province: 'Oost-Vlaanderen',
-      visitLabel: 'Direct beschikbaar',
+      visitLabel: 'Direct',
       demoRating: { rating: 4.6, count: 15 },
       gallery: [COVERS.kitchen3, COVERS.residence],
-      prefer: 'Keuring inbegrepen',
-      strength: 'Laadpalen'
+      features: ['Geverifieerd', 'Keuring inbegrepen', '8 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: 'Op aanvraag'
     },
     {
       slug: 'demo-lijn-schilderwerken',
@@ -150,8 +152,9 @@
       visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.9, count: 36 },
       gallery: [COVERS.facade, COVERS.bath2],
-      prefer: 'Binnen & buiten',
-      strength: 'Strakke afwerking'
+      features: ['Geverifieerd', 'Binnen & buiten', '20 j. ervaring'],
+      priceLabel: 'Richtprijs',
+      priceLine: '€ 18 – € 45 / m²'
     }
   ];
 
@@ -289,6 +292,7 @@
         province: def.province || '',
         visitLabel: def.visitLabel,
         topChoice: !!def.topChoice,
+        featured: !!def.featured,
         demoRating: def.demoRating || null,
         gallery: def.gallery || [],
         features: featuresFor(def),
@@ -320,26 +324,18 @@
     );
   }
 
-  function placeHtml(city, province) {
-    if (!city && !province) return '';
-    return (
-      '<p class="vk-place">' +
-        '<span class="vk-place-bar" aria-hidden="true"></span>' +
-        (city ? '<span class="vk-place-city">' + esc(city) + '</span>' : '') +
-        (province
-          ? '<span class="vk-place-prov">' + esc(province) + '</span>'
-          : '') +
-      '</p>'
-    );
+  function placeHtml(city) {
+    if (!city) return '';
+    return '<p class="vk-place">' + esc(city) + '</p>';
   }
 
   function featuresHtml(features) {
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<ul class="vk-features" aria-label="Specialisaties">' +
+      '<ul class="vk-features" aria-label="Kenmerken">' +
         list.map(function (f) {
-          return '<li class="vk-tag">' + esc(f) + '</li>';
+          return '<li class="vk-chip">' + esc(f) + '</li>';
         }).join('') +
       '</ul>'
     );
@@ -405,7 +401,9 @@
       : '';
     var badge = card.topChoice
       ? '<span class="vk-media-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Topkeuze</span>'
-      : '<span class="vk-demo-chip">Voorbeeld</span>';
+      : (card.featured
+          ? '<span class="vk-media-badge is-featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Uitgelicht</span>'
+          : '<span class="vk-demo-chip">Voorbeeld</span>');
     var priceBlock = card.priceLabel
       ? (
           '<div class="vk-deal">' +
@@ -429,7 +427,7 @@
           '<div class="vk-body">' +
             scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* IA: vak+titel → locatie → tags → beschikbaarheid; score rechts (iets lager) */
+              /* Exact referentie: vak+titel → stad → beschikbaar → chips; score rechtsboven */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -437,9 +435,9 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
-              placeHtml(card.city, card.province) +
-              featuresHtml(card.features) +
+              placeHtml(card.city) +
               availHtml(avail) +
+              featuresHtml(card.features) +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
