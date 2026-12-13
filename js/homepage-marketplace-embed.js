@@ -301,13 +301,21 @@
   function ratingHtml(card) {
     var r = card.demoRating;
     if (!(r && r.rating != null && r.count != null)) {
-      return '<span class="vk-rating is-missing" title="Illustratief">Voorbeeld</span>';
+      return (
+        '<span class="vk-rating is-missing" title="Illustratief">' +
+          '<span class="vk-rating-pill">Voorbeeld</span>' +
+        '</span>'
+      );
     }
+    var n = Number(r.count);
+    var reviewLabel = n === 1 ? '1 review' : esc(String(r.count)) + ' reviews';
     return (
       '<span class="vk-rating" title="' + esc(String(r.count)) + ' reviews">' +
-        '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
-        '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
-        '<span class="vk-rating-n">' + esc(String(r.count)) + '</span>' +
+        '<span class="vk-rating-pill">' +
+          '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
+          '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
+        '</span>' +
+        '<span class="vk-rating-n">' + reviewLabel + '</span>' +
       '</span>'
     );
   }

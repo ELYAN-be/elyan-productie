@@ -296,45 +296,58 @@
 }
 #vakbedrijven-bij-elyan .vk-score-corner .vk-rating {
   display: inline-flex;
-  align-items: center;
-  gap: 4px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
   margin: 0;
   padding: 0;
   background: transparent;
-  color: #121212;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
   line-height: 1;
-  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-#vakbedrijven-bij-elyan .vk-score-corner .vk-star {
-  width: 20px;
-  height: 20px;
-  color: #F0A000;
-  flex: 0 0 auto;
-  filter: drop-shadow(0 1px 1px rgba(240, 160, 0, 0.35));
-}
-#vakbedrijven-bij-elyan .vk-score-corner .vk-rating strong {
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  font-size: 14.5px;
-}
-#vakbedrijven-bij-elyan .vk-score-corner .vk-rating-n {
-  font-weight: 500;
-  color: #8a8a8a;
-  font-size: 11.5px;
-}
-#vakbedrijven-bij-elyan .vk-score-corner .vk-rating-n::before { content: "("; }
-#vakbedrijven-bij-elyan .vk-score-corner .vk-rating-n::after { content: ")"; }
-#vakbedrijven-bij-elyan .vk-score-corner .vk-rating.is-missing {
-  padding: 2px 7px;
+#vakbedrijven-bij-elyan .vk-score-corner .vk-rating-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px 0 7px;
   border-radius: 999px;
   background: #F0F0EE;
+  color: #121212;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+#vakbedrijven-bij-elyan .vk-score-corner .vk-star {
+  width: 15px;
+  height: 15px;
+  color: #F0A000;
+  flex: 0 0 auto;
+}
+#vakbedrijven-bij-elyan .vk-score-corner .vk-rating-pill strong {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  font-size: 13.5px;
+}
+#vakbedrijven-bij-elyan .vk-score-corner .vk-rating-n {
+  display: block;
+  max-width: 100%;
+  padding-right: 2px;
+  font-weight: 400;
+  color: #9a9a9a;
+  font-size: 10px;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  text-align: right;
+}
+#vakbedrijven-bij-elyan .vk-score-corner .vk-rating.is-missing .vk-rating-pill {
   color: #6a6a6a;
   font-size: 10px;
   font-weight: 600;
+  padding: 0 8px;
 }
 
 /* Hart bewaard voor later — niet actief op de kaart */
@@ -650,8 +663,13 @@
   #vakbedrijven-bij-elyan .vk-identity { gap: 4px; }
   #vakbedrijven-bij-elyan .vk-place-city { font-size: 13px; }
   #vakbedrijven-bij-elyan .vk-place-prov { font-size: 12px; }
-  #vakbedrijven-bij-elyan .vk-score-corner .vk-star { width: 22px; height: 22px; }
-  #vakbedrijven-bij-elyan .vk-score-corner .vk-rating strong { font-size: 15px; }
+  #vakbedrijven-bij-elyan .vk-score-corner .vk-rating-pill {
+    height: 28px;
+    padding: 0 10px 0 8px;
+  }
+  #vakbedrijven-bij-elyan .vk-score-corner .vk-star { width: 16px; height: 16px; }
+  #vakbedrijven-bij-elyan .vk-score-corner .vk-rating-pill strong { font-size: 14px; }
+  #vakbedrijven-bij-elyan .vk-score-corner .vk-rating-n { font-size: 10.5px; }
   #vakbedrijven-bij-elyan .vk-tag { height: 23px; font-size: 11.5px; padding: 0 9px; }
   #vakbedrijven-bij-elyan .vk-avail { font-size: 12.5px; }
   #vakbedrijven-bij-elyan .vk-avail svg { width: 14px; height: 14px; }

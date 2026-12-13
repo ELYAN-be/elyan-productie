@@ -17,7 +17,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0` (more white for info).
 - Card min-height ~176px mobile / ~188px desktop; photo narrower for text air; list gap ~18px.
 - Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + BadgeCheck) → **place** `.vk-place` (olive bar + city · province) → **max 3 specialty tags** `.vk-tag` (hairline + `#F0F0EE`) → **availability** `.vk-avail` under tags (calendar + direct date; muted for op aanvraag) → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
-- Score `.vk-score-corner` top-right of the text zone, slightly lowered (~22–24px): large gold star + score + count. Favorite heart helpers kept for later, not rendered.
+- Score `.vk-score-corner` top-right, slightly lowered (~22–24px): grey `#F0F0EE` pill `.vk-rating-pill` tightly around star + score; subtle review count underneath. Favorite heart helpers kept for later, not rendered.
 
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.
