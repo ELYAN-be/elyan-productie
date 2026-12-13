@@ -326,7 +326,7 @@
 
   function placeHtml(city) {
     if (!city) return '';
-    return '<p class="vk-place">' + esc(city) + '</p>';
+    return '<p class="vk-place-on-photo">' + esc(city) + '</p>';
   }
 
   function featuresHtml(features) {
@@ -423,11 +423,12 @@
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
             nav + dots + badge +
+            placeHtml(card.city) +
           '</div>' +
           '<div class="vk-body">' +
             scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* Exact referentie: vak+titel → stad → beschikbaar → chips; score rechtsboven */
+              /* vak+titel → beschikbaar → chips; locatie op foto; score rechtsboven */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -435,7 +436,6 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
-              placeHtml(card.city) +
               availHtml(avail) +
               featuresHtml(card.features) +
             '</div>' +

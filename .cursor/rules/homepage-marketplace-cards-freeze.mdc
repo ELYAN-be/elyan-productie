@@ -16,7 +16,8 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0`.
 - Card min-height ~176px mobile / ~188px desktop; list gap ~18px.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **place** `.vk-place` (city only, grey) → **availability** `.vk-avail` (calendar + date) → **max 3 soft chips** `.vk-chip` `#F0F0EE` pills → **foot** hairline `#EEEEEC`, `Richtprijs` + price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` (calendar + date) → **max 3 soft chips** `.vk-chip` → **foot** hairline, `Richtprijs` + price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Location `.vk-place-on-photo` sits subtle on the photo, flush bottom edge (not on the white body).
 - Score `.vk-score-corner` top-right: grey `#F0F0F0` pill tightly around gold `#F5B400` star + score; centered `#9B9B9B` “N reviews” under the pill. Favorite heart helpers kept for later, not rendered.
 
 - Carousel dots centered on photo; arrows only on hover/focus.
@@ -31,7 +32,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
 - Do not remove the price zone or CTA from the card foot.
-- Do not move the score out of the top-right corner slot; keep place → availability → chips order.
+- Do not move the score out of the top-right corner slot; keep location on the photo bottom edge.
 - Do not redesign card structure away from horizontal 34/66 bleed chrome.
 - Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
 

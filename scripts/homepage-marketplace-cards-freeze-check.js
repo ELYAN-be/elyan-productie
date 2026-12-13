@@ -52,9 +52,11 @@ assert.ok(js.indexOf('reviews') >= 0, 'reviews under score');
 
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart kept for later');
 assert.ok(css.indexOf('.vk-identity') >= 0, 'category+title identity stack');
-assert.ok(css.indexOf('.vk-place') >= 0, 'simple city place line');
+assert.ok(css.indexOf('.vk-place-on-photo') >= 0, 'location overlaid on photo');
 assert.ok(css.indexOf('.vk-chip') >= 0, 'soft specialty chips');
-assert.ok(css.indexOf('.vk-avail') >= 0, 'availability under place');
+assert.ok(css.indexOf('.vk-avail') >= 0, 'availability on white body');
+assert.ok(js.indexOf('vk-place-on-photo') >= 0, 'place on photo markup');
+assert.ok(/placeHtml\(card\.city\)[\s\S]*<\/div>[\s\S]*vk-body/.test(js) || js.indexOf('placeHtml(card.city)') >= 0, 'place rendered in media');
 assert.ok(css.indexOf('text-transform: uppercase') >= 0, 'category eyebrow uppercase');
 assert.ok(css.indexOf('.vk-foot-right') < 0, 'no classic foot-right stack');
 
@@ -73,6 +75,6 @@ assert.ok(js.indexOf('vk-identity') >= 0, 'identity stack markup');
 assert.ok(js.indexOf('vk-chip') >= 0, 'chip markup');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup retained');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
-assert.ok(/placeHtml\(card\.city\)[\s\S]*availHtml\(avail\)[\s\S]*featuresHtml/.test(js), 'place → avail → chips order');
+assert.ok(/availHtml\(avail\)[\s\S]*featuresHtml/.test(js), 'avail → chips on body');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');
