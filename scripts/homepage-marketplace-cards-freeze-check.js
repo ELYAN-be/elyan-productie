@@ -32,14 +32,14 @@ assert.ok(
   'left brand glow locked'
 );
 assert.ok(css.indexOf('border-right: 1px solid #E5E5E5') >= 0, 'right hairline only');
-assert.ok(css.indexOf('padding: 0 6px 0 0') >= 0, 'photo bleed shell padding');
+assert.ok(css.indexOf('padding: 0 8px 0 0') >= 0, 'shell padding for text air');
 assert.ok(css.indexOf('border-radius: 10px 0 0 10px') >= 0, 'photo left-edge radius');
-assert.ok(css.indexOf('grid-template-columns: 40% minmax(0, 1fr)') >= 0, '40/60 media split');
+assert.ok(css.indexOf('grid-template-columns: 34% minmax(0, 1fr)') >= 0, '34/66 media split');
 assert.ok(css.indexOf('calc(100vw - 14px)') >= 0, 'mobile near-edge width');
 assert.ok(css.indexOf('50% - 50vw + 10px') >= 0, 'mobile left inset for glow');
 assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface');
 assert.ok(css.indexOf('min-height: 176px') >= 0, 'compact card height');
-assert.ok(css.indexOf('grid-template-columns: 40%') >= 0, 'wider photo column');
+assert.ok(css.indexOf('grid-template-columns: 32%') >= 0, 'desktop narrower photo');
 assert.ok(css.indexOf('background: #F0F0EE') >= 0, 'specialty chip fill');
 assert.ok(css.indexOf('border-top: 1px solid #EEEEEC') >= 0, 'price zone hairline');
 assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
