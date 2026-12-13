@@ -27,24 +27,28 @@ assert.ok(html.indexOf('homepage-marketplace-embed.css') >= 0, 'embed CSS linked
 assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked');
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
-assert.ok(css.indexOf('box-shadow: 0 2px 10px') >= 0, 'soft card shadow');
-assert.ok(css.indexOf('border-radius: 12px') >= 0, 'card radius 12');
-assert.ok(css.indexOf('padding: 8px 10px 8px 8px') >= 0, 'inset shell padding');
-assert.ok(css.indexOf('border-radius: 10px') >= 0, 'inset photo radius');
-assert.ok(css.indexOf('grid-template-columns: 38% minmax(0, 1fr)') >= 0, '38/62 media split');
+assert.ok(
+  css.indexOf('box-shadow: -12px 0 16px -1px rgba(61, 72, 50, 0.82)') >= 0,
+  'left brand glow locked'
+);
+assert.ok(css.indexOf('border-right: 1px solid #E5E5E5') >= 0, 'right hairline only');
+assert.ok(css.indexOf('padding: 0 8px 0 0') >= 0, 'shell padding');
+assert.ok(css.indexOf('border-radius: 10px 0 0 10px') >= 0, 'photo left-edge radius');
+assert.ok(css.indexOf('grid-template-columns: 34% minmax(0, 1fr)') >= 0, '34/66 media split');
+assert.ok(css.indexOf('calc(100vw - 14px)') >= 0, 'mobile near-edge width');
+assert.ok(css.indexOf('50% - 50vw + 10px') >= 0, 'mobile left inset for glow');
 assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface');
-assert.ok(css.indexOf('min-height: 188px') >= 0, 'card height');
-assert.ok(css.indexOf('background: #F0F0F0') >= 0, 'chip/score grey fill');
-assert.ok(css.indexOf('border-top: 1px solid #EEEEEE') >= 0, 'price zone hairline');
+assert.ok(css.indexOf('min-height: 176px') >= 0, 'compact card height');
 assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
 
-/* Score-afdeling — exact referentie */
+/* Score-afdeling — exact referentiefoto */
 assert.ok(css.indexOf('.vk-score-corner') >= 0, 'score corner');
 assert.ok(css.indexOf('.vk-rating-pill') >= 0, 'grey score bubble');
 assert.ok(css.indexOf('background: #F0F0F0') >= 0, 'score pill #F0F0F0');
 assert.ok(css.indexOf('color: #F5B400') >= 0, 'gold star');
 assert.ok(css.indexOf('color: #9B9B9B') >= 0, 'subtle review count color');
-assert.ok(css.indexOf('align-items: center') >= 0, 'reviews centered under pill');
+assert.ok(js.indexOf('vk-rating-pill') >= 0, 'rating pill markup');
+assert.ok(js.indexOf('reviews') >= 0, 'reviews under score');
 
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart kept for later');
 assert.ok(css.indexOf('.vk-identity') >= 0, 'category+title identity stack');
@@ -62,13 +66,11 @@ assert.ok(js.indexOf('Geverifieerd') >= 0, 'reference chip copy');
 assert.ok(js.indexOf('placeHtml') >= 0, 'place helper');
 assert.ok(js.indexOf('vk-fav') >= 0 && js.indexOf('favoriteHtml') >= 0, 'favorite heart kept for later');
 assert.ok(js.indexOf('scoreCornerHtml') >= 0, 'score corner helper');
-assert.ok(js.indexOf('vk-rating-pill') >= 0, 'rating pill markup');
 assert.ok(js.indexOf('calendar-days') >= 0, 'calendar-days icon for availability');
 assert.ok(js.indexOf('is-muted') >= 0, 'muted avail for op aanvraag');
 assert.ok(js.indexOf('featuresHtml') >= 0 && js.indexOf('availHtml') >= 0, 'chips + avail helpers');
 assert.ok(js.indexOf('vk-identity') >= 0, 'identity stack markup');
 assert.ok(js.indexOf('vk-chip') >= 0, 'chip markup');
-assert.ok(js.indexOf('reviews') >= 0, 'subtle review count under score');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup retained');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
 assert.ok(/placeHtml\(card\.city\)[\s\S]*availHtml\(avail\)[\s\S]*featuresHtml/.test(js), 'place → avail → chips order');
