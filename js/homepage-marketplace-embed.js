@@ -324,9 +324,8 @@
     );
   }
 
-  function metaLineHtml(card, place, avail) {
+  function metaLineHtml(place, avail) {
     var parts = [];
-    parts.push(ratingHtml(card));
     if (avail) {
       var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
       parts.push(
@@ -352,6 +351,7 @@
     );
   }
 
+  /* Favoriet-hart: helpers bewaard voor later; niet gerenderd op de kaart. */
   function favoriteHtml(slug) {
     var on = isFavorite(slug);
     return (
@@ -361,6 +361,10 @@
         lucide('heart') +
       '</button>'
     );
+  }
+
+  function scoreCornerHtml(card) {
+    return '<div class="vk-score-corner">' + ratingHtml(card) + '</div>';
   }
 
   function cardHtml(card) {
@@ -419,9 +423,9 @@
             nav + dots + badge +
           '</div>' +
           '<div class="vk-body">' +
-            favoriteHtml(card.slug) +
+            scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* Platform IA: vak+titel → één metaregel (score·beschikbaar·locatie) → chips */
+              /* Platform IA: vak+titel → meta (beschikbaar·locatie) → chips; score = hart-positie */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -429,7 +433,7 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
-              metaLineHtml(card, place, avail) +
+              metaLineHtml(place, avail) +
               featuresHtml(card.features) +
             '</div>' +
             '<div class="vk-body-foot">' +

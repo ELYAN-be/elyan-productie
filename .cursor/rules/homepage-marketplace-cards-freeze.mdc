@@ -16,8 +16,9 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~40/60 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 6px 0 0`.
 - Card min-height ~176px mobile / ~188px desktop; photo ~40% width; list gap ~18px; tighter body padding ~8px.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + BadgeCheck) → **one meta line** `.vk-meta` (`★ score (n) · calendar date · pin location`, hierarchical weight/color) → **max 3 specialty chips** `#F0F0EE` → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
-- Favorite heart `.vk-fav` top-right of the text zone (not on the photo).
+- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + BadgeCheck) → **one meta line** `.vk-meta` (`calendar date · pin location`) → **max 3 specialty chips** `#F0F0EE` → **foot** hairline `#EEEEEC`, price label above price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Score `.vk-score-corner` sits top-right of the text zone (former heart slot): large gold star + score + count. Favorite heart helpers kept for later, not rendered.
+
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
@@ -30,7 +31,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
 - Do not remove the price zone or CTA from the card foot.
-- Do not split score / availability / location onto separate rows; keep them on one `.vk-meta` line.
+- Do not move the score out of the top-right corner slot; keep availability · location on one `.vk-meta` line.
 - Do not redesign card structure away from horizontal 34/66 bleed chrome.
 - Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
 
