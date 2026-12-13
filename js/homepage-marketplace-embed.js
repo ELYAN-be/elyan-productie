@@ -312,41 +312,38 @@
     );
   }
 
+  function placeHtml(city, province) {
+    if (!city && !province) return '';
+    return (
+      '<p class="vk-place">' +
+        '<span class="vk-place-bar" aria-hidden="true"></span>' +
+        (city ? '<span class="vk-place-city">' + esc(city) + '</span>' : '') +
+        (province
+          ? '<span class="vk-place-prov">' + esc(province) + '</span>'
+          : '') +
+      '</p>'
+    );
+  }
+
   function featuresHtml(features) {
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
       '<ul class="vk-features" aria-label="Specialisaties">' +
         list.map(function (f) {
-          return '<li class="vk-chip">' + esc(f) + '</li>';
+          return '<li class="vk-tag">' + esc(f) + '</li>';
         }).join('') +
       '</ul>'
     );
   }
 
-  function metaLineHtml(place, avail) {
-    var parts = [];
-    if (avail) {
-      var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
-      parts.push(
-        '<span class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
-          lucide('calendar-days') +
-          '<span>' + esc(avail) + '</span>' +
-        '</span>'
-      );
-    }
-    if (place) {
-      parts.push(
-        '<span class="vk-loc">' +
-          lucide('map-pin') +
-          '<span class="vk-loc-text">' + esc(place) + '</span>' +
-        '</span>'
-      );
-    }
-    if (!parts.length) return '';
+  function availHtml(avail) {
+    if (!avail) return '';
+    var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
     return (
-      '<p class="vk-meta">' +
-        parts.join('<span class="vk-meta-sep" aria-hidden="true">·</span>') +
+      '<p class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+        lucide('calendar-days') +
+        '<span>' + esc(avail) + '</span>' +
       '</p>'
     );
   }
@@ -370,7 +367,6 @@
   function cardHtml(card) {
     var href = card.profilePath || '/vakbedrijf-demo';
     var trade = card.categoryLabel || '';
-    var place = [card.city, card.province].filter(Boolean).join(' · ');
     var avail = availText(card.visitLabel);
     var gallery = card.gallery || [];
     var slides = gallery.length
@@ -425,7 +421,7 @@
           '<div class="vk-body">' +
             scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* Platform IA: vak+titel → meta (beschikbaar·locatie) → chips; score = hart-positie */
+              /* IA: vak+titel → locatie → tags → beschikbaarheid; score rechts (iets lager) */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -433,8 +429,9 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
-              metaLineHtml(place, avail) +
+              placeHtml(card.city, card.province) +
               featuresHtml(card.features) +
+              availHtml(avail) +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
