@@ -490,7 +490,7 @@ body.hp-v3 .hp-hero-photo img {
   object-position: 55% 40%;
   transform: none;
   opacity: 1;
-  filter: brightness(1.18) contrast(1.02) saturate(1.05);
+  filter: none;
 }
 
 body.hp-v3 .hp-hero-photo::after {
@@ -502,16 +502,11 @@ body.hp-v3 .hp-hero-photo::after {
   background:
     linear-gradient(
       180deg,
-      rgba(18, 18, 18, 0.42) 0%,
-      rgba(20, 20, 20, 0.28) 18%,
-      rgba(22, 22, 22, 0.22) 42%,
-      rgba(18, 18, 18, 0.38) 72%,
-      rgba(12, 12, 12, 0.58) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(16, 16, 16, 0.18) 0%,
-      transparent 55%
+      rgba(20, 22, 18, 0.38) 0%,
+      rgba(20, 22, 18, 0.22) 22%,
+      rgba(20, 22, 18, 0.18) 48%,
+      rgba(18, 18, 16, 0.32) 78%,
+      rgba(14, 14, 12, 0.48) 100%
     );
 }
 
