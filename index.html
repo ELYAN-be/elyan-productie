@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/elyan-public-tokens.css?v=tokens-1">
 <link rel="stylesheet" href="/css/calculator2.css?v=6.5-polish">
-<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-12">
+<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-13">
 <link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-178">
 <link rel="stylesheet" href="/css/homepage-categories.css?v=hp-cat-1">
 <link rel="stylesheet" href="/css/sort-panel.css?v=sp-2">
@@ -180,8 +180,8 @@
     <nav class="hp-nav" aria-label="Hoofdnavigatie">
       <a href="/vakmannen">Vind een vakman</a>
       <a href="#hp-categories">Vakgebieden</a>
-      <a href="/partners">Voor vakbedrijven</a>
       <a href="/over-ons.html">Over ELYAN</a>
+      <a class="hp-nav-pro" href="/partners">Ik ben een vakbedrijf</a>
     </nav>
     <div class="hp-header-actions">
       <button type="button" class="hp-lang-btn" id="hpLangBtn" aria-label="Taal kiezen" aria-haspopup="listbox">
@@ -202,8 +202,8 @@
     <a href="/vakmannen">Vind een vakman</a>
     <a href="#hp-categories">Vakgebieden</a>
     <a href="/vakmannen?favorieten=1">Favorieten</a>
-    <a href="/partners">Voor vakbedrijven</a>
     <a href="/over-ons.html">Over ELYAN</a>
+    <a class="hp-nav-pro" href="/partners">Ik ben een vakbedrijf</a>
     <a href="/professionals/login">Account</a>
     <a class="btn btn-primary" href="/vakmannen">Vind vakmannen</a>
   </div>
@@ -235,16 +235,6 @@
 
         <form class="hp-search" id="hpSearchForm" novalidate>
           <div class="hp-search-unit">
-            <div class="hp-audience-tabs" role="tablist" aria-label="Ik zoek als">
-              <button type="button" class="hp-audience-tab is-active" role="tab" id="hpTabHomeowner" aria-selected="true" data-audience="homeowner">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="3.25"/><path d="M5.8 19c1.5-2.5 3.7-3.8 6.2-3.8s4.7 1.3 6.2 3.8" stroke-linecap="round"/></svg>
-                Ik wil renoveren
-              </button>
-              <a class="hp-audience-tab" role="tab" id="hpTabPro" href="/partners" aria-selected="false" data-audience="pro">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8.5 10.5 12 7l3.5 3.5v2.2H8.5z" stroke-linejoin="round"/><path d="M7 12.8h10v2.2H7zM8.2 15v4.5M15.8 15v4.5M9.2 19.5h5.6" stroke-linecap="round"/></svg>
-                Ik ben een vakbedrijf
-              </a>
-            </div>
             <div class="hp-search-row" id="hpSearchRow">
               <div class="hp-field hp-field--category" id="hpFieldCategory">
                 <label id="hpCategoryLabel">Wat wil je renoveren?</label>

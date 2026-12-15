@@ -402,6 +402,44 @@ body.hp-v3.hp-hero-dark-live .hp-nav a:focus-visible {
   color: #fff;
 }
 
+body.hp-v3 .hp-nav-pro {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(61, 72, 50, 0.35);
+  background: rgba(61, 72, 50, 0.08);
+  color: #3D4832;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+body.hp-v3 .hp-nav-pro:hover,
+body.hp-v3 .hp-nav-pro:focus-visible {
+  background: rgba(61, 72, 50, 0.14);
+  color: #2f3626;
+  outline: none;
+}
+
+body.hp-v3.hp-hero-dark-live .hp-nav-pro {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+body.hp-v3.hp-hero-dark-live .hp-nav-pro:hover,
+body.hp-v3.hp-hero-dark-live .hp-nav-pro:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+body.hp-v3 .hp-mobile-nav .hp-nav-pro {
+  display: inline-flex;
+  width: fit-content;
+  margin: 0.35rem 0;
+}
+
 body.hp-v3.hp-hero-dark-live .hp-fav-link,
 body.hp-v3.hp-hero-dark-live .hp-login-link,
 body.hp-v3.hp-hero-dark-live .hp-lang-btn {
@@ -597,11 +635,9 @@ body.hp-v3 .hp-search-unit:focus-within {
     0 12px 36px rgba(0, 0, 0, 0.2);
 }
 
+/* Audience tabs removed — contractor entry lives in the header menu */
 body.hp-v3 .hp-audience-tabs {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.4rem;
-  margin-bottom: 0.7rem;
+  display: none !important;
 }
 
 body.hp-v3 .hp-audience-tab {
