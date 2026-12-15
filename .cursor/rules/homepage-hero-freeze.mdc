@@ -1,0 +1,62 @@
+---
+description: ELYAN homepage hero is permanently frozen — never modify without explicit owner override naming the hero.
+alwaysApply: true
+---
+
+# ELYAN HOMEPAGE HERO — DO NOT MODIFY
+
+The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 premium unlock (new copy + olive/cream palette).
+
+This overrides generic redesign, polish, optimization, accessibility “improvements”, responsive tweaks, or “small fixes” to the hero. Only an **explicit owner instruction that specifically names the homepage hero** may override this freeze.
+
+## Forbidden
+
+- Do not change hero HTML, CSS, JS behavior, copy, spacing, colors, typography, layout, overlays, gradients, breakpoints, animations, or search presentation.
+- Do not replace or re-crop hero image assets referenced by the live hero.
+- Do not alter hero search navigation/behavior as a visual redesign (shared SearchUrl/Taxonomy modules may still receive non-visual contract fixes with owner-approved search phases — never by restyling the hero).
+
+## Protected DOM
+
+- Region: `section.hp-hero#top` through end of that section (before `#vakbedrijven-bij-elyan`).
+- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `.hp-hero-eyebrow`, `#hpHeroTitle`, `.hp-hero-sub`, `#hpSearchForm`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`.
+
+## Protected files (edit with extreme caution)
+
+| File | Scope |
+|------|--------|
+| `index.html` | Markup inside `section.hp-hero` only is frozen |
+| `css/homepage-v3.css` | All `body.hp-v3 .hp-hero*` and hero-scoped `.hp-search*` / `.hp-field*` / `.hp-category-*` rules |
+| `js/homepage-v3.js` | Hero UI: `initSearchForm`, category trigger, location suggest, `initHeroReveal`, `buildHeroSearch` wiring to the form — no visual/UX redesign |
+| Hero assets below | Do not replace live `src` / `srcset` targets |
+
+## Live copy (locked as shipped)
+
+- Eyebrow: `RENOVATIEPLATFORM VOOR VLAANDEREN`
+- H1: `Goed renoveren begint` / `met de juiste vakman.`
+- Sub: `Ontdek lokale vakbedrijven, vergelijk hun expertise en vraag eenvoudig offertes aan voor jouw renovatieproject.`
+- Labels: Vakgebied, Locatie (field stays optional — no `required`, no "(optioneel)" suffix)
+- CTA: `Vind jouw vakman`
+
+## Live palette (hero-scoped)
+
+- Olive `#495640` / dark `#343F2D`
+- Cream `#F7F7F3` / sage `#E7EADD`
+- Ink `#20221F`
+
+## Protected image assets (live)
+
+- Desktop: `/assets/photos/elyan-hero-craftsman-desktop-now.jpg`
+- Mobile: `/assets/photos/elyan-hero-craftsman-mobile-v9.jpg`
+
+## Indirect change guard
+
+Before editing global CSS (`css/styles.css`, resets), shared `.btn` / input styles, typography variables, or homepage JS outside discovery:
+
+1. Confirm the change cannot alter the first-viewport hero appearance or search chrome.
+2. Prefer selectors that exclude `.hp-hero` (e.g. `.hp-section …`, `#vakbedrijven-bij-elyan …`).
+3. Run `npm run test:homepage-hero-freeze` after homepage/CSS work.
+
+## Regression
+
+- Automated structural lock: `npm run test:homepage-hero-freeze` (and existing `node scripts/homepage-v3-check.js`).
+- No committed Playwright visual baseline in the main suite — use manual check: load `/` at 1440px and 390px; confirm eyebrow, H1, sub, photo crop, search row, and CTA match production.

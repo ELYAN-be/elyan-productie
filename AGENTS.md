@@ -2,7 +2,7 @@
 
 ## Homepage hero freeze (permanent)
 
-The production homepage hero (`section.hp-hero` on `/`) is **owner-frozen and must not be modified**.
+The production homepage hero (`section.hp-hero` on `/`) is **owner-frozen** as the Dec 15, 2026 premium unlock: H1 `Goed renoveren begint / met de juiste vakman.`, CTA `Vind jouw vakman`, palette olive/cream (`#495640` / `#F7F7F3`). Search contract unchanged.
 
 **→ [`.cursor/rules/homepage-hero-freeze.mdc`](.cursor/rules/homepage-hero-freeze.mdc)** (`alwaysApply`)
 
