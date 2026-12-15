@@ -524,33 +524,8 @@ body.hp-v3 .hp-hero-copy {
   max-width: 28rem;
   order: 1;
   width: 100%;
-}
-
-body.hp-v3 .hp-hero-eyebrow {
-  margin: 0 0 0.85rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  width: fit-content;
-  max-width: 100%;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(20, 20, 20, 0.45);
-  border: 1px solid rgba(154, 170, 122, 0.55);
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  color: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-body.hp-v3 .hp-hero-eyebrow-ico {
-  width: 12px;
-  height: 12px;
-  flex: 0 0 auto;
-  color: var(--hero-olive-soft);
+  /* Keep H1 at the same vertical start as when the eyebrow capsule was present */
+  padding-top: 2.4rem;
 }
 
 body.hp-v3 .hp-hero h1 {
