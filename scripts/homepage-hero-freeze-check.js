@@ -34,7 +34,8 @@ assert.ok(hero.indexOf('hp-audience-tabs') >= 0, 'audience tabs');
 assert.ok(hero.indexOf('hp-hero-cat-row') >= 0, 'category row');
 assert.ok(hero.indexOf('hp-hero-benefits') >= 0, 'benefits card');
 
-assert.ok(hero.indexOf('De wereldwijde renovatiemarktplaats') >= 0, 'frozen eyebrow');
+assert.ok(hero.indexOf('De wereldwijde renovatiemarktplaats') < 0, 'eyebrow removed');
+assert.ok(hero.indexOf('hp-hero-eyebrow') < 0, 'no eyebrow node');
 assert.ok(hero.indexOf('Renovatie') >= 0, 'frozen H1 line 1');
 assert.ok(hero.indexOf('begint hier.') >= 0, 'frozen H1 line 2');
 assert.ok(hero.indexOf('Goed renoveren begint met de juiste vakman.') >= 0, 'frozen lead');

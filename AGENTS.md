@@ -2,7 +2,7 @@
 
 ## Homepage hero freeze (permanent)
 
-The production homepage hero (`section.hp-hero` on `/`) is **owner-frozen** as the Dec 15, 2026 dark architectural marketplace unlock: eyebrow `De wereldwijde renovatiemarktplaats`, H1 `Renovatie / begint hier.`, lead + sub, audience tabs, search labels `Wat wil je renoveren?` / `Waar? (stad, land of wereldwijd)`, category row, trust + benefits, CTA `Vakbedrijven ontdekken`. Search contract unchanged.
+The production homepage hero (`section.hp-hero` on `/`) is **owner-frozen** as the Dec 15, 2026 dark architectural marketplace unlock: H1 `Renovatie / begint hier.` (no eyebrow), lead + sub, audience tabs, search labels `Wat wil je renoveren?` / `Waar? (stad, land of wereldwijd)`, category row, trust + benefits, CTA `Vakbedrijven ontdekken`. Search contract unchanged.
 
 **→ [`.cursor/rules/homepage-hero-freeze.mdc`](.cursor/rules/homepage-hero-freeze.mdc)** (`alwaysApply`)
 
