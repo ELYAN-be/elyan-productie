@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE HERO — DO NOT MODIFY
 
-The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 reference-inspired unlock (mobile-first search card + trust row).
+The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 dark architectural marketplace unlock (full-bleed photo, olive search card, audience tabs, category row, trust + benefits).
 
 This overrides generic redesign, polish, optimization, accessibility “improvements”, responsive tweaks, or “small fixes” to the hero. Only an **explicit owner instruction that specifically names the homepage hero** may override this freeze.
 
@@ -18,37 +18,38 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 ## Protected DOM
 
 - Region: `section.hp-hero#top` through end of that section (before `#hp-categories` / `#vakbedrijven-bij-elyan`).
-- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-place`, `.hp-hero-copy`, `.hp-hero-eyebrow`, `#hpHeroTitle`, `.hp-hero-sub`, `#hpSearchForm`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-trust`.
+- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `.hp-hero-eyebrow`, `#hpHeroTitle`, `.hp-hero-lead`, `.hp-hero-sub`, `#hpSearchForm`, `.hp-audience-tabs`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-cat-row`, `.hp-hero-trust`, `.hp-hero-benefits`.
+- Homepage chrome tied to the dark hero: `body.hp-hero-dark-live` transparent header over the hero.
 
 ## Protected files (edit with extreme caution)
 
 | File | Scope |
 |------|--------|
-| `index.html` | Markup inside `section.hp-hero` only is frozen |
-| `css/homepage-v3.css` | All `body.hp-v3 .hp-hero*` and hero-scoped `.hp-search*` / `.hp-field*` / `.hp-category-*` rules |
-| `js/homepage-v3.js` | Hero UI: `initSearchForm`, category trigger, location suggest, `initHeroReveal`, `buildHeroSearch` wiring to the form — no visual/UX redesign |
-| Hero assets below | Do not replace live `src` / `srcset` targets |
+| `index.html` | Markup inside `section.hp-hero` (and dark-hero header wordmark/icons) is frozen |
+| `css/homepage-v3.css` | All `body.hp-v3 .hp-hero*` and hero-scoped `.hp-search*` / `.hp-field*` / `.hp-category-*` / `.hp-audience-*` rules, plus `hp-hero-dark-live` header rules |
+| `js/homepage-v3.js` | Hero UI: `initSearchForm`, category trigger, location suggest, geo button, `initHeroReveal`, `buildHeroSearch` wiring — no visual/UX redesign |
+| Hero asset below | Do not replace live `src` target |
 
 ## Live copy (locked as shipped)
 
-- Eyebrow: `JOUW RENOVATIE BEGINT HIER`
-- H1: `Goed renoveren begint` / `met de juiste vakman.`
+- Eyebrow: `De wereldwijde renovatiemarktplaats`
+- H1: `Renovatie` / `begint hier.`
+- Lead: `Goed renoveren begint met de juiste vakman.`
 - Sub: `Ontdek en vergelijk vakbedrijven voor jouw renovatieproject.`
-- Labels: `Wat wil je renoveren?`, `Waar is je project?` (location stays optional — no `required`, no "(optioneel)" suffix)
-- Empty category: `Kies een vakgebied`
-- CTA: `Vind jouw vakman`
-- Trust: `Vrijblijvend vergelijken` · `Lokale vakbedrijven`
+- Tabs: `Ik wil renoveren` · `Ik ben een vakbedrijf`
+- Fields: `Wat wil je renoveren?`, `Waar? (stad, land of wereldwijd)` (location stays optional — no `required`, no "(optioneel)" suffix)
+- CTA: `Vakbedrijven ontdekken →`
+- Trust: `Geverifieerde vakbedrijven` · `Echte reviews` · `Veilig & transparant`
+- Benefits: `Wereldwijd platform` · `Betrouwbaar & veilig` · `Van idee tot realisatie`
 
 ## Live palette (hero-scoped)
 
-- Olive `#495640` / dark `#343F2D`
-- White page `#FFFFFF`, ink `#20221F`
-- Soft grey eyebrow/meta `#9a9b96`
+- Olive `#3D4832` / soft olive accents on dark `#9aaa7a`
+- Surfaces `#FFFFFF` / `#F6F6F6`, borders `#E5E5E5`, ink `#292929`, muted `#656565`
 
 ## Protected image assets (live)
 
-- Desktop: `/assets/photos/elyan-hero-craftsman-desktop-now.jpg`
-- Mobile: `/assets/photos/demo-kitchen-1.jpg`
+- Full-bleed: `/assets/photos/elyan-hero-dark-arch.jpg`
 
 ## Indirect change guard
 
@@ -61,4 +62,4 @@ Before editing global CSS (`css/styles.css`, resets), shared `.btn` / input styl
 ## Regression
 
 - Automated structural lock: `npm run test:homepage-hero-freeze` (and existing `node scripts/homepage-v3-check.js`).
-- Manual check: load `/` at 1440px and 390px; confirm eyebrow, H1, sub, search card labels, trust row, photo place pill, and CTA match the approved reference.
+- Manual check: load `/` at 1440px and 390px; confirm eyebrow, H1, lead/sub, audience tabs, search card, category row, trust, benefits, and CTA match the approved dark reference.

@@ -289,8 +289,9 @@
     var list = $('#hpCategoryList');
     if (!select || !list) return;
     var cats = listTaxonomyCategories();
-    var selectHtml = '<option value="">Kies een vakgebied</option>';
-    var listHtml = '<li role="option" tabindex="-1" data-value="" aria-selected="true">Kies een vakgebied</li>';
+    var emptyLabel = 'Wat wil je renoveren?';
+    var selectHtml = '<option value="">' + emptyLabel + '</option>';
+    var listHtml = '<li role="option" tabindex="-1" data-value="" aria-selected="true">' + emptyLabel + '</li>';
     cats.forEach(function (c) {
       selectHtml += '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.label) + '</option>';
       listHtml +=
@@ -443,6 +444,28 @@
     }
 
     initCategoryDropdown();
+    initGeoButton();
+  }
+
+  function initGeoButton() {
+    var btn = $('#hpGeoBtn');
+    var loc = $('#hpLocation');
+    if (!btn || !loc) return;
+    btn.addEventListener('click', function () {
+      loc.focus();
+      if (!navigator.geolocation) return;
+      btn.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        function () {
+          btn.disabled = false;
+          // Keep UX light: focus field; reverse-geocode is out of scope here.
+        },
+        function () {
+          btn.disabled = false;
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+      );
+    });
   }
 
   function initCategoryDropdown() {
@@ -481,7 +504,9 @@
         opt.setAttribute('aria-selected', selected ? 'true' : 'false');
         if (selected) matched = opt;
       });
-      triggerText.textContent = matched ? matched.textContent : 'Kies een vakgebied';
+      var emptyLabel = 'Wat wil je renoveren?';
+      triggerText.textContent = matched ? matched.textContent : emptyLabel;
+      trigger.classList.toggle('has-value', !!(select.value));
       if (matched) setActiveIndex(options.indexOf(matched));
     }
 

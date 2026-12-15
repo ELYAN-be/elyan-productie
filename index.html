@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/elyan-public-tokens.css?v=tokens-1">
 <link rel="stylesheet" href="/css/calculator2.css?v=6.5-polish">
-<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-ref-1">
+<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-1">
 <link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-178">
 <link rel="stylesheet" href="/css/homepage-categories.css?v=hp-cat-1">
 <link rel="stylesheet" href="/css/sort-panel.css?v=sp-2">
@@ -43,7 +43,7 @@
 {"@context":"https://schema.org","@type":"WebSite","name":"ELYAN","url":"https://www.elyan.be/"}
 </script>
 </head>
-<body class="hp-v3 hp-v6">
+<body class="hp-v3 hp-v6 hp-hero-dark-live">
 <a href="#main" class="skip-link">Ga naar inhoud</a>
 <!-- ICON SPRITE -->
 <svg style="display:none" aria-hidden="true">
@@ -52,6 +52,11 @@
   <rect x="4" y="14" width="6" height="14" fill="currentColor"/>
   <rect x="13" y="8" width="6" height="20" fill="currentColor"/>
   <rect x="22" y="2" width="6" height="26" fill="currentColor"/>
+</symbol>
+<symbol id="i-logo-house" viewBox="0 0 32 32">
+  <path d="M5 14.5 16 5l11 9.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M8.5 13.5V26h15V13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M13.2 26v-7.2h5.6V26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
 </symbol>
 <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -176,7 +181,7 @@
 <!-- HEADER -->
 <header class="site-header" id="siteHeader">
   <div class="hp-container hp-header-inner">
-    <a href="/" class="logo"><svg class="icon" aria-hidden="true"><use href="#i-logo"></use></svg>ELYAN</a>
+    <a href="/" class="logo"><svg class="icon" aria-hidden="true"><use href="#i-logo-house"></use></svg>elyan<span class="logo-tld">.be</span></a>
     <nav class="hp-nav" aria-label="Hoofdnavigatie">
       <a href="/vakmannen">Vind een vakman</a>
       <a href="#hp-categories">Vakgebieden</a>
@@ -184,12 +189,13 @@
       <a href="/over-ons.html">Over ELYAN</a>
     </nav>
     <div class="hp-header-actions">
-      <a class="hp-fav-link" href="/vakmannen?favorieten=1" aria-label="Favorieten">
-        <svg class="hp-fav-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-        <span class="hp-fav-text">Favorieten</span>
+      <button type="button" class="hp-lang-btn" id="hpLangBtn" aria-label="Taal kiezen" aria-haspopup="listbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z" stroke-linejoin="round"/></svg>
+        <svg class="hp-lang-caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="hp-login-link" href="/professionals/login" aria-label="Account">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19.2c1.6-2.6 3.9-4 6.5-4s4.9 1.4 6.5 4" stroke-linecap="round"/></svg>
       </a>
-      <a class="hp-login-link" href="/professionals/login">Account</a>
-      <a class="btn btn-primary btn-sm" href="/vakmannen">Vind vakmannen</a>
       <button type="button" class="hp-menu-btn" id="hpMenuBtn" aria-expanded="false" aria-controls="hpMobileNav" aria-label="Menu openen">
         <span class="hp-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
         <span class="hp-menu-label" data-label-closed="Menu" data-label-open="Sluiten">Menu</span>
@@ -210,23 +216,51 @@
 
 <main id="main">
 <section class="hp-hero" id="top" aria-labelledby="hpHeroTitle">
+  <div class="hp-hero-stage" aria-hidden="true">
+    <div class="hp-hero-photo">
+      <picture>
+        <img
+          src="/assets/photos/elyan-hero-dark-arch.jpg?v=dark1"
+          alt=""
+          width="1152"
+          height="2048"
+          fetchpriority="high"
+          decoding="async">
+      </picture>
+    </div>
+  </div>
   <div class="hp-container">
     <div class="hp-hero-shell">
       <div class="hp-hero-copy">
-        <p class="hp-hero-eyebrow">JOUW RENOVATIE BEGINT HIER</p>
-        <h1 id="hpHeroTitle"><span class="hp-h1-line">Goed renoveren begint</span><br><span class="hp-h1-line">met de juiste vakman.</span></h1>
+        <p class="hp-hero-eyebrow">
+          <svg class="hp-hero-eyebrow-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3.5 13.2 8l4.5.4-3.4 3 1.1 4.4L12 13.6 8.6 15.8l1.1-4.4-3.4-3L11 8z" stroke-linejoin="round"/></svg>
+          De wereldwijde renovatiemarktplaats
+        </p>
+        <h1 id="hpHeroTitle">
+          <span class="hp-h1-line">Renovatie</span>
+          <span class="hp-h1-line hp-h1-accent">begint hier.</span>
+        </h1>
+        <p class="hp-hero-lead">Goed renoveren begint met de juiste vakman.</p>
         <p class="hp-hero-sub">Ontdek en vergelijk vakbedrijven voor jouw renovatieproject.</p>
 
         <form class="hp-search" id="hpSearchForm" novalidate>
           <div class="hp-search-unit">
+            <div class="hp-audience-tabs" role="tablist" aria-label="Ik zoek als">
+              <button type="button" class="hp-audience-tab is-active" role="tab" id="hpTabHomeowner" aria-selected="true" data-audience="homeowner">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="3.25"/><path d="M5.8 19c1.5-2.5 3.7-3.8 6.2-3.8s4.7 1.3 6.2 3.8" stroke-linecap="round"/></svg>
+                Ik wil renoveren
+              </button>
+              <a class="hp-audience-tab" role="tab" id="hpTabPro" href="/partners" aria-selected="false" data-audience="pro">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M8.5 10.5 12 7l3.5 3.5v2.2H8.5z" stroke-linejoin="round"/><path d="M7 12.8h10v2.2H7zM8.2 15v4.5M15.8 15v4.5M9.2 19.5h5.6" stroke-linecap="round"/></svg>
+                Ik ben een vakbedrijf
+              </a>
+            </div>
             <div class="hp-search-row" id="hpSearchRow">
               <div class="hp-field hp-field--category" id="hpFieldCategory">
-                <label id="hpCategoryLabel">
-                  <svg class="hp-field-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
-                  Wat wil je renoveren?
-                </label>
+                <label id="hpCategoryLabel">Wat wil je renoveren?</label>
+                <svg class="hp-field-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
                 <select id="hpCategory" name="category" class="hp-category-native" aria-labelledby="hpCategoryLabel">
-                  <option value="">Kies een vakgebied</option>
+                  <option value="">Wat wil je renoveren?</option>
                 </select>
                 <button
                   type="button"
@@ -236,10 +270,10 @@
                   aria-expanded="false"
                   aria-controls="hpCategoryList"
                   aria-labelledby="hpCategoryLabel hpCategoryTriggerText">
-                  <span class="hp-category-trigger-text" id="hpCategoryTriggerText">Kies een vakgebied</span>
+                  <span class="hp-category-trigger-text" id="hpCategoryTriggerText">Wat wil je renoveren?</span>
                 </button>
                 <ul class="hp-category-list" id="hpCategoryList" role="listbox" aria-labelledby="hpCategoryLabel" hidden>
-                  <li role="option" tabindex="-1" data-value="" aria-selected="true">Kies een vakgebied</li>
+                  <li role="option" tabindex="-1" data-value="" aria-selected="true">Wat wil je renoveren?</li>
                 </ul>
                 <p class="hp-field-error" id="hpCategoryError" role="alert" aria-hidden="true">Kies een geldig vakgebied.</p>
               </div>
@@ -250,53 +284,86 @@
                 </select>
               </div>
               <div class="hp-field hp-field--location" id="hpFieldLocation">
-                <label for="hpLocation">
-                  <svg class="hp-field-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
-                  Waar is je project?
-                </label>
-                <input id="hpLocation" name="location" type="text" inputmode="text" autocomplete="address-level2" placeholder="Gemeente of postcode" size="28" aria-autocomplete="list">
+                <label for="hpLocation">Waar? (stad, land of wereldwijd)</label>
+                <svg class="hp-field-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
+                <input id="hpLocation" name="location" type="text" inputmode="text" autocomplete="address-level2" placeholder="Waar? (stad, land of wereldwijd)" size="28" aria-autocomplete="list">
+                <button type="button" class="hp-geo-btn" id="hpGeoBtn" aria-label="Gebruik mijn locatie">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/></svg>
+                </button>
                 <div class="hp-loc-suggest" id="hpLocSuggest" hidden></div>
                 <p class="hp-field-error" id="hpLocationError" role="alert" aria-hidden="true">Gebruik een geldige postcode of gemeente.</p>
               </div>
               <div class="hp-search-actions">
-                <button type="submit" class="btn btn-primary hp-search-cta">Vind jouw vakman <span class="hp-cta-arrow" aria-hidden="true">→</span></button>
+                <button type="submit" class="btn btn-primary hp-search-cta">Vakbedrijven ontdekken <span class="hp-cta-arrow" aria-hidden="true">→</span></button>
               </div>
             </div>
           </div>
         </form>
 
-        <ul class="hp-hero-trust" aria-label="Voordelen">
+        <ul class="hp-hero-cat-row" aria-label="Renovatiecategorieën">
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m8.2 12.2 2.4 2.4 5.2-5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Vrijblijvend vergelijken</span>
+            <a class="hp-hero-cat hp-hero-cat--keuken" href="/vakmannen/keuken">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="9" width="16" height="10" rx="1.5"/><path d="M7 9V7.5A2.5 2.5 0 0 1 9.5 5h5A2.5 2.5 0 0 1 17 7.5V9M8 13h3M14 13h2" stroke-linecap="round"/></svg>
+              <span>Keuken</span>
+            </a>
           </li>
           <li>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="m8.2 12.2 2.4 2.4 5.2-5.2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Lokale vakbedrijven</span>
+            <a class="hp-hero-cat hp-hero-cat--badkamer" href="/vakmannen/badkamer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 10V8a3 3 0 0 1 6 0v2M5 14h14v3.5A2.5 2.5 0 0 1 16.5 20h-9A2.5 2.5 0 0 1 5 17.5V14z" stroke-linejoin="round"/><path d="M12 4v2" stroke-linecap="round"/></svg>
+              <span>Badkamer</span>
+            </a>
+          </li>
+          <li>
+            <a class="hp-hero-cat hp-hero-cat--isolatie" href="/vakmannen/isolatie">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m4 11 8-6 8 6v9H4z" stroke-linejoin="round"/><path d="M9 20v-6h6v6" stroke-linejoin="round"/></svg>
+              <span>Isolatie</span>
+            </a>
+          </li>
+          <li>
+            <a class="hp-hero-cat hp-hero-cat--energie" href="/vakmannen/elektriciteit">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="8" width="17" height="10" rx="1"/><path d="M7 8V6.5M12 8V5M17 8V6.5M3.5 12h17" stroke-linecap="round"/></svg>
+              <span>Energie</span>
+            </a>
+          </li>
+          <li>
+            <a class="hp-hero-cat hp-hero-cat--meer" href="#hp-categories">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/></svg>
+              <span>Meer</span>
+            </a>
           </li>
         </ul>
-      </div>
 
-      <div class="hp-hero-stage" aria-hidden="true">
-        <div class="hp-hero-photo">
-          <picture>
-            <source
-              type="image/jpeg"
-              media="(max-width:959px)"
-              srcset="/assets/photos/demo-kitchen-1.jpg"
-              sizes="100vw">
-            <img
-              src="/assets/photos/elyan-hero-craftsman-desktop-now.jpg?v=hero3"
-              alt=""
-              width="2048"
-              height="1152"
-              fetchpriority="high"
-              decoding="async">
-          </picture>
-          <p class="hp-hero-place">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" fill="none" stroke="currentColor" stroke-width="1.75"/><circle cx="12" cy="10" r="3" fill="none" stroke="currentColor" stroke-width="1.75"/></svg>
-            <span>Antwerpen</span>
-          </p>
+        <ul class="hp-hero-trust" aria-label="Vertrouwen">
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Geverifieerde vakbedrijven</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Echte reviews</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Veilig &amp; transparant</span>
+          </li>
+        </ul>
+
+        <div class="hp-hero-benefits" aria-label="Voordelen van ELYAN">
+          <div class="hp-hero-benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z" stroke-linejoin="round"/></svg>
+            <strong>Wereldwijd platform</strong>
+            <p>Van je eigen regio tot de andere kant van de wereld.</p>
+          </div>
+          <div class="hp-hero-benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3.5 19 6.2v5.6c0 4.4-3 7.6-7 8.7-4-1.1-7-4.3-7-8.7V6.2l7-2.7z" stroke-linejoin="round"/></svg>
+            <strong>Betrouwbaar &amp; veilig</strong>
+            <p>Geverifieerde bedrijven, veilige communicatie en duidelijke afspraken.</p>
+          </div>
+          <div class="hp-hero-benefit">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M13 3 6 13h5l-1 8 7-10h-5l1-8z" stroke-linejoin="round"/></svg>
+            <strong>Van idee tot realisatie</strong>
+            <p>Laat je inspireren, vergelijk offertes en start je renovatie.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -732,7 +799,7 @@
 <script src="/shared/vakmannen/sort-panel.js?v=sp-2" defer></script>
 <script src="/shared/vakmannen/filter-registry.js?v=sp-2" defer></script>
 <script src="/js/homepage-marketplace-embed.js?v=hp-mp-87" defer></script>
-<script src="/js/homepage-v3.js?v=hp-hero-ref-1" defer></script>
+<script src="/js/homepage-v3.js?v=hp-hero-dark-1" defer></script>
 <script src="/shared/market-data-2026.js" defer></script>
 <script src="/shared/pricing.js" defer></script>
 <script src="/shared/questions.js" defer></script>
