@@ -510,7 +510,7 @@
   box-shadow: 0 0 0 3px rgba(154, 154, 154, 0.16);
 }
 
-/* Specialisaties — compacte gevulde kaders onder beschikbaarheid */
+/* Specialisaties — subtiel grijs kader */
 #vakbedrijven-bij-elyan .vk-features {
   display: flex;
   flex-wrap: wrap;
@@ -530,10 +530,10 @@
   height: 24px;
   margin: 0;
   padding: 0 10px;
-  border: 1px solid #D0D5C4;
+  border: 1px solid #E6E6E4;
   border-radius: 6px;
-  background: #EEF1E6;
-  color: #3D4832;
+  background: #F3F3F1;
+  color: #5c5c5c;
   font-family: Inter, system-ui, sans-serif;
   font-size: 11px;
   font-weight: 500;
