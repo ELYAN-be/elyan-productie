@@ -338,11 +338,14 @@
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<ul class="vk-features" aria-label="Specialisaties">' +
-        list.map(function (f) {
-          return '<li class="vk-chip">' + esc(f) + '</li>';
-        }).join('') +
-      '</ul>'
+      '<div class="vk-features">' +
+        '<p class="vk-features-label">Specialisaties</p>' +
+        '<ul class="vk-features-list" aria-label="Specialisaties">' +
+          list.map(function (f) {
+            return '<li class="vk-chip">' + esc(f) + '</li>';
+          }).join('') +
+        '</ul>' +
+      '</div>'
     );
   }
 

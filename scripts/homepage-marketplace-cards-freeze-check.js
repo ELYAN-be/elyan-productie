@@ -38,7 +38,7 @@ assert.ok(css.indexOf('grid-template-columns: 34% minmax(0, 1fr)') >= 0, '34/66 
 assert.ok(css.indexOf('calc(100vw - 14px)') >= 0, 'mobile near-edge width');
 assert.ok(css.indexOf('50% - 50vw + 10px') >= 0, 'mobile left inset for glow');
 assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface');
-assert.ok(css.indexOf('min-height: 176px') >= 0, 'compact card height');
+assert.ok(css.indexOf('min-height: 198px') >= 0, 'card height with body breathing room');
 assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
 
 /* Score-afdeling — exact referentiefoto */
@@ -53,18 +53,19 @@ assert.ok(js.indexOf('beoordelingen') >= 0, 'Dutch review count under score');
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart kept for later');
 assert.ok(css.indexOf('.vk-identity') >= 0, 'category+title identity stack');
 assert.ok(css.indexOf('.vk-place-on-photo') >= 0, 'location overlaid on photo');
-assert.ok(css.indexOf('.vk-chip') >= 0, 'specialty frames');
-assert.ok(css.indexOf('background: #EEF1E6') >= 0, 'filled specialty frame');
-assert.ok(css.indexOf('border: 1px solid #D0D5C4') >= 0, 'specialty frame border');
+assert.ok(css.indexOf('.vk-features') >= 0, 'specialty overview panel');
+assert.ok(css.indexOf('.vk-features-label') >= 0, 'specialty overview label');
+assert.ok(css.indexOf('background: #F5F6F1') >= 0, 'specialty panel fill');
+assert.ok(css.indexOf('flex: 1 1 auto') >= 0, 'specialty panel fills white mid-zone');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'availability under title');
 assert.ok(css.indexOf('.vk-avail-dot') >= 0, 'availability status dot');
 assert.ok(css.indexOf('background: #2F7A3E') >= 0, 'green avail status dot');
-assert.ok(css.indexOf('background: #F0F0EE') < 0, 'no grey soft pill specialty fill');
 assert.ok(js.indexOf('vk-place-on-photo') >= 0, 'place on photo markup');
 assert.ok(js.indexOf("lucide('map-pin')") >= 0, 'place uses map-pin chip');
 assert.ok(css.indexOf('border-radius: 999px') >= 0, 'place chip pill radius');
 assert.ok(js.indexOf('vk-avail-dot') >= 0, 'avail dot markup');
-assert.ok(js.indexOf('vk-chip-dot') < 0, 'no specialty microdot markup');
+assert.ok(js.indexOf('vk-features-label') >= 0, 'specialty label markup');
+assert.ok(js.indexOf('vk-features-list') >= 0, 'specialty list markup');
 assert.ok(js.indexOf("lucide('calendar')") < 0, 'no calendar icon on homepage cards');
 assert.ok(js.indexOf('vk-avail-pill') < 0, 'no avail pill class in markup');
 assert.ok(/placeHtml\(card\.city\)[\s\S]*<\/div>[\s\S]*vk-body/.test(js) || js.indexOf('placeHtml(card.city)') >= 0, 'place rendered in media');
