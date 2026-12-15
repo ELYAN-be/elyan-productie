@@ -340,12 +340,7 @@
     return (
       '<ul class="vk-features" aria-label="Specialisaties">' +
         list.map(function (f) {
-          return (
-            '<li class="vk-chip">' +
-              '<span class="vk-chip-dot" aria-hidden="true"></span>' +
-              '<span>' + esc(f) + '</span>' +
-            '</li>'
-          );
+          return '<li class="vk-chip">' + esc(f) + '</li>';
         }).join('') +
       '</ul>'
     );
