@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as shipped (Dec 13, 2026): photo bleed + left glow + ~34% photo, body IA matching the owner reference (score pill top-right).
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as owner-approved (Dec 15, 2026): photo bleed + left glow + ~34% photo, body IA with green status-dot availability under the title (score pill top-right).
 
 This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
@@ -16,9 +16,9 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0`.
 - Card min-height ~176px mobile / ~188px desktop; list gap ~18px.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` (calendar + date) → **max 3 soft chips** `.vk-chip` → **foot** hairline, `Richtprijs` + price left, dark olive CTA `Naar profiel` right (`#3D4928`).
+- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` with green `.vk-avail-dot` + text under the title (no calendar icon, no pill) → **max 3 soft chips** `.vk-chip` `#F0F0EE` → **foot** hairline, `Richtprijs` + price left, dark olive CTA `Naar profiel` right (`#3D4928`). Muted grey dot/text for “op aanvraag”.
 - Location `.vk-place-on-photo` sits subtle on the photo, flush bottom edge (not on the white body).
-- Score `.vk-score-corner` top-right: grey `#F0F0F0` pill tightly around gold `#F5B400` star + score; centered `#9B9B9B` “N reviews” under the pill. Favorite heart helpers kept for later, not rendered.
+- Score `.vk-score-corner` top-right: grey `#F0F0F0` pill tightly around gold `#F5B400` star + score; centered `#9B9B9B` “N beoordelingen” under the pill. Favorite heart helpers kept for later, not rendered.
 
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.
@@ -30,6 +30,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 - Do not restyle card colors, shadows, borders, radii, photo bleed/crop, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
 - Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
+- Do not reintroduce a calendar icon, availability pill/chip, or move availability off the under-title status-dot line.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
 - Do not remove the price zone or CTA from the card foot.
 - Do not move the score out of the top-right corner slot; keep location on the photo bottom edge.
