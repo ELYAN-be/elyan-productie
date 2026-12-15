@@ -443,7 +443,7 @@ body.hp-v3 .hp-hero {
   position: relative;
   padding: 0;
   overflow: clip;
-  background: #1a1c18;
+  background: #2a2c28;
   color: #fff;
 }
 
@@ -469,7 +469,7 @@ body.hp-v3 .hp-hero-photo {
   inset: 0;
   border-radius: 0;
   overflow: hidden;
-  background: #1a1c18;
+  background: #2a2c28;
   aspect-ratio: auto;
 }
 
@@ -490,6 +490,7 @@ body.hp-v3 .hp-hero-photo img {
   object-position: 55% 40%;
   transform: none;
   opacity: 1;
+  filter: brightness(1.18) contrast(1.02) saturate(1.05);
 }
 
 body.hp-v3 .hp-hero-photo::after {
@@ -501,15 +502,15 @@ body.hp-v3 .hp-hero-photo::after {
   background:
     linear-gradient(
       180deg,
-      rgba(18, 18, 18, 0.72) 0%,
-      rgba(20, 20, 20, 0.55) 18%,
-      rgba(22, 22, 22, 0.48) 42%,
-      rgba(18, 18, 18, 0.72) 72%,
-      rgba(12, 12, 12, 0.88) 100%
+      rgba(18, 18, 18, 0.42) 0%,
+      rgba(20, 20, 20, 0.28) 18%,
+      rgba(22, 22, 22, 0.22) 42%,
+      rgba(18, 18, 18, 0.38) 72%,
+      rgba(12, 12, 12, 0.58) 100%
     ),
     linear-gradient(
       90deg,
-      rgba(16, 16, 16, 0.35) 0%,
+      rgba(16, 16, 16, 0.18) 0%,
       transparent 55%
     );
 }
