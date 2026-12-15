@@ -16,7 +16,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0`.
 - Card min-height ~188px mobile / ~200px desktop; list gap ~18px.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` with green `.vk-avail-dot` + text under the title (no calendar icon, no pill) → **full-width 3-column specialty strip** `.vk-features` (hairline dividers, no filled kader/chips) → **foot** price left / dark olive CTA `Naar profiel` right (`#3D4928`). Muted grey dot/text for “op aanvraag”.
+- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` with green `.vk-avail-dot` + text under the title (no calendar icon, no pill) → **specialty prose** `.vk-features` as one muted sentence (`A, B en C` — no chips/strook/kader) → **foot** hairline, price left / dark olive CTA `Naar profiel` right (`#3D4928`). Muted grey dot/text for “op aanvraag”.
 - Location `.vk-place-on-photo` is a compact map-pin chip bottom-left on the photo (not on the white body; no full-width gradient caption).
 - Score `.vk-score-corner` top-right: grey `#F0F0F0` pill tightly around gold `#F5B400` star + score; centered `#9B9B9B` “N beoordelingen” under the pill. Favorite heart helpers kept for later, not rendered.
 
