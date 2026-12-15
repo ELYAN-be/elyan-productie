@@ -16,7 +16,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Horizontal ~34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
 - Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0`.
 - Card min-height ~188px mobile / ~200px desktop; list gap ~18px.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` with green `.vk-avail-dot` + text under the title (no calendar icon, no pill) → **foot** hairline, price left / dark olive CTA `Naar profiel` right (`#3D4928`). No specialties/chips on the overview card (data may remain in demo defs). Muted grey dot/text for “op aanvraag”.
+- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` with green `.vk-avail-dot` + text under the title (no calendar icon, no pill) → **max 3 specialties** `.vk-chip` as filled olive frames (`#EEF1E6` + `#D0D5C4` border) → **foot** hairline, price left / dark olive CTA `Naar profiel` right (`#3D4928`). Muted grey dot/text for “op aanvraag”.
 - Location `.vk-place-on-photo` is a compact map-pin chip bottom-left on the photo (not on the white body; no full-width gradient caption).
 - Score `.vk-score-corner` top-right: grey `#F0F0F0` pill tightly around gold `#F5B400` star + score; centered `#9B9B9B` “N beoordelingen” under the pill. Favorite heart helpers kept for later, not rendered.
 
@@ -31,7 +31,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Do not restyle card colors, shadows, borders, radii, photo bleed/crop, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
 - Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
 - Do not reintroduce a calendar icon, availability pill/chip, or move availability off the under-title status-dot line.
-- Do not reintroduce specialties/chips/prose/specialty panels on the overview card without owner approval.
+- Do not remove specialties from the overview card; keep max 3 filled `.vk-chip` frames under availability.
 - Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
 - Do not remove the price zone or CTA from the card foot.
 - Do not move the score out of the top-right corner slot; keep location on the photo bottom edge.
