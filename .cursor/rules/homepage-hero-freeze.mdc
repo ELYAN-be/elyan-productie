@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE HERO — DO NOT MODIFY
 
-The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 dark architectural marketplace unlock (full-bleed photo, olive search card, audience tabs, category row, trust + benefits).
+The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 dark architectural marketplace unlock (full-bleed photo, olive search card, audience tabs, trust + benefits; no hero category image tiles).
 
 This overrides generic redesign, polish, optimization, accessibility “improvements”, responsive tweaks, or “small fixes” to the hero. Only an **explicit owner instruction that specifically names the homepage hero** may override this freeze.
 
@@ -18,7 +18,7 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 ## Protected DOM
 
 - Region: `section.hp-hero#top` through end of that section (before `#hp-categories` / `#vakbedrijven-bij-elyan`).
-- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `#hpHeroTitle`, `.hp-hero-lead`, `.hp-hero-sub`, `#hpSearchForm`, `.hp-audience-tabs`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-cat-row`, `.hp-hero-trust`, `.hp-hero-benefits`.
+- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `#hpHeroTitle`, `.hp-hero-lead`, `.hp-hero-sub`, `#hpSearchForm`, `.hp-audience-tabs`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-trust`, `.hp-hero-benefits`.
 - Homepage chrome tied to the dark hero: `body.hp-hero-dark-live` transparent header over the hero.
 
 ## Protected files (edit with extreme caution)
@@ -61,4 +61,4 @@ Before editing global CSS (`css/styles.css`, resets), shared `.btn` / input styl
 ## Regression
 
 - Automated structural lock: `npm run test:homepage-hero-freeze` (and existing `node scripts/homepage-v3-check.js`).
-- Manual check: load `/` at 1440px and 390px; confirm eyebrow, H1, lead/sub, audience tabs, search card, category row, trust, benefits, and CTA match the approved dark reference.
+- Manual check: load `/` at 1440px and 390px; confirm H1, lead/sub, audience tabs, search card, trust, benefits, and CTA match the approved dark reference.

@@ -31,7 +31,7 @@ assert.ok(hero.indexOf('id="hpCategory"') >= 0);
 assert.ok(hero.indexOf('id="hpLocation"') >= 0);
 assert.ok(hero.indexOf('hp-search-cta') >= 0);
 assert.ok(hero.indexOf('hp-audience-tabs') >= 0, 'audience tabs');
-assert.ok(hero.indexOf('hp-hero-cat-row') >= 0, 'category row');
+assert.ok(hero.indexOf('hp-hero-cat-row') < 0, 'no hero category image row');
 assert.ok(hero.indexOf('hp-hero-benefits') >= 0, 'benefits card');
 
 assert.ok(hero.indexOf('De wereldwijde renovatiemarktplaats') < 0, 'eyebrow removed');

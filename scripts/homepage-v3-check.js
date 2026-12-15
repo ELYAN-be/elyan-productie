@@ -9,7 +9,7 @@ var demo = fs.readFileSync('js/demo-professionals.js', 'utf8');
 assert.ok(h.indexOf('hp-hero-shell') >= 0, 'hero shell');
 assert.ok(h.indexOf('hp-hero-cue') < 0, 'no price cue');
 assert.ok(h.indexOf('hp-hero-cats') < 0, 'no legacy hp-hero-cats');
-assert.ok(h.indexOf('hp-hero-cat-row') >= 0, 'dark hero cat row');
+assert.ok(h.indexOf('hp-hero-cat-row') < 0, 'no hero category image row');
 assert.ok(h.indexOf('Renovatiecalculator') < 0, 'no calc block');
 assert.ok(h.indexOf('Bereken eerst je richtprijs') < 0, 'no floating hero calc link');
 assert.ok(h.indexOf('hp-hero-secondary') < 0, 'no hero secondary');
