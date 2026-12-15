@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE HERO — DO NOT MODIFY
 
-The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 premium unlock (new copy + olive/cream palette).
+The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 reference-inspired unlock (mobile-first search card + trust row).
 
 This overrides generic redesign, polish, optimization, accessibility “improvements”, responsive tweaks, or “small fixes” to the hero. Only an **explicit owner instruction that specifically names the homepage hero** may override this freeze.
 
@@ -17,8 +17,8 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 
 ## Protected DOM
 
-- Region: `section.hp-hero#top` through end of that section (before `#vakbedrijven-bij-elyan`).
-- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `.hp-hero-eyebrow`, `#hpHeroTitle`, `.hp-hero-sub`, `#hpSearchForm`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`.
+- Region: `section.hp-hero#top` through end of that section (before `#hp-categories` / `#vakbedrijven-bij-elyan`).
+- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-place`, `.hp-hero-copy`, `.hp-hero-eyebrow`, `#hpHeroTitle`, `.hp-hero-sub`, `#hpSearchForm`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-trust`.
 
 ## Protected files (edit with extreme caution)
 
@@ -31,22 +31,24 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 
 ## Live copy (locked as shipped)
 
-- Eyebrow: `RENOVATIEPLATFORM VOOR VLAANDEREN`
+- Eyebrow: `JOUW RENOVATIE BEGINT HIER`
 - H1: `Goed renoveren begint` / `met de juiste vakman.`
-- Sub: `Ontdek lokale vakbedrijven, vergelijk hun expertise en vraag eenvoudig offertes aan voor jouw renovatieproject.`
-- Labels: Vakgebied, Locatie (field stays optional — no `required`, no "(optioneel)" suffix)
+- Sub: `Ontdek en vergelijk vakbedrijven voor jouw renovatieproject.`
+- Labels: `Wat wil je renoveren?`, `Waar is je project?` (location stays optional — no `required`, no "(optioneel)" suffix)
+- Empty category: `Kies een vakgebied`
 - CTA: `Vind jouw vakman`
+- Trust: `Vrijblijvend vergelijken` · `Lokale vakbedrijven`
 
 ## Live palette (hero-scoped)
 
 - Olive `#495640` / dark `#343F2D`
-- Cream `#F7F7F3` / sage `#E7EADD`
-- Ink `#20221F`
+- White page `#FFFFFF`, ink `#20221F`
+- Soft grey eyebrow/meta `#9a9b96`
 
 ## Protected image assets (live)
 
 - Desktop: `/assets/photos/elyan-hero-craftsman-desktop-now.jpg`
-- Mobile: `/assets/photos/elyan-hero-craftsman-mobile-v9.jpg`
+- Mobile: `/assets/photos/demo-kitchen-1.jpg`
 
 ## Indirect change guard
 
@@ -59,4 +61,4 @@ Before editing global CSS (`css/styles.css`, resets), shared `.btn` / input styl
 ## Regression
 
 - Automated structural lock: `npm run test:homepage-hero-freeze` (and existing `node scripts/homepage-v3-check.js`).
-- No committed Playwright visual baseline in the main suite — use manual check: load `/` at 1440px and 390px; confirm eyebrow, H1, sub, photo crop, search row, and CTA match production.
+- Manual check: load `/` at 1440px and 390px; confirm eyebrow, H1, sub, search card labels, trust row, photo place pill, and CTA match the approved reference.

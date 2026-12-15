@@ -289,8 +289,8 @@
     var list = $('#hpCategoryList');
     if (!select || !list) return;
     var cats = listTaxonomyCategories();
-    var selectHtml = '<option value="">Alle vakgebieden</option>';
-    var listHtml = '<li role="option" tabindex="-1" data-value="" aria-selected="true">Alle vakgebieden</li>';
+    var selectHtml = '<option value="">Kies een vakgebied</option>';
+    var listHtml = '<li role="option" tabindex="-1" data-value="" aria-selected="true">Kies een vakgebied</li>';
     cats.forEach(function (c) {
       selectHtml += '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.label) + '</option>';
       listHtml +=
@@ -481,7 +481,7 @@
         opt.setAttribute('aria-selected', selected ? 'true' : 'false');
         if (selected) matched = opt;
       });
-      triggerText.textContent = matched ? matched.textContent : 'Alle vakgebieden';
+      triggerText.textContent = matched ? matched.textContent : 'Kies een vakgebied';
       if (matched) setActiveIndex(options.indexOf(matched));
     }
 
