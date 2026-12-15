@@ -59,6 +59,8 @@ assert.ok(css.indexOf('.vk-avail-dot') >= 0, 'availability status dot');
 assert.ok(css.indexOf('background: #2F7A3E') >= 0, 'green avail status dot');
 assert.ok(css.indexOf('background: #F0F0EE') >= 0, 'chip fill');
 assert.ok(js.indexOf('vk-place-on-photo') >= 0, 'place on photo markup');
+assert.ok(js.indexOf("lucide('map-pin')") >= 0, 'place uses map-pin chip');
+assert.ok(css.indexOf('border-radius: 999px') >= 0, 'place chip pill radius');
 assert.ok(js.indexOf('vk-avail-dot') >= 0, 'avail dot markup');
 assert.ok(js.indexOf("lucide('calendar')") < 0, 'no calendar icon on homepage cards');
 assert.ok(js.indexOf('vk-avail-pill') < 0, 'no avail pill class in markup');

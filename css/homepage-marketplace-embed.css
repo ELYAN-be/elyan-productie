@@ -186,7 +186,7 @@
 #vakbedrijven-bij-elyan .vk-dots {
   position: absolute;
   left: 50%;
-  bottom: 22px;
+  bottom: 8px;
   z-index: 2;
   display: flex;
   gap: 4px;
@@ -194,29 +194,46 @@
   pointer-events: none;
 }
 
-/* Locatie — subtiel over de foto, helemaal onderaan tegen de rand */
+/* Locatie — compacte pin-chip linksonder op de foto */
 #vakbedrijven-bij-elyan .vk-place-on-photo {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 6px;
+  right: auto;
+  bottom: 6px;
   z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 12px);
   margin: 0;
-  padding: 16px 8px 6px;
+  padding: 4px 8px 4px 6px;
   box-sizing: border-box;
+  border-radius: 999px;
   font-family: Inter, system-ui, -apple-system, sans-serif;
   font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  color: rgba(255, 255, 255, 0.88);
-  text-align: left;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.38) 100%);
-  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28);
+  background: rgba(18, 20, 18, 0.62);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+#vakbedrijven-bij-elyan .vk-place-on-photo svg {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  opacity: 0.92;
+}
+#vakbedrijven-bij-elyan .vk-place-on-photo span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 #vakbedrijven-bij-elyan .vk-dot {
   width: 4px;
@@ -655,10 +672,16 @@
   #vakbedrijven-bij-elyan .vk-name { font-size: 16px; }
   #vakbedrijven-bij-elyan .vk-identity { gap: 4px; }
   #vakbedrijven-bij-elyan .vk-place-on-photo {
-    font-size: 11.5px;
-    padding: 16px 9px 6px;
+    left: 7px;
+    bottom: 7px;
+    font-size: 11px;
+    padding: 5px 9px 5px 7px;
   }
-  #vakbedrijven-bij-elyan .vk-dots { bottom: 24px; }
+  #vakbedrijven-bij-elyan .vk-place-on-photo svg {
+    width: 12px;
+    height: 12px;
+  }
+  #vakbedrijven-bij-elyan .vk-dots { bottom: 9px; }
   #vakbedrijven-bij-elyan .vk-score-corner .vk-rating-pill {
     height: 26px;
     padding: 0 10px 0 8px;

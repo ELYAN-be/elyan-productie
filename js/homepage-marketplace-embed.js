@@ -326,7 +326,12 @@
 
   function placeHtml(city) {
     if (!city) return '';
-    return '<p class="vk-place-on-photo">' + esc(city) + '</p>';
+    return (
+      '<p class="vk-place-on-photo">' +
+        lucide('map-pin') +
+        '<span>' + esc(city) + '</span>' +
+      '</p>'
+    );
   }
 
   function featuresHtml(features) {

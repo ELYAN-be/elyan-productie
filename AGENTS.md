@@ -10,7 +10,7 @@ Regression: `npm run test:homepage-hero-freeze`. Only an explicit owner instruct
 
 ## Homepage marketplace cards freeze
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` are **owner-frozen** as the definitive live look (Dec 15, 2026): photo bleed + left glow + ~34% photo, city subtle on photo bottom edge; body IA identity stack (category → name+verify) → green status-dot availability under title (no calendar/pill) → max-3 soft chips → foot hairline with price left / dark olive `Naar profiel` (`#3D4928`) right; score grey pill top-right with reviews under.
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` are **owner-frozen** as the definitive live look (Dec 15, 2026): photo bleed + left glow + ~34% photo, city as map-pin chip bottom-left on photo; body IA identity stack (category → name+verify) → green status-dot availability under title (no calendar/pill) → max-3 soft chips → foot hairline with price left / dark olive `Naar profiel` (`#3D4928`) right; score grey pill top-right with reviews under.
 
 **→ [`.cursor/rules/homepage-marketplace-cards-freeze.mdc`](.cursor/rules/homepage-marketplace-cards-freeze.mdc)** (`alwaysApply`)
 
