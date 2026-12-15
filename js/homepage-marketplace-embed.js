@@ -333,11 +333,11 @@
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<ul class="vk-features" aria-label="Kenmerken">' +
+      '<p class="vk-specs" aria-label="Kenmerken">' +
         list.map(function (f) {
-          return '<li class="vk-chip">' + esc(f) + '</li>';
-        }).join('') +
-      '</ul>'
+          return '<span>' + esc(f) + '</span>';
+        }).join('<span class="vk-specs-sep" aria-hidden="true">·</span>') +
+      '</p>'
     );
   }
 
@@ -436,8 +436,8 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
-              availHtml(avail) +
               featuresHtml(card.features) +
+              availHtml(avail) +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +

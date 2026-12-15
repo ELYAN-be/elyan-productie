@@ -53,10 +53,11 @@ assert.ok(js.indexOf('beoordelingen') >= 0, 'Dutch review count under score');
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart kept for later');
 assert.ok(css.indexOf('.vk-identity') >= 0, 'category+title identity stack');
 assert.ok(css.indexOf('.vk-place-on-photo') >= 0, 'location overlaid on photo');
-assert.ok(css.indexOf('.vk-chip') >= 0, 'specialty tags');
-assert.ok(css.indexOf('border: 1px solid #E4E4E0') >= 0, 'outline specialty tags');
+assert.ok(css.indexOf('.vk-specs') >= 0, 'editorial specialty line');
+assert.ok(css.indexOf('.vk-specs-sep') >= 0, 'specialty middot separators');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'availability on white body');
 assert.ok(js.indexOf('vk-place-on-photo') >= 0, 'place on photo markup');
+assert.ok(js.indexOf('vk-specs') >= 0, 'specs markup');
 assert.ok(/placeHtml\(card\.city\)[\s\S]*<\/div>[\s\S]*vk-body/.test(js) || js.indexOf('placeHtml(card.city)') >= 0, 'place rendered in media');
 assert.ok(css.indexOf('text-transform: uppercase') >= 0, 'category eyebrow uppercase');
 assert.ok(css.indexOf('.vk-foot-right') < 0, 'no classic foot-right stack');
@@ -71,11 +72,10 @@ assert.ok(js.indexOf('vk-fav') >= 0 && js.indexOf('favoriteHtml') >= 0, 'favorit
 assert.ok(js.indexOf('scoreCornerHtml') >= 0, 'score corner helper');
 assert.ok(js.indexOf('calendar-days') >= 0, 'calendar-days icon for availability');
 assert.ok(js.indexOf('is-muted') >= 0, 'muted avail for op aanvraag');
-assert.ok(js.indexOf('featuresHtml') >= 0 && js.indexOf('availHtml') >= 0, 'chips + avail helpers');
+assert.ok(js.indexOf('featuresHtml') >= 0 && js.indexOf('availHtml') >= 0, 'specs + avail helpers');
 assert.ok(js.indexOf('vk-identity') >= 0, 'identity stack markup');
-assert.ok(js.indexOf('vk-chip') >= 0, 'chip markup');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup retained');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
-assert.ok(/availHtml\(avail\)[\s\S]*featuresHtml/.test(js), 'avail → chips on body');
+assert.ok(/featuresHtml\(card\.features\)[\s\S]*availHtml\(avail\)/.test(js), 'specs → avail on body');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');
