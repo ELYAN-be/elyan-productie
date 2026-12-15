@@ -345,8 +345,8 @@
     if (!avail) return '';
     var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
     return (
-      '<p class="vk-avail-pill' + (muted ? ' is-muted' : '') + '">' +
-        lucide('calendar-days') +
+      '<p class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+        '<span class="vk-avail-dot" aria-hidden="true"></span>' +
         '<span>' + esc(avail) + '</span>' +
       '</p>'
     );
@@ -428,7 +428,7 @@
           '<div class="vk-body">' +
             scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* vak+titel → beschikbaar → chips; locatie op foto; score rechtsboven */
+              /* vak+titel → beschikbaar (dot) → chips; locatie op foto; score rechtsboven */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -436,8 +436,8 @@
                   verifiedBadgeHtml() +
                 '</h3>' +
               '</div>' +
+              availHtml(avail) +
               featuresHtml(card.features) +
-              '<div class="vk-body-status">' + availHtml(avail) + '</div>' +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
