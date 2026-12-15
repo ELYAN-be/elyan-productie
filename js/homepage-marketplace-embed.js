@@ -60,7 +60,7 @@
       topChoice: true,
       demoRating: { rating: 4.9, count: 31 },
       gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
-      features: ['Geverifieerd', 'Heldere planning', '18 j. ervaring'],
+      features: ['Platte daken', 'Dakgoten', 'Isolatie'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 160 – € 230 / m²'
     },
@@ -74,7 +74,7 @@
       featured: true,
       demoRating: { rating: 4.8, count: 18 },
       gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
-      features: ['Geverifieerd', 'Heldere planning', '12 j. ervaring'],
+      features: ['Volledige renovatie', 'Tegelwerk', 'Sanitair'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 6.500 – € 18.000'
     },
@@ -87,7 +87,7 @@
       visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.7, count: 42 },
       gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
-      features: ['Geverifieerd', 'Duidelijke stappen', '9 j. ervaring'],
+      features: ['Maatwerk', 'Plaatsing', 'Apparatuur'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 8.000 – € 22.000'
     },
@@ -100,7 +100,7 @@
       visitLabel: 'Op afspraak',
       demoRating: { rating: 4.9, count: 12 },
       gallery: [COVERS.residence, COVERS.facade],
-      features: ['Geverifieerd', 'Nette plaatsing', '14 j. ervaring'],
+      features: ['PVC & aluminium', 'Deuren', 'Plaatsing'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 600 – € 1.200 / m²'
     },
@@ -113,7 +113,7 @@
       visitLabel: 'Binnen 2 weken',
       demoRating: { rating: 4.8, count: 24 },
       gallery: [COVERS.facade, COVERS.residence],
-      features: ['Geverifieerd', 'Duidelijke stappen', '11 j. ervaring'],
+      features: ['Spouwmuur', 'Dakisolatie', 'Vloer'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 25 – € 120 / m²'
     },
@@ -126,7 +126,7 @@
       visitLabel: 'Vanaf oktober',
       demoRating: { rating: 4.8, count: 27 },
       gallery: [COVERS.residence, COVERS.kitchen2],
-      features: ['Geverifieerd', 'Woningrenovatie', '16 j. ervaring'],
+      features: ['Warmtepomp', 'Vloerverwarming', 'CV'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 15.000 – € 25.000'
     },
@@ -139,7 +139,7 @@
       visitLabel: 'Direct',
       demoRating: { rating: 4.6, count: 15 },
       gallery: [COVERS.kitchen3, COVERS.residence],
-      features: ['Geverifieerd', 'Keuring inbegrepen', '8 j. ervaring'],
+      features: ['Renovatie', 'Keuring', 'Domotica'],
       priceLabel: 'Richtprijs',
       priceLine: 'Op aanvraag'
     },
@@ -152,7 +152,7 @@
       visitLabel: 'Op aanvraag',
       demoRating: { rating: 4.9, count: 36 },
       gallery: [COVERS.facade, COVERS.bath2],
-      features: ['Geverifieerd', 'Binnen & buiten', '20 j. ervaring'],
+      features: ['Binnen', 'Buiten', 'Behang'],
       priceLabel: 'Richtprijs',
       priceLine: '€ 18 – € 45 / m²'
     }
@@ -338,9 +338,14 @@
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<ul class="vk-features" aria-label="Kenmerken">' +
+      '<ul class="vk-features" aria-label="Specialisaties">' +
         list.map(function (f) {
-          return '<li class="vk-chip">' + esc(f) + '</li>';
+          return (
+            '<li class="vk-chip">' +
+              '<span class="vk-chip-dot" aria-hidden="true"></span>' +
+              '<span>' + esc(f) + '</span>' +
+            '</li>'
+          );
         }).join('') +
       '</ul>'
     );
