@@ -333,11 +333,11 @@
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<p class="vk-specs" aria-label="Kenmerken">' +
+      '<ul class="vk-features" aria-label="Kenmerken">' +
         list.map(function (f) {
-          return '<span>' + esc(f) + '</span>';
-        }).join('<span class="vk-specs-sep" aria-hidden="true">·</span>') +
-      '</p>'
+          return '<li class="vk-chip">' + esc(f) + '</li>';
+        }).join('') +
+      '</ul>'
     );
   }
 
@@ -345,7 +345,7 @@
     if (!avail) return '';
     var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
     return (
-      '<p class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+      '<p class="vk-avail-pill' + (muted ? ' is-muted' : '') + '">' +
         lucide('calendar-days') +
         '<span>' + esc(avail) + '</span>' +
       '</p>'
@@ -437,7 +437,7 @@
                 '</h3>' +
               '</div>' +
               featuresHtml(card.features) +
-              availHtml(avail) +
+              '<div class="vk-body-status">' + availHtml(avail) + '</div>' +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +
