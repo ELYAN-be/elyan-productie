@@ -867,11 +867,16 @@ body.hp-v3 .hp-search-cta:focus-visible .hp-cta-arrow {
   transform: translateX(3px);
 }
 
+/* Owner removed hero category image tiles — keep hidden if stale HTML is cached */
+body.hp-v3 .hp-hero-cat-row,
+body.hp-v3 .hp-hero-cat {
+  display: none !important;
+}
+
 body.hp-v3 .hp-hero-cat-row {
   list-style: none;
-  margin: 0.95rem 0 0;
+  margin: 0;
   padding: 0;
-  display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.4rem;
 }
