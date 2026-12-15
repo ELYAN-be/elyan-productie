@@ -312,7 +312,7 @@
       );
     }
     var n = Number(r.count);
-    var reviewLabel = n === 1 ? '1 review' : esc(String(r.count)) + ' reviews';
+    var reviewLabel = n === 1 ? '1 beoordeling' : esc(String(r.count)) + ' beoordelingen';
     return (
       '<span class="vk-rating" title="' + esc(String(r.count)) + ' reviews">' +
         '<span class="vk-rating-pill">' +

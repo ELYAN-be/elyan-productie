@@ -202,21 +202,21 @@
   bottom: 0;
   z-index: 2;
   margin: 0;
-  padding: 14px 8px 5px;
+  padding: 16px 8px 6px;
   box-sizing: border-box;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.88);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.45) 100%);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.38) 100%);
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.28);
 }
 #vakbedrijven-bij-elyan .vk-dot {
   width: 4px;
@@ -296,7 +296,7 @@
   flex-direction: column;
   min-width: 0;
   height: 100%;
-  padding: 10px 8px 8px 0;
+  padding: 11px 10px 9px 2px;
   box-sizing: border-box;
 }
 #vakbedrijven-bij-elyan .vk-body-main {
@@ -306,7 +306,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: 7px;
   padding-right: 56px;
 }
 
@@ -408,12 +408,12 @@
   max-width: 100%;
   background: transparent;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   line-height: 1.2;
-  color: #8A8A8A;
+  color: #8a8f84;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -428,10 +428,10 @@
   margin: 0;
   font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 15px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-  color: #111111;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: #161616;
   max-width: 100%;
 }
 #vakbedrijven-bij-elyan .vk-name-text {
@@ -448,12 +448,12 @@
   width: 14px;
   height: 14px;
   margin-top: 0;
-  color: #2F9E4A;
+  color: #3D4832;
   flex: 0 0 auto;
 }
 #vakbedrijven-bij-elyan .vk-verified svg { width: 14px; height: 14px; display: block; }
 
-/* Beschikbaarheid — onder titel, vóór chips */
+/* Beschikbaarheid — kalm, onder titel */
 #vakbedrijven-bij-elyan .vk-avail {
   display: inline-flex;
   align-items: center;
@@ -461,9 +461,9 @@
   max-width: 100%;
   margin: 0;
   padding: 0;
-  color: #2F9E4A;
+  color: #3D6B45;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
@@ -471,10 +471,10 @@
 }
 #vakbedrijven-bij-elyan .vk-avail svg {
   display: block;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   flex: 0 0 auto;
-  color: #2F9E4A;
+  color: #3D6B45;
   stroke-width: 1.75;
 }
 #vakbedrijven-bij-elyan .vk-avail span {
@@ -484,17 +484,17 @@
   min-width: 0;
 }
 #vakbedrijven-bij-elyan .vk-avail.is-muted {
-  color: #888888;
-  font-weight: 500;
+  color: #7a7a7a;
+  font-weight: 400;
 }
-#vakbedrijven-bij-elyan .vk-avail.is-muted svg { color: #A0A0A0; }
+#vakbedrijven-bij-elyan .vk-avail.is-muted svg { color: #9a9a9a; }
 
-/* Chips — zachte grijze pills zoals referentie */
+/* Chips — rustige enterprise tags */
 #vakbedrijven-bij-elyan .vk-features {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin: 2px 0 0;
+  gap: 5px;
+  margin: 1px 0 0;
   padding: 0;
   list-style: none;
   max-width: 100%;
@@ -503,14 +503,14 @@
   display: inline-flex;
   align-items: center;
   max-width: 100%;
-  height: 24px;
-  padding: 0 10px;
+  height: 22px;
+  padding: 0 9px;
   border: 0;
-  border-radius: 999px;
-  background: #F0F0F0;
-  color: #444444;
+  border-radius: 5px;
+  background: #F0F0EE;
+  color: #3a3a3a;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
   line-height: 1;
@@ -547,33 +547,33 @@
   justify-content: space-between;
   gap: 10px;
   margin-top: auto;
-  padding-top: 10px;
-  border-top: 1px solid #EEEEEE;
+  padding-top: 11px;
+  border-top: 1px solid #EEEEEC;
 }
 #vakbedrijven-bij-elyan .vk-deal {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 2px;
+  gap: 1px;
   min-width: 0;
   text-align: left;
 }
 #vakbedrijven-bij-elyan .vk-deal-label {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 400;
   letter-spacing: -0.01em;
   text-transform: none;
-  color: #888888;
+  color: #7a7a7a;
   line-height: 1.2;
 }
 #vakbedrijven-bij-elyan .vk-deal-price {
   font-family: Inter, system-ui, -apple-system, sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
-  color: #111111;
+  color: #161616;
   white-space: nowrap;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
@@ -638,7 +638,7 @@
     border-radius: 10px 0 0 10px;
   }
   #vakbedrijven-bij-elyan .vk-body {
-    padding: 12px 10px 9px 0;
+    padding: 12px 12px 10px 2px;
   }
   #vakbedrijven-bij-elyan .vk-score-corner {
     top: 10px;
@@ -665,7 +665,7 @@
   #vakbedrijven-bij-elyan .vk-score-corner .vk-rating-n { font-size: 10.5px; }
   #vakbedrijven-bij-elyan .vk-avail { font-size: 13px; }
   #vakbedrijven-bij-elyan .vk-avail svg { width: 14px; height: 14px; }
-  #vakbedrijven-bij-elyan .vk-chip { height: 24px; font-size: 11.5px; padding: 0 10px; }
+  #vakbedrijven-bij-elyan .vk-chip { height: 23px; font-size: 11px; padding: 0 9px; border-radius: 5px; }
   #vakbedrijven-bij-elyan .vk-body-foot { padding-top: 12px; margin-top: auto; }
   #vakbedrijven-bij-elyan .vk-deal-price { font-size: 15px; }
   #vakbedrijven-bij-elyan .vk-deal-label { font-size: 11.5px; }

@@ -48,7 +48,7 @@ assert.ok(css.indexOf('background: #F0F0F0') >= 0, 'score pill #F0F0F0');
 assert.ok(css.indexOf('color: #F5B400') >= 0, 'gold star');
 assert.ok(css.indexOf('color: #9B9B9B') >= 0, 'subtle review count color');
 assert.ok(js.indexOf('vk-rating-pill') >= 0, 'rating pill markup');
-assert.ok(js.indexOf('reviews') >= 0, 'reviews under score');
+assert.ok(js.indexOf('beoordelingen') >= 0, 'Dutch review count under score');
 
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart kept for later');
 assert.ok(css.indexOf('.vk-identity') >= 0, 'category+title identity stack');
