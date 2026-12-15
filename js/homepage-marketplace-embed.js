@@ -338,14 +338,11 @@
     var list = (features || []).slice(0, 3).filter(Boolean);
     if (!list.length) return '';
     return (
-      '<div class="vk-features">' +
-        '<p class="vk-features-label">Specialisaties</p>' +
-        '<ul class="vk-features-list" aria-label="Specialisaties">' +
-          list.map(function (f) {
-            return '<li class="vk-chip">' + esc(f) + '</li>';
-          }).join('') +
-        '</ul>' +
-      '</div>'
+      '<ul class="vk-features" aria-label="Specialisaties">' +
+        list.map(function (f) {
+          return '<li class="vk-chip"><span>' + esc(f) + '</span></li>';
+        }).join('') +
+      '</ul>'
     );
   }
 
@@ -436,7 +433,7 @@
           '<div class="vk-body">' +
             scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* vak+titel → beschikbaar (dot) → chips; locatie op foto; score rechtsboven */
+              /* vak+titel → beschikbaar; specialiteiten als volle breedte-strook; locatie op foto; score rechtsboven */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -445,8 +442,8 @@
                 '</h3>' +
               '</div>' +
               availHtml(avail) +
-              featuresHtml(card.features) +
             '</div>' +
+            featuresHtml(card.features) +
             '<div class="vk-body-foot">' +
               priceBlock +
               '<a class="vk-profile-btn" href="' + esc(href) + '">' +
