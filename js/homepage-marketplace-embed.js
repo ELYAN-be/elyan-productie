@@ -334,14 +334,9 @@
     );
   }
 
+  /* Specialisaties: data blijft in DEFS; niet op de overzichtskaart gerenderd. */
   function featuresHtml(features) {
-    var list = (features || []).slice(0, 3).filter(Boolean);
-    if (!list.length) return '';
-    var text =
-      list.length === 1
-        ? list[0]
-        : list.slice(0, -1).join(', ') + ' en ' + list[list.length - 1];
-    return '<p class="vk-features">' + esc(text) + '</p>';
+    return '';
   }
 
   function availHtml(avail) {
@@ -431,7 +426,7 @@
           '<div class="vk-body">' +
             scoreCornerHtml(card) +
             '<div class="vk-body-main">' +
-              /* vak+titel → beschikbaar → specialiteiten als één tekstregel; locatie op foto; score rechtsboven */
+              /* vak+titel → beschikbaar; geen specialiteiten op overzicht; locatie op foto; score rechtsboven */
               '<div class="vk-identity">' +
                 (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
                 '<h3 class="vk-name">' +
@@ -440,7 +435,6 @@
                 '</h3>' +
               '</div>' +
               availHtml(avail) +
-              featuresHtml(card.features) +
             '</div>' +
             '<div class="vk-body-foot">' +
               priceBlock +

@@ -323,8 +323,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
-  gap: 9px;
+  justify-content: center;
+  gap: 10px;
   padding-right: 56px;
 }
 
@@ -510,33 +510,11 @@
   box-shadow: 0 0 0 3px rgba(154, 154, 154, 0.16);
 }
 
-/* Specialisaties — één rustige tekstregel (geen chips/strook/kader) */
-#vakbedrijven-bij-elyan .vk-features {
-  width: 100%;
-  max-width: 100%;
-  margin: 1px 0 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #6a6a66;
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 12.5px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.4;
-  box-sizing: border-box;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  overflow: hidden;
-}
-#vakbedrijven-bij-elyan .vk-chip {
-  display: none !important;
-}
-
-/* Legacy selectors (removed layouts) */
+/* Legacy selectors (removed layouts) — specialiteiten niet op overzichtskaart */
 #vakbedrijven-bij-elyan .vk-facts,
 #vakbedrijven-bij-elyan .vk-specs,
+#vakbedrijven-bij-elyan .vk-features,
+#vakbedrijven-bij-elyan .vk-chip,
 #vakbedrijven-bij-elyan .vk-avail-pill,
 #vakbedrijven-bij-elyan .vk-avail-row,
 #vakbedrijven-bij-elyan .vk-title-row,
@@ -660,12 +638,8 @@
     right: 8px;
   }
   #vakbedrijven-bij-elyan .vk-body-main {
-    gap: 10px;
+    gap: 11px;
     padding-right: 62px;
-  }
-  #vakbedrijven-bij-elyan .vk-features {
-    font-size: 13px;
-    margin-top: 2px;
   }
   #vakbedrijven-bij-elyan .vk-trade { font-size: 10px; }
   #vakbedrijven-bij-elyan .vk-name { font-size: 16px; }
