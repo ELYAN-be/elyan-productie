@@ -44,7 +44,8 @@ assert.ok(
   'frozen subcopy'
 );
 assert.ok(hero.indexOf('Wat wil je renoveren?') >= 0, 'frozen category label');
-assert.ok(hero.indexOf('Waar? (stad, land of wereldwijd)') >= 0, 'frozen location placeholder');
+assert.ok(hero.indexOf('Gemeente of postcode') >= 0, 'frozen location placeholder');
+assert.ok(hero.indexOf('Waar? (stad, land of wereldwijd)') < 0, 'no international location copy in UI');
 assert.ok(hero.indexOf('(optioneel)') < 0, 'location label has no (optioneel) suffix');
 var locInput = (hero.match(/<input id="hpLocation"[^>]*>/) || [''])[0];
 assert.ok(locInput, 'location input present');
