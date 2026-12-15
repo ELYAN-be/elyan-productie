@@ -1016,6 +1016,7 @@
         (illustrative ? ' is-illustrative' : '') +
         (topChoice ? ' is-top-choice' : '') +
         '" data-slug="' + esc(card.slug) + '">' +
+        '<a class="vk-card-hit" href="' + href + '" aria-label="' + esc(card.displayName || 'Vakbedrijf') + ' — bekijk profiel"></a>' +
         '<div class="vk-card-shell">' +
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +

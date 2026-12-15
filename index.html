@@ -33,9 +33,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/elyan-public-tokens.css?v=tokens-1">
 <link rel="stylesheet" href="/css/calculator2.css?v=6.5-polish">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-premium-1">
-<link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-177">
+<link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-178">
+<link rel="stylesheet" href="/css/homepage-categories.css?v=hp-cat-1">
 <link rel="stylesheet" href="/css/sort-panel.css?v=sp-2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ELYAN","url":"https://www.elyan.be/"}
@@ -176,13 +178,14 @@
   <div class="hp-container hp-header-inner">
     <a href="/" class="logo"><svg class="icon" aria-hidden="true"><use href="#i-logo"></use></svg>ELYAN</a>
     <nav class="hp-nav" aria-label="Hoofdnavigatie">
-      <a href="/vakmannen">Vakmannen</a>
-      <a href="/vakmannen/noord-dakatelier">Voorbeeldprofiel</a>
+      <a href="/vakmannen">Vind een vakman</a>
+      <a href="#hp-categories">Vakgebieden</a>
       <a href="/partners">Voor vakbedrijven</a>
       <a href="/over-ons.html">Over ELYAN</a>
     </nav>
     <div class="hp-header-actions">
-      <a class="hp-login-link" href="/professionals/login">Inloggen</a>
+      <a class="hp-fav-link" href="/vakmannen?favorieten=1" aria-label="Favorieten">Favorieten</a>
+      <a class="hp-login-link" href="/professionals/login">Account</a>
       <a class="btn btn-primary btn-sm" href="/vakmannen">Vind vakmannen</a>
       <button type="button" class="hp-menu-btn" id="hpMenuBtn" aria-expanded="false" aria-controls="hpMobileNav" aria-label="Menu openen">
         <span class="hp-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -192,11 +195,12 @@
   </div>
   <div class="hp-mobile-nav" id="hpMobileNav">
     <a href="/">Home</a>
-    <a href="/vakmannen">Vakmannen</a>
-    <a href="/vakmannen/noord-dakatelier">Voorbeeldprofiel</a>
+    <a href="/vakmannen">Vind een vakman</a>
+    <a href="#hp-categories">Vakgebieden</a>
+    <a href="/vakmannen?favorieten=1">Favorieten</a>
     <a href="/partners">Voor vakbedrijven</a>
     <a href="/over-ons.html">Over ELYAN</a>
-    <a href="/professionals/login">Inloggen</a>
+    <a href="/professionals/login">Account</a>
     <a class="btn btn-primary" href="/vakmannen">Vind vakmannen</a>
   </div>
 </header>
@@ -272,6 +276,28 @@
         </form>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="hp-section hp-categories" id="hp-categories" aria-labelledby="hpCatsTitle" data-hp-reveal>
+  <div class="hp-container">
+    <div class="hp-categories-head">
+      <h2 id="hpCatsTitle">Vakgebieden</h2>
+      <p class="hp-categories-sub">Kies een renovatie en ontdek passende vakbedrijven in jouw buurt.</p>
+    </div>
+    <ul class="hp-categories-grid">
+      <li><a class="hp-cat-card" href="/vakmannen/dakwerken"><span class="hp-cat-name">Dakwerken</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/badkamer"><span class="hp-cat-name">Badkamers</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/keuken"><span class="hp-cat-name">Keukens</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/ramen-deuren"><span class="hp-cat-name">Ramen en deuren</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/elektriciteit"><span class="hp-cat-name">Elektriciteit</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/isolatie"><span class="hp-cat-name">Isolatie</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/schilderwerken"><span class="hp-cat-name">Schilderwerken</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/vloeren"><span class="hp-cat-name">Vloeren</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/gevel"><span class="hp-cat-name">Gevelrenovatie</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen/verwarming"><span class="hp-cat-name">Verwarming</span></a></li>
+      <li><a class="hp-cat-card" href="/vakmannen"><span class="hp-cat-name">Alle vakgebieden</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -681,7 +707,7 @@
 <script src="/shared/vakmannen/sort-registry.js?v=sp-2" defer></script>
 <script src="/shared/vakmannen/sort-panel.js?v=sp-2" defer></script>
 <script src="/shared/vakmannen/filter-registry.js?v=sp-2" defer></script>
-<script src="/js/homepage-marketplace-embed.js?v=hp-mp-86" defer></script>
+<script src="/js/homepage-marketplace-embed.js?v=hp-mp-87" defer></script>
 <script src="/js/homepage-v3.js?v=hp-mp-1" defer></script>
 <script src="/shared/market-data-2026.js" defer></script>
 <script src="/shared/pricing.js" defer></script>

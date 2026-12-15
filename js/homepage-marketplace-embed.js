@@ -357,7 +357,6 @@
     );
   }
 
-  /* Favoriet-hart: helpers bewaard voor later; niet gerenderd op de kaart. */
   function favoriteHtml(slug) {
     var on = isFavorite(slug);
     return (
@@ -423,11 +422,13 @@
         );
 
     return (
-      '<article class="vk-card is-illustrative' + (card.topChoice ? ' is-top-choice' : '') + '" data-slug="' + esc(card.slug) + '">' +
+      '<article class="vk-card is-illustrative' + (card.topChoice ? ' is-top-choice' : '') + '" data-slug="' + esc(card.slug) + '" data-profile-href="' + esc(href) + '">' +
+        '<a class="vk-card-hit" href="' + esc(href) + '" aria-label="' + esc(card.displayName) + ' — naar profiel"></a>' +
         '<div class="vk-card-shell">' +
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
             nav + dots + badge +
+            favoriteHtml(card.slug) +
             placeHtml(card.city) +
           '</div>' +
           '<div class="vk-body">' +

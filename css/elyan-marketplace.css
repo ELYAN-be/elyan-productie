@@ -693,7 +693,31 @@ html body.page-vakmannen .vk-marketplace .vk-card {
 .page-vakmannen .vk-marketplace .vk-card:focus-within {
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
 }
-.page-vakmannen .vk-card-hit { display: none; }
+.page-vakmannen .vk-card {
+  position: relative;
+}
+.page-vakmannen .vk-card-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  text-indent: -9999px;
+  overflow: hidden;
+  color: transparent;
+}
+.page-vakmannen .vk-card-shell,
+.page-vakmannen .vk-media,
+.page-vakmannen .vk-body {
+  position: relative;
+  z-index: 2;
+}
+.page-vakmannen .vk-media-nav,
+.page-vakmannen .vk-fav,
+.page-vakmannen .vk-name-text,
+.page-vakmannen .vk-profile-btn {
+  position: relative;
+  z-index: 4;
+}
 .page-vakmannen .vk-card-shell {
   display: grid;
   grid-template-columns: 34% minmax(0, 1fr);

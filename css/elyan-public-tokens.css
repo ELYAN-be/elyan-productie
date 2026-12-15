@@ -1,0 +1,39 @@
+/**
+ * ELYAN public marketplace design tokens
+ * Shared by homepage, /vakmannen, and public profile surfaces.
+ * Does not apply to ELYAN Business (separate freeze).
+ */
+:root {
+  --elyan-olive: #495640;
+  --elyan-olive-dark: #343F2D;
+  --elyan-cream: #F7F7F3;
+  --elyan-sage: #E7EADD;
+  --elyan-ink: #20221F;
+  --elyan-ink-soft: #5a5d56;
+  --elyan-white: #FFFFFF;
+  --elyan-line: #E6E6E4;
+  --elyan-line-strong: #D8D8D4;
+  --elyan-chip: #F3F3F1;
+  --elyan-radius: 10px;
+  --elyan-radius-sm: 8px;
+  --elyan-shadow-soft: 0 6px 20px rgba(32, 34, 31, 0.05);
+  --elyan-space-1: 8px;
+  --elyan-space-2: 16px;
+  --elyan-space-3: 24px;
+  --elyan-space-4: 32px;
+  --elyan-space-5: 48px;
+  --elyan-font: Inter, system-ui, -apple-system, sans-serif;
+}
+
+/* Align legacy marketplace aliases when tokens sheet is loaded */
+.page-vakmannen {
+  --elyan-brand: var(--elyan-olive);
+  --elyan-brand-hover: var(--elyan-olive-dark);
+  --elyan-brand-active: #2a3324;
+  --elyan-brand-soft: rgba(73, 86, 64, 0.1);
+  --elyan-brand-subtle: rgba(73, 86, 64, 0.05);
+  --elyan-background: var(--elyan-cream);
+  --elyan-border: var(--elyan-line);
+  --elyan-secondary: var(--elyan-ink-soft);
+  --elyan-text: var(--elyan-ink);
+}

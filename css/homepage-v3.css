@@ -113,7 +113,8 @@ body.hp-v3 .hp-header-actions {
   gap: 0.65rem;
 }
 
-body.hp-v3 .hp-login-link {
+body.hp-v3 .hp-login-link,
+body.hp-v3 .hp-fav-link {
   display: none;
   font-size: 0.88rem;
   font-weight: 550;
@@ -122,7 +123,9 @@ body.hp-v3 .hp-login-link {
 }
 
 body.hp-v3 .hp-login-link:hover,
-body.hp-v3 .hp-login-link:focus-visible {
+body.hp-v3 .hp-login-link:focus-visible,
+body.hp-v3 .hp-fav-link:hover,
+body.hp-v3 .hp-fav-link:focus-visible {
   color: var(--hp-ink);
 }
 
@@ -193,6 +196,7 @@ body.hp-v3 .hp-header-actions .btn {
 @media (min-width: 980px) {
   body.hp-v3 .hp-nav,
   body.hp-v3 .hp-login-link,
+  body.hp-v3 .hp-fav-link,
   body.hp-v3 .hp-header-actions .btn {
     display: inline-flex;
   }
@@ -575,15 +579,15 @@ body.hp-v3 .hp-hero-photo img {
     padding: 0.48rem 1.05rem;
     font-size: 0.84rem;
     font-weight: 650;
-    background: #4e5a46;
-    border-color: #4e5a46;
+    background: #495640;
+    border-color: #495640;
     box-shadow: none;
   }
 
   body.hp-v3 .hp-header-actions .btn:hover,
   body.hp-v3 .hp-header-actions .btn:focus-visible {
-    background: #3f4a38;
-    border-color: #3f4a38;
+    background: #343F2D;
+    border-color: #343F2D;
   }
 
   body.hp-v3 .hp-hero {
