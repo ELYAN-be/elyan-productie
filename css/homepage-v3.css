@@ -381,9 +381,9 @@ body.hp-v3.hp-hero-dark-live .site-header.scrolled {
 
 body.hp-v3.hp-hero-dark-live .logo {
   color: #fff;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  text-transform: lowercase;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: none;
   font-size: 1.05rem;
 }
 
@@ -391,11 +391,6 @@ body.hp-v3.hp-hero-dark-live .logo .icon {
   color: #9aaa7a;
   width: 22px;
   height: 22px;
-}
-
-body.hp-v3.hp-hero-dark-live .logo-tld {
-  color: rgba(255, 255, 255, 0.45);
-  font-weight: 500;
 }
 
 body.hp-v3.hp-hero-dark-live .hp-nav a {
