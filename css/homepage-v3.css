@@ -568,10 +568,10 @@ body.hp-v3 .hp-hero-lead {
 body.hp-v3 .hp-hero-sub {
   margin: 0 0 1.1rem;
   max-width: 34em;
-  font-size: 0.92rem;
+  font-size: 0.98rem;
   line-height: 1.45;
-  font-weight: 400;
-  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
   display: block;
   overflow: visible;
 }

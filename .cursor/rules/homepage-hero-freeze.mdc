@@ -18,7 +18,7 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 ## Protected DOM
 
 - Region: `section.hp-hero#top` through end of that section (before `#hp-categories` / `#vakbedrijven-bij-elyan`).
-- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `#hpHeroTitle`, `.hp-hero-lead`, `.hp-hero-sub`, `#hpSearchForm`, `.hp-audience-tabs`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-trust`, `.hp-hero-benefits`.
+- Key nodes: `.hp-hero-shell`, `.hp-hero-stage`, `.hp-hero-photo`, `.hp-hero-copy`, `#hpHeroTitle`, `.hp-hero-sub`, `#hpSearchForm`, `.hp-audience-tabs`, `#hpCategory` / `#hpCategoryTrigger`, `#hpLocation`, `.hp-search-cta`, `.hp-hero-trust`, `.hp-hero-benefits`.
 - Homepage chrome tied to the dark hero: `body.hp-hero-dark-live` transparent header over the hero.
 
 ## Protected files (edit with extreme caution)
@@ -33,8 +33,7 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 ## Live copy (locked as shipped)
 
 - H1: `Renovatie` / `begint hier.` (no eyebrow capsule)
-- Lead: `Goed renoveren begint met de juiste vakman.`
-- Sub: `Ontdek en vergelijk vakbedrijven voor jouw renovatieproject.`
+- Sub: `Vind, vergelijk en contacteer vakbedrijven voor jouw renovatie.`
 - Tabs: `Ik wil renoveren` · `Ik ben een vakbedrijf`
 - Fields: `Wat wil je renoveren?`, `Waar? (stad, land of wereldwijd)` (location stays optional — no `required`, no "(optioneel)" suffix)
 - CTA: `Vakbedrijven ontdekken →`

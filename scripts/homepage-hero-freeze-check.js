@@ -38,9 +38,9 @@ assert.ok(hero.indexOf('De wereldwijde renovatiemarktplaats') < 0, 'eyebrow remo
 assert.ok(hero.indexOf('hp-hero-eyebrow') < 0, 'no eyebrow node');
 assert.ok(hero.indexOf('Renovatie') >= 0, 'frozen H1 line 1');
 assert.ok(hero.indexOf('begint hier.') >= 0, 'frozen H1 line 2');
-assert.ok(hero.indexOf('Goed renoveren begint met de juiste vakman.') >= 0, 'frozen lead');
+assert.ok(hero.indexOf('hp-hero-lead') < 0, 'no separate lead line');
 assert.ok(
-  hero.indexOf('Ontdek en vergelijk vakbedrijven voor jouw renovatieproject.') >= 0,
+  hero.indexOf('Vind, vergelijk en contacteer vakbedrijven voor jouw renovatie.') >= 0,
   'frozen subcopy'
 );
 assert.ok(hero.indexOf('Wat wil je renoveren?') >= 0, 'frozen category label');
