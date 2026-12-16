@@ -470,7 +470,83 @@ body.vbd-profile-v12 .vbd-lead {
   overflow: hidden;
 }
 
-/* Meta / availability — under photos */
+/* Availability bar — under photos, status strip (not a meta column) */
+body.vbd-profile-v12 .vbd-avail-bar {
+  margin: 0 0 0.65rem;
+}
+body.vbd-profile-v12 .vbd-avail-bar[hidden] { display: none !important; }
+body.vbd-profile-v12 .vbd-avail-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #DEDFD9;
+  border-radius: 9px !important;
+  background: #F7F7F5;
+}
+body.vbd-profile-v12 .vbd-avail-bar-inner.is-open {
+  border-color: rgba(57, 123, 64, 0.28);
+  background: rgba(57, 123, 64, 0.06);
+}
+body.vbd-profile-v12 .vbd-avail-bar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #242522;
+  white-space: nowrap;
+}
+body.vbd-profile-v12 .vbd-avail-bar-status strong {
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
+}
+body.vbd-profile-v12 .vbd-avail-bar-inner.is-open .vbd-avail-bar-status strong {
+  color: #397B40;
+}
+body.vbd-profile-v12 .vbd-avail-bar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9AA095;
+  flex: 0 0 7px;
+}
+body.vbd-profile-v12 .vbd-avail-bar-inner.is-open .vbd-avail-bar-dot {
+  background: #397B40;
+  box-shadow: 0 0 0 3px rgba(57, 123, 64, 0.16);
+}
+body.vbd-profile-v12 .vbd-avail-bar-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 22px;
+  background: #DEDFD9;
+  flex: 0 0 1px;
+}
+body.vbd-profile-v12 .vbd-avail-bar-start {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+body.vbd-profile-v12 .vbd-avail-bar-label {
+  color: #686A64;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+body.vbd-profile-v12 .vbd-avail-bar-date {
+  color: #242522;
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Meta — under photos (price + experience) */
 body.vbd-profile-v12 .vbd-meta {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 0.95fr);
@@ -482,6 +558,9 @@ body.vbd-profile-v12 .vbd-meta {
   border-radius: 9px !important;
   background: #F7F7F5;
   overflow: hidden;
+}
+body.vbd-profile-v12 .vbd-meta.is-split-2 {
+  grid-template-columns: 1fr 1fr;
 }
 body.vbd-profile-v12 .vbd-meta[hidden] { display: none !important; }
 body.vbd-profile-v12 .vbd-meta-cell {

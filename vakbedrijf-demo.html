@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-26">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-27">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -123,6 +123,7 @@
     </button>
   </section>
 
+  <div class="vbd-avail-bar" id="vbdAvailBar" hidden></div>
   <div class="vbd-meta" id="vbdMeta" hidden></div>
 
   <div class="vbd-lead-wrap" id="vbdLeadWrap" hidden>
@@ -3063,6 +3064,38 @@
     return '';
   }
 
+  function paintAvailBar() {
+    var bar = document.getElementById('vbdAvailBar');
+    if (!bar) return;
+    var start = realStartTerm();
+    var status = availStatus();
+    var statusOpen = !!(status && /beschikbaar/i.test(status) &&
+      !/niet\s+beschikbaar|onbekend|volzet|aanvraag/i.test(status));
+    if (!start && !status) {
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+    var statusLabel = status || (statusOpen ? 'Beschikbaar' : '');
+    if (!statusLabel && start) statusLabel = 'Op aanvraag';
+    var tone = statusOpen ? 'is-open' : 'is-muted';
+    bar.innerHTML =
+      '<div class="vbd-avail-bar-inner ' + tone + '">' +
+        '<span class="vbd-avail-bar-status">' +
+          '<span class="vbd-avail-bar-dot" aria-hidden="true"></span>' +
+          '<strong>' + esc(statusLabel) + '</strong>' +
+        '</span>' +
+        (start
+          ? '<span class="vbd-avail-bar-sep" aria-hidden="true"></span>' +
+            '<span class="vbd-avail-bar-start">' +
+              '<span class="vbd-avail-bar-label">Eerst beschikbaar</span>' +
+              '<span class="vbd-avail-bar-date">' + esc(start) + '</span>' +
+            '</span>'
+          : '') +
+      '</div>';
+    bar.hidden = false;
+  }
+
   function paintMeta() {
     var host = document.getElementById('vbdMeta');
     if (!host) return;
@@ -3092,32 +3125,6 @@
       );
     }
 
-    var start = realStartTerm();
-    var status = availStatus();
-    var statusOpen = status && /beschikbaar/i.test(status) && !/niet\s+beschikbaar|onbekend|volzet|aanvraag/i.test(status);
-    if (start || status) {
-      var startHtml = start
-        ? '<strong class="vbd-meta-value">' + esc(start) + '</strong>'
-        : '<strong class="vbd-meta-value">' + esc(status) + '</strong>';
-      var subHtml = '';
-      if (start && status) {
-        subHtml = statusOpen
-          ? '<span class="vbd-meta-sub is-avail"><span class="vbd-meta-dot" aria-hidden="true"></span>' + esc(status) + '</span>'
-          : '<span class="vbd-meta-sub">' + esc(status) + '</span>';
-      } else if (!start && statusOpen) {
-        startHtml =
-          '<strong class="vbd-meta-value is-avail"><span class="vbd-meta-dot" aria-hidden="true"></span>' +
-          esc(status) + '</strong>';
-      }
-      cells.push(
-        '<div class="vbd-meta-cell">' +
-          '<span class="vbd-meta-label">' + (start ? 'Starttermijn' : 'Beschikbaarheid') + '</span>' +
-          startHtml +
-          subHtml +
-        '</div>'
-      );
-    }
-
     var years = yearsFromProfile();
     if (years) {
       cells.push(
@@ -3128,6 +3135,7 @@
         '</div>'
       );
     }
+    host.classList.toggle('is-split-2', cells.length === 2);
     host.innerHTML = cells.join('');
     host.hidden = cells.length === 0;
   }
@@ -3159,6 +3167,7 @@
   }
 
   window.vbdPaintTrustRow(window.__vbdReviewPack || null);
+  paintAvailBar();
   paintMeta();
   paintLead();
 
