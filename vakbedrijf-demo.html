@@ -774,9 +774,6 @@
       scrollTimer = setTimeout(syncCountFromScroll, 60);
     }, { passive: true });
   }
-  if (openGallery) {
-    openGallery.addEventListener('click', function () { openLb(i); });
-  }
 
   /* Realisaties: first two project photos as cards (no invented cities/m²) */
   (function syncRealisaties() {
