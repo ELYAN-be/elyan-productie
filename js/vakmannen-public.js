@@ -1836,39 +1836,21 @@
   function galleryHtml(p) {
     var imgs = gallerySources(p);
     if (!imgs.length) return '';
-    var main = imgs[0];
-    var thumbs = imgs.slice(1, 4);
-    var remaining = Math.max(0, imgs.length - 1 - thumbs.length);
-    var place = (p.location && (p.location.city || p.location.gemeente)) || p.city || '';
-    var rail = thumbs.map(function (src, i) {
-      var idx = i + 1;
-      var moreClass = (i === thumbs.length - 1 && remaining > 0) ? ' is-more' : '';
-      var moreAttr = (i === thumbs.length - 1 && remaining > 0) ? ' data-more="+' + remaining + '"' : '';
+    var cards = imgs.slice(0, 2).map(function (src, idx) {
       return (
-        '<button type="button" class="vbd-rail-tile' + moreClass + '" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '"' + moreAttr + '>' +
-          '<img src="' + esc(src) + '" alt="" loading="lazy">' +
+        '<button type="button" class="vbd-real-card" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="" loading="' + (idx === 0 ? 'eager' : 'lazy') + '">' +
+          '<span class="vbd-real-copy"><span class="vbd-real-name">Projectfoto ' + (idx + 1) + '</span></span>' +
         '</button>'
       );
     }).join('');
     return (
-      '<section class="vbd-gallery vk-pro-gallery" aria-label="Projectfoto\'s">' +
-        '<div class="vbd-gallery-head">' +
-          '<p class="vbd-gallery-label">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m7.5 16.5 3.2-3.4 2.3 2.2 2.7-3.3 3.3 4.5"/></svg>' +
-            'Projecten' +
-          '</p>' +
-          '<button type="button" class="vbd-gallery-all-link" data-gallery-open="0">Bekijk alle →</button>' +
+      '<section class="vbd-realisaties" id="lab-realisaties">' +
+        '<div class="vbd-real-head">' +
+          '<h2 class="vbd-real-title">Realisaties</h2>' +
+          '<button type="button" class="vbd-real-all" data-gallery-open="0">Bekijk alle ' + imgs.length + ' →</button>' +
         '</div>' +
-        '<button type="button" class="vbd-gallery-main" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
-          '<img src="' + esc(main) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
-          (place
-            ? '<span class="vbd-place-on-photo" aria-hidden="true">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>' +
-                '<span>' + esc(place) + '</span></span>'
-            : '') +
-          (imgs.length > 1 ? '<span class="vbd-gallery-count">1 / ' + imgs.length + '</span>' : '') +
-        '</button>' +
-        (rail ? '<div class="vbd-gallery-rail">' + rail + '</div>' : '') +
+        '<div class="vbd-real-grid">' + cards + '</div>' +
       '</section>'
     );
   }
@@ -2001,54 +1983,64 @@
       ? '<div class="vbd-logo-tile"><img src="' + esc(logoUrl) + '" alt=""></div>'
       : '<div class="vbd-logo-tile" aria-hidden="true"><svg class="icon"><use href="#i-logo"></use></svg></div>';
 
-    return (
-      '<div class="lab-profile vk-pro vbd-shell">' +
-        '<div class="vbd-secondary">' +
-          '<div class="vbd-secondary-inner">' +
-            '<a class="vbd-back" href="' + esc(withD1Query('/vakmannen')) + '">' +
-              '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 6 9 12l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-              'Vakbedrijven' +
-            '</a>' +
-            '<div class="vbd-secondary-actions">' +
-              '<button type="button" class="vbd-icon-btn" id="vkShare" aria-label="Deel dit profiel">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>' +
-              '</button>' +
+    var imgs = gallerySources(p);
+    var coverHtml = imgs.length
+      ? '<section class="vbd-cover-block" aria-label="Projectfoto\'s">' +
+          '<button type="button" class="vbd-cover" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
+            '<img src="' + esc(imgs[0]) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
+            (imgs.length > 1
+              ? '<span class="vbd-cover-count"><span>1 / ' + imgs.length + '</span></span>'
+              : '') +
+          '</button>' +
+          '<div class="vbd-cover-tools">' +
+            logoTile +
+            '<div class="vbd-cover-actions">' +
               '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></svg>' +
               '</button>' +
+              '<button type="button" class="vbd-icon-btn" id="vkShare" aria-label="Deel dit profiel">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>' +
+              '</button>' +
             '</div>' +
           '</div>' +
-        '</div>' +
+        '</section>'
+      : '';
+
+    return (
+      '<nav class="vbd-crumb" aria-label="Broodkruimelnavigatie">' +
+        '<a class="vbd-crumb-back" href="' + esc(withD1Query('/vakmannen')) + '">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 6 9 12l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          'Terug</a>' +
+        '<span class="vbd-crumb-sep" aria-hidden="true">|</span>' +
+        '<a class="vbd-crumb-link" href="' + esc(withD1Query('/vakmannen')) + '">Vakbedrijven</a>' +
+        '<span class="vbd-crumb-chev" aria-hidden="true">›</span>' +
+        '<span class="vbd-crumb-current">' + esc(p.displayName || 'Vakbedrijf') + '</span>' +
+      '</nav>' +
+      coverHtml +
+      '<div class="lab-profile vk-pro vbd-shell">' +
         '<header class="vbd-identity">' +
-          logoTile +
-          '<div class="vbd-identity-copy">' +
+          '<div class="vbd-identity-top">' +
             (catLabel ? '<p class="vbd-cat">' + esc(catLabel) + '</p>' : '') +
-            '<h1 class="vbd-title">' +
-              esc(p.displayName || 'Vakbedrijf') +
-              (verified
-                ? '<span class="vbd-trust-mark vk-verified" title="Geverifieerd vakbedrijf" aria-label="Geverifieerd">' +
-                    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
-                      '<path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>' +
-                      '<path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
-                    '</svg>' +
-                  '</span>'
-                : '') +
-            '</h1>' +
-            (place
-              ? '<p class="vbd-place">' +
-                  '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>' +
-                  '<span>' + esc(place) + '</span></p>'
+            (verified
+              ? '<span class="vbd-verified-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Geverifieerd</span>'
               : '') +
           '</div>' +
+          '<h1 class="vbd-title">' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
+          (trustParts.length ? '<div class="vbd-trust-row">' + trustHtml.join('') + '</div>' : '') +
+          (introText(p) ? '<p class="vbd-lead">' + esc(introText(p)) + '</p>' : '') +
         '</header>' +
-        (trustParts.length ? '<div class="vbd-trust-row">' + trustHtml.join('') + '</div>' : '') +
-        galleryHtml(p) +
+        '<div class="vbd-cta-row">' +
+          '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +
+          '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">＋ Toevoegen aan vergelijking</button>' +
+        '</div>' +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
-          '<a href="#lab-offer">Diensten &amp; prijzen</a>' +
+          '<a href="#lab-realisaties">Realisaties</a>' +
+          '<a href="#lab-offer">Prijzen</a>' +
           (hasReviews ? '<a href="#lab-reviews">Reviews</a>' : '') +
-          '<a href="#lab-availability">Beschikbaarheid</a>' +
+          '<a href="#lab-overview">Over ons</a>' +
         '</nav>' +
+        galleryHtml(p) +
         '<div class="lab-wrap vk-pro-body">' +
           '<div class="lab-profile-grid"><div>' +
             '<section class="lab-section" id="lab-overview">' +

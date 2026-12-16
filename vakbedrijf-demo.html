@@ -16,9 +16,9 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-10">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-11">
 </head>
-<body class="page-vbd hp-v3 vbd-profile-v12">
+<body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
 
 <svg style="display:none" aria-hidden="true"><defs>
@@ -74,27 +74,26 @@
   </div>
 </header>
 
-<div class="vbd-secondary">
-  <div class="vbd-secondary-inner">
-    <a class="vbd-back" href="/vakmannen">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>
-      Vakbedrijven
-    </a>
-    <div class="vbd-secondary-actions">
-      <button type="button" class="vbd-icon-btn" id="vbdShare" aria-label="Deel dit profiel">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
-      </button>
-      <button type="button" class="vbd-icon-btn" id="vbdFav" data-slug="noord-dakatelier" aria-label="Bewaar als favoriet" aria-pressed="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg>
-      </button>
-    </div>
-  </div>
-</div>
+<nav class="vbd-crumb" aria-label="Broodkruimelnavigatie">
+  <a class="vbd-crumb-back" href="/vakmannen">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>
+    Terug
+  </a>
+  <span class="vbd-crumb-sep" aria-hidden="true">|</span>
+  <a class="vbd-crumb-link" href="/vakmannen">Vakbedrijven</a>
+  <span class="vbd-crumb-chev" aria-hidden="true">›</span>
+  <span class="vbd-crumb-current" data-vbd-company>Noord Dakatelier</span>
+</nav>
 
-<div class="vbd-shell" id="vbd-content">
-
-  <!-- ELYAN marketplace style: identity → trust → photos → tabs -->
-  <header class="vbd-identity">
+<section class="vbd-cover-block" id="vbdPhotos" aria-label="Projectfoto's">
+  <button type="button" class="vbd-cover" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
+    <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
+    <span class="vbd-cover-count" id="vbdCount">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
+      <span>1 / 5</span>
+    </span>
+  </button>
+  <div class="vbd-cover-tools">
     <div class="vbd-logo-tile" role="img" aria-label="Logo Noord Dakatelier" data-vbd-logo>
       <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
         <path d="M4 27 L20 10 L36 27"/>
@@ -103,44 +102,41 @@
       <span class="vbd-logo-l1">NOORD</span>
       <span class="vbd-logo-l2">DAKATELIER</span>
     </div>
-    <div class="vbd-identity-copy">
-      <p class="vbd-cat" data-vbd-category>Dakwerken</p>
-      <h1 class="vbd-title">
-        <span data-vbd-company>Noord Dakatelier</span>
-        <button type="button" class="vbd-trust-mark vk-verified" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" aria-label="Bedrijfsgegevens gecontroleerd" title="Geverifieerd vakbedrijf" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
-            <path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </button>
-      </h1>
-      <p class="vbd-place" data-vbd-place>
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pin"></use></svg>
-        <span>Antwerpen</span>
-      </p>
+    <div class="vbd-cover-actions">
+      <button type="button" class="vbd-icon-btn" id="vbdFav" data-slug="noord-dakatelier" aria-label="Bewaar als favoriet" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg>
+      </button>
+      <button type="button" class="vbd-icon-btn" id="vbdShare" aria-label="Deel dit profiel">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
+      </button>
     </div>
+  </div>
+</section>
+
+<div class="vbd-shell" id="vbd-content">
+
+  <header class="vbd-identity">
+    <div class="vbd-identity-top">
+      <p class="vbd-cat" data-vbd-category>Dakwerken</p>
+      <button type="button" class="vbd-verified-pill" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+          <path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Geverifieerd
+      </button>
+    </div>
+    <h1 class="vbd-title"><span data-vbd-company>Noord Dakatelier</span></h1>
+    <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
+    <p class="vbd-lead" id="vbdLead" hidden></p>
   </header>
 
-  <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
+  <div class="vbd-meta" id="vbdMeta" hidden></div>
 
-  <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
-    <div class="vbd-gallery-head">
-      <p class="vbd-gallery-label">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
-        Projecten
-      </p>
-      <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">Bekijk alle →</button>
-    </div>
-    <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
-      <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
-      <span class="vbd-place-on-photo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
-        <span data-vbd-place-chip>Antwerpen</span>
-      </span>
-      <span class="vbd-gallery-count" id="vbdCount">1 / 5</span>
-    </button>
-    <div class="vbd-gallery-rail" id="vbdGalleryRail" role="list"></div>
-  </section>
+  <div class="vbd-cta-row">
+    <button type="button" class="vbd-cta-primary" data-vbd-open-book>Contacteer vakbedrijf →</button>
+    <button type="button" class="vbd-cta-secondary" id="vbdCompare" data-slug="noord-dakatelier">＋ Toevoegen aan vergelijking</button>
+  </div>
 
   <div class="vbd-lightbox" id="vbdLightbox" hidden>
     <button type="button" class="vbd-lb-close" id="vbdLbClose" aria-label="Sluiten">×</button>
@@ -157,10 +153,19 @@
 
   <nav class="vbd-subnav" id="vbdSubnav" aria-label="Secties van dit profiel">
     <a href="#vbdOverview" class="is-on" aria-current="true">Overzicht</a>
-    <a href="#vbdServices">Diensten &amp; prijzen</a>
+    <a href="#vbdRealisaties">Realisaties</a>
+    <a href="#vbdServices">Prijzen</a>
     <a href="#vbdReviews" hidden>Reviews</a>
-    <a href="#vbdAvail">Beschikbaarheid</a>
+    <a href="#vbdOverview">Over ons</a>
   </nav>
+
+  <section class="vbd-realisaties" id="vbdRealisaties" hidden>
+    <div class="vbd-real-head">
+      <h2 class="vbd-real-title">Realisaties</h2>
+      <button type="button" class="vbd-real-all" id="vbdAllPhotos">Bekijk alle <span id="vbdRealCount">0</span> →</button>
+    </div>
+    <div class="vbd-real-grid" id="vbdRealGrid"></div>
+  </section>
 
   <div class="vbd-layout">
     <div class="vbd-maincol">
@@ -703,7 +708,8 @@
       hero.alt = photos[i].alt || ('Projectfoto ' + (i + 1));
     }
     if (count) {
-      count.textContent = (i + 1) + ' / ' + photos.length;
+      var label = count.querySelector('span') || count;
+      label.textContent = (i + 1) + ' / ' + photos.length;
       count.hidden = photos.length < 2;
     }
     if (lbImg) {
@@ -723,45 +729,63 @@
     document.body.style.overflow = '';
   }
 
-  /* Marketplace-style: main 4:3 + 3 thumbs */
-  (function syncGalleryRail() {
-    var rail = document.getElementById('vbdGalleryRail');
-    if (!rail || !photos.length) return;
-    if (hero && photos[0]) {
-      hero.src = photos[0].src;
-      hero.alt = photos[0].alt || 'Projectfoto 1';
+  if (hero && photos[0]) {
+    hero.src = photos[0].src;
+    hero.alt = photos[0].alt || 'Projectfoto 1';
+  }
+  if (count) {
+    var countLabel = count.querySelector('span') || count;
+    countLabel.textContent = '1 / ' + photos.length;
+    count.hidden = photos.length < 2;
+  }
+
+  /* Realisaties: first two project photos as cards (no invented cities/m²) */
+  (function syncRealisaties() {
+    var grid = document.getElementById('vbdRealGrid');
+    var section = document.getElementById('vbdRealisaties');
+    var realCount = document.getElementById('vbdRealCount');
+    if (!grid || !section) return;
+    var projects = (VBD_CO && Array.isArray(VBD_CO.projects) && VBD_CO.projects.length)
+      ? VBD_CO.projects
+      : photos.map(function (ph) {
+          return { src: ph.src, title: ph.alt || 'Project', place: ph.place || '', size: ph.size || '' };
+        });
+    if (!projects.length) {
+      section.hidden = true;
+      return;
     }
-    if (count) {
-      count.textContent = '1 / ' + photos.length;
-      count.hidden = photos.length < 2;
-    }
-    rail.innerHTML = '';
-    var thumbCount = Math.min(3, Math.max(0, photos.length - 1));
-    var remaining = Math.max(0, photos.length - 1 - thumbCount);
-    for (var t = 0; t < thumbCount; t++) {
-      var idx = t + 1;
-      var ph = photos[idx];
+    section.hidden = false;
+    if (realCount) realCount.textContent = String(projects.length);
+    grid.innerHTML = '';
+    projects.slice(0, 2).forEach(function (proj, idx) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'vbd-rail-tile';
-      btn.setAttribute('data-jump', String(idx));
-      btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
+      btn.className = 'vbd-real-card';
+      btn.setAttribute('aria-label', proj.title || ('Project ' + (idx + 1)));
       var img = document.createElement('img');
-      img.src = ph.src;
+      img.src = proj.src || proj.image || '';
       img.alt = '';
       img.loading = 'lazy';
-      img.decoding = 'async';
-      btn.appendChild(img);
-      if (t === thumbCount - 1 && remaining > 0) {
-        btn.classList.add('is-more');
-        btn.setAttribute('data-more', '+' + remaining);
+      var copy = document.createElement('span');
+      copy.className = 'vbd-real-copy';
+      var name = document.createElement('span');
+      name.className = 'vbd-real-name';
+      name.textContent = proj.title || proj.name || 'Project';
+      copy.appendChild(name);
+      var metaBits = [];
+      if (proj.place) metaBits.push(proj.place);
+      if (proj.size) metaBits.push(proj.size);
+      if (metaBits.length) {
+        var meta = document.createElement('span');
+        meta.className = 'vbd-real-meta';
+        meta.textContent = metaBits.join(' · ');
+        copy.appendChild(meta);
       }
-      btn.addEventListener('click', function (jumpIdx) {
-        return function () { openLb(jumpIdx); };
-      }(idx));
-      rail.appendChild(btn);
-    }
-    rail.hidden = thumbCount === 0;
+      btn.appendChild(img);
+      btn.appendChild(copy);
+      btn.addEventListener('click', function () { openLb(idx + 1 < photos.length ? idx + 1 : idx); });
+      grid.appendChild(btn);
+    });
   })();
 
   var openGallery = document.getElementById('vbdOpenGallery');
@@ -2876,6 +2900,22 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
+  function placeLabel() {
+    if (co && (co.place || (co.location && co.location.gemeente))) {
+      return co.place || co.location.gemeente;
+    }
+    return 'Antwerpen';
+  }
+  function starRow(score) {
+    var n = parseFloat(String(score).replace(',', '.'));
+    if (!isFinite(n)) n = 0;
+    var html = '<span class="vbd-trust-stars" aria-hidden="true">';
+    for (var s = 1; s <= 5; s++) {
+      html += '<svg viewBox="0 0 24 24"><use href="#i-star"></use></svg>';
+    }
+    html += '</span>';
+    return html;
+  }
   window.vbdPaintTrustRow = function (reviewPack) {
     var row = document.getElementById('vbdTrustRow');
     var mark = document.getElementById('vbdTrustOpen');
@@ -2885,50 +2925,104 @@
     var count = reviewPack && reviewPack.count != null ? Number(reviewPack.count) : NaN;
     if (rating) {
       var ratingLabel = String(rating).replace('.', ',');
-      parts.push(
+      var block =
         '<a class="vbd-trust-item vbd-trust-rating" href="#vbdReviews">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
-          '<strong>' + esc(ratingLabel) + '</strong>' +
-        '</a>'
-      );
+          starRow(rating) +
+          '<strong>' + esc(ratingLabel) + '</strong>';
+      if (isFinite(count) && count > 0) {
+        block += '<span class="vbd-trust-reviews">(' + esc(String(count)) + ' reviews)</span>';
+      }
+      block += '</a>';
+      parts.push(block);
     }
-    if (isFinite(count) && count > 0) {
+    var place = placeLabel();
+    if (place) {
       parts.push(
-        '<a class="vbd-trust-item vbd-trust-reviews" href="#vbdReviews">' +
-          '<span>' + esc(String(count)) + (count === 1 ? ' review' : ' reviews') + '</span>' +
-        '</a>'
+        '<span class="vbd-trust-item vbd-trust-place">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"></use></svg>' +
+          '<span>' + esc(place) + '</span>' +
+        '</span>'
       );
     }
     var verified = isVerified();
     if (mark) mark.hidden = !verified;
-    if (verified) {
-      parts.push(
-        '<span class="vbd-trust-item vbd-trust-verified">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>' +
-          '<span>Geverifieerd bedrijf</span>' +
-        '</span>'
-      );
-    }
-    var years = yearsFromProfile();
-    if (years) {
-      parts.push(
-        '<span class="vbd-trust-item vbd-trust-years">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"></use></svg>' +
-          '<span>' + esc(String(years)) + ' jaar ervaring</span>' +
-        '</span>'
-      );
-    }
     var html = [];
-    parts.forEach(function (part, i) {
-      if (i) html.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
+    parts.forEach(function (part, idx) {
+      if (idx) html.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
       html.push(part);
     });
     row.innerHTML = html.join('');
     row.hidden = parts.length === 0;
   };
 
-  /* Paint after reviews script (same page) — uses stored pack when available. */
+  function paintMeta() {
+    var host = document.getElementById('vbdMeta');
+    if (!host) return;
+    var cards = [];
+    var rates = (co && co.rates) || [
+      { type: 'range', min: 160, max: 230, unit: '/m²' }
+    ];
+    var priceText = '';
+    if (rates && rates.length) {
+      var first = rates.filter(function (r) { return r && r.type === 'range' && r.min != null && r.max != null; })[0] || rates[0];
+      if (first && first.min != null && first.max != null) {
+        priceText = '€ ' + first.min + ' – € ' + first.max + (first.unit || '/m²');
+      } else if (first && first.amount != null) {
+        priceText = 'Vanaf € ' + first.amount;
+      }
+    }
+    if (priceText) {
+      cards.push(
+        '<div class="vbd-meta-card"><span class="vbd-meta-label">Richtprijs</span>' +
+        '<strong class="vbd-meta-value">' + esc(priceText) + '</strong></div>'
+      );
+    }
+    var avail = (co && co.availabilityLabel) || '';
+    var statusEl = document.querySelector('#vbdAvail .vbd-bookblock-status');
+    if (!avail && statusEl) {
+      var st = statusEl.textContent.trim();
+      if (st && /beschikbaar/i.test(st)) avail = 'Beschikbaar';
+    }
+    if (avail) {
+      cards.push(
+        '<div class="vbd-meta-card"><span class="vbd-meta-label">Beschikbaarheid</span>' +
+        '<strong class="vbd-meta-value is-avail"><span class="vbd-meta-dot" aria-hidden="true"></span>' +
+        esc(avail) + '</strong></div>'
+      );
+    }
+    var years = yearsFromProfile();
+    if (years) {
+      cards.push(
+        '<div class="vbd-meta-card"><span class="vbd-meta-label">Ervaring</span>' +
+        '<strong class="vbd-meta-value">' + esc(String(years)) + ' jaar</strong></div>'
+      );
+    }
+    host.innerHTML = cards.join('');
+    host.hidden = cards.length === 0;
+  }
+
+  function paintLead() {
+    var lead = document.getElementById('vbdLead');
+    if (!lead) return;
+    var text = '';
+    if (co && (co.tagline || co.specialtyLine || (co.story && co.story.intro))) {
+      text = co.tagline || co.specialtyLine || co.story.intro;
+    } else {
+      var about = document.querySelector('.vbd-about');
+      if (about) {
+        text = about.textContent.trim().split(/(?<=\.)\s+/)[0] || about.textContent.trim();
+      }
+    }
+    if (text && text.length > 150) {
+      text = text.slice(0, 147).replace(/\s+\S*$/, '') + '…';
+    }
+    lead.textContent = text;
+    lead.hidden = !text;
+  }
+
   window.vbdPaintTrustRow(window.__vbdReviewPack || null);
+  paintMeta();
+  paintLead();
 
   if (co) {
     if (co.name || co.displayName) {
@@ -2940,14 +3034,25 @@
       var cat = document.querySelector('[data-vbd-category]');
       if (cat) cat.textContent = co.primaryCategoryLabel || co.category;
     }
-    if (co.place || (co.location && co.location.gemeente)) {
-      var placeLabel = co.place || co.location.gemeente;
-      var place = document.querySelector('[data-vbd-place] span');
-      if (place) place.textContent = placeLabel;
-      var placeChip = document.querySelector('[data-vbd-place-chip]');
-      if (placeChip) placeChip.textContent = placeLabel;
-    }
     if (favBtn && co.slug) favBtn.setAttribute('data-slug', co.slug);
+    var compare = document.getElementById('vbdCompare');
+    if (compare && co.slug) compare.setAttribute('data-slug', co.slug);
+  }
+
+  var compareBtn = document.getElementById('vbdCompare');
+  if (compareBtn) {
+    compareBtn.addEventListener('click', function () {
+      try {
+        var key = 'elyan.compare.slugs';
+        var slug = compareBtn.getAttribute('data-slug') || 'noord-dakatelier';
+        var list = [];
+        try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { list = []; }
+        if (!Array.isArray(list)) list = [];
+        if (list.indexOf(slug) === -1) list.push(slug);
+        localStorage.setItem(key, JSON.stringify(list.slice(0, 4)));
+        compareBtn.textContent = 'Toegevoegd aan vergelijking';
+      } catch (err) {}
+    });
   }
 })();
 
