@@ -1022,7 +1022,12 @@ body.page-vbd.vbd-profile-v12 .vbd-real-title {
 }
 
 /* =========================================================
-   Body sections — same system as profile chrome (one whole)
+   Body sections — editorial hierarchy (hero + top language)
+   Level 0: company H1 (22)
+   Level 1: section title (20)
+   Level 2: panel metrics / prices (16–18)
+   Level 3: body copy (14.5)
+   Level 4: meta / labels (11–12.5)
    ========================================================= */
 body.vbd-profile-v12 .vbd-support,
 body.vbd-profile-v12 .vbd-maincol,
@@ -1042,9 +1047,9 @@ body.vbd-profile-v12 .vbd-support {
 body.vbd-profile-v12 .vbd-support > .vbd-support-item,
 body.page-vbd.vbd-profile-v12 .vbd-support > .vbd-support-item {
   margin: 0 !important;
-  padding: 1.15rem 0 1.25rem !important;
+  padding: 1.55rem 0 1.65rem !important;
   border: 0 !important;
-  border-top: 1px solid #DEDFD9 !important;
+  border-top: 1px solid rgba(222, 223, 217, 0.95) !important;
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -1052,24 +1057,31 @@ body.page-vbd.vbd-profile-v12 .vbd-support > .vbd-support-item {
 body.vbd-profile-v12 .vbd-support > .vbd-support-item:first-child,
 body.page-vbd.vbd-profile-v12 .vbd-support > .vbd-support-item:first-child {
   border-top: 0 !important;
-  padding-top: 0.35rem !important;
+  padding-top: 0.55rem !important;
 }
 
-/* Shared section hierarchy: olive eyebrow → compact title → muted lead */
+/* Eyebrow = marketplace / hero kicker */
 body.vbd-profile-v12 .vbd-sec-eyebrow,
 body.vbd-profile-v12 .vk-pro-section-kicker,
-body.page-vbd.vbd-profile-v12 .vbd-sec-eyebrow {
+body.page-vbd.vbd-profile-v12 .vbd-sec-eyebrow,
+body.page-vbd.vbd-profile-v12 .vbd-band .vbd-sec-kicker,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-sec-kicker {
   display: block !important;
-  margin: 0 0 0.35rem !important;
+  margin: 0 0 0.4rem !important;
   padding: 0 !important;
-  color: #414932 !important;
+  color: #4f5c38 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 10.5px !important;
+  font-size: 11px !important;
   font-weight: 700 !important;
-  letter-spacing: 1.2px !important;
+  letter-spacing: 0.14em !important;
   line-height: 1.2 !important;
   text-transform: uppercase !important;
 }
+body.vbd-profile-v12 .vbd-sec-eyebrow--on-dark {
+  color: #9aaa7a !important;
+}
+
+/* Section title — clear anchor under company name */
 body.vbd-profile-v12 .vbd-sec-title,
 body.vbd-profile-v12 .vbd-svc-title,
 body.vbd-profile-v12 .vbd-about-block .vbd-sec-kicker,
@@ -1079,24 +1091,28 @@ body.vbd-profile-v12 .lab-section h2.vbd-sec-title,
 body.page-vbd.vbd-profile-v12 .vbd-sec-title,
 body.page-vbd.vbd-profile-v12 .vbd-svc-title,
 body.page-vbd.vbd-profile-v12 .vbd-about-block .vbd-sec-kicker,
-body.page-vbd.vbd-profile-v12 .vbd-ov-main .vbd-sec-kicker {
-  margin: 0 0 0.45rem !important;
+body.page-vbd.vbd-profile-v12 .vbd-ov-main .vbd-sec-kicker,
+body.page-vbd.vbd-profile-v12 .vbd-band .vbd-sec-lead {
+  margin: 0 0 0.55rem !important;
   color: #242522 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 17px !important;
+  font-size: 20px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
-  line-height: 1.25 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.2 !important;
   text-transform: none !important;
+}
+body.vbd-profile-v12 .vbd-sec-title--on-dark {
+  color: #fff !important;
 }
 body.vbd-profile-v12 .vbd-sec-subtitle,
 body.vbd-profile-v12 .lab-subhead {
-  margin: 1rem 0 0.55rem !important;
+  margin: 1.15rem 0 0.6rem !important;
   color: #242522 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 14.5px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.015em !important;
   line-height: 1.3 !important;
 }
 body.vbd-profile-v12 .vbd-sec-lead,
@@ -1105,13 +1121,14 @@ body.vbd-profile-v12 .vbd-svc-intro .vbd-sec-lead,
 body.page-vbd.vbd-profile-v12 .vbd-sec-lead,
 body.page-vbd.vbd-profile-v12 .vbd-offer .vbd-expertise > .vbd-sec-lead,
 body.page-vbd.vbd-profile-v12 .vbd-offer .vbd-rates > .vbd-sec-lead {
-  margin: 0 0 0.85rem !important;
+  margin: 0 0 0.95rem !important;
   color: #686A64 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
   letter-spacing: 0 !important;
   line-height: 1.45 !important;
+  max-width: 36em;
 }
 
 /* Kill legacy decorative title rules */
@@ -1124,45 +1141,84 @@ body.page-vbd.vbd-profile-v12 .vbd-svc-title::after {
   content: none !important;
 }
 
+/* Shared content panel = bookblock language */
+body.vbd-profile-v12 .vbd-panel,
+body.vbd-profile-v12 .vbd-svc-grid,
+body.vbd-profile-v12 .vbd-rates-list,
+body.vbd-profile-v12 .lab-glance,
+body.vbd-profile-v12 .lab-facts {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 1px solid #DEDFD9 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
 /* ---- Overzicht / about ---- */
 body.vbd-profile-v12 .vbd-about-block .vbd-sec-head,
 body.page-vbd.vbd-profile-v12 .vbd-about-block .vbd-sec-head {
-  margin: 0 0 0.55rem !important;
+  margin: 0 0 0.75rem !important;
 }
 body.vbd-profile-v12 .vbd-about-block .vbd-fold-summary,
 body.vbd-profile-v12 .vbd-about-block .vbd-fold-hint,
 body.page-vbd.vbd-profile-v12 .vbd-about-block .vbd-fold-summary {
   display: none !important;
 }
+body.vbd-profile-v12 .vbd-panel .vbd-about,
 body.vbd-profile-v12 .vbd-about,
 body.vbd-profile-v12 .vk-pro-lead,
 body.page-vbd.vbd-profile-v12 .vbd-about-block .vbd-about,
 body.page-vbd.vbd-profile-v12 .vbd-about {
-  max-width: 40rem;
+  max-width: none;
   margin: 0 !important;
-  color: #686A64 !important;
+  padding: 1rem 1rem 0.85rem !important;
+  color: #3d3d3d !important;
   font-family: var(--booking-sans) !important;
-  font-size: 14px !important;
+  font-size: 15px !important;
   font-weight: 400 !important;
-  line-height: 1.55 !important;
+  line-height: 1.6 !important;
 }
-body.vbd-profile-v12 .vbd-about-block .vbd-facts,
-body.vbd-profile-v12 .lab-glance,
-body.vbd-profile-v12 .lab-facts {
-  margin: 1rem 0 0 !important;
+body.vbd-profile-v12 .vbd-fact-chips {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 0 !important;
   padding: 0 !important;
-  border: 1px solid #DEDFD9 !important;
-  border-radius: 8px !important;
-  background: #fff !important;
-  box-shadow: none !important;
-  overflow: hidden;
+  list-style: none;
+  border-top: 1px solid #DEDFD9;
+}
+body.vbd-profile-v12 .vbd-fact-chips li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  padding: 0.8rem 0.85rem;
+  border-right: 1px solid #DEDFD9;
+}
+body.vbd-profile-v12 .vbd-fact-chips li:last-child { border-right: 0; }
+body.vbd-profile-v12 .vbd-fact-chips span {
+  color: #686A64;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body.vbd-profile-v12 .vbd-fact-chips strong {
+  color: #242522;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
 }
 body.vbd-profile-v12 .lab-glance {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  margin-top: 0.85rem !important;
 }
 body.vbd-profile-v12 .lab-glance > div {
-  padding: 0.75rem 0.85rem !important;
+  padding: 0.85rem 0.9rem !important;
   border-right: 1px solid #DEDFD9 !important;
   border-bottom: 1px solid #DEDFD9 !important;
   background: transparent !important;
@@ -1171,58 +1227,68 @@ body.vbd-profile-v12 .lab-glance > div:nth-child(2n) { border-right: 0 !importan
 body.vbd-profile-v12 .lab-glance > div:nth-last-child(-n+2) { border-bottom: 0 !important; }
 body.vbd-profile-v12 .lab-glance span {
   display: block;
-  margin: 0 0 0.25rem !important;
+  margin: 0 0 0.28rem !important;
   color: #686A64 !important;
   font-size: 10.5px !important;
   font-weight: 600 !important;
-  letter-spacing: 0.06em !important;
+  letter-spacing: 0.08em !important;
   text-transform: uppercase !important;
 }
 body.vbd-profile-v12 .lab-glance strong {
   color: #242522 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 14px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.015em !important;
 }
 body.vbd-profile-v12 .lab-glance .is-price strong {
   color: #414932 !important;
-  font-size: 14px !important;
+  font-size: 16px !important;
 }
 
 /* ---- Diensten ---- */
 body.vbd-profile-v12 .vbd-offer > .vbd-sec-head { display: none !important; }
 body.vbd-profile-v12 .vbd-svc-intro {
   display: block !important;
-  margin: 0 0 0.75rem !important;
+  margin: 0 0 0.85rem !important;
 }
 body.vbd-profile-v12 .vbd-expertise .vbd-svc-grid,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-grid {
-  gap: 0.4rem !important;
+  display: block !important;
+  gap: 0 !important;
+}
+body.vbd-profile-v12 .vbd-expertise .vbd-svc-li {
+  margin: 0 !important;
+  border-bottom: 1px solid #DEDFD9 !important;
+}
+body.vbd-profile-v12 .vbd-expertise .vbd-svc-li:last-child {
+  border-bottom: 0 !important;
 }
 body.vbd-profile-v12 .vbd-expertise .vbd-svc-item,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item.is-on,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item[aria-pressed="true"],
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item:hover {
-  min-height: 46px !important;
-  padding: 0.7rem 0.85rem !important;
-  border: 1px solid #DEDFD9 !important;
-  border-radius: 8px !important;
+  min-height: 52px !important;
+  padding: 0.85rem 1rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
   background: #fff !important;
   color: #242522 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 13.5px !important;
+  font-size: 14.5px !important;
   font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
   box-shadow: none !important;
   outline: 0 !important;
+  box-shadow: inset 3px 0 0 transparent !important;
 }
 body.vbd-profile-v12 .vbd-expertise .vbd-svc-item.is-on,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item.is-on,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item[aria-pressed="true"] {
-  border-color: #A5B18A !important;
-  background: rgba(165, 177, 138, 0.12) !important;
+  background: #F7F8F4 !important;
   color: #414932 !important;
+  box-shadow: inset 3px 0 0 #6c7c3b !important;
 }
 body.vbd-profile-v12 .vbd-expertise .vbd-svc-arrow,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-arrow {
@@ -1234,35 +1300,40 @@ body.vbd-profile-v12 .vbd-svc-detail-inner,
 body.page-vbd.vbd-profile-v12 .vbd-svc-detail-inner {
   border: 0 !important;
   border-radius: 0 !important;
-  background: transparent !important;
+  background: #F7F8F4 !important;
   box-shadow: none !important;
+}
+body.vbd-profile-v12 .vbd-svc-detail-inner {
+  padding: 0.85rem 1rem 1rem !important;
+  border-top: 1px solid #DEDFD9 !important;
 }
 body.vbd-profile-v12 .vbd-svc-detail-title {
   color: #242522 !important;
-  font-size: 14px !important;
+  font-size: 14.5px !important;
   font-weight: 700 !important;
 }
 body.vbd-profile-v12 .vbd-svc-detail-text {
   color: #686A64 !important;
-  font-size: 13.5px !important;
-  line-height: 1.5 !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
 }
 body.vbd-profile-v12 .vbd-expertise-urgent {
   margin-top: 0.85rem !important;
-  padding: 0.75rem 0.85rem !important;
+  padding: 0.9rem 1rem !important;
   border: 1px solid #DEDFD9 !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   background: #fff !important;
 }
 body.vbd-profile-v12 .vbd-expertise-urgent-q {
   margin: 0 0 0.35rem !important;
   color: #242522 !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
 }
 body.vbd-profile-v12 .vbd-expertise-urgent-link {
   color: #414932 !important;
-  font-size: 13px !important;
+  font-size: 13.5px !important;
   font-weight: 600 !important;
 }
 body.vbd-profile-v12 .lab-strength {
@@ -1277,20 +1348,15 @@ body.vbd-profile-v12 .lab-strength {
 /* ---- Prijzen / richtprijzen ---- */
 body.vbd-profile-v12 .vbd-rates,
 body.page-vbd.vbd-profile-v12 .vbd-offer .vbd-rates {
-  margin-top: 1.15rem !important;
-  padding-top: 1.15rem !important;
+  margin-top: 1.55rem !important;
+  padding-top: 1.55rem !important;
   border-top: 1px solid #DEDFD9 !important;
   background: transparent !important;
 }
 body.vbd-profile-v12 .vbd-rates-sub { display: none !important; }
 body.vbd-profile-v12 .vbd-rates-list,
 body.page-vbd.vbd-profile-v12 .vbd-rates-list {
-  margin: 0.15rem 0 0 !important;
-  padding: 0 !important;
-  border: 1px solid #DEDFD9 !important;
-  border-radius: 8px !important;
-  background: #fff !important;
-  overflow: hidden;
+  margin: 0.2rem 0 0 !important;
   list-style: none;
 }
 body.vbd-profile-v12 .vbd-rates-item,
@@ -1311,10 +1377,10 @@ body.page-vbd.vbd-profile-v12 .vbd-rates-row {
   display: flex !important;
   align-items: flex-start !important;
   justify-content: space-between !important;
-  gap: 0.75rem !important;
+  gap: 0.85rem !important;
   width: 100% !important;
   margin: 0 !important;
-  padding: 0.8rem 0.85rem !important;
+  padding: 0.95rem 1rem !important;
   border: 0 !important;
   background: transparent !important;
   text-align: left !important;
@@ -1324,7 +1390,7 @@ body.page-vbd.vbd-profile-v12 .vbd-rates-name {
   margin: 0 !important;
   color: #242522 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 13.5px !important;
+  font-size: 14.5px !important;
   font-weight: 600 !important;
   letter-spacing: -0.01em !important;
   line-height: 1.3 !important;
@@ -1334,17 +1400,17 @@ body.vbd-profile-v12 .vbd-rates-vat,
 body.page-vbd.vbd-profile-v12 .vbd-rates-cond,
 body.page-vbd.vbd-profile-v12 .vbd-rates-vat {
   color: #686A64 !important;
-  font-size: 12px !important;
+  font-size: 12.5px !important;
   font-weight: 400 !important;
   line-height: 1.35 !important;
 }
 body.vbd-profile-v12 .vbd-rates-amount,
 body.page-vbd.vbd-profile-v12 .vbd-rates-amount {
-  color: #242522 !important;
+  color: #414932 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 14.5px !important;
+  font-size: 17px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
+  letter-spacing: -0.02em !important;
   white-space: nowrap !important;
 }
 body.vbd-profile-v12 .vbd-rates-unit,
@@ -1355,31 +1421,35 @@ body.page-vbd.vbd-profile-v12 .vbd-rates-unit {
 }
 body.vbd-profile-v12 .vbd-rates-more,
 body.page-vbd.vbd-profile-v12 .vbd-rates-more {
-  margin-top: 0.75rem !important;
+  margin-top: 0.85rem !important;
   color: #414932 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 13px !important;
+  font-size: 13.5px !important;
   font-weight: 600 !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px !important;
+  text-decoration: none !important;
   background: transparent !important;
   border: 0 !important;
 }
-body.vbd-profile-v12 .vbd-rates-disclaimer,
-body.vbd-profile-v12 .vbd-contact-bar-note {
-  margin-top: 0.65rem !important;
+body.vbd-profile-v12 .vbd-rates-more span::after {
+  content: " →";
+}
+body.vbd-profile-v12 .vbd-rates-disclaimer {
+  margin-top: 0.75rem !important;
   color: #686A64 !important;
   font-size: 12.5px !important;
   line-height: 1.45 !important;
 }
 
 /* ---- Google reviews ---- */
+body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-head {
+  margin: 0 0 0.85rem !important;
+}
 body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score,
 body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score {
   display: flex !important;
   align-items: center !important;
-  gap: 0.45rem !important;
-  margin: 0.35rem 0 0.2rem !important;
+  gap: 0.55rem !important;
+  margin: 0.15rem 0 0.25rem !important;
 }
 body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars,
 body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars {
@@ -1387,93 +1457,145 @@ body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars {
 }
 body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars svg,
 body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars svg {
-  width: 14px !important;
-  height: 14px !important;
+  width: 16px !important;
+  height: 16px !important;
   color: #E8B83D !important;
 }
 body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score strong,
-body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score strong {
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score strong,
+body.vbd-profile-v12 .lab-google-score {
   color: #242522 !important;
   font-family: var(--booking-sans) !important;
-  font-size: 15px !important;
+  font-size: 22px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.015em !important;
+  letter-spacing: -0.03em !important;
+  line-height: 1 !important;
 }
 body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-source,
 body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-source,
 body.vbd-profile-v12 .lab-google .lab-hint {
-  margin: 0 0 0.55rem !important;
+  margin: 0 0 0.85rem !important;
   color: #686A64 !important;
-  font-size: 12.5px !important;
-  font-weight: 400 !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
 }
-body.vbd-profile-v12 .vbd-reviews-band .vbd-fold-nested,
-body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-fold-nested {
-  margin: 0.55rem 0 0 !important;
-  padding: 0.55rem 0 0 !important;
-  border-top: 1px solid #DEDFD9 !important;
-  background: transparent !important;
-}
+body.vbd-profile-v12 .vbd-reviews-preview-label,
 body.vbd-profile-v12 .vbd-reviews-band .vbd-fold-title,
 body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-fold-title {
+  margin: 0 0 0.55rem !important;
   color: #242522 !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+body.vbd-profile-v12 .vbd-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 body.vbd-profile-v12 .vbd-review,
 body.page-vbd.vbd-profile-v12 .vbd-review,
 body.vbd-profile-v12 .lab-review {
-  margin: 0 0 0.75rem !important;
-  padding: 0.75rem 0.85rem !important;
+  margin: 0 !important;
+  padding: 0.9rem 1rem !important;
   border: 1px solid #DEDFD9 !important;
-  border-radius: 8px !important;
+  border-radius: 10px !important;
   background: #fff !important;
 }
-body.vbd-profile-v12 .vbd-review:last-child,
-body.page-vbd.vbd-profile-v12 .vbd-review:last-child {
-  margin-bottom: 0 !important;
+body.vbd-profile-v12 .vbd-review-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
 }
 body.vbd-profile-v12 .vbd-review-name,
 body.page-vbd.vbd-profile-v12 .vbd-review-name {
   margin: 0 !important;
   color: #242522 !important;
-  font-size: 13.5px !important;
+  font-size: 14px !important;
   font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
 }
 body.vbd-profile-v12 .vbd-review-text,
 body.page-vbd.vbd-profile-v12 .vbd-review-text {
-  margin: 0.35rem 0 0 !important;
+  margin: 0.4rem 0 0 !important;
   color: #686A64 !important;
-  font-size: 13.5px !important;
-  line-height: 1.5 !important;
-}
-body.vbd-profile-v12 .lab-google-score {
-  color: #242522 !important;
-  font-family: var(--booking-sans) !important;
-  font-size: 15px !important;
-  font-weight: 700 !important;
+  font-size: 14px !important;
+  line-height: 1.55 !important;
 }
 
-/* ---- Contact ---- */
+/* ---- Werkgebied ---- */
+body.vbd-profile-v12 .vbd-band .vbd-area-place {
+  margin: 0.35rem 0 0.85rem !important;
+  padding: 0.85rem 1rem !important;
+  border: 1px solid #DEDFD9 !important;
+  border-radius: 10px !important;
+  background: #fff !important;
+}
+body.vbd-profile-v12 .vbd-band .vbd-area-region {
+  margin: 0 !important;
+  color: #242522 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+body.vbd-profile-v12 .vbd-band .vbd-area-place-sub {
+  margin: 0.15rem 0 0 !important;
+  color: #686A64 !important;
+  font-size: 12.5px !important;
+}
+
+/* ---- Contact — dark panel like header / hero chrome ---- */
 body.vbd-profile-v12 .vbd-contact-bar {
+  display: block;
+}
+body.vbd-profile-v12 .vbd-contact-panel {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1rem;
+  padding: 1.15rem 1.05rem 1.2rem;
+  border: 0;
+  border-radius: 10px;
+  background: #292929;
+}
+body.vbd-profile-v12 .vbd-contact-bar-note {
+  margin: 0 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+body.vbd-profile-v12 .vbd-contact-bar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 body.vbd-profile-v12 .vbd-contact-bar-cta,
 body.vbd-profile-v12 .vbd-contact-bar .vbd-btn-primary {
+  min-height: 46px !important;
   border: 0 !important;
   border-radius: 9px !important;
-  background: #414932 !important;
+  background: #6c7c3b !important;
   color: #fff !important;
-  font-size: 13.5px !important;
+  font-size: 14.5px !important;
   font-weight: 600 !important;
   box-shadow: none !important;
 }
 body.vbd-profile-v12 .vbd-contact-bar-call {
-  color: #414932 !important;
-  font-size: 13px !important;
+  color: #9aaa7a !important;
+  font-size: 13.5px !important;
   font-weight: 600 !important;
+  text-decoration: none !important;
+}
+
+@media (max-width: 359px) {
+  body.vbd-profile-v12 .vbd-fact-chips {
+    grid-template-columns: 1fr;
+  }
+  body.vbd-profile-v12 .vbd-fact-chips li {
+    border-right: 0;
+    border-bottom: 1px solid #DEDFD9;
+  }
+  body.vbd-profile-v12 .vbd-fact-chips li:last-child { border-bottom: 0; }
 }
 
 /* Live slug profiles */
@@ -1485,28 +1607,53 @@ body.page-vakmannen.vbd-profile-v12 .vk-pro-hero { display: none !important; }
 body.page-vakmannen.vbd-profile-v12 .lab-wrap.vk-pro-body {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 0.35rem var(--vbd-pad) 2rem;
+  padding: 0.55rem var(--vbd-pad) 2rem;
 }
 body.page-vakmannen.vbd-profile-v12 .lab-section {
-  padding: 1.15rem 0 1.25rem !important;
+  padding: 1.55rem 0 1.65rem !important;
   border: 0 !important;
   border-top: 1px solid #DEDFD9 !important;
   background: transparent !important;
 }
 body.page-vakmannen.vbd-profile-v12 .lab-section:first-child {
   border-top: 0 !important;
-  padding-top: 0.35rem !important;
+  padding-top: 0.55rem !important;
 }
 body.page-vakmannen.vbd-profile-v12 .lab-section h2,
 body.page-vakmannen.vbd-profile-v12 .lab-section h2.vbd-sec-title {
-  font-size: 17px !important;
+  font-size: 20px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.01em !important;
+  letter-spacing: -0.025em !important;
   color: #242522 !important;
 }
-body.page-vakmannen.vbd-profile-v12 .vk-pro-lead,
+body.page-vakmannen.vbd-profile-v12 .vk-pro-lead {
+  color: #3d3d3d !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+}
 body.page-vakmannen.vbd-profile-v12 .lab-section p {
   color: #686A64 !important;
   font-size: 14px !important;
   line-height: 1.55 !important;
+}
+body.page-vakmannen.vbd-profile-v12 .lab-side-sticky,
+body.page-vakmannen.vbd-profile-v12 #lab-contact {
+  margin-top: 0.5rem;
+  padding: 1.15rem 1.05rem 1.2rem !important;
+  border-radius: 10px !important;
+  background: #292929 !important;
+  color: #fff !important;
+}
+body.page-vakmannen.vbd-profile-v12 #lab-contact .vk-pro-side-kicker,
+body.page-vakmannen.vbd-profile-v12 #lab-contact .vbd-sec-eyebrow {
+  color: #9aaa7a !important;
+}
+body.page-vakmannen.vbd-profile-v12 #lab-contact h3 {
+  color: #fff !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+}
+body.page-vakmannen.vbd-profile-v12 #lab-contact p {
+  color: rgba(255, 255, 255, 0.72) !important;
 }
