@@ -1979,20 +1979,18 @@
 
   function mosaicHtml(imgs) {
     if (!imgs.length) return '';
-    var side = imgs.slice(1, 3).map(function (src, idx) {
-      var n = idx + 1;
+    var cards = imgs.map(function (src, idx) {
       return (
-        '<button type="button" data-gallery-open="' + n + '" aria-label="Bekijk foto ' + (n + 1) + '">' +
-          '<img src="' + esc(src) + '" alt="Projectfoto ' + (n + 1) + '" loading="lazy" decoding="async">' +
+        '<button type="button" class="vbd-mosaic-card" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="Projectfoto ' + (idx + 1) + '"' +
+            (idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"') +
+            ' decoding="async">' +
         '</button>'
       );
     }).join('');
     return (
       '<section class="vbd-mosaic" aria-label="Projectfoto\'s">' +
-        '<button type="button" class="vbd-mosaic-main" data-gallery-open="0" aria-label="Bekijk foto 1">' +
-          '<img src="' + esc(imgs[0]) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
-        '</button>' +
-        (side ? '<div class="vbd-mosaic-side">' + side + '</div>' : '') +
+        '<div class="vbd-mosaic-track">' + cards + '</div>' +
         '<button type="button" class="vbd-photo-count" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photos"></use></svg>' +
           '<span>1 / ' + imgs.length + '</span>' +

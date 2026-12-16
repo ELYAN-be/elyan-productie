@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-21">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-22">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -119,10 +119,7 @@
   </header>
 
   <section class="vbd-mosaic" id="vbdPhotos" aria-label="Projectfoto's">
-    <button type="button" class="vbd-mosaic-main" id="vbdMosaicMain" aria-label="Bekijk foto 1">
-      <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
-    </button>
-    <div class="vbd-mosaic-side" id="vbdMosaicSide"></div>
+    <div class="vbd-mosaic-track" id="vbdMosaicTrack"></div>
     <button type="button" class="vbd-photo-count" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
       <span id="vbdCount">1 / 5</span>
@@ -693,9 +690,7 @@
 
   var i = 0;
   var mosaic = document.getElementById('vbdPhotos');
-  var mainBtn = document.getElementById('vbdMosaicMain');
-  var mainImg = document.getElementById('vbdHero');
-  var side = document.getElementById('vbdMosaicSide');
+  var track = document.getElementById('vbdMosaicTrack');
   var count = document.getElementById('vbdCount');
   var openGallery = document.getElementById('vbdOpenGallery');
   var lb = document.getElementById('vbdLightbox');
@@ -724,65 +719,63 @@
     document.body.style.overflow = '';
   }
 
-  function paintMosaic(start) {
+  function syncCountFromScroll() {
+    if (!track || !photos.length) return;
+    var cards = track.querySelectorAll('.vbd-mosaic-card');
+    if (!cards.length) return;
+    var left = track.scrollLeft;
+    var best = 0;
+    var bestDist = Infinity;
+    for (var c = 0; c < cards.length; c++) {
+      var dist = Math.abs(cards[c].offsetLeft - left);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = c;
+      }
+    }
+    i = best;
+    if (count) count.textContent = (best + 1) + ' / ' + photos.length;
+  }
+
+  function paintMosaic() {
     if (!photos.length) {
       if (mosaic) mosaic.hidden = true;
       return;
     }
     if (mosaic) mosaic.hidden = false;
-    var base = ((start == null ? i : start) + photos.length) % photos.length;
-    i = base;
-    var main = photos[base];
-    if (mainImg && main) {
-      mainImg.src = main.src;
-      mainImg.alt = main.alt || ('Projectfoto ' + (base + 1));
-    }
-    if (mainBtn) {
-      mainBtn.setAttribute('aria-label', 'Bekijk foto ' + (base + 1));
-      mainBtn.onclick = function () { openLb(base); };
-    }
-    if (side) {
-      side.innerHTML = '';
-      for (var s = 1; s <= 2; s++) {
-        if (photos.length <= s) break;
-        var idx = (base + s) % photos.length;
-        var ph = photos[idx];
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
-        var img = document.createElement('img');
-        img.src = ph.src;
-        img.alt = ph.alt || ('Projectfoto ' + (idx + 1));
+    if (!track) return;
+    track.innerHTML = '';
+    photos.forEach(function (ph, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'vbd-mosaic-card';
+      btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
+      var img = document.createElement('img');
+      img.src = ph.src;
+      img.alt = ph.alt || ('Projectfoto ' + (idx + 1));
+      if (idx === 0) img.fetchPriority = 'high';
+      else {
         img.loading = 'lazy';
         img.decoding = 'async';
-        btn.appendChild(img);
-        (function (photoIndex) {
-          btn.addEventListener('click', function () { openLb(photoIndex); });
-        })(idx);
-        side.appendChild(btn);
       }
-    }
-    if (count) count.textContent = (base + 1) + ' / ' + photos.length;
+      btn.appendChild(img);
+      btn.addEventListener('click', function () { openLb(idx); });
+      track.appendChild(btn);
+    });
+    if (count) count.textContent = '1 / ' + photos.length;
     if (openGallery) openGallery.hidden = false;
   }
-  paintMosaic(0);
+  paintMosaic();
 
-  /* Swipe mosaic to advance the photo window */
-  if (mosaic && photos.length > 1) {
-    var touchX = 0;
-    var swiped = false;
-    mosaic.addEventListener('touchstart', function (e) {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      touchX = e.changedTouches[0].clientX;
-      swiped = false;
+  if (track && photos.length > 1) {
+    var scrollTimer = null;
+    track.addEventListener('scroll', function () {
+      if (scrollTimer) clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(syncCountFromScroll, 60);
     }, { passive: true });
-    mosaic.addEventListener('touchend', function (e) {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      var dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) < 40) return;
-      swiped = true;
-      paintMosaic(i + (dx < 0 ? 1 : -1));
-    }, { passive: true });
+  }
+  if (openGallery) {
+    openGallery.addEventListener('click', function () { openLb(i); });
   }
 
   /* Realisaties: first two project photos as cards (no invented cities/m²) */
