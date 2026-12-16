@@ -28,7 +28,7 @@ assert.ok(html.indexOf('homepage-marketplace-embed.css') >= 0, 'embed CSS linked
 assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked');
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
-assert.ok(css.indexOf('--hp-mp-section: #F3F1EC') >= 0, 'warm neutral section surface');
+assert.ok(css.indexOf('--hp-mp-section: #F5F5F4') >= 0, 'white-grey section surface');
 assert.ok(html.indexOf('hp-mp-curve-top') >= 0, 'subtle outward curve SVG');
 assert.ok(css.indexOf('.hp-mp-curve-top') >= 0, 'curve top styles');
 assert.ok(css.indexOf('hp-mp-curve-h') >= 0, 'curve height token');

@@ -32,11 +32,11 @@ body.hp-v3 {
 }
 
 html:has(body.hp-v3) {
-  background: #F3F1EC;
+  background: #F5F5F4;
 }
 
 body.hp-v3.hp-hero-dark-live {
-  background: #F3F1EC;
+  background: #F5F5F4;
 }
 
 body.hp-v3 .hp-container {
@@ -481,7 +481,7 @@ body.hp-v3 .hp-hero {
   padding: 0;
   overflow: clip;
   /* Match marketplace warm neutral so the short join lands cleanly */
-  background: #F3F1EC;
+  background: #F5F5F4;
   color: #fff;
   /* Tall photo plane, nudged up so marketplace peeks sooner */
   min-height: 88svh;
@@ -513,7 +513,7 @@ body.hp-v3 .hp-hero-stage {
   min-height: 100%;
   margin: 0;
   pointer-events: none;
-  background: #F3F1EC;
+  background: #F5F5F4;
 }
 
 body.hp-v3 .hp-hero-photo {

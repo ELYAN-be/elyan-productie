@@ -11,7 +11,7 @@
   --hp-mp-avail: #2F7A3E;
   --hp-mp-white: #FFFFFF;
   --hp-mp-line: #E8E8E4;
-  --hp-mp-section: #F3F1EC;
+  --hp-mp-section: #F5F5F4;
   --hp-mp-curve-h: clamp(1.15rem, 2.8vw, 1.55rem);
   /* Match body.hp-v3 .hp-container gutters so first card aligns with title */
   --hp-mp-gutter: 1.25rem;

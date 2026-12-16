@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` are **FINAL and IMMUTABLE** as owner-approved (Dec 16, 2026 definitive card concept): premium vertical 4:3 photo cards on warm `#F3F1EC`, location chip on photo, name+rating row, middot specialties, reliable availability, price foot with `Bekijk profiel →`.
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` are **FINAL and IMMUTABLE** as owner-approved (Dec 16, 2026 definitive card concept): premium vertical 4:3 photo cards on white-grey `#F5F5F4`, location chip on photo, name+rating row, middot specialties, reliable availability, price foot with `Bekijk profiel →`.
 
 This overrides generic redesign, polish, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
@@ -14,7 +14,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 ## Locked visual direction
 
 - Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border; **no heavy shadows / no left brand glow**.
-- Section `--hp-mp-section: #F3F1EC`; subtle outward handoff via `.hp-mp-curve-top` SVG (dark slightly longer in the middle; no dissolve, mist, waves, or hero clip-path). Tight padding above the section intro.
+- Section `--hp-mp-section: #F5F5F4`; subtle outward handoff via `.hp-mp-curve-top` SVG (dark slightly longer in the middle; no dissolve, mist, waves, or hero clip-path). Tight padding above the section intro.
 - Intro: olive kicker `VAKBEDRIJVEN`; title `Ontdek top vakbedrijven` (compact editorial scale); lead `Vind een vakbedrijf voor jouw renovatie.`; link `Bekijk alle →` on the right; **no** demo note.
 - Photo: `.vk-fav` top-right; **no** visible “Voorbeeld” chip; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
 - Body: balanced padding (~1rem) and calm vertical rhythm. `.vk-title-row` — uppercase muted-olive `.vk-trade` (`#4f5c38`) tight above dominant name; then clearer space before specialties; name + verify; rating top-right (star/score + compact reviews).
