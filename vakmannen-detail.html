@@ -20,10 +20,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/styles.css">
+<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/partner-lab.css">
 <link rel="stylesheet" href="/css/vakmannen.css">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-1">
 </head>
-<body class="page-partner-lab page-vakmannen">
+<body class="page-partner-lab page-vakmannen hp-v3 vbd-profile-v12">
 <a href="#main" class="skip-link">Ga naar inhoud</a>
 
 <svg style="display:none" aria-hidden="true"><defs>
@@ -35,15 +37,35 @@
 </defs></svg>
 
 <header class="site-header" id="siteHeader">
-  <div class="container header-inner">
-    <a href="/" class="logo"><svg class="icon"><use href="#i-logo"></use></svg> ELYAN</a>
-    <nav class="nav-links" aria-label="Hoofdnavigatie">
-      <a href="/#waarom">Waarom ELYAN</a>
-      <a href="/vakmannen">Vakmannen</a>
+  <div class="hp-container hp-header-inner">
+    <a href="/" class="logo"><svg class="icon" aria-hidden="true"><use href="#i-logo"></use></svg>ELYAN</a>
+    <nav class="hp-nav" aria-label="Hoofdnavigatie">
+      <a href="/vakmannen">Vind een vakman</a>
       <a href="/over-ons.html">Over ELYAN</a>
-      <a href="/contact.html">Contact</a>
+      <a class="hp-nav-pro" href="/partners">Ik ben een vakbedrijf</a>
     </nav>
-    <a href="/#top" class="btn btn-primary btn-sm">Start gratis</a>
+    <div class="hp-header-actions">
+      <button type="button" class="hp-lang-btn" id="hpLangBtn" aria-label="Taal kiezen" aria-haspopup="listbox">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.8 3.8 5.8 3.8 9s-1.3 6.2-3.8 9c-2.5-2.8-3.8-5.8-3.8-9S9.5 5.8 12 3z" stroke-linejoin="round"/></svg>
+        <svg class="hp-lang-caret" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="hp-login-link" href="/professionals/login" aria-label="Account">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="8" r="3.5"/><path d="M5.5 19.2c1.6-2.6 3.9-4 6.5-4s4.9 1.4 6.5 4" stroke-linecap="round"/></svg>
+      </a>
+      <button type="button" class="hp-menu-btn" id="hpMenuBtn" aria-expanded="false" aria-controls="hpMobileNav" aria-label="Menu openen">
+        <span class="hp-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="hp-menu-label" data-label-closed="Menu" data-label-open="Sluiten">Menu</span>
+      </button>
+    </div>
+  </div>
+  <div class="hp-mobile-nav" id="hpMobileNav">
+    <a href="/">Home</a>
+    <a href="/vakmannen">Vind een vakman</a>
+    <a href="/vakmannen?favorieten=1">Favorieten</a>
+    <a href="/over-ons.html">Over ELYAN</a>
+    <a class="hp-nav-pro" href="/partners">Ik ben een vakbedrijf</a>
+    <a href="/professionals/login">Account</a>
+    <a class="btn btn-primary" href="/vakmannen">Vind vakmannen</a>
   </div>
 </header>
 
