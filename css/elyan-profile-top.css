@@ -249,26 +249,46 @@ body.vbd-profile-v12 .vbd-identity-row {
   gap: 0.75rem;
 }
 body.vbd-profile-v12 .vbd-logo-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   width: 80px;
   height: 80px;
-  margin: 0;
+  margin: 0 0 2px;
   padding: 6px 5px;
   border: 1px solid #DEDFD9;
   background: #2A2C28;
   color: #A5B18A;
   border-radius: 11px !important;
-  box-shadow: none !important;
-  overflow: hidden;
+  /* Soft glow along the bottom edge */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 10px 18px -8px rgba(36, 37, 34, 0.38),
+    0 4px 10px -4px rgba(65, 73, 50, 0.22) !important;
+  overflow: visible;
   flex: 0 0 80px;
+  isolation: isolate;
+}
+body.vbd-profile-v12 .vbd-logo-tile::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: -6px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(36, 37, 34, 0.28);
+  filter: blur(7px);
+  z-index: -1;
+  pointer-events: none;
 }
 body.vbd-profile-v12 .vbd-logo-tile img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 10px;
 }
 body.vbd-profile-v12 .vbd-logo-tile svg {
   width: 28px;
@@ -814,6 +834,10 @@ body.page-vbd.vbd-profile-v12 .vbd-subnav a.is-on {
 }
 body.page-vbd.vbd-profile-v12 .vbd-logo-tile {
   border-radius: 11px !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.06) inset,
+    0 10px 18px -8px rgba(36, 37, 34, 0.38),
+    0 4px 10px -4px rgba(65, 73, 50, 0.22) !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-logo-tile span {
   font-size: 0.42rem !important;
