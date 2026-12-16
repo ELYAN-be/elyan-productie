@@ -525,25 +525,8 @@ body.hp-v3 .hp-hero-photo {
   aspect-ratio: auto;
   width: 100%;
   height: 100%;
-  /* Soft clean dissolve into warm #F3F1EC */
-  -webkit-mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 74%,
-    rgba(0, 0, 0, 0.9) 84%,
-    rgba(0, 0, 0, 0.48) 92%,
-    rgba(0, 0, 0, 0.12) 97%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    180deg,
-    #000 0%,
-    #000 74%,
-    rgba(0, 0, 0, 0.9) 84%,
-    rgba(0, 0, 0, 0.48) 92%,
-    rgba(0, 0, 0, 0.12) 97%,
-    transparent 100%
-  );
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 body.hp-v3 .hp-hero-photo picture,
@@ -572,33 +555,20 @@ body.hp-v3 .hp-hero-photo::after {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  /* Mid-hero readability; clear before the soft dissolve */
+  /* Mid-hero readability only — no dissolve */
   background:
     linear-gradient(
       180deg,
       rgba(28, 26, 22, 0.26) 0%,
-      rgba(32, 30, 24, 0.12) 26%,
-      rgba(30, 28, 22, 0.08) 52%,
-      rgba(24, 22, 18, 0.05) 72%,
-      transparent 100%
+      rgba(32, 30, 24, 0.12) 28%,
+      rgba(30, 28, 22, 0.08) 58%,
+      rgba(26, 24, 20, 0.1) 100%
     );
 }
 
 body.hp-v3 .hp-hero-stage::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-  height: clamp(1.1rem, 3vw, 1.5rem);
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(243, 241, 236, 0) 0%,
-    rgba(243, 241, 236, 0.32) 55%,
-    #F3F1EC 100%
-  );
+  content: none;
+  display: none;
 }
 
 /* Marketplace warm neutral */
@@ -1170,30 +1140,6 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
     padding-bottom: 14px;
   }
 
-  body.hp-v3 .hp-hero-photo {
-    -webkit-mask-image: linear-gradient(
-      180deg,
-      #000 0%,
-      #000 72%,
-      rgba(0, 0, 0, 0.88) 82%,
-      rgba(0, 0, 0, 0.42) 91%,
-      rgba(0, 0, 0, 0.1) 97%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      180deg,
-      #000 0%,
-      #000 72%,
-      rgba(0, 0, 0, 0.88) 82%,
-      rgba(0, 0, 0, 0.42) 91%,
-      rgba(0, 0, 0, 0.1) 97%,
-      transparent 100%
-    );
-  }
-
-  body.hp-v3 .hp-hero-stage::after {
-    height: 1.2rem;
-  }
 }
 
 @media (min-width: 960px) {
@@ -1205,10 +1151,6 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
     padding-bottom: 16px;
-  }
-
-  body.hp-v3 .hp-hero-stage::after {
-    height: 1.45rem;
   }
 
   body.hp-v3 .hp-hero-shell {

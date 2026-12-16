@@ -14,8 +14,8 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 ## Locked visual direction
 
 - Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border; **no heavy shadows / no left brand glow**.
-- Section `--hp-mp-section: #F3F1EC`; soft clean photo dissolve into this warm neutral (no muddy haze, curve SVG, waves, or hero clip-path). Tight padding above the section intro.
-- Intro: olive kicker `VAKBEDRIJVEN`; compact title `Ontdek top vakbedrijven`; lead `Vind een vakbedrijf voor jouw renovatie.`; link `Bekijk alle →` on the right; **no** demo note.
+- Section `--hp-mp-section: #F3F1EC`; clean hard join from the hero (no dissolve, mist, curve SVG, waves, or hero clip-path). Tight padding above the section intro.
+- Intro: olive kicker `VAKBEDRIJVEN`; title `Ontdek top vakbedrijven` (compact editorial scale); lead `Vind een vakbedrijf voor jouw renovatie.`; link `Bekijk alle →` on the right; **no** demo note.
 - Photo: `.vk-fav` top-right; **no** visible “Voorbeeld” chip; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
 - Body: balanced padding (~1rem) and calm vertical rhythm. `.vk-title-row` — uppercase muted-olive `.vk-trade` (`#4f5c38`) tight above dominant name; then clearer space before specialties; name + verify; rating top-right (star/score + compact reviews).
 - Specialties `.vk-specs` middot line (max 3, no duplicate category), quieter ~0.8125rem, wrap up to 2 lines.
