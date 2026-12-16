@@ -77,10 +77,10 @@
 #vakbedrijven-bij-elyan .hp-featured-head h2,
 #vakbedrijven-bij-elyan #hpProTitle {
   font-family: var(--font-display, Inter, sans-serif);
-  font-size: clamp(1.55rem, 4.6vw, 2rem);
-  font-weight: 680;
-  letter-spacing: -0.035em;
-  line-height: 1.12;
+  font-size: clamp(1.2rem, 3.4vw, 1.4rem);
+  font-weight: 650;
+  letter-spacing: -0.028em;
+  line-height: 1.2;
   color: #1a1a1a;
   margin: 0;
 }
@@ -103,7 +103,7 @@
   align-items: center;
   gap: 0.2rem;
   height: auto;
-  margin: 1.15rem 0 0;
+  margin: 0.85rem 0 0;
   padding: 0;
   border-radius: 0;
   background: transparent;
