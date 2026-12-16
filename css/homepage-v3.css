@@ -483,9 +483,9 @@ body.hp-v3 .hp-hero {
   /* Match marketplace surface so the photo dissolve joins cleanly */
   background: #F7F7F3;
   color: #fff;
-  /* Tall photo plane, lightly shortened vs full viewport */
-  min-height: 94svh;
-  min-height: 94dvh;
+  /* Tall photo plane, nudged up so marketplace peeks sooner */
+  min-height: 88svh;
+  min-height: 88dvh;
   display: flex;
   flex-direction: column;
 }
@@ -500,7 +500,7 @@ body.hp-v3 .hp-hero > .hp-container {
   width: 100%;
   padding-top: 4.25rem;
   /* Short handoff under trust — fade lives on the photo plane */
-  padding-bottom: 28px;
+  padding-bottom: 22px;
   box-sizing: border-box;
 }
 
@@ -1159,17 +1159,17 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 }
 
-/* Mobile: tall again, slightly shorter than full screen */
+/* Mobile: tall, subtly shorter so vakbedrijven sit a bit higher */
 @media (max-width: 767px) {
   body.hp-v3 .hp-hero {
-    min-height: 90svh;
-    min-height: 90dvh;
+    min-height: 84svh;
+    min-height: 84dvh;
   }
 
   body.hp-v3 .hp-hero > .hp-container {
     justify-content: center;
     padding-top: 4.75rem;
-    padding-bottom: 26px;
+    padding-bottom: 20px;
   }
 
   body.hp-v3 .hp-hero-photo {
@@ -1199,9 +1199,14 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 }
 
 @media (min-width: 960px) {
+  body.hp-v3 .hp-hero {
+    min-height: 90svh;
+    min-height: 90dvh;
+  }
+
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
-    padding-bottom: 28px;
+    padding-bottom: 22px;
   }
 
   body.hp-v3 .hp-hero-stage::after {
