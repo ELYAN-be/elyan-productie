@@ -222,10 +222,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  /* ~82% of the edge-to-edge track → next card peeks to the screen edge */
-  flex: 0 0 calc(82% - 6px);
-  max-width: 300px;
-  width: calc(82% - 6px);
+  /* Slightly narrower card → clearer next-card peek to the screen edge */
+  flex: 0 0 calc(76% - 6px);
+  max-width: 280px;
+  width: calc(76% - 6px);
   height: auto;
   align-self: stretch;
   scroll-snap-align: start;
