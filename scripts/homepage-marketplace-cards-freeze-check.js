@@ -84,5 +84,8 @@ assert.ok(
   js.indexOf("/^op\\s+aanvraag$/i.test(avail)") >= 0 || js.indexOf('op aanvraag') >= 0,
   'hides vague availability'
 );
+assert.ok(js.indexOf('bindListNav') >= 0, 'subtle list carousel nav');
+assert.ok(css.indexOf('.hp-mp-list-nav') >= 0, 'list nav styles');
+assert.ok(css.indexOf('margin-top: auto') >= 0, 'profile links share baseline');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');

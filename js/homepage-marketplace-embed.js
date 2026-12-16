@@ -441,6 +441,75 @@
     });
   }
 
+  function listNavIcon(dir) {
+    var path = dir < 0
+      ? '<path d="M14.5 6.5 9 12l5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>'
+      : '<path d="M9.5 6.5 15 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + path + '</svg>';
+  }
+
+  function bindListNav(grid) {
+    var host = grid && grid.parentElement;
+    if (!host) return;
+
+    host.querySelectorAll('[data-mp-list-nav]').forEach(function (el) {
+      el.parentNode.removeChild(el);
+    });
+
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'hp-mp-list-nav hp-mp-list-nav--prev';
+    prev.setAttribute('data-mp-list-nav', 'prev');
+    prev.setAttribute('aria-label', 'Vorige vakbedrijven');
+    prev.innerHTML = listNavIcon(-1);
+
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'hp-mp-list-nav hp-mp-list-nav--next';
+    next.setAttribute('data-mp-list-nav', 'next');
+    next.setAttribute('aria-label', 'Volgende vakbedrijven');
+    next.innerHTML = listNavIcon(1);
+
+    host.appendChild(prev);
+    host.appendChild(next);
+
+    function step() {
+      var card = grid.querySelector('.vk-card');
+      if (!card) return Math.max(200, Math.round(grid.clientWidth * 0.85));
+      return Math.round(card.getBoundingClientRect().width + 12);
+    }
+
+    function sync() {
+      var max = Math.max(0, grid.scrollWidth - grid.clientWidth);
+      var atStart = grid.scrollLeft <= 4;
+      var atEnd = grid.scrollLeft >= max - 4;
+      prev.disabled = atStart;
+      next.disabled = atEnd;
+      prev.classList.toggle('is-disabled', atStart);
+      next.classList.toggle('is-disabled', atEnd);
+      var canScroll = max > 8;
+      prev.hidden = !canScroll;
+      next.hidden = !canScroll;
+    }
+
+    prev.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      grid.scrollBy({ left: -step(), behavior: 'smooth' });
+    });
+    next.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      grid.scrollBy({ left: step(), behavior: 'smooth' });
+    });
+    grid.addEventListener('scroll', sync, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      var ro = new ResizeObserver(sync);
+      ro.observe(grid);
+    }
+    sync();
+  }
+
   function bindFavorites(root) {
     root.querySelectorAll('[data-fav-slug]').forEach(function (btn) {
       btn.addEventListener('click', function (e) {
@@ -505,6 +574,7 @@
       grid.innerHTML = list.map(cardHtml).join('');
       bindCarousel(grid);
       bindFavorites(grid);
+      bindListNav(grid);
     }
   }
 
