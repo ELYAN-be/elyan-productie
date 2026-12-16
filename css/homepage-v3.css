@@ -525,23 +525,23 @@ body.hp-v3 .hp-hero-photo {
   aspect-ratio: auto;
   width: 100%;
   height: 100%;
-  /* Soft dissolve like the reference — photo fades into page color, no muddy overlay */
+  /* Balanced dissolve — more photo, less cream wash */
   -webkit-mask-image: linear-gradient(
     180deg,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.88) 82%,
-    rgba(0, 0, 0, 0.45) 91%,
-    rgba(0, 0, 0, 0.12) 97%,
+    #000 84%,
+    rgba(0, 0, 0, 0.92) 90%,
+    rgba(0, 0, 0, 0.62) 95%,
+    rgba(0, 0, 0, 0.22) 98%,
     transparent 100%
   );
   mask-image: linear-gradient(
     180deg,
     #000 0%,
-    #000 72%,
-    rgba(0, 0, 0, 0.88) 82%,
-    rgba(0, 0, 0, 0.45) 91%,
-    rgba(0, 0, 0, 0.12) 97%,
+    #000 84%,
+    rgba(0, 0, 0, 0.92) 90%,
+    rgba(0, 0, 0, 0.62) 95%,
+    rgba(0, 0, 0, 0.22) 98%,
     transparent 100%
   );
 }
@@ -585,7 +585,7 @@ body.hp-v3 .hp-hero-photo::after {
     );
 }
 
-/* Tiny polish lip only — main dissolve is the photo mask */
+/* Minimal join lip — avoid a white band in the transition */
 body.hp-v3 .hp-hero-stage::after {
   content: '';
   position: absolute;
@@ -593,12 +593,12 @@ body.hp-v3 .hp-hero-stage::after {
   right: 0;
   bottom: 0;
   z-index: 2;
-  height: clamp(1.25rem, 3.5vw, 1.75rem);
+  height: 0.85rem;
   pointer-events: none;
   background: linear-gradient(
     180deg,
     rgba(247, 247, 243, 0) 0%,
-    rgba(247, 247, 243, 0.35) 55%,
+    rgba(247, 247, 243, 0.22) 60%,
     #F7F7F3 100%
   );
 }
@@ -1176,25 +1176,25 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
     -webkit-mask-image: linear-gradient(
       180deg,
       #000 0%,
-      #000 70%,
-      rgba(0, 0, 0, 0.85) 80%,
-      rgba(0, 0, 0, 0.4) 90%,
-      rgba(0, 0, 0, 0.1) 96%,
+      #000 82%,
+      rgba(0, 0, 0, 0.9) 89%,
+      rgba(0, 0, 0, 0.55) 94%,
+      rgba(0, 0, 0, 0.18) 98%,
       transparent 100%
     );
     mask-image: linear-gradient(
       180deg,
       #000 0%,
-      #000 70%,
-      rgba(0, 0, 0, 0.85) 80%,
-      rgba(0, 0, 0, 0.4) 90%,
-      rgba(0, 0, 0, 0.1) 96%,
+      #000 82%,
+      rgba(0, 0, 0, 0.9) 89%,
+      rgba(0, 0, 0, 0.55) 94%,
+      rgba(0, 0, 0, 0.18) 98%,
       transparent 100%
     );
   }
 
   body.hp-v3 .hp-hero-stage::after {
-    height: 1.25rem;
+    height: 0.75rem;
   }
 }
 
@@ -1205,7 +1205,7 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 
   body.hp-v3 .hp-hero-stage::after {
-    height: 1.5rem;
+    height: 0.9rem;
   }
 
   body.hp-v3 .hp-hero-shell {
