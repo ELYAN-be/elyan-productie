@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-1">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-2">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -34,10 +34,11 @@
   <symbol id="i-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M5 12h14M12 4v16"/></symbol>
   <symbol id="i-tool" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.6 5.6L4 17l3 3 5.1-5.1a4 4 0 0 0 5.6-5.6L15.5 11.5 14.7 6.3z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></symbol>
-  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.4 13.2 15.6 17.1M15.6 6.9 8.4 10.8"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></symbol>
   <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6.2v5.6c0 4.4-3 7.6-7 8.7-4-1.1-7-4.3-7-8.7V6.2l7-2.7z"/><path d="m9 12 2.2 2.2L15.5 9.8"/></symbol>
   <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6 9 12l6 6"/></symbol>
+  <symbol id="i-photos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m7.5 16.5 3.2-3.4 2.3 2.2 2.7-3.3 3.3 4.5"/></symbol>
 </defs></svg>
 
 <header class="site-header" id="siteHeader">
@@ -92,45 +93,7 @@
 
 <div class="vbd-shell" id="vbd-content">
 
-  <!-- Fotogalerij boven bedrijfsidentiteit -->
-  <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
-    <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
-      <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
-      <span class="vbd-gallery-count" id="vbdCount" hidden>1 / 5</span>
-    </button>
-    <div class="vbd-gallery-rail" id="vbdGalleryRail">
-      <button type="button" class="vbd-rail-tile" data-jump="1" aria-label="Bekijk foto 2">
-        <img src="/assets/photos/why.jpg" alt="">
-      </button>
-      <button type="button" class="vbd-rail-tile" data-jump="2" aria-label="Bekijk foto 3">
-        <img src="/assets/photos/editorial.jpg" alt="">
-      </button>
-      <button type="button" class="vbd-rail-tile" data-jump="3" aria-label="Bekijk foto 4">
-        <img src="/assets/photos/about.jpg" alt="">
-        <span class="vbd-rail-more" id="vbdRailMore" hidden></span>
-      </button>
-    </div>
-    <div class="vbd-gallery-foot">
-      <span class="vbd-gallery-label">Gerealiseerde projecten</span>
-      <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">Alle foto's →</button>
-    </div>
-    <div class="vbd-gallery-mobile">
-      <div class="vbd-gallery-scroller" id="vbdGalleryScroll" aria-label="Projectfoto's, veeg horizontaal"></div>
-      <div class="vbd-gallery-bar">
-        <span class="vbd-gallery-mcount" id="vbdMCount" aria-live="polite">1 / 5</span>
-        <button type="button" class="vbd-gallery-all" id="vbdMAll">Alle foto's →</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="vbd-lightbox" id="vbdLightbox" hidden>
-    <button type="button" class="vbd-lb-close" id="vbdLbClose" aria-label="Sluiten">×</button>
-    <button type="button" class="vbd-lb-nav vbd-lb-prev" id="vbdPrev" aria-label="Vorige foto">‹</button>
-    <img id="vbdLbImg" src="/assets/photos/hero.jpg" alt="">
-    <button type="button" class="vbd-lb-nav vbd-lb-next" id="vbdNext" aria-label="Volgende foto">›</button>
-    <p class="vbd-lb-count" id="vbdLbCount" aria-live="polite">1 / 5</p>
-  </div>
-
+  <!-- Referentie: identiteit → trust → galerij → tabs -->
   <header class="vbd-identity">
     <div class="vbd-logo-tile" role="img" aria-label="Logo Noord Dakatelier" data-vbd-logo>
       <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -156,6 +119,40 @@
   </header>
 
   <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
+
+  <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
+    <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
+      <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
+      <span class="vbd-gallery-count" id="vbdCount" hidden>1 / 5</span>
+    </button>
+    <div class="vbd-gallery-rail" id="vbdGalleryRail">
+      <button type="button" class="vbd-rail-tile" data-jump="1" aria-label="Bekijk foto 2">
+        <img src="/assets/photos/why.jpg" alt="">
+      </button>
+      <button type="button" class="vbd-rail-tile" data-jump="2" aria-label="Bekijk foto 3">
+        <img src="/assets/photos/editorial.jpg" alt="">
+      </button>
+      <button type="button" class="vbd-rail-tile" data-jump="3" aria-label="Bekijk foto 4">
+        <img src="/assets/photos/about.jpg" alt="">
+        <span class="vbd-rail-more" id="vbdRailMore" hidden></span>
+      </button>
+    </div>
+    <div class="vbd-gallery-foot">
+      <span class="vbd-gallery-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
+        Gerealiseerde projecten
+      </span>
+      <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">Alle foto's →</button>
+    </div>
+  </section>
+
+  <div class="vbd-lightbox" id="vbdLightbox" hidden>
+    <button type="button" class="vbd-lb-close" id="vbdLbClose" aria-label="Sluiten">×</button>
+    <button type="button" class="vbd-lb-nav vbd-lb-prev" id="vbdPrev" aria-label="Vorige foto">‹</button>
+    <img id="vbdLbImg" src="/assets/photos/hero.jpg" alt="">
+    <button type="button" class="vbd-lb-nav vbd-lb-next" id="vbdNext" aria-label="Volgende foto">›</button>
+    <p class="vbd-lb-count" id="vbdLbCount" aria-live="polite">1 / 5</p>
+  </div>
 
   <div class="vbd-actions" hidden>
     <a class="vbd-btn vbd-btn-call" href="tel:+3230000000">Bel vakman</a>
@@ -782,41 +779,6 @@
     if (e.key === 'ArrowLeft') showPhoto(i - 1);
     if (e.key === 'ArrowRight') showPhoto(i + 1);
   });
-
-  /* Mobiele galerij: swipe + zichtbare volgende foto */
-  (function initMobileGallery() {
-    var scroller = document.getElementById('vbdGalleryScroll');
-    if (!scroller) return;
-    var mCount = document.getElementById('vbdMCount');
-    photos.forEach(function (ph, idx) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Foto ' + (idx + 1) + ' bekijken');
-      var im = document.createElement('img');
-      im.src = ph.src;
-      im.alt = ph.alt;
-      im.decoding = 'async';
-      if (idx > 0) im.loading = 'lazy';
-      b.appendChild(im);
-      b.addEventListener('click', function () { openLb(idx); });
-      scroller.appendChild(b);
-    });
-    if (mCount) mCount.textContent = '1 / ' + photos.length;
-    var ticking = false;
-    scroller.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        ticking = false;
-        var first = scroller.firstElementChild;
-        var step = first ? first.offsetWidth + 10 : 1;
-        var n = Math.max(0, Math.min(photos.length - 1, Math.round(scroller.scrollLeft / step)));
-        if (mCount) mCount.textContent = (n + 1) + ' / ' + photos.length;
-      });
-    }, { passive: true });
-    var all = document.getElementById('vbdMAll');
-    if (all) all.addEventListener('click', function () { openLb(0); });
-  })();
 
   /* Diensten: preview + uitklappen bij 7+ → meenemen naar aanvraag */
   (function initServices() {
