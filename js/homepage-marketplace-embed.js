@@ -230,14 +230,16 @@
     return list.indexOf(slug) >= 0;
   }
 
-  /** Alleen bij echte geverifieerde vakbedrijven — nooit fictief op voorbeeldkaarten. */
+  /**
+   * Marketplace toont alleen geverifieerde vakbedrijven → icoon standaard op elke kaart.
+   * Optioneel uitzetten met verified: false / isVerified: false.
+   */
   function isVerifiedFlag(def) {
-    if (!def || def.illustrative || def.isSample) return false;
-    var path = String(def.profilePath || '');
-    if (path.indexOf('vakbedrijf-demo') >= 0) return false;
-    if (def.verified === true || def.isVerified === true) return true;
+    if (!def) return true;
+    if (def.verified === false || def.isVerified === false) return false;
     var status = String(def.verificationStatus || def.verifyStatus || '').toLowerCase();
-    return status === 'verified' || status === 'geverifieerd';
+    if (status === 'unverified' || status === 'niet-geverifieerd' || status === 'rejected') return false;
+    return true;
   }
 
   function verifiedBadgeHtml(verified) {

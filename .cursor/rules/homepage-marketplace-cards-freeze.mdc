@@ -24,7 +24,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Mobile: horizontal swipe + next-card peek; **no** list/photo nav arrows on mobile.
 - Desktop: 3-col (≥768) / 4-col (≥1100); subtle photo arrows on hover; list nav may render but stays non-blocking.
 - Title `Ontdek vakbedrijven`; link `Bekijk alle →`; note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
-- Demo CTAs → `/vakbedrijf-demo`. No fictional verify on real accounts; demo prices/ratings only on labelled illustrative cards.
+- Demo CTAs → `/vakbedrijf-demo`. Marketplace supply is verified-only → subtle verify icon beside the name on every card (unless explicitly `verified: false`).
 
 ## Forbidden without that explicit instruction
 
