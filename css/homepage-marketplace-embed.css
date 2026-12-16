@@ -131,7 +131,8 @@
 }
 
 /* ——— Card list ———
-   Left edge = title. Right peeks flush to the screen edge. */
+   Left edge = title. Widen by gutter so the scrollport reaches the screen edge
+   (negative margin alone does not expand the overflow box — that left the white strip). */
 #vakbedrijven-bij-elyan .hp-mp-list,
 #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list {
   display: flex !important;
@@ -147,6 +148,8 @@
   scroll-snap-type: x mandatory;
   scroll-padding-inline: 0;
   scrollbar-width: none;
+  width: calc(100% + var(--hp-mp-gutter));
+  max-width: none;
   margin: 0 calc(var(--hp-mp-gutter) * -1) 0 0;
   padding: 0 0 0.2rem 0;
   padding-inline-end: 0;
@@ -219,7 +222,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  /* Peek next card flush to the screen edge; left edge stays title-aligned */
+  /* ~82% of the edge-to-edge track → next card peeks to the screen edge */
   flex: 0 0 calc(82% - 6px);
   max-width: 300px;
   width: calc(82% - 6px);
@@ -786,6 +789,8 @@
     gap: 1.25rem;
     overflow: visible;
     scroll-snap-type: none;
+    width: 100%;
+    max-width: none;
     margin: 0;
     padding: 0;
     align-items: stretch;

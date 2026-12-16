@@ -34,6 +34,10 @@ assert.ok(css.indexOf('border-radius: 14px') >= 0, 'card radius 12–16px band')
 assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card border');
 assert.ok(css.indexOf('box-shadow: none') >= 0, 'no heavy card shadows');
 assert.ok(css.indexOf('scroll-snap-type: x mandatory') >= 0, 'mobile horizontal swipe');
+assert.ok(
+  css.indexOf('width: calc(100% + var(--hp-mp-gutter))') >= 0,
+  'carousel scrollport extends to screen edge'
+);
 assert.ok(css.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0, 'desktop 3-col grid');
 assert.ok(css.indexOf('grid-template-columns: repeat(4, minmax(0, 1fr))') >= 0, 'wide desktop 4-col grid');
 
