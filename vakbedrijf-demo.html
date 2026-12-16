@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-9">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-10">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -93,23 +93,7 @@
 
 <div class="vbd-shell" id="vbd-content">
 
-  <!-- Modern bento project photos → identity → trust → tabs -->
-  <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
-    <div class="vbd-gallery-head">
-      <p class="vbd-gallery-label">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
-        Projecten
-      </p>
-      <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">
-        Alles bekijken <span id="vbdCount">5</span>
-      </button>
-    </div>
-    <div class="vbd-gallery-bento" id="vbdGalleryRail" role="list"></div>
-    <!-- Lightbox sync source (visually hidden) -->
-    <img id="vbdHero" class="vbd-gallery-sync" src="/assets/photos/hero.jpg" alt="" hidden>
-    <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" hidden aria-hidden="true" tabindex="-1"></button>
-  </section>
-
+  <!-- ELYAN marketplace style: identity → trust → photos → tabs -->
   <header class="vbd-identity">
     <div class="vbd-logo-tile" role="img" aria-label="Logo Noord Dakatelier" data-vbd-logo>
       <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
@@ -138,6 +122,25 @@
   </header>
 
   <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
+
+  <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
+    <div class="vbd-gallery-head">
+      <p class="vbd-gallery-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
+        Projecten
+      </p>
+      <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">Bekijk alle →</button>
+    </div>
+    <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
+      <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
+      <span class="vbd-place-on-photo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 21s6-5.1 6-10a6 6 0 1 0-12 0c0 4.9 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+        <span data-vbd-place-chip>Antwerpen</span>
+      </span>
+      <span class="vbd-gallery-count" id="vbdCount">1 / 5</span>
+    </button>
+    <div class="vbd-gallery-rail" id="vbdGalleryRail" role="list"></div>
+  </section>
 
   <div class="vbd-lightbox" id="vbdLightbox" hidden>
     <button type="button" class="vbd-lb-close" id="vbdLbClose" aria-label="Sluiten">×</button>
@@ -699,6 +702,10 @@
       hero.src = photos[i].src;
       hero.alt = photos[i].alt || ('Projectfoto ' + (i + 1));
     }
+    if (count) {
+      count.textContent = (i + 1) + ' / ' + photos.length;
+      count.hidden = photos.length < 2;
+    }
     if (lbImg) {
       lbImg.src = photos[i].src;
       lbImg.alt = photos[i].alt || '';
@@ -716,41 +723,45 @@
     document.body.style.overflow = '';
   }
 
-  /* Modern bento: hero cell + stacked side cells + optional +N */
-  (function syncGalleryBento() {
+  /* Marketplace-style: main 4:3 + 3 thumbs */
+  (function syncGalleryRail() {
     var rail = document.getElementById('vbdGalleryRail');
     if (!rail || !photos.length) return;
     if (hero && photos[0]) {
       hero.src = photos[0].src;
       hero.alt = photos[0].alt || 'Projectfoto 1';
     }
-    if (count) count.textContent = String(photos.length);
+    if (count) {
+      count.textContent = '1 / ' + photos.length;
+      count.hidden = photos.length < 2;
+    }
     rail.innerHTML = '';
-    var maxVisible = Math.min(5, photos.length);
-    var remaining = Math.max(0, photos.length - maxVisible);
-    for (var t = 0; t < maxVisible; t++) {
-      var ph = photos[t];
+    var thumbCount = Math.min(3, Math.max(0, photos.length - 1));
+    var remaining = Math.max(0, photos.length - 1 - thumbCount);
+    for (var t = 0; t < thumbCount; t++) {
+      var idx = t + 1;
+      var ph = photos[idx];
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vbd-rail-tile';
-      btn.setAttribute('data-jump', String(t));
-      btn.setAttribute('aria-label', 'Bekijk foto ' + (t + 1));
+      btn.setAttribute('data-jump', String(idx));
+      btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
       var img = document.createElement('img');
       img.src = ph.src;
-      img.alt = ph.alt || '';
-      img.loading = t === 0 ? 'eager' : 'lazy';
+      img.alt = '';
+      img.loading = 'lazy';
       img.decoding = 'async';
-      if (t === 0) img.fetchPriority = 'high';
       btn.appendChild(img);
-      if (t === maxVisible - 1 && remaining > 0) {
+      if (t === thumbCount - 1 && remaining > 0) {
         btn.classList.add('is-more');
         btn.setAttribute('data-more', '+' + remaining);
       }
       btn.addEventListener('click', function (jumpIdx) {
         return function () { openLb(jumpIdx); };
-      }(t));
+      }(idx));
       rail.appendChild(btn);
     }
+    rail.hidden = thumbCount === 0;
   })();
 
   var openGallery = document.getElementById('vbdOpenGallery');
@@ -2930,8 +2941,11 @@
       if (cat) cat.textContent = co.primaryCategoryLabel || co.category;
     }
     if (co.place || (co.location && co.location.gemeente)) {
+      var placeLabel = co.place || co.location.gemeente;
       var place = document.querySelector('[data-vbd-place] span');
-      if (place) place.textContent = co.place || co.location.gemeente;
+      if (place) place.textContent = placeLabel;
+      var placeChip = document.querySelector('[data-vbd-place-chip]');
+      if (placeChip) placeChip.textContent = placeLabel;
     }
     if (favBtn && co.slug) favBtn.setAttribute('data-slug', co.slug);
   }
