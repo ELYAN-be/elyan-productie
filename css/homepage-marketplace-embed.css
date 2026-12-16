@@ -494,7 +494,7 @@
     'trade rating'
     'name rating';
   column-gap: 0.7rem;
-  row-gap: 0.28rem;
+  row-gap: 0.06rem;
   align-items: start;
   width: 100%;
   margin-bottom: 0.05rem;
@@ -510,7 +510,7 @@
   font-size: 0.6875rem;
   font-weight: 550;
   letter-spacing: 0.07em;
-  line-height: 1.2;
+  line-height: 1.1;
   text-transform: uppercase;
   color: #4f5c38;
 }
