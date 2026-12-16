@@ -2622,8 +2622,8 @@ body.hp-v3 .hp-pros-band {
   --hp-pros-cta-ink: #1f2418;
   background: transparent;
   border: 0;
-  /* Sit closer under marketplace cards; flush into dark footer */
-  padding-top: 12px;
+  /* Breathing room under marketplace cards; flush into dark footer */
+  padding-top: 28px;
   padding-bottom: 0;
 }
 

@@ -61,8 +61,8 @@
 #vakbedrijven-bij-elyan .hp-mp-fill {
   background: var(--hp-mp-section);
   padding-top: 18px;
-  /* Tighter handoff under the carousel into Professionals */
-  padding-bottom: clamp(1.75rem, 4vw, 2.6rem);
+  /* Breathing room under the carousel into Professionals */
+  padding-bottom: clamp(2.75rem, 5.5vw, 4rem);
   overflow: visible;
 }
 

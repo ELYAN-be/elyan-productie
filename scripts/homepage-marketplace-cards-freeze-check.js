@@ -39,7 +39,7 @@ assert.ok(!/#vakbedrijven-bij-elyan::before\s*\{[\s\S]*?linear-gradient/.test(cs
 assert.ok(css.indexOf('clip-path: url(#hpHeroBottomCurve)') < 0, 'no hero clip that squares off on scroll');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');
 assert.ok(css.indexOf('border-radius: 10px') >= 0, 'card radius ~10px (less rounded)');
-assert.ok(css.indexOf('padding-bottom: clamp(1.75rem, 4vw, 2.6rem)') >= 0, 'tight handoff under carousel');
+assert.ok(css.indexOf('padding-bottom: clamp(2.75rem, 5.5vw, 4rem)') >= 0, 'breathing room under carousel into Professionals');
 assert.ok(css.indexOf('.hp-mp-fill::after') < 0, 'no mid hairline between marketplace and Professionals');
 assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card border');
 assert.ok(css.indexOf('box-shadow: none') >= 0, 'no heavy card shadows');
