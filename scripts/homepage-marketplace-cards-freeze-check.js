@@ -19,10 +19,10 @@ assert.ok(html.indexOf('id="vakbedrijven-bij-elyan"') >= 0, 'marketplace section
 assert.ok(html.indexOf('Ontdek vakbedrijven') >= 0, 'frozen section title');
 assert.ok(html.indexOf('Bekijk alle') >= 0 && html.indexOf('→') >= 0, 'Bekijk alle → text link');
 assert.ok(
-  html.indexOf('Voorbeeldprofielen · Illustratieve bedrijfsgegevens') >= 0,
-  'frozen compact demo note'
+  html.indexOf('Voorbeeldprofielen · Illustratieve bedrijfsgegevens') < 0,
+  'no demo note under section title'
 );
-assert.ok(html.indexOf('id="hpMpDemoNote"') >= 0, 'demo note node');
+assert.ok(html.indexOf('id="hpMpDemoNote"') < 0, 'demo note node removed');
 assert.ok(html.indexOf('homepage-marketplace-embed.css') >= 0, 'embed CSS linked');
 assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked');
 
@@ -45,23 +45,26 @@ assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart on photo');
 assert.ok(css.indexOf('.vk-card-hit') >= 0, 'full-card hit target');
 assert.ok(css.indexOf('.vk-place-on-photo') >= 0, 'location on photo');
 assert.ok(css.indexOf('rgba(20, 22, 18, 0.58)') >= 0, 'dark translucent place chip');
-assert.ok(css.indexOf('.vk-demo-chip') >= 0, 'voorbeeld chip styles');
-assert.ok(!/#vakbedrijven-bij-elyan \.vk-demo-chip\s*\{[^}]*display:\s*none\s*!important/.test(css), 'voorbeeld chip visible');
+assert.ok(/#vakbedrijven-bij-elyan \.vk-demo-chip\s*\{[\s\S]*?display:\s*none\s*!important/.test(css), 'voorbeeld chip hidden');
 assert.ok(css.indexOf('.vk-title-row') >= 0, 'name + rating row');
 assert.ok(css.indexOf('.vk-trade') >= 0, 'category eyebrow');
 assert.ok(css.indexOf('letter-spacing: 0.07em') >= 0, 'category letter-spacing');
 assert.ok(css.indexOf('color: #4f5c38') >= 0, 'darker muted olive category');
+assert.ok(css.indexOf('row-gap: 0.1rem') >= 0, 'tight category→name title group');
 assert.ok(css.indexOf('.vk-rating-main') >= 0, 'rating main cluster');
 assert.ok(css.indexOf('.vk-specs') >= 0, 'middot specialties');
 assert.ok(css.indexOf('-webkit-line-clamp: 2') >= 0, 'specialties wrap to two lines');
 assert.ok(css.indexOf('width: 44px') >= 0 && css.indexOf('height: 44px') >= 0, 'fav 44px hit target');
-assert.ok(css.indexOf('color: #656565') >= 0, 'darker Richtprijs label');
+assert.ok(css.indexOf('color: #6a7358') >= 0, 'muted olive Richtprijs label');
+assert.ok(css.indexOf('border-left: 2px solid #3D4832') >= 0, 'premium price accent');
+assert.ok(css.indexOf('background: #f1f2ed') >= 0, 'premium price surface');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
 assert.ok(css.indexOf('.vk-body-foot') >= 0, 'price + profile foot');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
 assert.ok(css.indexOf('.vk-profile-link') >= 0, 'Bekijk profiel link');
 assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive profile link');
 assert.ok(css.indexOf('border-top: 1px solid var(--hp-mp-line)') >= 0, 'foot hairline');
+assert.ok(css.indexOf('padding: 1.1rem 1.1rem 1.15rem') >= 0, 'roomier card body padding');
 
 /* Mobile: no list/photo nav clutter; desktop photo nav present */
 assert.ok(/#vakbedrijven-bij-elyan \.vk-media-nav\s*\{[\s\S]*?display:\s*none/.test(css), 'photo nav hidden by default (mobile)');
@@ -79,7 +82,8 @@ assert.ok(js.indexOf('/vakbedrijf-demo') >= 0, 'demo profile path');
 assert.ok(js.indexOf('Noord Dakatelier') >= 0, 'card 1 name');
 assert.ok(js.indexOf('placeOnPhotoHtml') >= 0, 'place on photo helper');
 assert.ok(js.indexOf("lucide('map-pin')") >= 0, 'place uses map-pin');
-assert.ok(js.indexOf('vk-demo-chip') >= 0, 'voorbeeld chip markup');
+assert.ok(js.indexOf('vk-demo-chip') < 0, 'no voorbeeld chip markup');
+assert.ok(js.indexOf('Voorbeeld</span>') < 0, 'no Voorbeeld label copy');
 assert.ok(js.indexOf('vk-title-row') >= 0, 'title row markup');
 assert.ok(js.indexOf('categoryHtml') >= 0, 'category helper');
 assert.ok(js.indexOf('vk-trade') >= 0, 'category markup');

@@ -458,18 +458,14 @@
         )
       : '';
     var rating = ratingHtml(card);
-    var demoChip = card.illustrative || card.isSample
-      ? '<span class="vk-demo-chip">Voorbeeld</span>'
-      : '';
 
     return (
-      '<article class="vk-card' + (card.illustrative || card.isSample ? ' is-illustrative' : '') + '" data-slug="' + esc(card.slug) + '" data-profile-href="' + esc(href) + '">' +
+      '<article class="vk-card" data-slug="' + esc(card.slug) + '" data-profile-href="' + esc(href) + '">' +
         '<a class="vk-card-hit" href="' + esc(href) + '" aria-label="' + esc(card.displayName) + ' — bekijk profiel"></a>' +
         '<div class="vk-card-shell">' +
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
             nav + dots +
-            demoChip +
             placeOnPhotoHtml(card.city) +
             favoriteHtml(card.slug) +
           '</div>' +
@@ -600,9 +596,6 @@
     var section = document.querySelector(ROOT);
     if (!section) return;
     section.classList.toggle('is-mp-demo', !!on);
-
-    var note = document.querySelector('#hpMpDemoNote');
-    if (note) note.hidden = !on;
 
     var cats = document.querySelector('#hpMpCats');
     if (cats) {
