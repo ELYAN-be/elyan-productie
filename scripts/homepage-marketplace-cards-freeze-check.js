@@ -31,7 +31,7 @@ assert.ok(
   css.indexOf('box-shadow: -12px 0 16px -1px rgba(61, 72, 50, 0.82)') >= 0,
   'left brand glow locked'
 );
-assert.ok(css.indexOf('border-right: 1px solid rgba(255, 255, 255, 0.08)') >= 0, 'dark right hairline');
+assert.ok(css.indexOf('border-right: 1px solid #E5E5E5') >= 0, 'right hairline only');
 assert.ok(css.indexOf('padding: 0 8px 0 0') >= 0, 'shell padding');
 assert.ok(css.indexOf('border-radius: 10px 0 0 10px') >= 0, 'photo left-edge radius');
 assert.ok(css.indexOf('grid-template-columns: 34% minmax(0, 1fr)') >= 0, '34/66 media split');
@@ -41,12 +41,12 @@ assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface light')
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan::before') >= 0, 'hero dark fades through title then to light');
 assert.ok(css.indexOf('min-height: 188px') >= 0, 'card height');
 assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
-assert.ok(css.indexOf('background: #1a1e18') >= 0, 'hero dark card surface');
+assert.ok(css.indexOf('background: #FFFFFF') >= 0, 'light card surface');
 
-/* Score-afdeling — hero dark theme */
+/* Score-afdeling */
 assert.ok(css.indexOf('.vk-score-corner') >= 0, 'score corner');
-assert.ok(css.indexOf('.vk-rating-pill') >= 0, 'score bubble');
-assert.ok(css.indexOf('background: #2a2f28') >= 0, 'dark score pill');
+assert.ok(css.indexOf('.vk-rating-pill') >= 0, 'grey score bubble');
+assert.ok(css.indexOf('background: #F0F0F0') >= 0, 'score pill #F0F0F0');
 assert.ok(css.indexOf('color: #F5B400') >= 0, 'gold star');
 assert.ok(css.indexOf('color: #9B9B9B') >= 0, 'subtle review count color');
 assert.ok(js.indexOf('vk-rating-pill') >= 0, 'rating pill markup');
@@ -59,13 +59,12 @@ assert.ok(css.indexOf('.vk-identity') >= 0, 'category+title identity stack');
 assert.ok(css.indexOf('.vk-place-on-photo') >= 0, 'location overlaid on photo');
 assert.ok(css.indexOf('.vk-features') >= 0, 'specialty list');
 assert.ok(css.indexOf('.vk-chip') >= 0, 'specialty frames');
-assert.ok(css.indexOf('background: rgba(255, 255, 255, 0.06)') >= 0, 'dark specialty fill');
-assert.ok(css.indexOf('border: 1px solid rgba(255, 255, 255, 0.12)') >= 0, 'dark specialty border');
-assert.ok(css.indexOf('color: rgba(255, 255, 255, 0.72)') >= 0, 'dark specialty text');
+assert.ok(css.indexOf('background: #F3F3F1') >= 0, 'subtle grey specialty fill');
+assert.ok(css.indexOf('border: 1px solid #E6E6E4') >= 0, 'subtle grey specialty border');
+assert.ok(css.indexOf('color: #5c5c5c') >= 0, 'subtle grey specialty text');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'availability under title');
 assert.ok(css.indexOf('.vk-avail-dot') >= 0, 'availability status dot');
 assert.ok(css.indexOf('background: #2F7A3E') >= 0, 'green avail status dot');
-assert.ok(css.indexOf('color: #9aaa7a') >= 0, 'soft olive category accent');
 assert.ok(js.indexOf('vk-place-on-photo') >= 0, 'place on photo markup');
 assert.ok(js.indexOf("lucide('map-pin')") >= 0, 'place uses map-pin chip');
 assert.ok(css.indexOf('border-radius: 999px') >= 0, 'place chip pill radius');
