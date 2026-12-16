@@ -2071,6 +2071,9 @@
               trustRowHtml +
             '</div>' +
             '<div class="vbd-identity-actions">' +
+              '<button type="button" class="vbd-icon-btn" id="vkShare" aria-label="Deel dit profiel">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>' +
+              '</button>' +
               '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></svg>' +
               '</button>' +

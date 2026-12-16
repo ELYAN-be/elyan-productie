@@ -313,6 +313,7 @@ body.vbd-profile-v12 .vbd-identity-main {
 body.vbd-profile-v12 .vbd-identity-actions {
   display: inline-flex;
   align-items: flex-start;
+  gap: 0.15rem;
   flex: 0 0 auto;
   margin-top: 0.05rem;
 }
