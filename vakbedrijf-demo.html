@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-8">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-9">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -93,26 +93,21 @@
 
 <div class="vbd-shell" id="vbd-content">
 
-  <!-- Dark architectural photo stage (hero language) → identity → trust → tabs -->
+  <!-- Modern bento project photos → identity → trust → tabs -->
   <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
-    <div class="vbd-gallery-stage">
-      <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
-        <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
+    <div class="vbd-gallery-head">
+      <p class="vbd-gallery-label">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
+        Projecten
+      </p>
+      <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">
+        Alles bekijken <span id="vbdCount">5</span>
       </button>
-      <div class="vbd-gallery-overlay">
-        <div class="vbd-gallery-foot">
-          <span class="vbd-gallery-label">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
-            Gerealiseerde projecten
-          </span>
-          <button type="button" class="vbd-gallery-all-link" id="vbdAllPhotos">
-            <span id="vbdCount">5 foto's</span>
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-        <div class="vbd-gallery-rail" id="vbdGalleryRail" role="list"></div>
-      </div>
     </div>
+    <div class="vbd-gallery-bento" id="vbdGalleryRail" role="list"></div>
+    <!-- Lightbox sync source (visually hidden) -->
+    <img id="vbdHero" class="vbd-gallery-sync" src="/assets/photos/hero.jpg" alt="" hidden>
+    <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" hidden aria-hidden="true" tabindex="-1"></button>
   </section>
 
   <header class="vbd-identity">
@@ -697,16 +692,6 @@
   var lbImg = document.getElementById('vbdLbImg');
   var lbCount = document.getElementById('vbdLbCount');
 
-  function markActiveTile() {
-    var rail = document.getElementById('vbdGalleryRail');
-    if (!rail) return;
-    Array.prototype.forEach.call(rail.querySelectorAll('.vbd-rail-tile'), function (btn) {
-      var on = Number(btn.getAttribute('data-jump')) === i;
-      btn.classList.toggle('is-on', on);
-      if (on) btn.setAttribute('aria-current', 'true');
-      else btn.removeAttribute('aria-current');
-    });
-  }
   function showPhoto(n) {
     if (!photos.length) return;
     i = (n + photos.length) % photos.length;
@@ -714,16 +699,11 @@
       hero.src = photos[i].src;
       hero.alt = photos[i].alt || ('Projectfoto ' + (i + 1));
     }
-    if (count) {
-      count.textContent = photos.length === 1 ? '1 foto' : (photos.length + " foto's");
-      count.hidden = false;
-    }
     if (lbImg) {
       lbImg.src = photos[i].src;
       lbImg.alt = photos[i].alt || '';
     }
     if (lbCount) lbCount.textContent = (i + 1) + ' / ' + photos.length;
-    markActiveTile();
   }
   function openLb(n) {
     if (typeof n === 'number') showPhoto(n);
@@ -736,50 +716,47 @@
     document.body.style.overflow = '';
   }
 
-  /* Contact sheet: all project photos as small selectors on the dark stage */
-  (function syncGalleryRail() {
+  /* Modern bento: hero cell + stacked side cells + optional +N */
+  (function syncGalleryBento() {
     var rail = document.getElementById('vbdGalleryRail');
     if (!rail || !photos.length) return;
     if (hero && photos[0]) {
       hero.src = photos[0].src;
       hero.alt = photos[0].alt || 'Projectfoto 1';
     }
-    if (count) {
-      count.textContent = photos.length === 1 ? '1 foto' : (photos.length + " foto's");
-    }
+    if (count) count.textContent = String(photos.length);
     rail.innerHTML = '';
-    photos.forEach(function (ph, idx) {
+    var maxVisible = Math.min(5, photos.length);
+    var remaining = Math.max(0, photos.length - maxVisible);
+    for (var t = 0; t < maxVisible; t++) {
+      var ph = photos[t];
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'vbd-rail-tile' + (idx === 0 ? ' is-on' : '');
-      btn.setAttribute('data-jump', String(idx));
-      btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
-      if (idx === 0) btn.setAttribute('aria-current', 'true');
+      btn.className = 'vbd-rail-tile';
+      btn.setAttribute('data-jump', String(t));
+      btn.setAttribute('aria-label', 'Bekijk foto ' + (t + 1));
       var img = document.createElement('img');
       img.src = ph.src;
-      img.alt = '';
-      img.loading = idx === 0 ? 'eager' : 'lazy';
+      img.alt = ph.alt || '';
+      img.loading = t === 0 ? 'eager' : 'lazy';
       img.decoding = 'async';
+      if (t === 0) img.fetchPriority = 'high';
       btn.appendChild(img);
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        showPhoto(idx);
-        openLb(idx);
-      });
+      if (t === maxVisible - 1 && remaining > 0) {
+        btn.classList.add('is-more');
+        btn.setAttribute('data-more', '+' + remaining);
+      }
+      btn.addEventListener('click', function (jumpIdx) {
+        return function () { openLb(jumpIdx); };
+      }(t));
       rail.appendChild(btn);
-    });
-    rail.hidden = photos.length < 2;
+    }
   })();
 
   var openGallery = document.getElementById('vbdOpenGallery');
   if (openGallery) openGallery.addEventListener('click', function () { openLb(i); });
   var allPhotos = document.getElementById('vbdAllPhotos');
-  if (allPhotos) allPhotos.addEventListener('click', function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    openLb(0);
-  });
+  if (allPhotos) allPhotos.addEventListener('click', function () { openLb(0); });
   document.getElementById('vbdLbClose').addEventListener('click', closeLb);
   document.getElementById('vbdPrev').addEventListener('click', function () { showPhoto(i - 1); });
   document.getElementById('vbdNext').addEventListener('click', function () { showPhoto(i + 1); });

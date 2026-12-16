@@ -1836,34 +1836,30 @@
   function galleryHtml(p) {
     var imgs = gallerySources(p);
     if (!imgs.length) return '';
-    var main = imgs[0];
-    var rail = imgs.map(function (src, idx) {
-      return (
-        '<button type="button" class="vbd-rail-tile' + (idx === 0 ? ' is-on' : '') + '" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '"' + (idx === 0 ? ' aria-current="true"' : '') + '>' +
-          '<img src="' + esc(src) + '" alt="" loading="' + (idx === 0 ? 'eager' : 'lazy') + '">' +
+    var maxVisible = Math.min(5, imgs.length);
+    var remaining = Math.max(0, imgs.length - maxVisible);
+    var cells = [];
+    for (var idx = 0; idx < maxVisible; idx++) {
+      var moreClass = (idx === maxVisible - 1 && remaining > 0) ? ' is-more' : '';
+      var moreAttr = (idx === maxVisible - 1 && remaining > 0) ? ' data-more="+' + remaining + '"' : '';
+      cells.push(
+        '<button type="button" class="vbd-rail-tile' + moreClass + '" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '"' + moreAttr + '>' +
+          '<img src="' + esc(imgs[idx]) + '" alt="" loading="' + (idx === 0 ? 'eager' : 'lazy') + '"' + (idx === 0 ? ' fetchpriority="high"' : '') + '>' +
         '</button>'
       );
-    }).join('');
-    var countLabel = imgs.length === 1 ? '1 foto' : (imgs.length + " foto's");
+    }
     return (
       '<section class="vbd-gallery vk-pro-gallery" aria-label="Projectfoto\'s">' +
-        '<div class="vbd-gallery-stage">' +
-          '<button type="button" class="vbd-gallery-main" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
-            '<img src="' + esc(main) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
+        '<div class="vbd-gallery-head">' +
+          '<p class="vbd-gallery-label">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m7.5 16.5 3.2-3.4 2.3 2.2 2.7-3.3 3.3 4.5"/></svg>' +
+            'Projecten' +
+          '</p>' +
+          '<button type="button" class="vbd-gallery-all-link" data-gallery-open="0">' +
+            'Alles bekijken <span>' + imgs.length + '</span>' +
           '</button>' +
-          '<div class="vbd-gallery-overlay">' +
-            '<div class="vbd-gallery-foot">' +
-              '<span class="vbd-gallery-label">' +
-                '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m7.5 16.5 3.2-3.4 2.3 2.2 2.7-3.3 3.3 4.5"/></svg>' +
-                'Gerealiseerde projecten' +
-              '</span>' +
-              '<button type="button" class="vbd-gallery-all-link" data-gallery-open="0">' +
-                '<span>' + esc(countLabel) + '</span><span aria-hidden="true">→</span>' +
-              '</button>' +
-            '</div>' +
-            (imgs.length > 1 ? '<div class="vbd-gallery-rail">' + rail + '</div>' : '') +
-          '</div>' +
         '</div>' +
+        '<div class="vbd-gallery-bento vbd-gallery-rail">' + cells.join('') + '</div>' +
       '</section>'
     );
   }
