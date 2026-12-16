@@ -558,9 +558,9 @@ body.hp-v3 .hp-hero-photo::after {
     );
 }
 
-/* Marketplace is light again; dark hero fade only bridges into the title band */
+/* Marketplace warm off-white; soft bridge from dark hero lives in embed CSS */
 body.hp-v3 #vakbedrijven-bij-elyan.hp-featured {
-  background: #F6F6F6;
+  background: #F7F7F4;
 }
 
 body.hp-v3 .hp-hero-shell {

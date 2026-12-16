@@ -230,7 +230,8 @@
     return list.indexOf(slug) >= 0;
   }
 
-  function verifiedBadgeHtml() {
+  function verifiedBadgeHtml(verified) {
+    if (!verified) return '';
     return (
       '<span class="vk-verified" title="Geverifieerd" aria-label="Geverifieerd">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' +
@@ -293,6 +294,7 @@
         visitLabel: def.visitLabel,
         topChoice: !!def.topChoice,
         featured: !!def.featured,
+        verified: !!def.verified,
         demoRating: def.demoRating || null,
         gallery: def.gallery || [],
         features: featuresFor(def),
@@ -304,21 +306,13 @@
 
   function ratingHtml(card) {
     var r = card.demoRating;
-    if (!(r && r.rating != null && r.count != null)) {
-      return (
-        '<span class="vk-rating is-missing" title="Illustratief">' +
-          '<span class="vk-rating-pill">Voorbeeld</span>' +
-        '</span>'
-      );
-    }
+    if (!(r && r.rating != null && r.count != null)) return '';
     var n = Number(r.count);
     var reviewLabel = n === 1 ? '1 beoordeling' : esc(String(r.count)) + ' beoordelingen';
     return (
       '<span class="vk-rating" title="' + esc(String(r.count)) + ' reviews">' +
-        '<span class="vk-rating-pill">' +
-          '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
-          '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
-        '</span>' +
+        '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
+        '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
         '<span class="vk-rating-n">' + reviewLabel + '</span>' +
       '</span>'
     );
@@ -327,30 +321,32 @@
   function placeHtml(city) {
     if (!city) return '';
     return (
-      '<p class="vk-place-on-photo">' +
+      '<p class="vk-place">' +
         lucide('map-pin') +
         '<span>' + esc(city) + '</span>' +
       '</p>'
     );
   }
 
-  function featuresHtml(features) {
+  function featuresHtml(features, trade) {
     var list = (features || []).slice(0, 3).filter(Boolean);
-    if (!list.length) return '';
+    var parts = [];
+    if (trade) parts.push(esc(trade));
+    list.forEach(function (f) { parts.push(esc(f)); });
+    if (!parts.length) return '';
     return (
-      '<ul class="vk-features" aria-label="Specialisaties">' +
-        list.map(function (f) {
-          return '<li class="vk-chip">' + esc(f) + '</li>';
-        }).join('') +
-      '</ul>'
+      '<p class="vk-specs" aria-label="Specialisaties">' +
+        parts.join('<span class="vk-dot-sep" aria-hidden="true"> · </span>') +
+      '</p>'
     );
   }
 
   function availHtml(avail) {
     if (!avail) return '';
-    var muted = /^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail);
+    /* Alleen betrouwbare beschikbaarheid tonen — geen vage labels */
+    if (/^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail)) return '';
     return (
-      '<p class="vk-avail' + (muted ? ' is-muted' : '') + '">' +
+      '<p class="vk-avail">' +
         '<span class="vk-avail-dot" aria-hidden="true"></span>' +
         '<span>' + esc(avail) + '</span>' +
       '</p>'
@@ -366,10 +362,6 @@
         lucide('heart') +
       '</button>'
     );
-  }
-
-  function scoreCornerHtml(card) {
-    return '<div class="vk-score-corner">' + ratingHtml(card) + '</div>';
   }
 
   function cardHtml(card) {
@@ -403,55 +395,27 @@
           '</button>'
         )
       : '';
-    var badge = card.topChoice
-      ? '<span class="vk-media-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Topkeuze</span>'
-      : (card.featured
-          ? '<span class="vk-media-badge is-featured"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>Uitgelicht</span>'
-          : '<span class="vk-demo-chip">Voorbeeld</span>');
-    var priceBlock = card.priceLabel
-      ? (
-          '<div class="vk-deal">' +
-            '<span class="vk-deal-label">' + esc(card.priceLabel) + '</span>' +
-            '<span class="vk-deal-price">' + esc(card.priceLine) + '</span>' +
-          '</div>'
-        )
-      : (
-          '<div class="vk-deal is-request">' +
-            '<span class="vk-deal-price">' + esc(card.priceLine || 'Prijs op aanvraag') + '</span>' +
-          '</div>'
-        );
+    var metaBits = [ratingHtml(card), placeHtml(card.city)].filter(Boolean).join('');
 
     return (
-      '<article class="vk-card is-illustrative' + (card.topChoice ? ' is-top-choice' : '') + '" data-slug="' + esc(card.slug) + '" data-profile-href="' + esc(href) + '">' +
-        '<a class="vk-card-hit" href="' + esc(href) + '" aria-label="' + esc(card.displayName) + ' — naar profiel"></a>' +
+      '<article class="vk-card is-illustrative" data-slug="' + esc(card.slug) + '" data-profile-href="' + esc(href) + '">' +
+        '<a class="vk-card-hit" href="' + esc(href) + '" aria-label="' + esc(card.displayName) + ' — bekijk profiel"></a>' +
         '<div class="vk-card-shell">' +
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
-            nav + dots + badge +
+            nav + dots +
+            '<span class="vk-demo-chip">Voorbeeld</span>' +
             favoriteHtml(card.slug) +
-            placeHtml(card.city) +
           '</div>' +
           '<div class="vk-body">' +
-            scoreCornerHtml(card) +
-            '<div class="vk-body-main">' +
-              /* vak+titel → beschikbaar → specialiteiten; locatie op foto; score rechtsboven */
-              '<div class="vk-identity">' +
-                (trade ? '<p class="vk-trade">' + esc(trade) + '</p>' : '') +
-                '<h3 class="vk-name">' +
-                  '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
-                  verifiedBadgeHtml() +
-                '</h3>' +
-              '</div>' +
-              availHtml(avail) +
-              featuresHtml(card.features) +
-            '</div>' +
-            '<div class="vk-body-foot">' +
-              priceBlock +
-              '<a class="vk-profile-btn" href="' + esc(href) + '">' +
-                'Naar profiel' +
-                '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-              '</a>' +
-            '</div>' +
+            '<h3 class="vk-name">' +
+              '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
+              verifiedBadgeHtml(card.verified) +
+            '</h3>' +
+            (metaBits ? '<div class="vk-meta">' + metaBits + '</div>' : '') +
+            featuresHtml(card.features, trade) +
+            availHtml(avail) +
+            '<a class="vk-profile-link" href="' + esc(href) + '">Bekijk profiel <span aria-hidden="true">→</span></a>' +
           '</div>' +
         '</div>' +
       '</article>'

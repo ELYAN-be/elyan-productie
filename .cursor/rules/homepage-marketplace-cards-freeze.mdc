@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE MARKETPLACE CARDS — DO NOT MODIFY
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as owner-approved (Dec 15, 2026): photo bleed + left glow + ~34% photo, body IA with green status-dot availability under the title (score pill top-right).
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` on `elyan.be` (homepage marketplace showcase) are **FINAL and IMMUTABLE** as owner-approved (Dec 16, 2026): premium vertical cards with full-width 4:3 project photos, warm off-white section `#F7F7F4`, subtle borders, no heavy shadows — Airbnb/Booking-inspired calm marketplace, not a traditional directory.
 
 This overrides generic redesign, polish, spacing “improvements”, shadow experiments, or card chrome tweaks. Only an **explicit owner instruction that specifically names the homepage marketplace cards** (or this freeze) may override it.
 
@@ -13,45 +13,34 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 ## Locked visual direction
 
-- Horizontal ~34/66 split; card radius ~10px; left brand glow `-12px 0 16px…0.82`.
-- Photo **bleeds** flush left/top/bottom; media `border-radius: 10px 0 0 10px`; shell padding `0 8px 0 0`.
-- Card min-height ~188px mobile / ~200px desktop; list gap ~18px.
-- Light card surface `#FFFFFF`.
-- Body IA (top → bottom): **identity stack** `.vk-identity` (category `.vk-trade` then **name** + green verify) → **availability** `.vk-avail` with green `.vk-avail-dot` + text under the title (no calendar icon, no pill) → **max 3 specialties** `.vk-chip` as subtle grey frames (`#F3F3F1` fill + `#E6E6E4` border, text `#5c5c5c`) → **foot** hairline, price left / dark olive CTA `Naar profiel` right (`#3D4928`). Muted grey dot/text for “op aanvraag”.
-- Location `.vk-place-on-photo` is a compact map-pin chip bottom-left on the photo (not on the white body; no full-width gradient caption).
-- Score `.vk-score-corner` top-right on the body: grey `#F0F0F0` pill tightly around gold `#F5B400` star + score; centered `#9B9B9B` “N beoordelingen” under the pill.
-- Favorite `.vk-fav` heart on the photo top-right; full-card hit `.vk-card-hit` overlays the card (interactive controls stay above).
-
-- Carousel dots centered on photo; arrows only on hover/focus.
-- No team size or years-of-experience on the overview card.
-- Section “Bekijk alle” is an olive pill CTA (not a grey text link).
-- Section surface is light (`--hp-mp-section: #F6F6F6`); hero dark may bridge only through the section title, then fade to light; approved card chrome unchanged.
-- Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
-- Demo cards stay labelled; CTAs stay `Naar profiel` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
+- Vertical card: full-width photo on top (aspect-ratio **4:3**), body below; card radius ~14px; subtle `1px` border; **no heavy box-shadow / no left brand glow**.
+- Section surface `--hp-mp-section: #F7F7F4`; soft gradient handoff from dark hero via `#vakbedrijven-bij-elyan::before`.
+- Favorite `.vk-fav` heart top-right on the photo; demo chip `.vk-demo-chip` when illustrative; carousel dots/arrows on photo.
+- Body IA (top → bottom): **prominent name** + verify only if `verified` → compact rating (no pill) + location with map-pin → specialties as middot line (no grey chip frames) → availability only when reliable (hide “op aanvraag” / “op afspraak”) → text link `Bekijk profiel →`.
+- **No richtprijs** on homepage cards (prices remain on profiles).
+- Full-card hit `.vk-card-hit`; fav stays independently clickable.
+- Mobile: horizontal swipe list with peek of next card; desktop: 3-col (≥768) / 4-col (≥1100) grid.
+- Section title `Ontdek vakbedrijven`; link `Bekijk alle →` (elegant text, not olive pill); note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
+- Demo CTAs → `/vakbedrijf-demo` (no real quote requests to fictional firms).
+- No fictional verify badges; no calendar icon; no grey specialty frames; no dark olive `Naar profiel` button.
 
 ## Forbidden without that explicit instruction
 
-- Do not restyle card colors, shadows, borders, radii, photo bleed/crop, padding, typography scale, feature layout, availability styling, foot chrome, or mobile edge insets.
-- Do not soften/remove the left glow or switch to inset-only photo chrome without owner approval.
-- Do not reintroduce a calendar icon, availability pill/chip, or move availability off the under-title status-dot line.
-- Do not remove specialties from the overview card; keep max 3 filled `.vk-chip` frames under availability.
-- Do not remove the favorite heart or full-card hit target from the overview card.
-- Do not reintroduce a `.vk-meta-row` / dual-column avail+price divider treatment.
-- Do not remove the price zone or CTA from the card foot.
-- Do not move the score out of the top-right corner slot; keep location on the photo bottom edge.
-- Do not redesign card structure away from horizontal 34/66 bleed chrome.
-- Do not reintroduce homepage category chips, compare/location bar, or the large grey demo banner into this section while the simplified showcase remains the live pattern.
+- Do not restore horizontal 34/66 bleed chrome, left glow, score-corner pill, place-on-photo chip, grey specialty frames, price foot, or olive CTA button.
+- Do not reintroduce heavy shadows, calendar/availability pills, or homepage category chips / compare bar into this simplified showcase.
+- Do not invent reviews, verifications, or availability claims.
+- Do not restyle the frozen hero, nav, or logo while working on this section.
 
 ## Protected DOM / files
 
 - Region: `section#vakbedrijven-bij-elyan` marketplace embed (demo class `is-mp-demo`, grid `#hpProGrid.hp-mp-list`, `.vk-card` / `.vk-card-shell` / `.vk-media` / `.vk-body`).
 - Primary stylesheet: `css/homepage-marketplace-embed.css`
 - Embed logic: `js/homepage-marketplace-embed.js`
-- Section chrome in `index.html` for title / `Bekijk alle` / `#hpMpDemoNote`
+- Section chrome in `index.html` for title / `Bekijk alle →` / `#hpMpDemoNote`
 
 ## Allowed
 
-- Non-visual wiring when live supply replaces demo (data, empty states) **without** changing the approved card chrome.
+- Non-visual wiring when live supply replaces demo (data, empty states, real `verified` flags) **without** changing the approved card chrome.
 - Bug fixes that **restore** this frozen look after accidental drift.
 - Shared search modules used elsewhere, as long as this section’s presentation stays unchanged.
 
