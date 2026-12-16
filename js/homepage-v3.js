@@ -1607,9 +1607,19 @@
     });
   }
 
+  function initFooterLang() {
+    var footerBtn = $('#hpFooterLangBtn');
+    var headerBtn = $('#hpLangBtn');
+    if (!footerBtn || !headerBtn) return;
+    footerBtn.addEventListener('click', function () {
+      headerBtn.click();
+    });
+  }
+
   function init() {
     if (!document.body.classList.contains('hp-v3')) return;
     initMobileNav();
+    initFooterLang();
     initSearchForm();
     initReportVisual();
     initHeroReveal();

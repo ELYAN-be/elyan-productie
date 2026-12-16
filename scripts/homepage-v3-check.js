@@ -76,6 +76,9 @@ assert.ok(css.indexOf('hp-pros-band') >= 0 && css.indexOf('hp-pros-panel') >= 0,
 assert.ok(css.indexOf('hp-pros-cta-btn') >= 0 && h.indexOf('Ontdek ELYAN Professionals') >= 0, 'professionals CTA');
 assert.ok(h.indexOf('Gebouwd voor') >= 0 && h.indexOf('vakbedrijven.') >= 0, 'professionals title');
 assert.ok(h.indexOf('elyan-professionals-arch.jpg') >= 0, 'professionals architectural photo');
+assert.ok(css.indexOf('--hp-ft-bg: #272924') >= 0, 'dark charcoal footer');
+assert.ok(h.indexOf('Renovatie begint hier.') >= 0, 'footer brand slogan');
+assert.ok(h.indexOf('hpFooterLangBtn') >= 0 && h.indexOf('Made in Belgium') >= 0, 'footer lang + Belgium');
 assert.ok(css.indexOf('content: none') >= 0 || css.indexOf('hp-insight::before') >= 0, 'insight haze disabled');
 
 var SearchIntent = require('../shared/vakmannen/search-intent');
