@@ -47,8 +47,9 @@ assert.ok(
     css.indexOf('margin-left: calc(50% - 50vw)') >= 0,
   'carousel scrollport full-bleed to both screen edges'
 );
-assert.ok(css.indexOf('padding: 1.35rem 0 1.45rem var(--hp-mp-inline-pad)') >= 0, 'title-align + shadow padding inside scrollport');
+assert.ok(css.indexOf('padding: 0.35rem 0 0.55rem var(--hp-mp-inline-pad)') >= 0, 'title-align padding inside scrollport');
 assert.ok(/background:\s*transparent\s*!important/.test(css), 'carousel background transparent');
+assert.ok(css.indexOf('.vk-name') >= 0 && css.indexOf('color: #3d3d3d') >= 0, 'company names dark grey not black');
 assert.ok(css.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0, 'desktop 3-col grid');
 assert.ok(css.indexOf('grid-template-columns: repeat(4, minmax(0, 1fr))') >= 0, 'wide desktop 4-col grid');
 
@@ -82,11 +83,11 @@ assert.ok(css.indexOf('@media (min-width: 768px)') >= 0, 'desktop breakpoint');
 
 /* Removed chrome */
 assert.ok(
-  css.indexOf('box-shadow: 0 7px 18px -3px rgba(61, 72, 50, 0.62)') >= 0,
-  'harder olive bottom-only card glow'
+  /#vakbedrijven-bij-elyan \.vk-card\s*\{[\s\S]*?box-shadow:\s*none/.test(css),
+  'no card glow/shadow'
 );
 assert.ok(css.indexOf('rgba(61, 72, 50, 0.48)') < 0, 'no olive left glow pseudo');
-assert.ok(css.indexOf('-14px 0 30px rgba(61, 72, 50') < 0, 'no olive left box-shadow');
+assert.ok(css.indexOf('0 7px 18px -3px rgba(61, 72, 50') < 0, 'no olive bottom glow');
 assert.ok(css.indexOf('grid-template-columns: 34%') < 0, 'no 34/66 media split');
 assert.ok(css.indexOf('background: #3D4928') < 0, 'no dark olive CTA button');
 

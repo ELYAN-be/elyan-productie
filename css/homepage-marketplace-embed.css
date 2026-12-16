@@ -185,8 +185,7 @@
 /* ——— Card list (mobile carousel) ———
    Technical fix: full-bleed scrollport to both screen edges so iOS rubber-banding
    never reveals a hard white column. Horizontal title-alignment padding lives
-   INSIDE the scrollport; vertical padding keeps box-shadow inside the clip edge
-   (overflow-x:auto always clips the other axis). */
+   INSIDE the scrollport. */
 #vakbedrijven-bij-elyan .hp-mp-list,
 #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list {
   display: flex !important;
@@ -200,8 +199,8 @@
   max-width: 100vw;
   margin-left: calc(50% - 50vw) !important;
   margin-right: 0 !important;
-  /* Shadow room (block) + title alignment (inline-start); end via ::after for iOS */
-  padding: 1.35rem 0 1.45rem var(--hp-mp-inline-pad);
+  /* Title alignment (inline-start); end via ::after for iOS — no shadow room needed */
+  padding: 0.35rem 0 0.55rem var(--hp-mp-inline-pad);
   background: transparent !important;
   border: 0;
   box-shadow: none;
@@ -292,8 +291,7 @@
   overflow: visible;
   background: transparent;
   border: 0;
-  /* Harder olive glow — bottom edge only */
-  box-shadow: 0 7px 18px -3px rgba(61, 72, 50, 0.62);
+  box-shadow: none;
 }
 
 #vakbedrijven-bij-elyan .vk-card-hit {
@@ -574,7 +572,7 @@
   font-weight: 650;
   letter-spacing: -0.028em;
   line-height: 1.2;
-  color: #121212;
+  color: #3d3d3d;
 }
 
 #vakbedrijven-bij-elyan .vk-name-text {
@@ -853,8 +851,8 @@
     max-width: none;
     margin-left: 0 !important;
     margin-right: 0 !important;
-    /* Shadow room only — grid stays within the title column */
-    padding: 1.25rem 0.2rem 1.35rem;
+    /* Grid stays within the title column — clean, no shadow padding */
+    padding: 0.2rem 0 0.35rem;
     align-items: stretch;
     background: transparent !important;
   }
