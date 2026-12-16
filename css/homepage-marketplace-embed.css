@@ -195,10 +195,11 @@
   width: calc(100% + var(--hp-mp-gutter));
   max-width: none;
   margin: 0 calc(var(--hp-mp-gutter) * -1) 0 0;
-  /* Vertical + left room so left olive glow is not clipped (overflow-x:auto clips y) */
-  padding: 1.25rem 0 1.35rem 14px;
+  /* Generous room: overflow-x:auto otherwise clips left + top of the glow */
+  padding: 2rem 0 2.1rem 2rem;
   padding-inline-end: 0;
   box-sizing: border-box;
+  overflow-clip-margin: 2.5rem;
 }
 
 /* End spacer only — keeps last card reachable without a visible right gutter at rest */
@@ -275,15 +276,28 @@
   align-self: stretch;
   scroll-snap-align: start;
   border-radius: 14px;
-  /* Visible so the left olive brand glow can sit behind the profile */
   overflow: visible;
   background: transparent;
   border: 0;
-  /* Bright left olive glow — soft layered falloff into the section */
+  /* Soft olive falloff to the left (true brand olive, not lime) */
   box-shadow:
-    -6px 0 14px rgba(108, 124, 59, 0.42),
-    -12px 0 28px rgba(120, 140, 70, 0.34),
-    -18px 0 44px rgba(108, 124, 59, 0.2);
+    -8px 0 16px rgba(61, 72, 50, 0.36),
+    -14px 0 30px rgba(61, 72, 50, 0.22);
+}
+
+/* Soft vertical fade on the left glow — inset so top/bottom don’t hard-cut */
+#vakbedrijven-bij-elyan .vk-card::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: -16px;
+  top: 8%;
+  bottom: 8%;
+  width: 22px;
+  border-radius: 999px;
+  background: rgba(61, 72, 50, 0.48);
+  filter: blur(14px);
+  pointer-events: none;
 }
 
 #vakbedrijven-bij-elyan .vk-card-hit {
@@ -842,8 +856,9 @@
     width: 100%;
     max-width: none;
     margin: 0;
-    /* Room above/below so left glow soft-fades instead of clipping */
-    padding: 1.25rem 0.25rem 1.4rem 0.7rem;
+    /* Same glow room on desktop grid — left + top must stay unclipped */
+    padding: 2rem 0.35rem 2.1rem 2rem;
+    overflow-clip-margin: 2.5rem;
     align-items: stretch;
   }
 
