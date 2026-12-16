@@ -1854,6 +1854,9 @@
       '<section class="vbd-gallery vk-pro-gallery" aria-label="Projectfoto\'s">' +
         '<button type="button" class="vbd-gallery-main" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
           '<img src="' + esc(main) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
+          (imgs.length > 1
+            ? '<span class="vbd-gallery-count">1 / ' + imgs.length + '</span>'
+            : '') +
         '</button>' +
         (rail ? '<div class="vbd-gallery-rail">' + rail + '</div>' : '') +
         '<div class="vbd-gallery-foot">' +

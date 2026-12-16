@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-6">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-7">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -97,7 +97,7 @@
   <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
     <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
       <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
-      <span class="vbd-gallery-count" id="vbdCount" hidden>1 / 5</span>
+      <span class="vbd-gallery-count" id="vbdCount">1 / 5</span>
     </button>
     <div class="vbd-gallery-rail" id="vbdGalleryRail">
       <button type="button" class="vbd-rail-tile" data-jump="1" aria-label="Bekijk foto 2">
@@ -709,7 +709,10 @@
       hero.src = photos[i].src;
       hero.alt = photos[i].alt || ('Projectfoto ' + (i + 1));
     }
-    if (count) count.textContent = (i + 1) + ' / ' + photos.length;
+    if (count) {
+      count.textContent = (i + 1) + ' / ' + photos.length;
+      count.hidden = photos.length < 2;
+    }
     if (lbImg) {
       lbImg.src = photos[i].src;
       lbImg.alt = photos[i].alt || '';
