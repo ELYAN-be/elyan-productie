@@ -222,10 +222,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  /* Slightly narrower card → clearer next-card peek to the screen edge */
-  flex: 0 0 calc(76% - 6px);
-  max-width: 280px;
-  width: calc(76% - 6px);
+  /* ~82% of the edge-to-edge track → next card peeks to the screen edge */
+  flex: 0 0 calc(82% - 6px);
+  max-width: 300px;
+  width: calc(82% - 6px);
   height: auto;
   align-self: stretch;
   scroll-snap-align: start;
@@ -507,9 +507,9 @@
   border: 0;
   background: transparent;
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 550;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   line-height: 1.2;
   text-transform: uppercase;
   color: #4f5c38;
