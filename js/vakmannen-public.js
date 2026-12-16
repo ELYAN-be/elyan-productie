@@ -1879,22 +1879,19 @@
     if (!start && !status) return '';
     var statusLabel = status || (statusOpen ? 'Beschikbaar' : 'Op aanvraag');
     var tone = statusOpen ? 'is-open' : 'is-muted';
-    var dateLine = start || statusLabel;
-    var kicker = start ? 'Eerst beschikbaar' : 'Beschikbaarheid';
     return (
       '<div class="vbd-avail-bar">' +
-        '<div class="vbd-avail-card ' + tone + '">' +
-          '<span class="vbd-avail-card-ico" aria-hidden="true">' +
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' +
-              '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>' +
-              '<path d="M8 3.5v3M16 3.5v3M3.5 10h17"/>' +
-            '</svg>' +
-          '</span>' +
-          '<div class="vbd-avail-card-copy">' +
-            '<span class="vbd-avail-card-kicker">' + esc(kicker) + '</span>' +
-            '<strong class="vbd-avail-card-date">' + esc(dateLine) + '</strong>' +
+        '<div class="vbd-avail-line ' + tone + '">' +
+          '<div class="vbd-avail-line-main">' +
+            '<span class="vbd-avail-line-label">Beschikbaarheid</span>' +
+            (start
+              ? '<p class="vbd-avail-line-value">Eerst beschikbaar <strong>' + esc(start) + '</strong></p>'
+              : '<p class="vbd-avail-line-value"><strong>' + esc(statusLabel) + '</strong></p>') +
           '</div>' +
-          (status ? '<span class="vbd-avail-card-pill">' + esc(statusLabel) + '</span>' : '') +
+          (status
+            ? '<p class="vbd-avail-line-state"><span class="vbd-avail-line-dot" aria-hidden="true"></span>' +
+                esc(statusLabel) + '</p>'
+            : '') +
         '</div>' +
       '</div>'
     );

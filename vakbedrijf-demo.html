@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-29">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-30">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -3078,19 +3078,17 @@
     }
     var statusLabel = status || (statusOpen ? 'Beschikbaar' : 'Op aanvraag');
     var tone = statusOpen ? 'is-open' : 'is-muted';
-    var dateLine = start || statusLabel;
-    var kicker = start ? 'Eerst beschikbaar' : 'Beschikbaarheid';
     bar.innerHTML =
-      '<div class="vbd-avail-card ' + tone + '">' +
-        '<span class="vbd-avail-card-ico" aria-hidden="true">' +
-          '<svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>' +
-        '</span>' +
-        '<div class="vbd-avail-card-copy">' +
-          '<span class="vbd-avail-card-kicker">' + esc(kicker) + '</span>' +
-          '<strong class="vbd-avail-card-date">' + esc(dateLine) + '</strong>' +
+      '<div class="vbd-avail-line ' + tone + '">' +
+        '<div class="vbd-avail-line-main">' +
+          '<span class="vbd-avail-line-label">Beschikbaarheid</span>' +
+          (start
+            ? '<p class="vbd-avail-line-value">Eerst beschikbaar <strong>' + esc(start) + '</strong></p>'
+            : '<p class="vbd-avail-line-value"><strong>' + esc(statusLabel) + '</strong></p>') +
         '</div>' +
         (status
-          ? '<span class="vbd-avail-card-pill">' + esc(statusLabel) + '</span>'
+          ? '<p class="vbd-avail-line-state"><span class="vbd-avail-line-dot" aria-hidden="true"></span>' +
+              esc(statusLabel) + '</p>'
           : '') +
       '</div>';
     bar.hidden = false;
