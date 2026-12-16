@@ -16,7 +16,8 @@ var css = fs.readFileSync(path.join(ROOT, 'css/homepage-marketplace-embed.css'),
 var js = fs.readFileSync(path.join(ROOT, 'js/homepage-marketplace-embed.js'), 'utf8');
 
 assert.ok(html.indexOf('id="vakbedrijven-bij-elyan"') >= 0, 'marketplace section present');
-assert.ok(html.indexOf('Ontdek vakbedrijven') >= 0, 'frozen section title');
+assert.ok(html.indexOf('Ontdek top vakbedrijven') >= 0, 'frozen section title');
+assert.ok(html.indexOf('hp-mp-kicker') >= 0 && html.indexOf('Vakbedrijven') >= 0, 'section kicker');
 assert.ok(html.indexOf('Bekijk alle') >= 0 && html.indexOf('→') >= 0, 'Bekijk alle → text link');
 assert.ok(
   html.indexOf('Voorbeeldprofielen · Illustratieve bedrijfsgegevens') < 0,
@@ -33,7 +34,7 @@ assert.ok(css.indexOf('.hp-mp-curve-top') < 0, 'no curve top styles');
 assert.ok(css.indexOf('hp-mp-curve-h') < 0, 'no curve height token');
 assert.ok(html.indexOf('hp-mp-lead') >= 0, 'section lead under title');
 assert.ok(html.indexOf('Vind een vakbedrijf voor jouw renovatie.') >= 0, 'frozen section lead copy');
-assert.ok(css.indexOf('padding-top: 28px') >= 0, 'tight band above title after hero fade');
+assert.ok(css.indexOf('padding-top: 14px') >= 0, 'short white band above section intro');
 assert.ok(!/#vakbedrijven-bij-elyan::before\s*\{[\s\S]*?linear-gradient/.test(css), 'no gradient handoff strip');
 assert.ok(css.indexOf('clip-path: url(#hpHeroBottomCurve)') < 0, 'no hero clip that squares off on scroll');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');

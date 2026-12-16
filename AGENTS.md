@@ -10,7 +10,7 @@ Regression: `npm run test:homepage-hero-freeze`. Only an explicit owner instruct
 
 ## Homepage marketplace cards freeze
 
-The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` are **owner-frozen** as the definitive live look (Dec 16, 2026): premium vertical 4:3 cards on `#F7F7F3`, place chip on photo, no visible Voorbeeld chrome, name+rating row (star/score + count under), middot specialties, reliable availability, price foot (`Richtprijs` + range / `Prijs op aanvraag`) with olive `Bekijk profiel →`, mobile swipe (no mobile nav arrows) + desktop 3–4 grid. Clean flat hero handoff (no curve); section lead `Vind een vakbedrijf voor jouw renovatie.`
+The approved vakbedrijfskaarten in `#vakbedrijven-bij-elyan` are **owner-frozen** as the definitive live look (Dec 16, 2026): premium vertical 4:3 cards on `#F7F7F3`, place chip on photo, no visible Voorbeeld chrome, name+rating row (star/score + count under), middot specialties, reliable availability, price foot (`Richtprijs` + range / `Prijs op aanvraag`) with olive `Bekijk profiel →`, mobile swipe (no mobile nav arrows) + desktop 3–4 grid. Clean photo dissolve handoff; short white band; kicker `VAKBEDRIJVEN` + title `Ontdek top vakbedrijven`; lead `Vind een vakbedrijf voor jouw renovatie.`
 
 **→ [`.cursor/rules/homepage-marketplace-cards-freeze.mdc`](.cursor/rules/homepage-marketplace-cards-freeze.mdc)** (`alwaysApply`)
 
