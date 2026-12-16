@@ -49,7 +49,11 @@ assert.ok(css.indexOf('.vk-rating') >= 0, 'compact rating without pill');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
 assert.ok(css.indexOf('.vk-avail-dot') >= 0, 'availability status dot');
 assert.ok(css.indexOf('background: #2F7A3E') >= 0, 'green avail status dot');
-assert.ok(css.indexOf('.vk-demo-chip') >= 0, 'voorbeeld chip on photo');
+assert.ok(
+  css.indexOf('.vk-demo-chip') >= 0 && /#vakbedrijven-bij-elyan \.vk-demo-chip[\s\S]*display:\s*none\s*!important/.test(css),
+  'voorbeeld chip removed from cards'
+);
+assert.ok(js.indexOf('vk-demo-chip') < 0, 'no voorbeeld chip markup on homepage cards');
 
 /* Removed horizontal chrome */
 assert.ok(css.indexOf('box-shadow: -12px 0 16px') < 0, 'no left brand glow');

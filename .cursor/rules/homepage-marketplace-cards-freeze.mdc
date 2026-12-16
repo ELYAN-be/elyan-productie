@@ -15,7 +15,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 - Vertical card: full-width photo on top (aspect-ratio **4:3**), body below; card radius ~14px; subtle `1px` border; **no heavy box-shadow / no left brand glow**.
 - Section surface `--hp-mp-section: #F7F7F4`; soft gradient handoff from dark hero via `#vakbedrijven-bij-elyan::before`.
-- Favorite `.vk-fav` heart top-right on the photo; demo chip `.vk-demo-chip` when illustrative; carousel dots/arrows on photo.
+- Favorite `.vk-fav` heart top-right on the photo; no per-card `Voorbeeld` chip (section demo note remains); carousel dots/arrows on photo.
 - Body IA (top → bottom): **prominent name** + verify only if `verified` → compact rating (no pill) + location with map-pin → specialties as middot line (no grey chip frames) → availability only when reliable (hide “op aanvraag” / “op afspraak”) → text link `Bekijk profiel →`.
 - **No richtprijs** on homepage cards (prices remain on profiles).
 - Full-card hit `.vk-card-hit`; fav stays independently clickable.

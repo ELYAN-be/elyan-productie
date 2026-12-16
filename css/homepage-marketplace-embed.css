@@ -360,22 +360,7 @@
 #vakbedrijven-bij-elyan .vk-media-nav svg { width: 14px; height: 14px; }
 
 #vakbedrijven-bij-elyan .vk-demo-chip {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: 999px;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
-  background: rgba(255, 255, 255, 0.94);
-  color: #3a3a3a;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  display: none !important;
 }
 
 #vakbedrijven-bij-elyan .vk-media-badge {

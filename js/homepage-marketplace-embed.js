@@ -405,7 +405,6 @@
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
             nav + dots +
-            '<span class="vk-demo-chip">Voorbeeld</span>' +
             favoriteHtml(card.slug) +
           '</div>' +
           '<div class="vk-body">' +
