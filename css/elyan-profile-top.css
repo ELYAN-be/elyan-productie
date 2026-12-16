@@ -1,22 +1,22 @@
 /* ELYAN contractor profile — Booking.com property-page vibe */
 body.vbd-profile-v12 {
-  --bk-blue: #003b95;
-  --bk-blue-bright: #006ce4;
-  --bk-blue-soft: #e7f0fe;
+  --bk-blue: #414932;
+  --bk-blue-bright: #6c7c3b;
+  --bk-blue-soft: #F0F1EC;
   --bk-ink: #1a1a1a;
   --bk-muted: #595959;
   --bk-line: #e7e7e7;
   --bk-bg: #f5f5f5;
   --bk-card: #ffffff;
-  --bk-green: #008009;
-  --olive: #003b95;
-  --olive-soft: #6b9eff;
+  --bk-green: #397B40;
+  --olive: #414932;
+  --olive-soft: #A5B18A;
   --ink: #1a1a1a;
   --muted: #595959;
   --line: #e7e7e7;
   --stone: #f5f5f5;
-  --avail: #008009;
-  --star: #febb02;
+  --avail: #397B40;
+  --star: #E8B83D;
   --v2-ink: #1a1a1a;
   --v2-muted: #595959;
   --v2-line: #e7e7e7;
@@ -55,14 +55,14 @@ body.vbd-profile-v12 .hp-login-link {
   display: none !important;
 }
 
-/* ---- Header — Booking blue bar ---- */
+/* ---- Header — ELYAN dark olive bar ---- */
 body.vbd-profile-v12 .site-header {
   position: sticky !important;
   top: 0;
   z-index: 50;
   height: 56px;
   padding: 0 !important;
-  background: #003b95 !important;
+  background: #292929 !important;
   border-bottom: none !important;
   border-radius: 0 !important;
   backdrop-filter: none;
@@ -88,7 +88,7 @@ body.vbd-profile-v12 .logo {
   text-transform: none;
 }
 body.vbd-profile-v12 .logo .icon {
-  color: #febb02 !important;
+  color: #9aaa7a !important;
   width: 22px;
   height: 22px;
 }
@@ -110,7 +110,7 @@ body.vbd-profile-v12 .hp-menu-btn {
 body.vbd-profile-v12 .hp-menu-label { display: none; }
 body.vbd-profile-v12 .hp-menu-icon span { background: #fff !important; }
 body.vbd-profile-v12 .hp-mobile-nav {
-  background: #003b95;
+  background: #292929;
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 body.vbd-profile-v12 .hp-mobile-nav a:not(.btn) { color: rgba(255, 255, 255, 0.95) !important; }
@@ -551,8 +551,8 @@ body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-icon {
   height: 36px;
   flex: 0 0 36px;
   border-radius: 4px !important;
-  background: #e7f0fe;
-  color: #003b95;
+  background: #F0F1EC;
+  color: #414932;
 }
 body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-icon svg {
   width: 18px;
@@ -583,7 +583,7 @@ body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-status {
   align-items: center;
   gap: 0.35rem;
   margin-left: auto;
-  color: #008009;
+  color: #397B40;
   font-size: 12.5px !important;
   font-weight: 600 !important;
   white-space: nowrap;
@@ -592,7 +592,7 @@ body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #008009;
+  background: #397B40;
   flex: 0 0 6px;
 }
 body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-cta {
@@ -602,7 +602,7 @@ body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-cta {
   padding: 0.85rem 0.85rem;
   border: 0;
   border-radius: 0 !important;
-  background: #006ce4;
+  background: #6c7c3b;
   color: #fff;
   font-size: 14px !important;
   font-weight: 700 !important;
@@ -775,7 +775,7 @@ body.vbd-profile-v12 .vbd-subnav a:hover {
 body.vbd-profile-v12 .vbd-subnav a.is-on,
 body.vbd-profile-v12 .lab-subnav.vbd-subnav a.is-on {
   background: transparent !important;
-  color: #003b95 !important;
+  color: #414932 !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   letter-spacing: -0.01em;
@@ -789,7 +789,7 @@ body.vbd-profile-v12 .lab-subnav.vbd-subnav a.is-on::after {
   bottom: 0;
   height: 3px;
   border-radius: 0;
-  background: #003b95;
+  background: #414932;
   box-shadow: none;
 }
 body.vbd-profile-v12 .vbd-subnav a:first-child.is-on::after { left: 0; }
@@ -981,13 +981,13 @@ body.page-vbd.vbd-profile-v12 .vbd-subnav a {
 }
 body.page-vbd.vbd-profile-v12 .vbd-subnav a.is-on {
   background: transparent !important;
-  color: #003b95 !important;
+  color: #414932 !important;
   font-size: 14px !important;
   font-weight: 700 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-subnav a.is-on::after {
   height: 3px;
-  background: #003b95 !important;
+  background: #414932 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-logo-tile {
   border-radius: 11px !important;

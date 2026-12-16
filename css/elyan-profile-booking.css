@@ -8,22 +8,22 @@ body.vbd-profile-v12 .vbd-subnav::before {
 body.vbd-profile-v12 .vbd-subnav {
   border-bottom-color: #e7e7e7 !important;
 }
-body.vbd-profile-v12 .vbd-subnav a:hover { color: #003b95 !important; }
-body.vbd-profile-v12 .vbd-crumb-back { color: #006ce4 !important; }
+body.vbd-profile-v12 .vbd-subnav a:hover { color: #414932 !important; }
+body.vbd-profile-v12 .vbd-crumb-back { color: #414932 !important; }
 
 body.vbd-profile-v12 .vbd-cat,
 body.page-vbd.vbd-profile-v12 .vbd-cat {
-  color: #003b95 !important;
+  color: #414932 !important;
 }
 body.vbd-profile-v12 .vbd-verified-pill,
 body.page-vbd.vbd-profile-v12 .vbd-verified-pill {
-  background: #e7f0fe !important;
-  color: #003b95 !important;
+  background: #F0F1EC !important;
+  color: #414932 !important;
 }
-body.vbd-profile-v12 .vbd-verified-pill svg { color: #003b95 !important; }
-body.vbd-profile-v12 .vbd-icon-btn { color: #003b95 !important; }
-body.vbd-profile-v12 .vbd-trust-star { color: #febb02 !important; }
-body.vbd-profile-v12 .vbd-trust-item strong { color: #003b95 !important; }
+body.vbd-profile-v12 .vbd-verified-pill svg { color: #414932 !important; }
+body.vbd-profile-v12 .vbd-icon-btn { color: #414932 !important; }
+body.vbd-profile-v12 .vbd-trust-star { color: #E8B83D !important; }
+body.vbd-profile-v12 .vbd-trust-item strong { color: #414932 !important; }
 
 body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-card {
   border-color: #e7e7e7 !important;
@@ -31,12 +31,12 @@ body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-card {
 }
 body.page-vbd.vbd-profile-v12 .vbd-sticky .vbd-cta,
 body.vbd-profile-v12 .vbd-cta-primary {
-  background: #006ce4 !important;
+  background: #6c7c3b !important;
   border-radius: 4px !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-sticky .vbd-sticky-call {
-  border-color: #006ce4 !important;
-  color: #006ce4 !important;
+  border-color: #414932 !important;
+  color: #414932 !important;
   border-radius: 4px !important;
 }
 
@@ -121,7 +121,7 @@ body.vbd-profile-v12 .vbd-fact-chips li {
   border: 0 !important;
 }
 body.vbd-profile-v12 .vbd-fact-check {
-  color: #008009 !important;
+  color: #397B40 !important;
   font-size: 14px !important;
   font-weight: 700 !important;
   line-height: 1.4 !important;
@@ -163,7 +163,7 @@ body.vbd-profile-v12 .lab-glance strong {
   font-size: 14px !important;
   font-weight: 700 !important;
 }
-body.vbd-profile-v12 .lab-glance .is-price strong { color: #003b95 !important; }
+body.vbd-profile-v12 .lab-glance .is-price strong { color: #414932 !important; }
 
 /* Services — Booking facility list */
 body.vbd-profile-v12 .vbd-offer > .vbd-sec-head { display: none !important; }
@@ -201,8 +201,8 @@ body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item:hover {
 body.vbd-profile-v12 .vbd-expertise .vbd-svc-item.is-on,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item.is-on,
 body.page-vbd.vbd-profile-v12 .vbd-expertise .vbd-svc-item[aria-pressed="true"] {
-  background: #e7f0fe !important;
-  color: #003b95 !important;
+  background: #F0F1EC !important;
+  color: #414932 !important;
   box-shadow: none !important;
 }
 body.vbd-profile-v12 .vbd-svc-detail-inner {
@@ -234,7 +234,7 @@ body.vbd-profile-v12 .vbd-expertise-urgent-q {
   font-weight: 700 !important;
 }
 body.vbd-profile-v12 .vbd-expertise-urgent-link {
-  color: #006ce4 !important;
+  color: #414932 !important;
   font-size: 14px !important;
   font-weight: 500 !important;
 }
@@ -304,7 +304,7 @@ body.page-vbd.vbd-profile-v12 .vbd-rates-amount {
 body.vbd-profile-v12 .vbd-rates-unit { color: #595959 !important; font-size: 12px !important; }
 body.vbd-profile-v12 .vbd-rates-more {
   margin-top: 12px !important;
-  color: #006ce4 !important;
+  color: #414932 !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   text-decoration: none !important;
@@ -334,7 +334,7 @@ body.vbd-profile-v12 .vbd-reviews-band .vbd-bk-score-num {
   height: 36px !important;
   padding: 0 8px !important;
   border-radius: 6px 6px 6px 0 !important;
-  background: #003b95 !important;
+  background: #414932 !important;
   color: #fff !important;
   font-size: 16px !important;
   font-weight: 700 !important;
@@ -403,7 +403,7 @@ body.vbd-profile-v12 .lab-google-score {
   height: 36px !important;
   padding: 0 8px !important;
   border-radius: 6px 6px 6px 0 !important;
-  background: #003b95 !important;
+  background: #414932 !important;
   color: #fff !important;
   font-size: 16px !important;
   font-weight: 700 !important;
@@ -429,7 +429,7 @@ body.vbd-profile-v12 .vbd-band .vbd-area-place-sub {
   font-size: 12px !important;
 }
 body.vbd-profile-v12 .vbd-area-check {
-  background: #006ce4 !important;
+  background: #6c7c3b !important;
   color: #fff !important;
   border: 0 !important;
   border-radius: 4px !important;
@@ -464,7 +464,7 @@ body.page-vakmannen.vbd-profile-v12 #lab-contact h3 {
 body.vbd-profile-v12 .vbd-contact-bar-note,
 body.page-vakmannen.vbd-profile-v12 #lab-contact p {
   margin: 0 !important;
-  color: #008009 !important;
+  color: #397B40 !important;
   font-size: 14px !important;
   font-weight: 500 !important;
 }
@@ -478,14 +478,14 @@ body.vbd-profile-v12 .vbd-contact-bar .vbd-btn-primary {
   min-height: 48px !important;
   border: 0 !important;
   border-radius: 4px !important;
-  background: #006ce4 !important;
+  background: #6c7c3b !important;
   color: #fff !important;
   font-size: 16px !important;
   font-weight: 700 !important;
   box-shadow: none !important;
 }
 body.vbd-profile-v12 .vbd-contact-bar-call {
-  color: #006ce4 !important;
+  color: #414932 !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   text-align: center;
@@ -510,13 +510,13 @@ body.vbd-profile-v12 .vbd-book-rail .vbd-cta {
   min-height: 48px;
   border: 0 !important;
   border-radius: 4px !important;
-  background: #006ce4 !important;
+  background: #6c7c3b !important;
   color: #fff !important;
   font-size: 16px !important;
   font-weight: 700 !important;
 }
 body.vbd-profile-v12 .vbd-book-note {
-  color: #008009 !important;
+  color: #397B40 !important;
   font-size: 13px !important;
   font-weight: 500 !important;
 }
