@@ -584,9 +584,9 @@ body.hp-v3 .hp-hero-copy {
 body.hp-v3 .hp-hero h1 {
   font-family: var(--font-display);
   font-size: clamp(2.35rem, 8.8vw, 2.9rem);
-  font-weight: 750;
+  font-weight: 700;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.035em;
   margin: 0 0 0.7rem;
   color: #fff;
 }
