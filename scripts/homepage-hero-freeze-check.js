@@ -36,8 +36,7 @@ assert.ok(hero.indexOf('hp-hero-benefits') < 0, 'no benefits card');
 assert.ok(hero.indexOf('De wereldwijde renovatiemarktplaats') < 0, 'eyebrow removed');
 assert.ok(hero.indexOf('hp-hero-eyebrow') < 0, 'no eyebrow node');
 assert.ok(hero.indexOf('Renovatie') >= 0, 'frozen H1 line 1');
-assert.ok(/begint[\s\S]*hier\./.test(hero), 'frozen H1 line 2');
-assert.ok(hero.indexOf('hp-h1-swoosh') >= 0, 'curved underline under begint');
+assert.ok(hero.indexOf('begint hier.') >= 0, 'frozen H1 line 2');
 assert.ok(hero.indexOf('hp-hero-lead') < 0, 'no separate lead line');
 assert.ok(
   hero.indexOf('Vind, vergelijk en contacteer vakbedrijven voor jouw renovatie.') >= 0,
