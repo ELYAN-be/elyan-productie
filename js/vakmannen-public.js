@@ -2098,7 +2098,6 @@
               '</div>' +
               '<h1 class="vbd-title">' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
               trustRowHtml +
-              leadHtml +
             '</div>' +
             '<div class="vbd-identity-actions">' +
               '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
@@ -2109,6 +2108,7 @@
         '</header>' +
         mosaicHtml(imgs) +
         metaHtml +
+        leadHtml +
         '<div class="vbd-cta-row" id="vbdCtaRow">' +
           '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +
           '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">＋ Vergelijk</button>' +
