@@ -2620,11 +2620,21 @@ body.hp-v3 .hp-pros-band {
   padding-bottom: 32px;
 }
 
+/* Edge-to-edge against the screen — no container gutter */
+body.hp-v3 .hp-pros-band > .hp-container {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
 body.hp-v3 .hp-pros-panel {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 16px;
+  width: 100%;
+  border-radius: 0;
   border: 0;
   box-shadow: none;
   color: var(--hp-pros-text);
