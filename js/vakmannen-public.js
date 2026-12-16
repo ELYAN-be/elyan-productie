@@ -2013,6 +2013,7 @@
             '</div>' +
           '</div>' +
         '</div>' +
+        galleryHtml(p) +
         '<header class="vbd-identity">' +
           logoTile +
           '<div class="vbd-identity-copy">' +
@@ -2036,7 +2037,6 @@
           '</div>' +
         '</header>' +
         (trustParts.length ? '<div class="vbd-trust-row">' + trustHtml.join('') + '</div>' : '') +
-        galleryHtml(p) +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
           '<a href="#lab-offer">Diensten &amp; prijzen</a>' +
