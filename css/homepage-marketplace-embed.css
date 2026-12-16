@@ -18,8 +18,8 @@
   isolation: isolate;
   background: var(--hp-mp-section);
   color: var(--hp-mp-text);
-  margin-top: -1px;
-  padding-top: 0;
+  margin-top: -2px;
+  padding-top: clamp(1.15rem, 3vw, 1.85rem);
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
   border: 0;
   box-shadow: none;
@@ -33,28 +33,28 @@
   }
 }
 
-/* Broad asymmetrical SVG curve — dark hero continues lower in the middle */
-#vakbedrijven-bij-elyan .hp-mp-hero-curve {
-  display: block;
-  width: 100%;
-  margin: 0;
-  padding: 0;
-  line-height: 0;
+/* Soft bridge from dark hero into warm off-white */
+#vakbedrijven-bij-elyan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(3.25rem, 9vw, 5rem);
+  z-index: 0;
   pointer-events: none;
-  position: relative;
-  z-index: 2;
-}
-
-#vakbedrijven-bij-elyan .hp-mp-hero-curve svg {
-  display: block;
-  width: 100%;
-  height: clamp(2.75rem, 8.5vw, 5.25rem);
+  background: linear-gradient(
+    180deg,
+    rgba(18, 20, 16, 0.28) 0%,
+    rgba(18, 20, 16, 0.1) 40%,
+    rgba(247, 247, 244, 0.92) 78%,
+    #F7F7F4 100%
+  );
 }
 
 #vakbedrijven-bij-elyan > .hp-container {
   position: relative;
   z-index: 1;
-  padding-top: clamp(1.35rem, 3.5vw, 2.1rem);
 }
 
 #vakbedrijven-bij-elyan #hpProfessionals {
