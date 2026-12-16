@@ -705,9 +705,9 @@
 
 #vakbedrijven-bij-elyan .vk-body-foot {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.95rem;
+  gap: 0.75rem;
   width: 100%;
   margin-top: auto;
   padding-top: 1rem;
@@ -715,42 +715,54 @@
   box-shadow: none;
 }
 
+/* Compact premium price badge — light olive */
 #vakbedrijven-bij-elyan .vk-deal {
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.22rem;
+  justify-content: center;
+  gap: 0.12rem;
   min-width: 0;
-  flex: 1 1 auto;
-  padding: 0.15rem 0.1rem 0.05rem 0;
+  flex: 0 1 auto;
+  max-width: min(100%, 11.5rem);
+  padding: 0.4rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid rgba(79, 92, 56, 0.1);
+  background: rgba(108, 124, 59, 0.11);
+  box-shadow: none;
 }
 
 #vakbedrijven-bij-elyan .vk-deal-label {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  color: #656565;
-  line-height: 1.2;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #4f5c38;
+  line-height: 1.15;
 }
 
 #vakbedrijven-bij-elyan .vk-deal-price {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 1.0625rem;
+  font-size: 0.8125rem;
   font-weight: 650;
-  letter-spacing: -0.028em;
-  color: #141414;
-  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: #2a3320;
+  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   max-width: 100%;
 }
 
+#vakbedrijven-bij-elyan .vk-deal.is-ask {
+  background: rgba(108, 124, 59, 0.08);
+}
+
 #vakbedrijven-bij-elyan .vk-deal.is-ask .vk-deal-price {
-  font-size: 0.9375rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  color: #555;
+  color: #4a5540;
 }
 
 #vakbedrijven-bij-elyan .vk-sr-only {
@@ -770,7 +782,7 @@
   align-items: center;
   gap: 0.2rem;
   flex: 0 0 auto;
-  margin: 0 0 0.1rem;
+  margin: 0;
   padding: 0;
   font-family: Inter, system-ui, sans-serif;
   font-size: 0.78rem;

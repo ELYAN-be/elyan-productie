@@ -576,6 +576,12 @@ body.hp-v3 #vakbedrijven-bij-elyan.hp-featured {
   background: transparent;
 }
 
+/* Always visible on first paint — never wait for scroll reveal */
+body.hp-v3 #vakbedrijven-bij-elyan {
+  opacity: 1;
+  transform: none;
+}
+
 body.hp-v3 .hp-hero-shell {
   position: relative;
   display: flex;
