@@ -13,7 +13,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 ## Locked visual direction
 
-- Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border on shell; soft **olijfgroene** left glow behind profiles (`rgba(61, 72, 50, …)` + soft `::before` fade; carousel/grid padding so left/top glow is never clipped); no lime/neon, no heavy surround shadows.
+- Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border on shell; subtle neutral card elevation `box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08)` (no olive left glow). Mobile carousel is full-bleed to both screen edges with title-alignment padding inside the scrollport so shadows never clip and iOS rubber-banding shows section `#F5F5F4`, not a white strip.
 - Section `--hp-mp-section: #F5F5F4`; subtle outward handoff via `.hp-mp-curve-top` SVG (dark slightly longer in the middle; no dissolve, mist, waves, or hero clip-path). Tight padding above the section intro.
 - Intro: olive kicker `VAKBEDRIJVEN`; title `Ontdek top vakbedrijven` (compact editorial scale); lead `Vind een vakbedrijf voor jouw renovatie.`; link `Bekijk alle →` on the right; **no** demo note.
 - Photo: `.vk-fav` top-right; **no** visible “Voorbeeld” chip; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
@@ -28,7 +28,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 ## Forbidden without that explicit instruction
 
-- Do not restore horizontal 34/66 bleed chrome, score-corner pill, grey specialty frames, or olive CTA button. Keep the soft left olive brand glow.
+- Do not restore horizontal 34/66 bleed chrome, score-corner pill, grey specialty frames, olive CTA button, or olive left glow.
 - Do not restore visible “Voorbeeld” chip or “Voorbeeldprofielen · Illustratieve bedrijfsgegevens” note.
 - Do not remove price foot or place-on-photo chip.
 - Do not invent reviews, verifications, or availability for live contractors.

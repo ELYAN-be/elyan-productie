@@ -43,9 +43,12 @@ assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card 
 assert.ok(css.indexOf('box-shadow: none') >= 0, 'no heavy card shadows');
 assert.ok(css.indexOf('scroll-snap-type: x mandatory') >= 0, 'mobile horizontal swipe');
 assert.ok(
-  css.indexOf('width: calc(100% + var(--hp-mp-gutter))') >= 0,
-  'carousel scrollport extends to screen edge'
+  css.indexOf('width: 100vw !important') >= 0 &&
+    css.indexOf('margin-left: calc(50% - 50vw)') >= 0,
+  'carousel scrollport full-bleed to both screen edges'
 );
+assert.ok(css.indexOf('padding: 1.35rem 0 1.45rem var(--hp-mp-inline-pad)') >= 0, 'title-align + shadow padding inside scrollport');
+assert.ok(/background:\s*transparent\s*!important/.test(css), 'carousel background transparent');
 assert.ok(css.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0, 'desktop 3-col grid');
 assert.ok(css.indexOf('grid-template-columns: repeat(4, minmax(0, 1fr))') >= 0, 'wide desktop 4-col grid');
 
@@ -79,13 +82,11 @@ assert.ok(css.indexOf('@media (min-width: 768px)') >= 0, 'desktop breakpoint');
 
 /* Removed chrome */
 assert.ok(
-  css.indexOf('-14px 0 30px rgba(61, 72, 50, 0.22)') >= 0 &&
-    css.indexOf('rgba(61, 72, 50, 0.48)') >= 0,
-  'olijfgroene left glow behind profiles'
+  css.indexOf('box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08)') >= 0,
+  'subtle neutral card shadow'
 );
-assert.ok(css.indexOf('padding: 2rem 0 2.1rem 2.75rem') >= 0, 'carousel room so left/top glow is not clipped');
-assert.ok(css.indexOf('.vk-card::before') >= 0, 'soft left glow fade pseudo');
-assert.ok(css.indexOf('0 0 40px rgba(61, 72, 50') < 0, 'no surround olive glow');
+assert.ok(css.indexOf('rgba(61, 72, 50, 0.48)') < 0, 'no olive left glow pseudo');
+assert.ok(css.indexOf('-14px 0 30px rgba(61, 72, 50') < 0, 'no olive left box-shadow');
 assert.ok(css.indexOf('grid-template-columns: 34%') < 0, 'no 34/66 media split');
 assert.ok(css.indexOf('background: #3D4928') < 0, 'no dark olive CTA button');
 

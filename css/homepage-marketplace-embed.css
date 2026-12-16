@@ -15,6 +15,12 @@
   --hp-mp-curve-h: clamp(1.15rem, 2.8vw, 1.55rem);
   /* Match body.hp-v3 .hp-container gutters so first card aligns with title */
   --hp-mp-gutter: 1.25rem;
+  --hp-mp-max: 1160px;
+  /* Inline pad: container gutter, or centered max-width inset on wide screens */
+  --hp-mp-inline-pad: max(
+    var(--hp-mp-gutter),
+    calc((100vw - var(--hp-mp-max)) / 2 + var(--hp-mp-gutter))
+  );
   position: relative;
   z-index: 1;
   isolation: isolate;
@@ -56,6 +62,7 @@
   background: var(--hp-mp-section);
   padding-top: 18px;
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
+  overflow: visible;
 }
 
 #vakbedrijven-bij-elyan > .hp-mp-fill > .hp-container {
@@ -67,6 +74,7 @@
 #vakbedrijven-bij-elyan #hpProfessionals {
   position: relative;
   overflow: visible;
+  background: transparent;
 }
 
 #vakbedrijven-bij-elyan .hp-featured-head {
@@ -174,9 +182,11 @@
   display: none !important;
 }
 
-/* ——— Card list ———
-   Left edge = title. Widen by gutter so the scrollport reaches the screen edge
-   (negative margin alone does not expand the overflow box — that left the white strip). */
+/* ——— Card list (mobile carousel) ———
+   Technical fix: full-bleed scrollport to both screen edges so iOS rubber-banding
+   never reveals a hard white column. Horizontal title-alignment padding lives
+   INSIDE the scrollport; vertical padding keeps box-shadow inside the clip edge
+   (overflow-x:auto always clips the other axis). */
 #vakbedrijven-bij-elyan .hp-mp-list,
 #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list {
   display: flex !important;
@@ -185,30 +195,33 @@
   align-items: stretch;
   gap: 12px;
   grid-template-columns: none !important;
+  box-sizing: border-box;
+  width: 100vw !important;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: 0 !important;
+  /* Shadow room (block) + title alignment (inline-start); end via ::after for iOS */
+  padding: 1.35rem 0 1.45rem var(--hp-mp-inline-pad);
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
+  scroll-padding-inline: var(--hp-mp-inline-pad);
   scrollbar-width: none;
-  width: calc(100% + var(--hp-mp-gutter));
-  max-width: none;
-  margin: 0 calc(var(--hp-mp-gutter) * -1) 0 0;
-  /* Generous room: overflow-x:auto otherwise clips left + top of the glow */
-  padding: 2rem 0 2.1rem 2.75rem;
-  padding-inline-end: 0;
-  box-sizing: border-box;
-  overflow-clip-margin: 3rem;
 }
 
-/* End spacer only — keeps last card reachable without a visible right gutter at rest */
+/* End spacer — iOS Safari often ignores padding-inline-end in scroll overflow */
 #vakbedrijven-bij-elyan .hp-mp-list::after,
 #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list::after {
   content: '';
-  flex: 0 0 var(--hp-mp-gutter);
-  width: var(--hp-mp-gutter);
+  flex: 0 0 var(--hp-mp-inline-pad);
+  width: var(--hp-mp-inline-pad);
   pointer-events: none;
+  background: transparent;
 }
 
 #vakbedrijven-bij-elyan .hp-mp-list::-webkit-scrollbar,
@@ -248,7 +261,7 @@
 }
 
 #vakbedrijven-bij-elyan .hp-mp-list-nav--next {
-  right: calc(var(--hp-mp-gutter) * -1 + 6px);
+  right: 6px;
 }
 
 #vakbedrijven-bij-elyan .hp-mp-list-nav:hover,
@@ -279,25 +292,8 @@
   overflow: visible;
   background: transparent;
   border: 0;
-  /* Soft olive falloff to the left (true brand olive, not lime) */
-  box-shadow:
-    -8px 0 16px rgba(61, 72, 50, 0.36),
-    -14px 0 30px rgba(61, 72, 50, 0.22);
-}
-
-/* Soft vertical fade on the left glow — inset so top/bottom don’t hard-cut */
-#vakbedrijven-bij-elyan .vk-card::before {
-  content: '';
-  position: absolute;
-  z-index: 0;
-  left: -16px;
-  top: 8%;
-  bottom: 8%;
-  width: 22px;
-  border-radius: 999px;
-  background: rgba(61, 72, 50, 0.48);
-  filter: blur(14px);
-  pointer-events: none;
+  /* Subtle neutral elevation — paints inside carousel padding, not clipped */
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 #vakbedrijven-bij-elyan .vk-card-hit {
@@ -853,13 +849,14 @@
     gap: 1.25rem;
     overflow: visible;
     scroll-snap-type: none;
-    width: 100%;
+    width: 100% !important;
     max-width: none;
-    margin: 0;
-    /* Same glow room on desktop grid — left + top must stay unclipped */
-    padding: 2rem 0.35rem 2.1rem 2.75rem;
-    overflow-clip-margin: 3rem;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    /* Shadow room only — grid stays within the title column */
+    padding: 1.25rem 0.2rem 1.35rem;
     align-items: stretch;
+    background: transparent !important;
   }
 
   #vakbedrijven-bij-elyan .hp-mp-list::after,
