@@ -604,15 +604,15 @@ body.hp-v3 .hp-hero h1 .hp-h1-accent {
 body.hp-v3 .hp-hero h1 .hp-h1-accent::after {
   content: '';
   position: absolute;
-  left: 50%;
+  left: 58%;
   width: 55%;
   right: auto;
   bottom: -0.22em;
-  height: 0.34em;
+  height: 0.4em;
   border: 0;
   border-radius: 0;
   background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' fill='none' preserveAspectRatio='none'%3E%3Cpath d='M8 11.6 Q 60 3.1 112 11.6' stroke='%239aaa7a' stroke-width='3.35' stroke-linecap='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' fill='none' preserveAspectRatio='none'%3E%3Cpath d='M10 12.4 Q 60 3.6 110 12.4' stroke='%239aaa7a' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
     no-repeat center / 100% 100%;
   transform: translateX(-50%);
   opacity: 0.95;
