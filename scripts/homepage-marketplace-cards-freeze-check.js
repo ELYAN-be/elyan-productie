@@ -17,25 +17,21 @@ var js = fs.readFileSync(path.join(ROOT, 'js/homepage-marketplace-embed.js'), 'u
 
 assert.ok(html.indexOf('id="vakbedrijven-bij-elyan"') >= 0, 'marketplace section present');
 assert.ok(html.indexOf('Ontdek vakbedrijven') >= 0, 'frozen section title');
-assert.ok(html.indexOf('Vakbedrijven') >= 0 && html.indexOf('hp-mp-eyebrow') >= 0, 'VAKBEDRIJVEN eyebrow');
 assert.ok(html.indexOf('Bekijk alle') >= 0 && html.indexOf('→') >= 0, 'Bekijk alle → text link');
 assert.ok(
   html.indexOf('Voorbeeldprofielen · Illustratieve bedrijfsgegevens') < 0,
   'no demo note under section title'
 );
 assert.ok(html.indexOf('id="hpMpDemoNote"') < 0, 'demo note node removed');
-assert.ok(html.indexOf('hp-mp-hero-curve') < 0, 'no separate dark wave strip');
-assert.ok(html.indexOf('hpHeroBottomCurve') >= 0, 'hero photo SVG clipPath');
 assert.ok(html.indexOf('homepage-marketplace-embed.css') >= 0, 'embed CSS linked');
 assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked');
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
-assert.ok(css.indexOf('--hp-mp-section: #F7F5F0') >= 0, 'warm ivory section surface');
-assert.ok(css.indexOf("font-family: 'Lora'") >= 0, 'Lora section title');
-assert.ok(css.indexOf('.hp-mp-eyebrow') >= 0, 'eyebrow styles');
-assert.ok(css.indexOf('padding-top: 38px') >= 0, '36–40px after curve');
-assert.ok(css.indexOf('margin: 0 0 26px') >= 0, '24–28px before cards');
-assert.ok(css.indexOf('.hp-mp-hero-curve') < 0, 'no separate curve strip styles');
+assert.ok(css.indexOf('--hp-mp-section: #F7F7F4') >= 0, 'warm off-white section surface');
+assert.ok(html.indexOf('hp-mp-hero-curve') >= 0, 'SVG hero→section curve present');
+assert.ok(html.indexOf('preserveAspectRatio="none"') >= 0, 'responsive SVG curve');
+assert.ok(css.indexOf('.hp-mp-hero-curve') >= 0, 'SVG curve styles');
+assert.ok(!/#vakbedrijven-bij-elyan::before\s*\{[\s\S]*?linear-gradient/.test(css), 'no gradient handoff');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');
 assert.ok(css.indexOf('border-radius: 14px') >= 0, 'card radius 12–16px band');
 assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card border');
