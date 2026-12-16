@@ -564,7 +564,7 @@ body.hp-v3 .hp-hero-photo::after {
     );
 }
 
-/* Short refined fade: photo → marketplace surface (no hard edge / no haze) */
+/* Very subtle fade: photo → marketplace (barely perceptible until the join) */
 body.hp-v3 .hp-hero-stage::after {
   content: '';
   position: absolute;
@@ -572,14 +572,14 @@ body.hp-v3 .hp-hero-stage::after {
   right: 0;
   bottom: 0;
   z-index: 2;
-  height: clamp(3.5rem, 9vw, 5.25rem);
+  height: clamp(2rem, 5vw, 3rem);
   pointer-events: none;
   background: linear-gradient(
     180deg,
     rgba(247, 247, 243, 0) 0%,
-    rgba(247, 247, 243, 0.06) 28%,
-    rgba(247, 247, 243, 0.28) 58%,
-    rgba(247, 247, 243, 0.68) 82%,
+    rgba(247, 247, 243, 0.02) 40%,
+    rgba(247, 247, 243, 0.1) 70%,
+    rgba(247, 247, 243, 0.38) 90%,
     #F7F7F3 100%
   );
 }
@@ -1154,7 +1154,7 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 
   body.hp-v3 .hp-hero-stage::after {
-    height: clamp(3.25rem, 14vw, 4.5rem);
+    height: clamp(1.75rem, 7vw, 2.5rem);
   }
 }
 
@@ -1165,7 +1165,7 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 
   body.hp-v3 .hp-hero-stage::after {
-    height: clamp(4rem, 7vw, 5.25rem);
+    height: clamp(2.25rem, 4vw, 3rem);
   }
 
   body.hp-v3 .hp-hero-shell {
