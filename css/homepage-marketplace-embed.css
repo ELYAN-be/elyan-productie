@@ -65,6 +65,7 @@
 
 #vakbedrijven-bij-elyan #hpProfessionals {
   position: relative;
+  overflow: visible;
 }
 
 #vakbedrijven-bij-elyan .hp-featured-head {
@@ -188,14 +189,13 @@
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
+  scroll-padding-inline: 0.85rem;
   scrollbar-width: none;
   width: calc(100% + var(--hp-mp-gutter));
   max-width: none;
   margin: 0 calc(var(--hp-mp-gutter) * -1) 0 0;
-  /* Left padding so the olive brand glow behind profiles stays visible */
-  padding: 0.2rem 0 0.45rem 10px;
-  padding-inline-end: 0;
+  /* Room for soft all-around olive glow (overflow-x:auto otherwise clips shadows) */
+  padding: 1.15rem 0.85rem 1.4rem 0.85rem;
   box-sizing: border-box;
 }
 
@@ -273,12 +273,14 @@
   align-self: stretch;
   scroll-snap-align: start;
   border-radius: 14px;
-  /* Visible so the left olive brand glow can sit behind the profile */
   overflow: visible;
   background: transparent;
   border: 0;
-  /* Soft olive glow behind the card — left edge, premium ELYAN mark */
-  box-shadow: -8px 0 18px -2px rgba(61, 72, 50, 0.38);
+  /* Soft olive glow around the full card — blur-led, no hard rim / neon */
+  box-shadow:
+    0 2px 10px rgba(61, 72, 50, 0.1),
+    0 10px 28px rgba(61, 72, 50, 0.18),
+    0 0 40px rgba(61, 72, 50, 0.14);
 }
 
 #vakbedrijven-bij-elyan .vk-card-hit {
@@ -837,7 +839,8 @@
     width: 100%;
     max-width: none;
     margin: 0;
-    padding: 0.35rem 0.25rem 0.55rem 0.55rem;
+    /* Keep surround olive glow fully visible in the grid */
+    padding: 1.15rem 0.85rem 1.45rem 0.85rem;
     align-items: stretch;
   }
 

@@ -79,9 +79,12 @@ assert.ok(css.indexOf('@media (min-width: 768px)') >= 0, 'desktop breakpoint');
 
 /* Removed chrome */
 assert.ok(
-  css.indexOf('box-shadow: -8px 0 18px -2px rgba(61, 72, 50, 0.38)') >= 0,
-  'left olive brand glow behind profiles'
+  css.indexOf('0 0 40px rgba(61, 72, 50, 0.14)') >= 0 &&
+    css.indexOf('0 10px 28px rgba(61, 72, 50, 0.18)') >= 0,
+  'soft all-around olive card glow'
 );
+assert.ok(css.indexOf('padding: 1.15rem 0.85rem 1.4rem 0.85rem') >= 0, 'carousel room for surround glow');
+assert.ok(css.indexOf('-8px 0 18px -2px') < 0, 'no left-only glow offset');
 assert.ok(css.indexOf('grid-template-columns: 34%') < 0, 'no 34/66 media split');
 assert.ok(css.indexOf('background: #3D4928') < 0, 'no dark olive CTA button');
 
