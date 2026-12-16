@@ -66,18 +66,6 @@
   overflow: visible;
 }
 
-/* Subtle section break before Professionals */
-#vakbedrijven-bij-elyan .hp-mp-fill::after {
-  content: '';
-  display: block;
-  width: calc(100% - (var(--hp-mp-gutter) * 2));
-  max-width: 1160px;
-  height: 1px;
-  margin: 1.35rem auto 0;
-  background: rgba(45, 48, 42, 0.1);
-  border: 0;
-}
-
 #vakbedrijven-bij-elyan > .hp-mp-fill > .hp-container {
   position: relative;
   z-index: 1;
