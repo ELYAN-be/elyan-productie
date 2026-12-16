@@ -55,17 +55,12 @@ assert.ok(css.indexOf('.vk-rating-main') >= 0, 'rating main cluster');
 assert.ok(css.indexOf('.vk-specs') >= 0, 'middot specialties');
 assert.ok(css.indexOf('-webkit-line-clamp: 2') >= 0, 'specialties wrap to two lines');
 assert.ok(css.indexOf('width: 44px') >= 0 && css.indexOf('height: 44px') >= 0, 'fav 44px hit target');
-assert.ok(css.indexOf('.vk-deal-label') >= 0 && css.indexOf('color: #3D4832') >= 0, 'olive Richtprijs label');
+assert.ok(css.indexOf('color: #656565') >= 0, 'darker Richtprijs label');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
 assert.ok(css.indexOf('.vk-body-foot') >= 0, 'price + profile foot');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
-assert.ok(css.indexOf('.vk-deal-amount') >= 0, 'price amount node');
-assert.ok(css.indexOf('.vk-deal-unit') >= 0, 'subtle price unit');
-assert.ok(!/#vakbedrijven-bij-elyan \.vk-deal-price\s*\{[^}]*text-overflow:\s*ellipsis/.test(css), 'no truncated price ellipsis');
-assert.ok(!/#vakbedrijven-bij-elyan \.vk-deal-price\s*\{[^}]*white-space:\s*nowrap/.test(css), 'full price range can wrap');
-assert.ok(css.indexOf('border-left: 2px solid') < 0, 'no price accent stripe');
 assert.ok(css.indexOf('.vk-profile-link') >= 0, 'Bekijk profiel link');
-assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive brand color present');
+assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive profile link');
 assert.ok(css.indexOf('border-top: 1px solid var(--hp-mp-line)') >= 0, 'foot hairline');
 
 /* Mobile: no list/photo nav clutter; desktop photo nav present */
@@ -96,9 +91,6 @@ assert.ok(js.indexOf('PRICE_BASIS') >= 0 || js.indexOf('geen gegarandeerde eindp
 assert.ok(js.indexOf('favoriteHtml(card.slug)') >= 0, 'favorite rendered on card');
 assert.ok(js.indexOf('vk-card-hit') >= 0, 'card hit markup');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup');
-assert.ok(js.indexOf('vk-deal-amount') >= 0, 'price amount markup');
-assert.ok(js.indexOf('vk-deal-unit') >= 0, 'price unit markup');
-assert.ok(js.indexOf('splitPriceDisplay') >= 0, 'price unit split helper');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
 assert.ok(js.indexOf('verifiedBadgeHtml(card.verified)') >= 0, 'verify badge on cards');
 assert.ok(js.indexOf('isVerifiedFlag') >= 0, 'verify flag helper');
