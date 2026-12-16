@@ -2616,7 +2616,8 @@ body.hp-v3 .hp-pros-band {
   --hp-pros-cta-ink: #1f2418;
   background: transparent;
   border: 0;
-  padding-top: 32px;
+  /* Marketplace already provides the section break + bottom space */
+  padding-top: 28px;
   padding-bottom: 32px;
 }
 

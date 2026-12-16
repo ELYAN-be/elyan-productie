@@ -38,7 +38,9 @@ assert.ok(css.indexOf('padding-top: 18px') >= 0, 'tight band above section intro
 assert.ok(!/#vakbedrijven-bij-elyan::before\s*\{[\s\S]*?linear-gradient/.test(css), 'no gradient handoff strip');
 assert.ok(css.indexOf('clip-path: url(#hpHeroBottomCurve)') < 0, 'no hero clip that squares off on scroll');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');
-assert.ok(css.indexOf('border-radius: 14px') >= 0, 'card radius 12–16px band');
+assert.ok(css.indexOf('border-radius: 10px') >= 0, 'card radius ~10px (less rounded)');
+assert.ok(css.indexOf('padding-bottom: clamp(3.5rem, 7.5vw, 5.25rem)') >= 0, 'clear space under carousel');
+assert.ok(css.indexOf('.hp-mp-fill::after') >= 0, 'subtle section break after marketplace');
 assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card border');
 assert.ok(css.indexOf('box-shadow: none') >= 0, 'no heavy card shadows');
 assert.ok(css.indexOf('scroll-snap-type: x mandatory') >= 0, 'mobile horizontal swipe');
@@ -47,7 +49,7 @@ assert.ok(
     css.indexOf('margin-left: calc(50% - 50vw)') >= 0,
   'carousel scrollport full-bleed to both screen edges'
 );
-assert.ok(css.indexOf('padding: 0.35rem 0 0.55rem var(--hp-mp-inline-pad)') >= 0, 'title-align padding inside scrollport');
+assert.ok(css.indexOf('padding: 0.1rem 0 0.2rem var(--hp-mp-inline-pad)') >= 0, 'title-align padding inside scrollport');
 assert.ok(/background:\s*transparent\s*!important/.test(css), 'carousel background transparent');
 assert.ok(css.indexOf('.vk-name') >= 0 && css.indexOf('color: #3d3d3d') >= 0, 'company names dark grey not black');
 assert.ok(css.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0, 'desktop 3-col grid');
