@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-39">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-40">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -172,8 +172,10 @@
   <nav class="vbd-subnav" id="vbdSubnav" aria-label="Secties van dit profiel">
     <a href="#vbdOverview" class="is-on" aria-current="true">Overzicht</a>
     <a href="#vbdRealisaties" hidden>Realisaties</a>
-    <a href="#vbdServices">Prijzen</a>
+    <a href="#vbdDiensten">Diensten</a>
+    <a href="#vbdRates">Prijzen</a>
     <a href="#vbdReviews" hidden>Reviews</a>
+    <a href="#vbdContact">Contact</a>
     <a href="#vbdOverview">Over ons</a>
   </nav>
 
@@ -214,7 +216,7 @@
 
       <section class="vbd-support-item vbd-offer" id="vbdServices" aria-labelledby="vbdOfferTitle">
         <div class="vbd-sec-head"><h2 class="vbd-sec-kicker" id="vbdOfferTitle">Diensten en prijzen</h2></div>
-        <div class="vbd-expertise" aria-labelledby="vbdExpertiseLead">
+        <div class="vbd-expertise" id="vbdDiensten" aria-labelledby="vbdExpertiseLead">
           <div class="vbd-svc-intro">
             <h3 class="vbd-svc-title">Diensten</h3>
             <p class="vbd-sec-lead" id="vbdExpertiseLead">Waarvoor kan je bij dit bedrijf terecht?</p>
@@ -379,7 +381,7 @@
   <!-- Plaatsbezoek: titel buiten → boekingskaart -->
   
 
-      <section class="vbd-support-item vbd-contact-bar" aria-labelledby="vbdContactLead">
+      <section class="vbd-support-item vbd-contact-bar" id="vbdContact" aria-labelledby="vbdContactLead">
         <div class="vbd-contact-bar-copy">
           <div class="vbd-sec-head">
             <p class="vbd-sec-kicker" id="vbdContactTitle">Contact</p>
@@ -3165,10 +3167,15 @@
   var nav = document.getElementById('vbdSubnav');
   if (!nav) return;
   var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  links.forEach(function (a) {
+    var id = (a.getAttribute('href') || '').slice(1);
+    var el = id ? document.getElementById(id) : null;
+    if (el && el.hidden) a.hidden = true;
+  });
   var targets = links.map(function (a) {
     var id = a.getAttribute('href').slice(1);
     var el = document.getElementById(id);
-    return el && !a.hidden ? { a: a, el: el } : null;
+    return el && !a.hidden && !el.hidden ? { a: a, el: el } : null;
   }).filter(Boolean);
   var forced = null;
   function setOn(a) {

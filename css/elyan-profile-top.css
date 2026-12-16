@@ -720,6 +720,21 @@ body.vbd-profile-v12 .vbd-cta-secondary {
   color: #242522;
 }
 
+/* Section anchors clear sticky header + tabs */
+body.vbd-profile-v12 #vbdOverview,
+body.vbd-profile-v12 #vbdDiensten,
+body.vbd-profile-v12 #vbdRates,
+body.vbd-profile-v12 #vbdContact,
+body.vbd-profile-v12 #vbdServices,
+body.vbd-profile-v12 #lab-overview,
+body.vbd-profile-v12 #lab-diensten,
+body.vbd-profile-v12 #lab-prices,
+body.vbd-profile-v12 #lab-contact,
+body.vbd-profile-v12 #lab-offer,
+body.vbd-profile-v12 #lab-reviews {
+  scroll-margin-top: 110px;
+}
+
 /* Tabs */
 body.vbd-profile-v12 .vbd-subnav,
 body.vbd-profile-v12 .lab-subnav.vbd-subnav {

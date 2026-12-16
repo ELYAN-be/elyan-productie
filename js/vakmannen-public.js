@@ -2066,8 +2066,10 @@
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
           '<a href="#lab-realisaties" hidden>Realisaties</a>' +
-          '<a href="#lab-offer">Prijzen</a>' +
+          '<a href="#lab-diensten">Diensten</a>' +
+          '<a href="#lab-prices">Prijzen</a>' +
           (hasReviews ? '<a href="#lab-reviews">Reviews</a>' : '') +
+          '<a href="#lab-contact">Contact</a>' +
           '<a href="#lab-overview">Over ons</a>' +
         '</nav>' +
         galleryHtml(p) +
@@ -2091,7 +2093,9 @@
             '<section class="lab-section" id="lab-offer">' +
               '<p class="vk-pro-section-kicker">Aanbod</p>' +
               '<h2>Diensten en prijzen</h2>' +
-              (servicesHtml ? '<h3 class="lab-subhead">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
+              '<div id="lab-diensten">' +
+                (servicesHtml ? '<h3 class="lab-subhead">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
+              '</div>' +
               '<h3 class="lab-subhead" id="lab-prices">Prijzen</h3>' + priceIntro +
               '<div class="lab-price-table">' + priceRows + '</div>' +
             '</section>' +
@@ -2107,11 +2111,13 @@
             '</section>' +
           '</div>' +
           '<aside class="lab-side-sticky" id="vk-next-step">' +
-            '<p class="vk-pro-side-kicker">Via ELYAN</p>' +
-            '<h3>Volgende stap</h3>' +
-            '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
-            requestCtaHtml(full) +
-            '<p class="lab-hint" id="vk-aanvraag-note" hidden>Je aanvraag loopt via ELYAN. Er wordt geen telefoon of e-mail van het vakbedrijf gedeeld.</p>' +
+            '<div id="lab-contact">' +
+              '<p class="vk-pro-side-kicker">Via ELYAN</p>' +
+              '<h3>Volgende stap</h3>' +
+              '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
+              requestCtaHtml(full) +
+              '<p class="lab-hint" id="vk-aanvraag-note" hidden>Je aanvraag loopt via ELYAN. Er wordt geen telefoon of e-mail van het vakbedrijf gedeeld.</p>' +
+            '</div>' +
           '</aside></div>' +
         '</div>' +
       '</div>'
