@@ -2046,7 +2046,6 @@
       : '<div class="vbd-logo-tile" aria-hidden="true"><svg class="icon"><use href="#i-logo"></use></svg></div>';
     var placeOnly = (p.location && p.location.gemeente) || '';
     var trustRowHtml = profileTrustHtml(p, placeOnly);
-    var leadHtml = profileLeadHtml(p);
 
     var imgs = gallerySources(p);
 
@@ -2081,11 +2080,6 @@
           '</div>' +
         '</header>' +
         mosaicHtml(imgs) +
-        leadHtml +
-        '<div class="vbd-cta-row" id="vbdCtaRow">' +
-          '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +
-          '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">＋ Vergelijk</button>' +
-        '</div>' +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
           '<a href="#lab-realisaties">Realisaties</a>' +

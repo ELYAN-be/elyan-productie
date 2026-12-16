@@ -475,21 +475,10 @@ body.vbd-profile-v12 .vbd-trust-place svg {
   top: 0.5px;
 }
 
-/* Lead — under meta / availability */
-body.vbd-profile-v12 .vbd-lead-wrap {
-  margin: 0 0 0.85rem;
-}
-body.vbd-profile-v12 .vbd-lead-wrap[hidden] { display: none !important; }
-body.vbd-profile-v12 .vbd-lead {
-  margin: 0;
-  color: #686A64;
-  font-size: 13.5px !important;
-  font-weight: 400 !important;
-  line-height: 1.45;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
+/* Lead + mid CTAs removed from profile top */
+body.vbd-profile-v12 .vbd-lead-wrap,
+body.vbd-profile-v12 .vbd-cta-row {
+  display: none !important;
 }
 
 /* Bookblock availability — under photos */
