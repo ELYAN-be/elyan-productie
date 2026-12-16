@@ -37,7 +37,7 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 - Sub: `Vind, vergelijk en contacteer vakbedrijven voor jouw renovatie.`
 - Fields: `Wat wil je renoveren?`, `Gemeente of postcode` (location stays optional — no `required`, no "(optioneel)" suffix; international matching may remain backend-capable)
 - No audience tabs in the search card
-- CTA: `Vakbedrijven ontdekken →`
+- CTA: `Vind jouw vakman →`
 - Trust: `Geverifieerde vakbedrijven` · `Echte reviews` · `Veilig & transparant`
 - Benefits: `Wereldwijd platform` · `Betrouwbaar & veilig` · `Van idee tot realisatie`
 

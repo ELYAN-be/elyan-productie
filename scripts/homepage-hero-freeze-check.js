@@ -50,7 +50,7 @@ assert.ok(hero.indexOf('(optioneel)') < 0, 'location label has no (optioneel) su
 var locInput = (hero.match(/<input id="hpLocation"[^>]*>/) || [''])[0];
 assert.ok(locInput, 'location input present');
 assert.ok(!/\srequired[\s>=]/.test(locInput), 'location stays optional (no required attribute)');
-assert.ok(hero.indexOf('Vakbedrijven ontdekken') >= 0, 'frozen CTA');
+assert.ok(hero.indexOf('Vind jouw vakman') >= 0, 'frozen CTA');
 assert.ok(hero.indexOf('Ik wil renoveren') < 0, 'no homeowner tab in search');
 assert.ok(hero.indexOf('Ik ben een vakbedrijf') < 0, 'no pro tab in search form');
 assert.ok(hero.indexOf('hp-hero-trust') >= 0, 'trust row present');
@@ -80,7 +80,7 @@ assert.ok(js.indexOf('Wat wil je renoveren?') >= 0, 'hero empty category label i
 // Guard: do not revive removed light-hero chrome inside the frozen region.
 assert.ok(hero.indexOf('hp-hero-cue') < 0);
 assert.ok(hero.indexOf('JOUW RENOVATIE BEGINT HIER') < 0);
-assert.ok(hero.indexOf('Vind jouw vakman') < 0);
+assert.ok(hero.indexOf('Vakbedrijven ontdekken') < 0);
 assert.ok(hero.indexOf('hp-trust-row') < 0);
 
 console.log('OK  homepage-hero-freeze-check: protected hero markers intact');
