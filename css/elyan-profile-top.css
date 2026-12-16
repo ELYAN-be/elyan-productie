@@ -138,16 +138,17 @@ body.vbd-profile-v12 .vbd-crumb-current {
   text-overflow: ellipsis;
 }
 
-/* ---- Asymmetric mosaic gallery ---- */
+/* ---- Asymmetric mosaic gallery (under lead, full-bleed) ---- */
 body.vbd-profile-v12 .vbd-mosaic {
   position: relative;
   display: grid;
   grid-template-columns: 74fr 26fr;
   grid-template-rows: 1fr 1fr;
   gap: 2px;
-  width: 100%;
-  height: 152px;
-  margin: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 188px;
+  margin: 0.2rem calc(50% - 50vw) 0.9rem;
   padding: 0;
   background: #fff;
   overflow: hidden;
@@ -227,13 +228,13 @@ body.vbd-profile-v12 .vbd-cover-tools {
 }
 
 @media (min-width: 390px) {
-  body.vbd-profile-v12 .vbd-mosaic { height: 156px; }
+  body.vbd-profile-v12 .vbd-mosaic { height: 196px; }
 }
 @media (min-width: 430px) {
-  body.vbd-profile-v12 .vbd-mosaic { height: 160px; }
+  body.vbd-profile-v12 .vbd-mosaic { height: 208px; }
 }
 @media (max-width: 359px) {
-  body.vbd-profile-v12 .vbd-mosaic { height: 145px; }
+  body.vbd-profile-v12 .vbd-mosaic { height: 172px; }
 }
 
 /* ---- Shell / identity ---- */
@@ -248,7 +249,7 @@ body.vbd-profile-v12 .vbd-shell-after-photos {
 }
 body.vbd-profile-v12 .vbd-identity {
   display: block;
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.55rem;
 }
 body.vbd-profile-v12 .vbd-identity-row {
   display: flex;

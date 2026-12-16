@@ -2091,7 +2091,6 @@
         '<span class="vbd-crumb-chev" aria-hidden="true">›</span>' +
         '<span class="vbd-crumb-current">' + esc(p.displayName || 'Vakbedrijf') + '</span>' +
       '</nav>' +
-      mosaicHtml(imgs) +
       '<div class="lab-profile vk-pro vbd-shell">' +
         '<header class="vbd-identity">' +
           '<div class="vbd-identity-row">' +
@@ -2114,6 +2113,7 @@
             '</div>' +
           '</div>' +
         '</header>' +
+        mosaicHtml(imgs) +
         metaHtml +
         '<div class="vbd-cta-row" id="vbdCtaRow">' +
           '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +
