@@ -29,7 +29,7 @@
   overflow: visible;
 }
 
-/* Subtle inward curve: ivory arches up at center; scrolls with the section so it never goes straight */
+/* Subtle outward curve: dark extends lower at center; scrolls with the section so it never goes straight */
 #vakbedrijven-bij-elyan .hp-mp-curve-top {
   display: block;
   width: 100%;
