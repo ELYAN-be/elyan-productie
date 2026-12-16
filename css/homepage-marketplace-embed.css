@@ -149,6 +149,7 @@
   scrollbar-width: none;
   margin: 0 calc(var(--hp-mp-gutter) * -1) 0 0;
   padding: 0 0 0.2rem 0;
+  padding-inline-end: 0;
   box-sizing: border-box;
 }
 
@@ -218,10 +219,10 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  /* Peek next card flush to the screen edge */
-  flex: 0 0 calc(85% - 6px);
+  /* Peek next card flush to the screen edge; left edge stays title-aligned */
+  flex: 0 0 calc(82% - 6px);
   max-width: 300px;
-  width: calc(85% - 6px);
+  width: calc(82% - 6px);
   height: auto;
   align-self: stretch;
   scroll-snap-align: start;
@@ -508,7 +509,7 @@
   letter-spacing: 0.08em;
   line-height: 1.2;
   text-transform: uppercase;
-  color: #6c7c3b;
+  color: #4f5c38;
 }
 
 #vakbedrijven-bij-elyan .vk-name {
@@ -598,7 +599,7 @@
   font-size: 0.8125rem;
   font-weight: 450;
   line-height: 1.4;
-  color: #5c5c5c;
+  color: #4a4a4a;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
@@ -683,7 +684,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.3rem;
+  gap: 0.16rem;
   min-width: 0;
   flex: 1 1 auto;
   padding: 0.1rem 0.15rem 0.05rem 0;

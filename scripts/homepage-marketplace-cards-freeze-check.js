@@ -46,7 +46,7 @@ assert.ok(!/#vakbedrijven-bij-elyan \.vk-demo-chip\s*\{[^}]*display:\s*none\s*!i
 assert.ok(css.indexOf('.vk-title-row') >= 0, 'name + rating row');
 assert.ok(css.indexOf('.vk-trade') >= 0, 'category eyebrow');
 assert.ok(css.indexOf('letter-spacing: 0.08em') >= 0, 'category letter-spacing');
-assert.ok(css.indexOf('color: #6c7c3b') >= 0, 'muted olive category');
+assert.ok(css.indexOf('color: #4f5c38') >= 0, 'darker muted olive category');
 assert.ok(css.indexOf('.vk-rating-main') >= 0, 'rating main cluster');
 assert.ok(css.indexOf('.vk-specs') >= 0, 'middot specialties');
 assert.ok(css.indexOf('-webkit-line-clamp: 2') >= 0, 'specialties wrap to two lines');
