@@ -455,7 +455,7 @@ body.vbd-profile-v12 .vbd-gallery-foot {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-top: 11px;
+  margin-top: 3px; /* +8px grid gap ≈ 11px caption spacing */
 }
 body.vbd-profile-v12 .vbd-gallery-label {
   display: inline-flex;
@@ -489,11 +489,14 @@ body.vbd-profile-v12 .vbd-gallery-all-link {
 /* ---- Tabs ---- */
 body.vbd-profile-v12 .vbd-subnav,
 body.vbd-profile-v12 .lab-subnav.vbd-subnav {
-  position: relative;
+  position: sticky !important;
+  top: var(--v2-top, 56px) !important;
+  z-index: 40;
+  isolation: isolate;
   display: flex;
   gap: 0;
   margin-top: 18px;
-  padding: 0;
+  padding: 0 !important;
   overflow-x: auto;
   background: transparent;
   border-bottom: 1px solid #E8E2DA;
