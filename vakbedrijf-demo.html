@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-14">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-15">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -85,6 +85,17 @@
   <span class="vbd-crumb-current" data-vbd-company>Noord Dakatelier</span>
 </nav>
 
+<section class="vbd-mosaic" id="vbdPhotos" aria-label="Projectfoto's">
+  <button type="button" class="vbd-mosaic-main" id="vbdMosaicMain" aria-label="Bekijk foto 1">
+    <img id="vbdHero" src="/assets/photos/hero.jpg" alt="Projectfoto 1">
+  </button>
+  <div class="vbd-mosaic-side" id="vbdMosaicSide"></div>
+  <button type="button" class="vbd-photo-count" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
+    <span id="vbdCount">1 / 5</span>
+  </button>
+</section>
+
 <div class="vbd-shell" id="vbd-content">
 
   <header class="vbd-identity">
@@ -100,42 +111,33 @@
       <div class="vbd-identity-main">
         <div class="vbd-identity-top">
           <p class="vbd-cat" data-vbd-category>Dakwerken</p>
-          <button type="button" class="vbd-verified-icon" id="vbdTrustOpen" aria-label="Geverifieerd bedrijf" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" hidden>
+          <button type="button" class="vbd-verified-pill" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" hidden>
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
               <path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
+            Geverifieerd
           </button>
         </div>
         <h1 class="vbd-title"><span data-vbd-company>Noord Dakatelier</span></h1>
         <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
+        <div class="vbd-lead-wrap" id="vbdLeadWrap" hidden>
+          <p class="vbd-lead" id="vbdLead"></p>
+        </div>
       </div>
       <div class="vbd-identity-actions">
         <button type="button" class="vbd-icon-btn" id="vbdFav" data-slug="noord-dakatelier" aria-label="Bewaar als favoriet" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart"></use></svg>
-        </button>
-        <button type="button" class="vbd-icon-btn" id="vbdShare" aria-label="Deel dit profiel">
-          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
         </button>
       </div>
     </div>
   </header>
 
   <div class="vbd-meta" id="vbdMeta" hidden></div>
-</div>
 
-<section class="vbd-photo-stage" id="vbdPhotos" aria-label="Projectfoto's">
-  <div class="vbd-photo-rail" id="vbdPhotoRail"></div>
-  <button type="button" class="vbd-photo-count" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-photos"></use></svg>
-    <span id="vbdCount">1 / 5</span>
-  </button>
-</section>
-
-<div class="vbd-shell vbd-shell-after-photos">
   <div class="vbd-cta-row" id="vbdCtaRow">
     <button type="button" class="vbd-cta-primary" data-vbd-open-book>Contacteer vakbedrijf →</button>
-    <button type="button" class="vbd-cta-secondary" id="vbdCompare" data-slug="noord-dakatelier">Vergelijk</button>
+    <button type="button" class="vbd-cta-secondary" id="vbdCompare" data-slug="noord-dakatelier">＋ Vergelijk</button>
   </div>
 
   <div class="vbd-lightbox" id="vbdLightbox" hidden>
@@ -694,7 +696,10 @@
   ];
 
   var i = 0;
-  var rail = document.getElementById('vbdPhotoRail');
+  var mosaic = document.getElementById('vbdPhotos');
+  var mainBtn = document.getElementById('vbdMosaicMain');
+  var mainImg = document.getElementById('vbdHero');
+  var side = document.getElementById('vbdMosaicSide');
   var count = document.getElementById('vbdCount');
   var openGallery = document.getElementById('vbdOpenGallery');
   var lb = document.getElementById('vbdLightbox');
@@ -704,9 +709,7 @@
   function showPhoto(n) {
     if (!photos.length) return;
     i = (n + photos.length) % photos.length;
-    if (count) {
-      count.textContent = (i + 1) + ' / ' + photos.length;
-    }
+    if (count) count.textContent = (i + 1) + ' / ' + photos.length;
     if (openGallery) openGallery.hidden = photos.length < 1;
     if (lbImg) {
       lbImg.src = photos[i].src;
@@ -725,32 +728,66 @@
     document.body.style.overflow = '';
   }
 
-  function paintPhotoRail() {
-    if (!rail) return;
-    rail.innerHTML = '';
+  function paintMosaic(start) {
     if (!photos.length) {
-      if (openGallery) openGallery.hidden = true;
+      if (mosaic) mosaic.hidden = true;
       return;
     }
-    photos.forEach(function (ph, idx) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'vbd-photo-slide';
-      btn.setAttribute('aria-label', (ph.alt || ('Projectfoto ' + (idx + 1))) + ' — open galerij');
-      var img = document.createElement('img');
-      img.src = ph.src;
-      img.alt = ph.alt || ('Projectfoto ' + (idx + 1));
-      if (idx === 0) img.fetchPriority = 'high';
-      else img.loading = 'lazy';
-      img.decoding = 'async';
-      btn.appendChild(img);
-      btn.addEventListener('click', function () { openLb(idx); });
-      rail.appendChild(btn);
-    });
-    if (count) count.textContent = '1 / ' + photos.length;
+    if (mosaic) mosaic.hidden = false;
+    var base = ((start == null ? i : start) + photos.length) % photos.length;
+    i = base;
+    var main = photos[base];
+    if (mainImg && main) {
+      mainImg.src = main.src;
+      mainImg.alt = main.alt || ('Projectfoto ' + (base + 1));
+    }
+    if (mainBtn) {
+      mainBtn.setAttribute('aria-label', 'Bekijk foto ' + (base + 1));
+      mainBtn.onclick = function () { openLb(base); };
+    }
+    if (side) {
+      side.innerHTML = '';
+      for (var s = 1; s <= 2; s++) {
+        if (photos.length <= s) break;
+        var idx = (base + s) % photos.length;
+        var ph = photos[idx];
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
+        var img = document.createElement('img');
+        img.src = ph.src;
+        img.alt = ph.alt || ('Projectfoto ' + (idx + 1));
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        btn.appendChild(img);
+        (function (photoIndex) {
+          btn.addEventListener('click', function () { openLb(photoIndex); });
+        })(idx);
+        side.appendChild(btn);
+      }
+    }
+    if (count) count.textContent = (base + 1) + ' / ' + photos.length;
     if (openGallery) openGallery.hidden = false;
   }
-  paintPhotoRail();
+  paintMosaic(0);
+
+  /* Swipe mosaic to advance the photo window */
+  if (mosaic && photos.length > 1) {
+    var touchX = 0;
+    var swiped = false;
+    mosaic.addEventListener('touchstart', function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      touchX = e.changedTouches[0].clientX;
+      swiped = false;
+    }, { passive: true });
+    mosaic.addEventListener('touchend', function (e) {
+      if (!e.changedTouches || !e.changedTouches[0]) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) < 40) return;
+      swiped = true;
+      paintMosaic(i + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  }
 
   /* Realisaties: first two project photos as cards (no invented cities/m²) */
   (function syncRealisaties() {
@@ -2944,7 +2981,7 @@
         '<a class="vbd-trust-item vbd-trust-rating" href="#vbdReviews">' +
           starIcon() +
           '<strong>' + esc(ratingLabel) + '</strong>' +
-          '<span class="vbd-trust-reviews">(' + esc(String(count)) + ')</span>' +
+          '<span class="vbd-trust-reviews">(' + esc(String(count)) + ' reviews)</span>' +
         '</a>'
       );
     }
@@ -2964,7 +3001,7 @@
     if (mark) mark.hidden = !verified;
     var html = [];
     parts.forEach(function (part, idx) {
-      if (idx) html.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
+      if (idx) html.push('<span class="vbd-trust-sep" aria-hidden="true">·</span>');
       html.push(part);
     });
     row.innerHTML = html.join('');
@@ -3089,7 +3126,6 @@
   function paintLead() {
     var wrap = document.getElementById('vbdLeadWrap');
     var lead = document.getElementById('vbdLead');
-    var more = document.getElementById('vbdLeadMore');
     if (!lead || !wrap) return;
     var text = '';
     if (co && co.story && co.story.intro) {
@@ -3097,31 +3133,20 @@
     } else if (co && co.tagline) {
       text = String(co.tagline).trim();
     } else {
-      var about = document.querySelector('.vbd-about') || document.querySelector('.vbd-fold-body');
-      if (about) text = about.textContent.replace(/\s+/g, ' ').trim();
+      var about = document.querySelector('.vbd-about');
+      if (about) {
+        text = about.textContent.replace(/\s+/g, ' ').trim();
+        var first = text.split(/(?<=\.)\s+/)[0];
+        if (first) text = first;
+      }
     }
     if (!text) {
       wrap.hidden = true;
       lead.textContent = '';
-      if (more) more.hidden = true;
       return;
     }
     lead.textContent = text;
-    lead.classList.add('is-clamped');
     wrap.hidden = false;
-    if (more) {
-      more.hidden = true;
-      more.textContent = 'Lees meer';
-      requestAnimationFrame(function () {
-        var needsMore = lead.scrollHeight > lead.clientHeight + 2;
-        more.hidden = !needsMore;
-      });
-      more.onclick = function () {
-        var open = lead.classList.contains('is-clamped');
-        lead.classList.toggle('is-clamped', !open);
-        more.textContent = open ? 'Toon minder' : 'Lees meer';
-      };
-    }
   }
 
   window.vbdPaintTrustRow(window.__vbdReviewPack || null);

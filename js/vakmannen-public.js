@@ -1943,7 +1943,7 @@
           '<svg class="vbd-trust-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
           '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
           (Number(g.count) > 0
-            ? '<span class="vbd-trust-reviews">(' + esc(String(g.count)) + ')</span>'
+            ? '<span class="vbd-trust-reviews">(' + esc(String(g.count)) + ' reviews)</span>'
             : '') +
         '</a>'
       );
@@ -1961,7 +1961,7 @@
     }
     var html = [];
     parts.forEach(function (part, i) {
-      if (i) html.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
+      if (i) html.push('<span class="vbd-trust-sep" aria-hidden="true">·</span>');
       html.push(part);
     });
     return '<div class="vbd-trust-row">' + html.join('') + '</div>';
@@ -1972,9 +1972,32 @@
     if (!text) return '';
     return (
       '<div class="vbd-lead-wrap">' +
-        '<p class="vbd-lead is-clamped">' + esc(text) + '</p>' +
-        '<button type="button" class="vbd-lead-more" hidden>Lees meer</button>' +
+        '<p class="vbd-lead">' + esc(text) + '</p>' +
       '</div>'
+    );
+  }
+
+  function mosaicHtml(imgs) {
+    if (!imgs.length) return '';
+    var side = imgs.slice(1, 3).map(function (src, idx) {
+      var n = idx + 1;
+      return (
+        '<button type="button" data-gallery-open="' + n + '" aria-label="Bekijk foto ' + (n + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="Projectfoto ' + (n + 1) + '" loading="lazy" decoding="async">' +
+        '</button>'
+      );
+    }).join('');
+    return (
+      '<section class="vbd-mosaic" aria-label="Projectfoto\'s">' +
+        '<button type="button" class="vbd-mosaic-main" data-gallery-open="0" aria-label="Bekijk foto 1">' +
+          '<img src="' + esc(imgs[0]) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
+        '</button>' +
+        (side ? '<div class="vbd-mosaic-side">' + side + '</div>' : '') +
+        '<button type="button" class="vbd-photo-count" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photos"></use></svg>' +
+          '<span>1 / ' + imgs.length + '</span>' +
+        '</button>' +
+      '</section>'
     );
   }
 
@@ -2054,26 +2077,9 @@
     var placeOnly = (p.location && p.location.gemeente) || '';
     var metaHtml = profileMetaHtml(p);
     var trustRowHtml = profileTrustHtml(p, placeOnly);
+    var leadHtml = profileLeadHtml(p);
 
     var imgs = gallerySources(p);
-    var photoSlides = imgs.map(function (src, idx) {
-      return (
-        '<button type="button" class="vbd-photo-slide" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '">' +
-          '<img src="' + esc(src) + '" alt="Projectfoto ' + (idx + 1) + '"' +
-          (idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"') +
-          ' decoding="async">' +
-        '</button>'
-      );
-    }).join('');
-    var photoStageHtml = imgs.length
-      ? '<section class="vbd-photo-stage" aria-label="Projectfoto\'s">' +
-          '<div class="vbd-photo-rail">' + photoSlides + '</div>' +
-          '<button type="button" class="vbd-photo-count" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
-            '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photos"></use></svg>' +
-            '<span>1 / ' + imgs.length + '</span>' +
-          '</button>' +
-        '</section>'
-      : '';
 
     return (
       '<nav class="vbd-crumb" aria-label="Broodkruimelnavigatie">' +
@@ -2085,6 +2091,7 @@
         '<span class="vbd-crumb-chev" aria-hidden="true">›</span>' +
         '<span class="vbd-crumb-current">' + esc(p.displayName || 'Vakbedrijf') + '</span>' +
       '</nav>' +
+      mosaicHtml(imgs) +
       '<div class="lab-profile vk-pro vbd-shell">' +
         '<header class="vbd-identity">' +
           '<div class="vbd-identity-row">' +
@@ -2093,29 +2100,24 @@
               '<div class="vbd-identity-top">' +
                 (catLabel ? '<p class="vbd-cat">' + esc(catLabel) + '</p>' : '') +
                 (verified
-                  ? '<span class="vbd-verified-icon" aria-label="Geverifieerd bedrijf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+                  ? '<span class="vbd-verified-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Geverifieerd</span>'
                   : '') +
               '</div>' +
               '<h1 class="vbd-title">' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
               trustRowHtml +
+              leadHtml +
             '</div>' +
             '<div class="vbd-identity-actions">' +
               '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></svg>' +
               '</button>' +
-              '<button type="button" class="vbd-icon-btn" id="vkShare" aria-label="Deel dit profiel">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>' +
-              '</button>' +
             '</div>' +
           '</div>' +
         '</header>' +
         metaHtml +
-      '</div>' +
-      photoStageHtml +
-      '<div class="lab-profile vk-pro vbd-shell vbd-shell-after-photos">' +
         '<div class="vbd-cta-row" id="vbdCtaRow">' +
           '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +
-          '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">Vergelijk</button>' +
+          '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">＋ Vergelijk</button>' +
         '</div>' +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
