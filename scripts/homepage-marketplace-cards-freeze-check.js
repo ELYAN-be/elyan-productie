@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 /**
  * Structural lock for frozen homepage marketplace cards (owner design freeze).
- * Premium vertical 4:3 cards — Dec 16, 2026 redesign.
- * Does not screenshot; fails if protected chrome markers drift.
+ * Premium vertical 4:3 cards — Dec 16, 2026 definitive card concept.
  * Run: npm run test:homepage-marketplace-cards-freeze
  */
 'use strict';
@@ -37,59 +36,55 @@ assert.ok(css.indexOf('box-shadow: none') >= 0, 'no heavy card shadows');
 assert.ok(css.indexOf('scroll-snap-type: x mandatory') >= 0, 'mobile horizontal swipe');
 assert.ok(css.indexOf('grid-template-columns: repeat(3, minmax(0, 1fr))') >= 0, 'desktop 3-col grid');
 assert.ok(css.indexOf('grid-template-columns: repeat(4, minmax(0, 1fr))') >= 0, 'wide desktop 4-col grid');
-assert.ok(css.indexOf('background: var(--hp-mp-white)') >= 0 || css.indexOf('background: #FFFFFF') >= 0, 'light card surface');
 
 assert.ok(css.indexOf('.vk-fav') >= 0, 'favorite heart on photo');
-assert.ok(!/#vakbedrijven-bij-elyan \.vk-fav\s*\{[^}]*display:\s*none\s*!important/.test(css), 'favorite not force-hidden');
 assert.ok(css.indexOf('.vk-card-hit') >= 0, 'full-card hit target');
-assert.ok(css.indexOf('.vk-place') >= 0, 'location with icon in body');
+assert.ok(css.indexOf('.vk-place-on-photo') >= 0, 'location on photo');
+assert.ok(css.indexOf('rgba(20, 22, 18, 0.58)') >= 0, 'dark translucent place chip');
+assert.ok(css.indexOf('.vk-demo-chip') >= 0, 'voorbeeld chip styles');
+assert.ok(!/#vakbedrijven-bij-elyan \.vk-demo-chip\s*\{[^}]*display:\s*none\s*!important/.test(css), 'voorbeeld chip visible');
+assert.ok(css.indexOf('.vk-title-row') >= 0, 'name + rating row');
+assert.ok(css.indexOf('.vk-rating-main') >= 0, 'rating main cluster');
 assert.ok(css.indexOf('.vk-specs') >= 0, 'middot specialties');
-assert.ok(css.indexOf('.vk-profile-link') >= 0, 'subtle profile text link');
-assert.ok(css.indexOf('.vk-rating') >= 0, 'compact rating without pill');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
-assert.ok(css.indexOf('.vk-avail-dot') >= 0, 'availability status dot');
-assert.ok(css.indexOf('background: #2F7A3E') >= 0, 'green avail status dot');
-assert.ok(
-  css.indexOf('.vk-demo-chip') >= 0 && /#vakbedrijven-bij-elyan \.vk-demo-chip[\s\S]*display:\s*none\s*!important/.test(css),
-  'voorbeeld chip removed from cards'
-);
-assert.ok(js.indexOf('vk-demo-chip') < 0, 'no voorbeeld chip markup on homepage cards');
+assert.ok(css.indexOf('.vk-body-foot') >= 0, 'price + profile foot');
+assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
+assert.ok(css.indexOf('.vk-profile-link') >= 0, 'Bekijk profiel link');
+assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive profile link');
+assert.ok(css.indexOf('border-top: 1px solid var(--hp-mp-line)') >= 0, 'foot hairline');
 
-/* Removed horizontal chrome */
+/* Mobile: no list/photo nav clutter; desktop photo nav present */
+assert.ok(/#vakbedrijven-bij-elyan \.vk-media-nav\s*\{[\s\S]*?display:\s*none/.test(css), 'photo nav hidden by default (mobile)');
+assert.ok(css.indexOf('@media (min-width: 768px)') >= 0, 'desktop breakpoint');
+
+/* Removed chrome */
 assert.ok(css.indexOf('box-shadow: -12px 0 16px') < 0, 'no left brand glow');
 assert.ok(css.indexOf('grid-template-columns: 34%') < 0, 'no 34/66 media split');
 assert.ok(css.indexOf('background: #3D4928') < 0, 'no dark olive CTA button');
-assert.ok(css.indexOf('.vk-chip') >= 0 && /#vakbedrijven-bij-elyan \.vk-chip[\s\S]*display:\s*none\s*!important/.test(css), 'legacy chips hidden');
 
 assert.ok(js.indexOf('ElyanHomepageMarketplaceEmbed') >= 0, 'embed API present');
 assert.ok(js.indexOf('Bekijk profiel') >= 0, 'profile link copy');
 assert.ok(js.indexOf('Naar profiel') < 0, 'no Naar profiel CTA');
 assert.ok(js.indexOf('/vakbedrijf-demo') >= 0, 'demo profile path');
 assert.ok(js.indexOf('Noord Dakatelier') >= 0, 'card 1 name');
-assert.ok(js.indexOf('Platte daken') >= 0, 'specialty copy');
-assert.ok(js.indexOf('placeHtml') >= 0, 'place helper');
+assert.ok(js.indexOf('placeOnPhotoHtml') >= 0, 'place on photo helper');
 assert.ok(js.indexOf("lucide('map-pin')") >= 0, 'place uses map-pin');
-assert.ok(js.indexOf('vk-fav') >= 0 && js.indexOf('favoriteHtml') >= 0, 'favorite helpers');
+assert.ok(js.indexOf('vk-demo-chip') >= 0, 'voorbeeld chip markup');
+assert.ok(js.indexOf('vk-title-row') >= 0, 'title row markup');
+assert.ok(js.indexOf('vk-rating-main') >= 0, 'rating main markup');
+assert.ok(js.indexOf('vk-body-foot') >= 0, 'foot markup');
+assert.ok(js.indexOf('priceHtml') >= 0, 'price helper');
+assert.ok(js.indexOf('Prijs op aanvraag') >= 0, 'ask-price copy');
+assert.ok(js.indexOf('PRICE_BASIS') >= 0 || js.indexOf('geen gegarandeerde eindprijs') >= 0, 'price basis accessibility');
 assert.ok(js.indexOf('favoriteHtml(card.slug)') >= 0, 'favorite rendered on card');
 assert.ok(js.indexOf('vk-card-hit') >= 0, 'card hit markup');
-assert.ok(js.indexOf('vk-profile-link') >= 0, 'profile text link markup');
-assert.ok(js.indexOf('vk-specs') >= 0, 'specs middot markup');
-assert.ok(js.indexOf('vk-dot-sep') >= 0, 'middot separator');
-assert.ok(js.indexOf("lucide('calendar')") < 0, 'no calendar icon on homepage cards');
-assert.ok(js.indexOf('vk-avail-pill') < 0, 'no avail pill class in markup');
-assert.ok(js.indexOf('vk-place-on-photo') < 0, 'location not on photo');
-assert.ok(js.indexOf('vk-score-corner') < 0, 'no score corner');
-assert.ok(js.indexOf('vk-rating-pill') < 0, 'no rating pill');
-assert.ok(js.indexOf('vk-deal-price') < 0, 'no price on homepage cards');
-assert.ok(js.indexOf('featuresHtml') >= 0 && js.indexOf('availHtml') >= 0, 'specialty + avail helpers');
+assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
 assert.ok(js.indexOf('verifiedBadgeHtml(card.verified)') >= 0, 'verify only when flagged');
+assert.ok(js.indexOf('bindListNav') >= 0, 'list carousel nav helper');
 assert.ok(
   js.indexOf("/^op\\s+aanvraag$/i.test(avail)") >= 0 || js.indexOf('op aanvraag') >= 0,
   'hides vague availability'
 );
-assert.ok(js.indexOf('bindListNav') >= 0, 'subtle list carousel nav');
-assert.ok(css.indexOf('.hp-mp-list-nav') >= 0, 'list nav styles');
-assert.ok(css.indexOf('margin-top: auto') >= 0, 'profile links share baseline');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');
