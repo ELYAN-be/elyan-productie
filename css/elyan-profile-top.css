@@ -794,9 +794,10 @@ body.vbd-profile-v12 .lab-subnav.vbd-subnav a.is-on::after {
 }
 body.vbd-profile-v12 .vbd-subnav a:first-child.is-on::after { left: 0; }
 
-/* Realisaties — modular portfolio */
+/* Realisaties — photos temporarily off */
 body.vbd-profile-v12 .vbd-realisaties {
-  margin: 0 0 12px;
+  display: none !important;
+  margin-top: 0.15rem;
 }
 body.vbd-profile-v12 .vbd-realisaties[hidden] { display: none !important; }
 body.vbd-profile-v12 .vbd-real-head {

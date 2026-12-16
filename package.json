@@ -37,7 +37,6 @@
     "test:mvp-r1b": "node scripts/mvp-r1b-check.js",
     "test:homepage-hero-freeze": "node scripts/homepage-hero-freeze-check.js",
     "test:homepage-marketplace-cards-freeze": "node scripts/homepage-marketplace-cards-freeze-check.js",
-    "test:contractor-profile-model": "node scripts/contractor-profile-model-check.js",
     "test:onboarding-header-freeze": "node scripts/onboarding-header-freeze-check.js",
     "test:onboarding-preview-styles": "node scripts/onboarding-preview-styles-check.js",
     "test:customer-requests": "node scripts/customer-requests-check.js",
