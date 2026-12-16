@@ -13,12 +13,18 @@ body.vbd-profile-v12 {
   --v2-line: #DEDFD9;
   --v2-top: 56px;
   --v3-bg: #F7F7F5;
-  --display: Inter, system-ui, sans-serif;
-  --body: Inter, system-ui, sans-serif;
+  /* Booking.com-standard professional system sans */
+  --booking-sans: BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --display: var(--booking-sans);
+  --body: var(--booking-sans);
   --vbd-pad: 14px;
   background: #F7F7F5 !important;
   color: #242522;
   font-family: var(--body);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body.vbd-profile-v12.hp-v3,
@@ -369,14 +375,29 @@ body.vbd-profile-v12 .vbd-verified-pill svg {
   color: #414932;
   flex: 0 0 13px;
 }
+body.vbd-profile-v12,
+body.vbd-profile-v12 .vbd-shell,
+body.vbd-profile-v12 .vbd-identity,
+body.vbd-profile-v12 .vbd-meta,
+body.vbd-profile-v12 .vbd-avail-bar,
+body.vbd-profile-v12 .vbd-cta-row,
+body.vbd-profile-v12 .vbd-subnav,
+body.vbd-profile-v12 .lab-subnav,
+body.vbd-profile-v12 .vbd-sticky,
+body.vbd-profile-v12 button,
+body.vbd-profile-v12 input,
+body.vbd-profile-v12 a {
+  font-family: var(--booking-sans) !important;
+}
+
 body.vbd-profile-v12 .vbd-title {
   margin: 0 0 0.3rem;
   color: #242522;
-  font-family: var(--display);
+  font-family: var(--booking-sans) !important;
   font-size: 22px !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
-  line-height: 1.15 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.2 !important;
 }
 body.vbd-profile-v12 .vbd-title [data-vbd-company] {
   font: inherit;
@@ -519,8 +540,8 @@ body.vbd-profile-v12 .vbd-avail-card-kicker {
 body.vbd-profile-v12 .vbd-avail-card-date {
   color: #242522;
   font-size: 16px !important;
-  font-weight: 750 !important;
-  letter-spacing: -0.02em;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
@@ -818,10 +839,10 @@ body.page-vbd.vbd-profile-v12 .vbd-cat {
 }
 body.page-vbd.vbd-profile-v12 .vbd-title,
 body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
-  font-family: Inter, system-ui, sans-serif !important;
+  font-family: BlinkMacSystemFont, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
   font-size: 22px !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
   color: #242522 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-trust-item strong {
