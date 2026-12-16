@@ -621,8 +621,10 @@
         '<p class="vk-pro-section-kicker vbd-sec-eyebrow">Reviews</p>' +
         '<h2 class="vbd-sec-title">Google-beoordelingen</h2>' +
         '<div class="lab-google">' +
-          '<div class="lab-google-head"><div><div class="lab-google-score">' + esc(String(g.rating).replace('.', ',')) + ' / 5</div>' +
-          '<div class="lab-hint">Google · ' + esc(String(g.count)) + ' beoordelingen</div></div>' +
+          '<div class="lab-google-head vbd-bk-score"><div class="lab-google-score vbd-bk-score-num">' +
+            esc(String(Math.round(Number(g.rating) * 20) / 10).replace('.', ',')) +
+          '</div><span class="vbd-bk-score-copy"><span class="vbd-bk-score-label">Beoordeling</span>' +
+          '<span class="lab-hint vbd-reviews-source">' + esc(String(g.count)) + ' beoordelingen</span></span>' +
           (safeUrl(g.url) ? '<a class="btn btn-ghost btn-sm" href="' + esc(safeUrl(g.url)) + '" target="_blank" rel="noopener noreferrer">Bekijk op Google</a>' : '') +
           '</div>' +
           preview +

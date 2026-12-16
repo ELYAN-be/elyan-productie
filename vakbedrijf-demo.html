@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-43">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-44">
+<link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-1">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -195,17 +196,16 @@
         <div class="vbd-ov-grid">
           <div class="vbd-ov-main">
           <div class="vbd-sec-head">
-            <p class="vbd-sec-eyebrow">Overzicht</p>
-            <h2 class="vbd-sec-title" id="vbdAboutLead">Over Noord Dakatelier</h2>
+            <h2 class="vbd-sec-title" id="vbdAboutLead">Over dit vakbedrijf</h2>
           </div>
           <div class="vbd-panel">
             <p class="vbd-about">
               Noord Dakatelier is gespecialiseerd in dakrenovaties en dakisolatie in Antwerpen en omgeving. Met 18 jaar ervaring en een eigen team begeleiden ze projecten van de eerste inspectie tot de uiteindelijke oplevering.
             </p>
-            <ul class="vbd-fact-chips" aria-label="Kerngegevens">
-              <li><span>Ervaring</span><strong>18 jaar</strong></li>
-              <li><span>Team</span><strong>Eigen ploeg</strong></li>
-              <li><span>Regio</span><strong>Antwerpen</strong></li>
+            <ul class="vbd-fact-chips" aria-label="Hoogtepunten">
+              <li><span class="vbd-fact-check" aria-hidden="true">✓</span><strong>18 jaar ervaring</strong></li>
+              <li><span class="vbd-fact-check" aria-hidden="true">✓</span><strong>Eigen team</strong></li>
+              <li><span class="vbd-fact-check" aria-hidden="true">✓</span><strong>Antwerpen &amp; omgeving</strong></li>
             </ul>
           </div>
         </div>
@@ -218,9 +218,8 @@
         <div class="vbd-sec-head"><h2 class="vbd-sec-kicker" id="vbdOfferTitle">Diensten en prijzen</h2></div>
         <div class="vbd-expertise" id="vbdDiensten" aria-labelledby="vbdExpertiseLead">
           <div class="vbd-svc-intro">
-            <p class="vbd-sec-eyebrow">Aanbod</p>
-            <h2 class="vbd-sec-title vbd-svc-title">Diensten</h2>
-            <p class="vbd-sec-lead" id="vbdExpertiseLead">Waarvoor kan je bij dit bedrijf terecht?</p>
+            <h2 class="vbd-sec-title vbd-svc-title">Meest populaire diensten</h2>
+            <p class="vbd-sec-lead" id="vbdExpertiseLead">Kies een dienst voor meer info.</p>
           </div>
           <h2 class="vbd-sr">Diensten</h2>
 
@@ -246,10 +245,9 @@
 
         <div class="vbd-rates" id="vbdRates" aria-labelledby="vbdRatesLead" hidden>
           <div class="vbd-sec-head">
-            <p class="vbd-sec-eyebrow">Prijzen</p>
-            <h2 class="vbd-sec-title" id="vbdRatesLead">Richtprijzen</h2>
+            <h2 class="vbd-sec-title" id="vbdRatesLead">Beschikbaarheid &amp; richtprijzen</h2>
           </div>
-          <p class="vbd-sec-lead">Eerste inzicht in de kosten van je project.</p>
+          <p class="vbd-sec-lead">Prijzen zijn indicatief en geen definitieve offerte.</p>
           <p class="vbd-rates-sub">Krijg een eerste inzicht in de kosten van je project.</p>
           <h2 class="vbd-sr">Prijzen</h2>
 
@@ -267,22 +265,18 @@
       <section class="vbd-support-item vbd-reviews-band" id="vbdReviews" aria-labelledby="vbdReviewsTitle" hidden>
         <div class="vbd-reviews-head">
           <div class="vbd-sec-head">
-            <p class="vbd-sec-eyebrow">Reviews</p>
-            <h2 class="vbd-sec-title" id="vbdReviewsTitle">Google-beoordelingen</h2>
+            <h2 class="vbd-sec-title" id="vbdReviewsTitle">Beoordelingen van gasten</h2>
           </div>
-          <div class="vbd-reviews-score">
-            <span class="vbd-reviews-stars" aria-hidden="true">
-              <svg><use href="#i-star"></use></svg>
-              <svg><use href="#i-star"></use></svg>
-              <svg><use href="#i-star"></use></svg>
-              <svg><use href="#i-star"></use></svg>
-              <svg><use href="#i-star"></use></svg>
+          <div class="vbd-reviews-score vbd-bk-score">
+            <strong class="vbd-bk-score-num"></strong>
+            <span class="vbd-bk-score-copy">
+              <span class="vbd-bk-score-label" id="vbdReviewsScoreLabel">Uitstekend</span>
+              <span class="vbd-reviews-source"></span>
             </span>
-            <strong></strong>
+            <span class="vbd-reviews-stars" hidden aria-hidden="true"></span>
           </div>
-          <p class="vbd-reviews-source"></p>
         </div>
-        <p class="vbd-fold-title vbd-reviews-preview-label">Recente beoordelingen</p>
+        <p class="vbd-fold-title vbd-reviews-preview-label">Wat gasten zeggen</p>
         <div class="vbd-reviews-list">
           <article class="vbd-review">
             <header class="vbd-review-meta">
@@ -342,8 +336,7 @@
       >
         <div class="vbd-band-copy">
           <div class="vbd-sec-head">
-            <p class="vbd-sec-eyebrow">Locatie</p>
-            <h2 class="vbd-sec-title" id="vbdAreaTitle">Werkgebied</h2>
+            <h2 class="vbd-sec-title" id="vbdAreaTitle">Waar werken ze?</h2>
           </div>
           <h2 class="vbd-sr">Werkgebied</h2>
           <div class="vbd-area-place">
@@ -385,15 +378,15 @@
         <div class="vbd-contact-panel">
           <div class="vbd-contact-bar-copy">
             <div class="vbd-sec-head">
-              <p class="vbd-sec-eyebrow vbd-sec-eyebrow--on-dark" id="vbdContactTitle">Contact</p>
-              <h2 class="vbd-sec-title vbd-sec-title--on-dark" id="vbdContactLead">Klaar om je project te bespreken?</h2>
+              <h2 class="vbd-sec-title" id="vbdContactLead">Reserveer een plaatsbezoek</h2>
+              <p class="vbd-sec-eyebrow" id="vbdContactTitle" hidden>Contact</p>
             </div>
-            <p class="vbd-contact-bar-note">Neem rechtstreeks contact op of plan een plaatsbezoek.</p>
+            <p class="vbd-contact-bar-note">Gratis aanvraag · Je zit nergens aan vast tot bevestiging.</p>
             <h2 class="vbd-sr">Contact</h2>
           </div>
           <div class="vbd-contact-bar-actions">
-            <button type="button" class="vbd-btn vbd-btn-primary vbd-contact-bar-cta" data-vbd-open-book>Plan een plaatsbezoek <span aria-hidden="true">→</span></button>
-            <a class="vbd-contact-bar-call" href="tel:+3230000000">Liever bellen? <span aria-hidden="true">→</span></a>
+            <button type="button" class="vbd-btn vbd-btn-primary vbd-contact-bar-cta" data-vbd-open-book>Ik reserveer</button>
+            <a class="vbd-contact-bar-call" href="tel:+3230000000">Bel het vakbedrijf</a>
           </div>
         </div>
       </section>
@@ -2654,19 +2647,33 @@
     stray.hidden = true;
     stray.style.display = 'none';
   }
+  function scoreLabel(value) {
+    if (value >= 9) return 'Uitzonderlijk';
+    if (value >= 8.5) return 'Uitstekend';
+    if (value >= 8) return 'Zeer goed';
+    if (value >= 7) return 'Goed';
+    if (value >= 6) return 'Aangenaam';
+    return 'Beoordeling';
+  }
   function fillProfile(pack) {
-    var strong = document.querySelector('#vbdReviews .vbd-reviews-score strong');
+    var strong = document.querySelector('#vbdReviews .vbd-bk-score-num') ||
+      document.querySelector('#vbdReviews .vbd-reviews-score strong');
     var summary = document.querySelector('#vbdReviews .vbd-reviews-stars');
     var sourceEl = document.querySelector('#vbdReviews .vbd-reviews-source');
+    var labelEl = document.getElementById('vbdReviewsScoreLabel');
     var foldTitle = document.querySelector('#vbdReviews .vbd-fold-title');
     var rating = num(pack.rating);
+    /* Booking-style score is /10; demo ratings are /5 → convert for badge. */
+    var bookingScore = isFinite(rating) ? (rating <= 5 ? rating * 2 : rating) : NaN;
     if (strong) {
-      strong.textContent = String(pack.rating).replace('.', ',') + (String(pack.rating).indexOf('/5') >= 0 ? '' : '/5');
+      strong.textContent = isFinite(bookingScore)
+        ? String(Math.round(bookingScore * 10) / 10).replace('.', ',')
+        : String(pack.rating).replace('.', ',');
     }
+    if (labelEl && isFinite(bookingScore)) labelEl.textContent = scoreLabel(bookingScore);
     if (summary && isFinite(rating)) paint(summary, rating);
     if (sourceEl) {
-      var srcLabel = pack.source === 'google' ? 'Google' : (pack.source === 'example' ? 'Voorbeeld' : 'ELYAN');
-      sourceEl.textContent = srcLabel + ' · ' + String(pack.count) + ' beoordelingen';
+      sourceEl.textContent = String(pack.count) + ' beoordelingen';
     }
     var arts = document.querySelectorAll('#vbdReviews .vbd-reviews-list .vbd-review');
     var preview = (pack.reviews || []).slice(0, 3);
