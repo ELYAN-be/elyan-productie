@@ -4,6 +4,8 @@
    Card chrome = prior photo bleed/glow + Dec 11 body IA, with restored breathing room.
    ========================================================================== */
 
+/* Same dark architectural plane as the hero — one continuous first viewport */
+#vakbedrijven-bij-elyan,
 #vakbedrijven-bij-elyan.is-mp-demo {
   --hp-mp-brand: #3D4832;
   --hp-mp-cta: #3D4928;
@@ -12,8 +14,15 @@
   --hp-mp-avail: #2F7A3E;
   --hp-mp-white: #FFFFFF;
   --hp-mp-hairline: #EEEEEC;
-  --hp-mp-section: #F6F6F6;
+  --hp-mp-section: #121410;
+  --hero-olive-soft: #9aaa7a;
   background: var(--hp-mp-section);
+  color: #fff;
+  margin-top: -2px;
+  padding-top: clamp(1.65rem, 3.6vw, 2.6rem);
+  padding-bottom: clamp(2.4rem, 5vw, 3.6rem);
+  border: 0;
+  box-shadow: none;
 }
 
 #vakbedrijven-bij-elyan .hp-featured-head {
@@ -22,17 +31,17 @@
   justify-content: space-between;
   gap: 12px;
   max-width: none;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
 #vakbedrijven-bij-elyan .hp-featured-head h2,
 #vakbedrijven-bij-elyan #hpProTitle {
   font-family: var(--font-display, Inter, sans-serif);
-  font-size: clamp(1.35rem, 4.2vw, 1.7rem);
+  font-size: clamp(1.55rem, 5vw, 2.05rem);
   font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1.12;
-  color: #1a1a1a;
+  line-height: 1.08;
+  color: #fff;
 }
 
 #vakbedrijven-bij-elyan .hp-mp-all-link {
@@ -61,16 +70,30 @@
 }
 
 #vakbedrijven-bij-elyan .hp-mp-demo-note {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #656565;
+  color: rgba(255, 255, 255, 0.58);
   font-family: Inter, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 450;
   letter-spacing: -0.01em;
   line-height: 1.35;
+}
+
+#vakbedrijven-bij-elyan .hp-pro-empty {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+#vakbedrijven-bij-elyan .hp-pro-empty h3 {
+  color: #fff;
+}
+
+#vakbedrijven-bij-elyan .hp-pro-empty p {
+  color: rgba(255, 255, 255, 0.62);
 }
 
 #vakbedrijven-bij-elyan .hp-mp-demo-note[hidden],

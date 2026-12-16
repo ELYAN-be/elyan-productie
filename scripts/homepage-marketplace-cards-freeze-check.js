@@ -37,7 +37,7 @@ assert.ok(css.indexOf('border-radius: 10px 0 0 10px') >= 0, 'photo left-edge rad
 assert.ok(css.indexOf('grid-template-columns: 34% minmax(0, 1fr)') >= 0, '34/66 media split');
 assert.ok(css.indexOf('calc(100vw - 14px)') >= 0, 'mobile near-edge width');
 assert.ok(css.indexOf('50% - 50vw + 10px') >= 0, 'mobile left inset for glow');
-assert.ok(css.indexOf('--hp-mp-section: #F6F6F6') >= 0, 'section surface');
+assert.ok(css.indexOf('--hp-mp-section: #121410') >= 0, 'section surface continues hero dark plane');
 assert.ok(css.indexOf('min-height: 188px') >= 0, 'card height');
 assert.ok(css.indexOf('background: #3D4928') >= 0, 'dark olive CTA');
 

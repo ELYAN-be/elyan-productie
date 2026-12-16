@@ -24,6 +24,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Carousel dots centered on photo; arrows only on hover/focus.
 - No team size or years-of-experience on the overview card.
 - Section “Bekijk alle” is an olive pill CTA (not a grey text link).
+- Section plane continues the dark hero (`--hp-mp-section: #121410`, white title); approved light card chrome sits on that plane.
 - Copy: title `Ontdek jouw vakman`, link `Bekijk alle`, note `Voorbeeldprofielen · Illustratieve bedrijfsgegevens`.
 - Demo cards stay labelled; CTAs stay `Naar profiel` → `/vakbedrijf-demo` (no real quote requests to fictional firms).
 
