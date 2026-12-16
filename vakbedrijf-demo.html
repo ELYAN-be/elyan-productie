@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-45">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-2">
+<link rel="stylesheet" href="/css/elyan-profile-modules.css?v=mod-2">
+<script src="/js/profile/vbd-profile-model.js?v=mod-2"></script>
+<script src="/js/profile/vbd-profile-demo-data.js?v=mod-2"></script>
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -75,6 +78,7 @@
   </div>
 </header>
 
+<p class="vbd-example-banner" id="vbdExampleBanner" hidden>Voorbeeldprofiel · Illustratieve bedrijfsgegevens</p>
 <nav class="vbd-crumb" aria-label="Terug">
   <a class="vbd-crumb-back" href="/vakmannen" aria-label="Terug naar vakbedrijven">
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-back"></use></svg>
@@ -109,6 +113,9 @@
         <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
       </div>
       <div class="vbd-identity-actions">
+        <a class="vbd-icon-btn vbd-website-link" id="vbdWebsite" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="Bedrijfswebsite">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-ext"></use></svg>
+        </a>
         <button type="button" class="vbd-icon-btn" id="vbdShare" aria-label="Deel dit profiel">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-share"></use></svg>
         </button>
@@ -130,6 +137,7 @@
   <section class="vbd-bookblock vbd-bookblock-top" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
     <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
     <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
+    <p class="vbd-avail-status" id="vbdAvailStatus"></p>
     <div class="vbd-bookblock-card">
       <button
         type="button"
@@ -142,19 +150,27 @@
           <svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>
         </span>
         <span class="vbd-bookblock-slot-copy">
-          <span class="vbd-bookblock-slot-label">Eerst beschikbaar</span>
+          <span class="vbd-bookblock-slot-label">Eerstvolgend plaatsbezoek</span>
           <span class="vbd-bookblock-date" id="vbdAvailSlotDate">—</span>
         </span>
         <span class="vbd-bookblock-status">
           <span class="vbd-bookblock-dot" aria-hidden="true"></span>
-          Beschikbaar
+          <span data-vbd-avail-label>Beschikbaar</span>
         </span>
       </button>
       <button type="button" class="vbd-bookblock-cta" data-vbd-open-book>
-        Bekijk beschikbaarheid
+        Plaatsbezoek aanvragen via ELYAN
       </button>
     </div>
-    <p class="vbd-bookblock-note">Je aanvraag wordt doorgestuurd naar de vakman. Je ontvangt een bevestiging zodra het plaatsbezoek is ingepland.</p>
+    <div class="vbd-avail-extra" id="vbdAvailExtra" hidden>
+      <p id="vbdAvailNextVisit"></p>
+      <p id="vbdAvailWorkStart"></p>
+      <p id="vbdAvailResponse"></p>
+      <p id="vbdAvailDuration"></p>
+      <p id="vbdAvailVisitFree"></p>
+      <p class="vbd-avail-updated" id="vbdAvailUpdated"></p>
+    </div>
+    <p class="vbd-bookblock-note" id="vbdAvailVisitNote">Een aanvraag via ELYAN is nog geen bevestigde afspraak.</p>
   </section>
 
   <div class="vbd-lightbox" id="vbdLightbox" hidden>
@@ -162,6 +178,7 @@
     <button type="button" class="vbd-lb-nav vbd-lb-prev" id="vbdPrev" aria-label="Vorige foto">‹</button>
     <img id="vbdLbImg" src="/assets/photos/hero.jpg" alt="">
     <button type="button" class="vbd-lb-nav vbd-lb-next" id="vbdNext" aria-label="Volgende foto">›</button>
+    <p class="vbd-lb-caption" id="vbdLbCaption" hidden></p>
     <p class="vbd-lb-count" id="vbdLbCount" aria-live="polite">1 / 5</p>
   </div>
 
@@ -172,12 +189,12 @@
 
   <nav class="vbd-subnav" id="vbdSubnav" aria-label="Secties van dit profiel">
     <a href="#vbdOverview" class="is-on" aria-current="true">Overzicht</a>
-    <a href="#vbdRealisaties" hidden>Realisaties</a>
     <a href="#vbdDiensten">Diensten</a>
     <a href="#vbdRates">Prijzen</a>
-    <a href="#vbdReviews" hidden>Reviews</a>
+    <a href="#vbdRealisaties">Realisaties</a>
+    <a href="#vbdReviews">Reviews</a>
+    <a href="#vbdAboutCompany">Over het bedrijf</a>
     <a href="#vbdContact">Contact</a>
-    <a href="#vbdOverview">Over ons</a>
   </nav>
 
   <section class="vbd-realisaties" id="vbdRealisaties" hidden>
@@ -185,8 +202,18 @@
       <h2 class="vbd-real-title">Realisaties</h2>
       <button type="button" class="vbd-real-all" id="vbdAllPhotos">Bekijk alle <span id="vbdRealCount">0</span> →</button>
     </div>
+    <div class="vbd-real-filters" id="vbdRealFilters" hidden role="toolbar" aria-label="Filter op renovatiecategorie"></div>
     <div class="vbd-real-grid" id="vbdRealGrid"></div>
   </section>
+
+  <div class="vbd-project-sheet" id="vbdProjectSheet" hidden role="dialog" aria-modal="true" aria-labelledby="vbdProjectSheetTitle">
+    <button type="button" class="vbd-project-sheet-back" id="vbdProjectSheetClose">← Terug</button>
+    <div class="vbd-project-sheet-media" id="vbdProjectSheetMedia"></div>
+    <h2 class="vbd-project-sheet-title" id="vbdProjectSheetTitle"></h2>
+    <p class="vbd-project-sheet-meta" id="vbdProjectSheetMeta"></p>
+    <p class="vbd-project-sheet-body" id="vbdProjectSheetBody"></p>
+    <dl class="vbd-project-sheet-facts" id="vbdProjectSheetFacts"></dl>
+  </div>
 
   <div class="vbd-layout">
     <div class="vbd-maincol">
@@ -202,11 +229,12 @@
             <p class="vbd-about">
               Noord Dakatelier is gespecialiseerd in dakrenovaties en dakisolatie in Antwerpen en omgeving. Met 18 jaar ervaring en een eigen team begeleiden ze projecten van de eerste inspectie tot de uiteindelijke oplevering.
             </p>
-            <ul class="vbd-fact-chips" aria-label="Hoogtepunten">
-              <li><span class="vbd-fact-check" aria-hidden="true">✓</span><strong>18 jaar ervaring</strong></li>
-              <li><span class="vbd-fact-check" aria-hidden="true">✓</span><strong>Eigen team</strong></li>
-              <li><span class="vbd-fact-check" aria-hidden="true">✓</span><strong>Antwerpen &amp; omgeving</strong></li>
-            </ul>
+            <ul class="vbd-fact-chips" id="vbdFactChips" aria-label="Hoogtepunten"></ul>
+            <div class="vbd-overview-meta" id="vbdOverviewMeta" hidden></div>
+            <div class="vbd-stats-wrap" id="vbdStatsWrap" hidden>
+              <h3 class="vbd-sec-subtitle">Het bedrijf in cijfers</h3>
+              <ul class="vbd-stats" id="vbdStats"></ul>
+            </div>
           </div>
         </div>
         </div>
@@ -258,14 +286,22 @@
           </button>
 
           <p class="vbd-rates-disclaimer">Richtprijzen kunnen afwijken naargelang het project. Het zijn geen definitieve offertes.</p>
+          <p class="vbd-rates-compare-note" id="vbdRatesCompareNote" hidden></p>
         </div>
 
+      </section>
+
+      <section class="vbd-support-item vbd-facilities" id="vbdFacilities" hidden>
+        <div class="vbd-sec-head">
+          <h2 class="vbd-sec-title">Services &amp; faciliteiten</h2>
+        </div>
+        <ul class="vbd-facility-list" id="vbdFacilityList"></ul>
       </section>
 
       <section class="vbd-support-item vbd-reviews-band" id="vbdReviews" aria-labelledby="vbdReviewsTitle" hidden>
         <div class="vbd-reviews-head">
           <div class="vbd-sec-head">
-            <h2 class="vbd-sec-title" id="vbdReviewsTitle">Beoordelingen van gasten</h2>
+            <h2 class="vbd-sec-title" id="vbdReviewsTitle">Klantbeoordelingen</h2>
           </div>
           <div class="vbd-reviews-score vbd-bk-score">
             <strong class="vbd-bk-score-num"></strong>
@@ -275,8 +311,24 @@
             </span>
             <span class="vbd-reviews-stars" hidden aria-hidden="true"></span>
           </div>
+          <div class="vbd-review-dist" id="vbdReviewDist" hidden></div>
+          <div class="vbd-review-dims" id="vbdReviewDims" hidden></div>
+          <div class="vbd-review-toolbar" id="vbdReviewToolbar" hidden>
+            <label class="vbd-sr" for="vbdReviewSort">Sorteren</label>
+            <select id="vbdReviewSort" class="vbd-review-sort">
+              <option value="newest">Nieuwste eerst</option>
+              <option value="highest">Hoogste score</option>
+              <option value="lowest">Laagste score</option>
+            </select>
+            <label class="vbd-sr" for="vbdReviewFilter">Filter</label>
+            <select id="vbdReviewFilter" class="vbd-review-filter">
+              <option value="all">Alle bronnen</option>
+              <option value="elyan">Via ELYAN</option>
+              <option value="external">Extern</option>
+            </select>
+          </div>
         </div>
-        <p class="vbd-fold-title vbd-reviews-preview-label">Wat gasten zeggen</p>
+        <p class="vbd-fold-title vbd-reviews-preview-label">Recente klantbeoordelingen</p>
         <div class="vbd-reviews-list">
           <article class="vbd-review">
             <header class="vbd-review-meta">
@@ -374,18 +426,51 @@
   <!-- Plaatsbezoek: titel buiten → boekingskaart -->
   
 
+      <section class="vbd-support-item" id="vbdProcess" hidden>
+        <div class="vbd-sec-head"><h2 class="vbd-sec-title">Werkwijze</h2></div>
+        <ol class="vbd-process-list" id="vbdProcessList"></ol>
+      </section>
+
+      <section class="vbd-support-item" id="vbdAboutCompany">
+        <div class="vbd-sec-head"><h2 class="vbd-sec-title">Over het bedrijf</h2></div>
+        <div class="vbd-verification" id="vbdVerification" hidden>
+          <h3 class="vbd-sec-subtitle">Verificatie &amp; garanties</h3>
+          <p class="vbd-sec-lead">Door ELYAN gecontroleerd versus eigen verklaringen van het vakbedrijf.</p>
+          <h4 class="vbd-mini-title">Gecontroleerd door ELYAN</h4>
+          <ul id="vbdVerifyChecked" class="vbd-verify-list"></ul>
+          <div>
+            <h4 class="vbd-mini-title">Opgegeven door het vakbedrijf</h4>
+            <ul id="vbdVerifyDeclared" class="vbd-verify-list is-muted"></ul>
+          </div>
+          <div>
+            <h4 class="vbd-mini-title">Garanties</h4>
+            <ul id="vbdVerifyGuarantees" class="vbd-verify-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="vbd-support-item" id="vbdContactOfficial" hidden>
+        <div class="vbd-sec-head"><h2 class="vbd-sec-title">Officiële gegevens</h2></div>
+        <div class="vbd-contact-facts" id="vbdContactFacts"></div>
+        <div class="vbd-contact-links">
+          <a id="vbdContactPhone" href="tel:" hidden></a>
+          <a id="vbdContactEmail" href="mailto:" hidden></a>
+          <a id="vbdContactSite" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+        </div>
+      </section>
+
       <section class="vbd-support-item vbd-contact-bar" id="vbdContact" aria-labelledby="vbdContactLead">
         <div class="vbd-contact-panel">
           <div class="vbd-contact-bar-copy">
             <div class="vbd-sec-head">
-              <h2 class="vbd-sec-title" id="vbdContactLead">Reserveer een plaatsbezoek</h2>
+              <h2 class="vbd-sec-title" id="vbdContactLead">Plaatsbezoek of offerte via ELYAN</h2>
               <p class="vbd-sec-eyebrow" id="vbdContactTitle" hidden>Contact</p>
             </div>
-            <p class="vbd-contact-bar-note">Gratis aanvraag · Je zit nergens aan vast tot bevestiging.</p>
+            <p class="vbd-contact-bar-note">Primaire actie via ELYAN · Aanvraag is nog geen bevestigde afspraak.</p>
             <h2 class="vbd-sr">Contact</h2>
           </div>
           <div class="vbd-contact-bar-actions">
-            <button type="button" class="vbd-btn vbd-btn-primary vbd-contact-bar-cta" data-vbd-open-book>Ik reserveer</button>
+            <button type="button" class="vbd-btn vbd-btn-primary vbd-contact-bar-cta" data-vbd-open-book>Plaatsbezoek aanvragen</button>
             <a class="vbd-contact-bar-call" href="tel:+3230000000">Bel het vakbedrijf</a>
           </div>
         </div>
@@ -431,8 +516,10 @@
       <p class="vbd-trust-panel-title" id="vbdTrustTitle">Bedrijfsgegevens gecontroleerd</p>
       <button type="button" class="vbd-trust-close" id="vbdTrustClose" aria-label="Sluiten">×</button>
     </div>
-    <p class="vbd-trust-explain">ELYAN controleert de bedrijfsnaam, het ondernemingsnummer en de vestigingsgegevens.</p>
-    <p class="vbd-trust-note">Dit voorbeeldprofiel is niet gecontroleerd.</p>
+    <p class="vbd-trust-explain" id="vbdTrustExplain">ELYAN controleert de bedrijfsnaam, het ondernemingsnummer en de vestigingsgegevens.</p>
+    <ul class="vbd-trust-checked" id="vbdTrustCheckedList" hidden></ul>
+    <p class="vbd-trust-note" id="vbdTrustNote">Gecontroleerde gegevens versus eigen verklaringen van het vakbedrijf.</p>
+    <a class="vbd-trust-more" id="vbdTrustMore" href="#vbdAboutCompany">Bekijk verificatie &amp; garanties</a>
   </div>
 </div>
 
@@ -695,6 +782,18 @@
       lbImg.src = photos[i].src;
       lbImg.alt = photos[i].alt || '';
     }
+    var lbCap = document.getElementById('vbdLbCaption');
+    if (lbCap) {
+      var cap = photos[i].caption || photos[i].alt || '';
+      var kind = photos[i].kind ? String(photos[i].kind) : '';
+      var kindLabel = ({
+        project: 'Project', before_after: 'Voor/na', team: 'Team',
+        company: 'Bedrijf', video: 'Video'
+      })[kind] || '';
+      var line = [kindLabel, cap].filter(Boolean).join(' · ');
+      lbCap.textContent = line;
+      lbCap.hidden = !line;
+    }
     if (lbCount) lbCount.textContent = (i + 1) + ' / ' + photos.length;
   }
   function openLb(n) {
@@ -738,7 +837,8 @@
       var btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'vbd-mosaic-card';
-      btn.setAttribute('aria-label', 'Bekijk foto ' + (idx + 1));
+      btn.setAttribute('aria-label', ph.caption || ph.alt || ('Bekijk foto ' + (idx + 1)));
+      if (ph.kind) btn.setAttribute('data-kind', ph.kind);
       var img = document.createElement('img');
       img.src = ph.src;
       img.alt = ph.alt || ('Projectfoto ' + (idx + 1));
@@ -748,6 +848,12 @@
         img.decoding = 'async';
       }
       btn.appendChild(img);
+      if (ph.caption) {
+        var cap = document.createElement('span');
+        cap.className = 'vbd-mosaic-cap';
+        cap.textContent = ph.caption;
+        btn.appendChild(cap);
+      }
       btn.addEventListener('click', function () { openLb(idx); });
       track.appendChild(btn);
     });
@@ -764,14 +870,15 @@
     }, { passive: true });
   }
 
-  /* Realisaties photos temporarily hidden */
+  /* Realisaties: hydrated by vbd-profile-hydrate when projects exist */
   (function syncRealisaties() {
     var grid = document.getElementById('vbdRealGrid');
     var section = document.getElementById('vbdRealisaties');
     var realCount = document.getElementById('vbdRealCount');
     if (!grid || !section) return;
-    section.hidden = true;
-    return;
+    if (window.__elyanProfile && window.__elyanProfile.sections && window.__elyanProfile.sections.projects) {
+      return;
+    }
     var projects = (VBD_CO && Array.isArray(VBD_CO.projects) && VBD_CO.projects.length)
       ? VBD_CO.projects
       : photos.map(function (ph) {
@@ -1190,15 +1297,20 @@
     }
 
     function hasPriceInfo(item) {
-      if (!item || !item.name) return false;
-      if (item.type === 'from' || item.type === 'fixed') {
+      if (!item) return false;
+      var label = item.name || item.label || item.work;
+      if (!label) return false;
+      if (!item.name) item.name = label;
+      var type = item.type || item.model || '';
+      if (!item.type && type) item.type = type;
+      if (type === 'from' || type === 'fixed') {
         return item.amount != null && !isNaN(Number(item.amount));
       }
-      if (item.type === 'range') {
+      if (type === 'range') {
         return item.min != null && item.max != null &&
           !isNaN(Number(item.min)) && !isNaN(Number(item.max));
       }
-      if (item.type === 'on_request') return true;
+      if (type === 'on_request') return true;
       return false;
     }
 
@@ -2496,33 +2608,7 @@
 
 /* Alle beoordelingen: alleen beschikbare reviews, geen aangevulde lijst. */
 (function () {
-  /* Demo sample only — never invent reviews for live partner accounts. */
-  if (!window.ELYAN_PROFILE_REVIEWS && !window.VBD_COMPANY) {
-    window.ELYAN_PROFILE_REVIEWS = {
-      source: 'example',
-      rating: '4.9',
-      count: 31,
-      googleUrl: '',
-      reviews: [
-        {
-          name: 'Sofie M.',
-          stars: 5,
-          text: 'Nette planning en degelijk dakwerk. Duidelijke communicatie van begin tot oplevering.'
-        },
-        {
-          name: 'Pieter V.',
-          stars: 5,
-          text: 'Isolatie correct uitgevoerd. Team was stipt en liet alles proper achter.'
-        },
-        {
-          name: 'Annelies D.',
-          stars: 4,
-          text: 'Goede opvolging en heldere prijsafspraak. Kleine vertraging door weersomstandigheden.'
-        }
-      ]
-    };
-  }
-
+  /* Reviews pack comes from vbd-profile-demo-data.js (exampleData) or partner payload. */
   var PAGE = 10;
   var more = document.getElementById('vbdReviewsMore');
   var sheet = document.getElementById('vbdReviewsSheet');
@@ -2663,14 +2749,14 @@
     var labelEl = document.getElementById('vbdReviewsScoreLabel');
     var foldTitle = document.querySelector('#vbdReviews .vbd-fold-title');
     var rating = num(pack.rating);
-    /* Booking-style score is /10; demo ratings are /5 → convert for badge. */
-    var bookingScore = isFinite(rating) ? (rating <= 5 ? rating * 2 : rating) : NaN;
     if (strong) {
-      strong.textContent = isFinite(bookingScore)
-        ? String(Math.round(bookingScore * 10) / 10).replace('.', ',')
+      strong.textContent = isFinite(rating)
+        ? String(rating).replace('.', ',')
         : String(pack.rating).replace('.', ',');
     }
-    if (labelEl && isFinite(bookingScore)) labelEl.textContent = scoreLabel(bookingScore);
+    if (labelEl && isFinite(rating)) {
+      labelEl.textContent = rating >= 4.5 ? 'Uitstekend' : (rating >= 4 ? 'Zeer goed' : scoreLabel(rating * 2));
+    }
     if (summary && isFinite(rating)) paint(summary, rating);
     if (sourceEl) {
       sourceEl.textContent = String(pack.count) + ' beoordelingen';
@@ -3302,5 +3388,6 @@
   update();
 })();
 </script>
+<script src="/js/profile/vbd-profile-hydrate.js?v=mod-2"></script>
 </body>
 </html>
