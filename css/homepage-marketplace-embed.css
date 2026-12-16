@@ -11,7 +11,7 @@
   --hp-mp-avail: #2F7A3E;
   --hp-mp-white: #FFFFFF;
   --hp-mp-line: #E8E8E4;
-  --hp-mp-section: #F7F7F3;
+  --hp-mp-section: #F3F1EC;
   /* Match body.hp-v3 .hp-container gutters so first card aligns with title */
   --hp-mp-gutter: 1.25rem;
   position: relative;
@@ -20,8 +20,8 @@
   background: var(--hp-mp-section);
   color: var(--hp-mp-text);
   margin-top: 0;
-  /* Short white band under dissolve — section starts sooner */
-  padding-top: 14px;
+  /* Tight editorial intro under short hero join */
+  padding-top: 18px;
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
   border: 0;
   box-shadow: none;
@@ -127,7 +127,7 @@
 
 @media (max-width: 719px) {
   #vakbedrijven-bij-elyan {
-    padding-top: 12px;
+    padding-top: 14px;
   }
 
   #vakbedrijven-bij-elyan .hp-featured-head {
