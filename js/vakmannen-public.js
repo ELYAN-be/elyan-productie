@@ -2082,14 +2082,10 @@
     var imgs = gallerySources(p);
 
     return (
-      '<nav class="vbd-crumb" aria-label="Broodkruimelnavigatie">' +
-        '<a class="vbd-crumb-back" href="' + esc(withD1Query('/vakmannen')) + '">' +
+      '<nav class="vbd-crumb" aria-label="Terug">' +
+        '<a class="vbd-crumb-back" href="' + esc(withD1Query('/vakmannen')) + '" aria-label="Terug naar vakbedrijven">' +
           '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M15 6 9 12l6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           'Terug</a>' +
-        '<span class="vbd-crumb-sep" aria-hidden="true">|</span>' +
-        '<a class="vbd-crumb-link" href="' + esc(withD1Query('/vakmannen')) + '">Vakbedrijven</a>' +
-        '<span class="vbd-crumb-chev" aria-hidden="true">›</span>' +
-        '<span class="vbd-crumb-current">' + esc(p.displayName || 'Vakbedrijf') + '</span>' +
       '</nav>' +
       '<div class="lab-profile vk-pro vbd-shell">' +
         '<header class="vbd-identity">' +

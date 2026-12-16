@@ -97,35 +97,37 @@ body.vbd-profile-v12 .hp-mobile-nav {
 }
 body.vbd-profile-v12 .hp-mobile-nav a:not(.btn) { color: #242522; }
 
-/* ---- Breadcrumb (hidden — identity starts under header) ---- */
+/* ---- Back only (no trail, no divider) ---- */
 body.vbd-profile-v12 .vbd-crumb {
-  display: none !important;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0.15rem var(--vbd-pad) 0;
+  border: 0;
+  background: transparent;
 }
 body.vbd-profile-v12 .vbd-crumb-back {
   display: inline-flex;
   align-items: center;
-  gap: 0.1rem;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.2rem 0;
   color: #686A64;
+  font-size: 12.5px;
+  font-weight: 500;
   text-decoration: none;
+  line-height: 1;
 }
 body.vbd-profile-v12 .vbd-crumb-back svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
 }
 body.vbd-profile-v12 .vbd-crumb-sep,
-body.vbd-profile-v12 .vbd-crumb-chev {
-  color: #B0B2AA;
-}
-body.vbd-profile-v12 .vbd-crumb-link {
-  color: #686A64;
-  text-decoration: none;
-}
+body.vbd-profile-v12 .vbd-crumb-chev,
+body.vbd-profile-v12 .vbd-crumb-link,
 body.vbd-profile-v12 .vbd-crumb-current {
-  color: #242522;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  display: none !important;
 }
 
 /* ---- Asymmetric mosaic gallery (under lead, full-bleed) ---- */
