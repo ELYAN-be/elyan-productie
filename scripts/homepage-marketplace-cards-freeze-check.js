@@ -71,7 +71,7 @@ assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
 assert.ok(css.indexOf('.vk-profile-link') >= 0, 'Bekijk profiel link');
 assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive profile link');
 assert.ok(css.indexOf('border-top: 1px solid var(--hp-mp-line)') >= 0, 'foot hairline');
-assert.ok(js.indexOf('vk-deal-main') >= 0, 'price main markup');
+assert.ok(js.indexOf('vk-deal-label') >= 0 && js.indexOf('vk-deal-price') >= 0, 'price label + range markup');
 
 /* Mobile: no list/photo nav clutter; desktop photo nav present */
 assert.ok(/#vakbedrijven-bij-elyan \.vk-media-nav\s*\{[\s\S]*?display:\s*none/.test(css), 'photo nav hidden by default (mobile)');
