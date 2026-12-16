@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-38">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-39">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -171,7 +171,7 @@
 
   <nav class="vbd-subnav" id="vbdSubnav" aria-label="Secties van dit profiel">
     <a href="#vbdOverview" class="is-on" aria-current="true">Overzicht</a>
-    <a href="#vbdRealisaties">Realisaties</a>
+    <a href="#vbdRealisaties" hidden>Realisaties</a>
     <a href="#vbdServices">Prijzen</a>
     <a href="#vbdReviews" hidden>Reviews</a>
     <a href="#vbdOverview">Over ons</a>
@@ -767,12 +767,14 @@
     }, { passive: true });
   }
 
-  /* Realisaties: first two project photos as cards (no invented cities/m²) */
+  /* Realisaties photos temporarily hidden */
   (function syncRealisaties() {
     var grid = document.getElementById('vbdRealGrid');
     var section = document.getElementById('vbdRealisaties');
     var realCount = document.getElementById('vbdRealCount');
     if (!grid || !section) return;
+    section.hidden = true;
+    return;
     var projects = (VBD_CO && Array.isArray(VBD_CO.projects) && VBD_CO.projects.length)
       ? VBD_CO.projects
       : photos.map(function (ph) {

@@ -1834,25 +1834,8 @@
   }
 
   function galleryHtml(p) {
-    var imgs = gallerySources(p);
-    if (!imgs.length) return '';
-    var cards = imgs.slice(0, 2).map(function (src, idx) {
-      return (
-        '<button type="button" class="vbd-real-card" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '">' +
-          '<img src="' + esc(src) + '" alt="" loading="' + (idx === 0 ? 'eager' : 'lazy') + '">' +
-          '<span class="vbd-real-copy"><span class="vbd-real-name">Projectfoto ' + (idx + 1) + '</span></span>' +
-        '</button>'
-      );
-    }).join('');
-    return (
-      '<section class="vbd-realisaties" id="lab-realisaties">' +
-        '<div class="vbd-real-head">' +
-          '<h2 class="vbd-real-title">Realisaties</h2>' +
-          '<button type="button" class="vbd-real-all" data-gallery-open="0">Bekijk alle ' + imgs.length + ' →</button>' +
-        '</div>' +
-        '<div class="vbd-real-grid">' + cards + '</div>' +
-      '</section>'
-    );
+    /* Realisaties photos temporarily hidden */
+    return '';
   }
 
   function introText(p) {
@@ -2082,7 +2065,7 @@
         mosaicHtml(imgs) +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
-          '<a href="#lab-realisaties">Realisaties</a>' +
+          '<a href="#lab-realisaties" hidden>Realisaties</a>' +
           '<a href="#lab-offer">Prijzen</a>' +
           (hasReviews ? '<a href="#lab-reviews">Reviews</a>' : '') +
           '<a href="#lab-overview">Over ons</a>' +
