@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-15">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-16">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -2967,22 +2967,44 @@
   function starIcon() {
     return '<svg class="vbd-trust-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>';
   }
+  /* Sample / partner rating for trust row — never invent for live accounts without data. */
+  function resolveTrustRating(reviewPack) {
+    var rating = reviewPack && reviewPack.rating != null ? String(reviewPack.rating).trim() : '';
+    var count = reviewPack && reviewPack.count != null ? Number(reviewPack.count) : NaN;
+    if (rating && isFinite(count) && count > 0) {
+      return { rating: rating, count: count };
+    }
+    var g = co && co.google;
+    if (g && g.show !== false && g.status !== 'off' && g.rating != null && Number(g.count) > 0) {
+      return { rating: String(g.rating).trim(), count: Number(g.count) };
+    }
+    /* /vakbedrijf-demo sample only — same figures as marketplace cards */
+    if (!co) {
+      return { rating: '4.9', count: 31 };
+    }
+    return null;
+  }
   window.vbdPaintTrustRow = function (reviewPack) {
     var row = document.getElementById('vbdTrustRow');
     var mark = document.getElementById('vbdTrustOpen');
     if (!row) return;
     var parts = [];
-    var rating = reviewPack && reviewPack.rating != null ? String(reviewPack.rating).trim() : '';
-    var count = reviewPack && reviewPack.count != null ? Number(reviewPack.count) : NaN;
-    var hasReviews = !!(rating && isFinite(count) && count > 0);
+    var resolved = resolveTrustRating(reviewPack);
+    var hasReviews = !!resolved;
     if (hasReviews) {
-      var ratingLabel = String(rating).replace('.', ',');
+      var ratingLabel = String(resolved.rating).replace('.', ',');
+      var reviewsSec = document.getElementById('vbdReviews');
+      var canLink = !!(reviewsSec && !reviewsSec.hidden);
+      var openTag = canLink
+        ? '<a class="vbd-trust-item vbd-trust-rating" href="#vbdReviews">'
+        : '<span class="vbd-trust-item vbd-trust-rating">';
+      var closeTag = canLink ? '</a>' : '</span>';
       parts.push(
-        '<a class="vbd-trust-item vbd-trust-rating" href="#vbdReviews">' +
+        openTag +
           starIcon() +
           '<strong>' + esc(ratingLabel) + '</strong>' +
-          '<span class="vbd-trust-reviews">(' + esc(String(count)) + ' reviews)</span>' +
-        '</a>'
+          '<span class="vbd-trust-reviews">(' + esc(String(resolved.count)) + ' reviews)</span>' +
+        closeTag
       );
     }
     var place = placeLabel();

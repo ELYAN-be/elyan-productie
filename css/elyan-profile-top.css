@@ -381,32 +381,39 @@ body.vbd-profile-v12 .vbd-title [data-vbd-company] {
 /* Trust */
 body.vbd-profile-v12 .vbd-trust-row {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.25rem 0.4rem;
-  margin: 0 0 0.35rem;
+  flex-wrap: nowrap;
+  align-items: baseline;
+  gap: 0.28rem 0.38rem;
+  margin: 0.1rem 0 0.4rem;
+  min-width: 0;
+  overflow: hidden;
 }
 body.vbd-profile-v12 .vbd-trust-row[hidden] { display: none !important; }
 body.vbd-profile-v12 .vbd-trust-item {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.22rem;
   color: #242522;
   font-size: 13px !important;
   font-weight: 500 !important;
   text-decoration: none;
   white-space: nowrap;
+  line-height: 1.2;
 }
 body.vbd-profile-v12 .vbd-trust-star {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   color: #E8B83D;
-  flex: 0 0 13px;
+  flex: 0 0 14px;
+  align-self: center;
+  position: relative;
+  top: 0.5px;
 }
 body.vbd-profile-v12 .vbd-trust-item strong {
   font-weight: 700 !important;
-  font-size: 14.5px !important;
+  font-size: 15px !important;
   letter-spacing: -0.015em;
+  color: #242522 !important;
 }
 body.vbd-profile-v12 .vbd-trust-reviews {
   color: #686A64 !important;
@@ -424,9 +431,10 @@ body.vbd-profile-v12 .vbd-trust-sep {
   color: #B0B2AA;
   font-weight: 400 !important;
   font-size: 13px !important;
+  flex: 0 0 auto;
 }
 body.vbd-profile-v12 .vbd-trust-place {
-  color: #686A64;
+  color: #686A64 !important;
   font-weight: 500 !important;
   font-size: 13px !important;
 }
@@ -435,6 +443,9 @@ body.vbd-profile-v12 .vbd-trust-place svg {
   height: 12px;
   color: #686A64;
   flex: 0 0 12px;
+  align-self: center;
+  position: relative;
+  top: 0.5px;
 }
 
 /* Lead — aligned with title column */
@@ -729,12 +740,13 @@ body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
   color: #242522 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-trust-item strong {
-  font-size: 14.5px !important;
+  font-size: 15px !important;
   font-weight: 700 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-trust-place {
   font-size: 13px !important;
   font-weight: 500 !important;
+  color: #686A64 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-lead {
   font-size: 13.5px !important;
