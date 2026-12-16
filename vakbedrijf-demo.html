@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-41">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-42">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -246,10 +246,10 @@
 
         <div class="vbd-rates" id="vbdRates" aria-labelledby="vbdRatesLead" hidden>
           <div class="vbd-sec-head">
-            <p class="vbd-sec-eyebrow">Tarieven</p>
-            <h2 class="vbd-sec-title">Prijzen</h2>
+            <p class="vbd-sec-eyebrow">Prijzen</p>
+            <h2 class="vbd-sec-title" id="vbdRatesLead">Richtprijzen</h2>
           </div>
-          <p class="vbd-sec-lead" id="vbdRatesLead">Richtprijzen voor een eerste inzicht in de kosten.</p>
+          <p class="vbd-sec-lead">Eerste inzicht in de kosten van je project.</p>
           <p class="vbd-rates-sub">Krijg een eerste inzicht in de kosten van je project.</p>
           <h2 class="vbd-sr">Prijzen</h2>
 
@@ -267,7 +267,8 @@
       <section class="vbd-support-item vbd-reviews-band" id="vbdReviews" aria-labelledby="vbdReviewsTitle" hidden>
         <div class="vbd-reviews-head">
           <div class="vbd-sec-head">
-            <h2 class="vbd-sec-kicker" id="vbdReviewsTitle">Beoordelingen</h2>
+            <p class="vbd-sec-eyebrow">Reviews</p>
+            <h2 class="vbd-sec-title" id="vbdReviewsTitle">Google-beoordelingen</h2>
           </div>
           <div class="vbd-reviews-score">
             <span class="vbd-reviews-stars" aria-hidden="true">
@@ -2503,6 +2504,33 @@
 
 /* Alle beoordelingen: alleen beschikbare reviews, geen aangevulde lijst. */
 (function () {
+  /* Demo sample only — never invent reviews for live partner accounts. */
+  if (!window.ELYAN_PROFILE_REVIEWS && !window.VBD_COMPANY) {
+    window.ELYAN_PROFILE_REVIEWS = {
+      source: 'example',
+      rating: '4.9',
+      count: 31,
+      googleUrl: '',
+      reviews: [
+        {
+          name: 'Sofie M.',
+          stars: 5,
+          text: 'Nette planning en degelijk dakwerk. Duidelijke communicatie van begin tot oplevering.'
+        },
+        {
+          name: 'Pieter V.',
+          stars: 5,
+          text: 'Isolatie correct uitgevoerd. Team was stipt en liet alles proper achter.'
+        },
+        {
+          name: 'Annelies D.',
+          stars: 4,
+          text: 'Goede opvolging en heldere prijsafspraak. Kleine vertraging door weersomstandigheden.'
+        }
+      ]
+    };
+  }
+
   var PAGE = 10;
   var more = document.getElementById('vbdReviewsMore');
   var sheet = document.getElementById('vbdReviewsSheet');
@@ -2626,6 +2654,44 @@
     if (!stray) return;
     stray.hidden = true;
     stray.style.display = 'none';
+  }
+  function fillProfile(pack) {
+    var strong = document.querySelector('#vbdReviews .vbd-reviews-score strong');
+    var summary = document.querySelector('#vbdReviews .vbd-reviews-stars');
+    var sourceEl = document.querySelector('#vbdReviews .vbd-reviews-source');
+    var foldTitle = document.querySelector('#vbdReviews .vbd-fold-title');
+    var rating = num(pack.rating);
+    if (strong) {
+      strong.textContent = String(pack.rating).replace('.', ',') + (String(pack.rating).indexOf('/5') >= 0 ? '' : '/5');
+    }
+    if (summary && isFinite(rating)) paint(summary, rating);
+    if (sourceEl) {
+      var srcLabel = pack.source === 'google' ? 'Google' : (pack.source === 'example' ? 'Voorbeeld' : 'ELYAN');
+      sourceEl.textContent = srcLabel + ' · ' + String(pack.count) + ' beoordelingen';
+    }
+    var arts = document.querySelectorAll('#vbdReviews .vbd-reviews-list .vbd-review');
+    var preview = (pack.reviews || []).slice(0, 3);
+    Array.prototype.forEach.call(arts, function (art, index) {
+      var review = preview[index];
+      if (!review) {
+        art.style.display = 'none';
+        return;
+      }
+      art.style.display = '';
+      var name = art.querySelector('.vbd-review-name');
+      var text = art.querySelector('.vbd-review-text');
+      var stars = art.querySelector('.vbd-review-stars');
+      if (name) name.textContent = review.name || '';
+      if (text) text.textContent = review.text || '';
+      if (stars) {
+        var starVal = num(review.stars) || 0;
+        stars.setAttribute('aria-label', String(starVal).replace('.', ',') + ' van 5');
+        paint(stars, starVal);
+      }
+    });
+    if (foldTitle) {
+      foldTitle.textContent = Math.min(3, preview.length) + ' recente beoordelingen';
+    }
   }
   function capProfile(max) {
     var arts = document.querySelectorAll('#vbdReviews .vbd-reviews-list .vbd-review');
@@ -2787,6 +2853,7 @@
     present(false);
     return;
   }
+  fillProfile(pack);
   present(true);
   var googleHref = pack.source === 'google' ? validPlaceUrl(pack.googleUrl) : '';
   hideStrayGoogleLink();

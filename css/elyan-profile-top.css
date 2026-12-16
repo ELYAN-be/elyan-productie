@@ -1274,19 +1274,184 @@ body.vbd-profile-v12 .lab-strength {
   font-weight: 600 !important;
 }
 
-/* ---- Prijzen ---- */
+/* ---- Prijzen / richtprijzen ---- */
 body.vbd-profile-v12 .vbd-rates,
 body.page-vbd.vbd-profile-v12 .vbd-offer .vbd-rates {
   margin-top: 1.15rem !important;
   padding-top: 1.15rem !important;
   border-top: 1px solid #DEDFD9 !important;
+  background: transparent !important;
 }
 body.vbd-profile-v12 .vbd-rates-sub { display: none !important; }
+body.vbd-profile-v12 .vbd-rates-list,
+body.page-vbd.vbd-profile-v12 .vbd-rates-list {
+  margin: 0.15rem 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid #DEDFD9 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  overflow: hidden;
+  list-style: none;
+}
+body.vbd-profile-v12 .vbd-rates-item,
+body.page-vbd.vbd-profile-v12 .vbd-rates-item {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid #DEDFD9 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body.vbd-profile-v12 .vbd-rates-item:last-child,
+body.page-vbd.vbd-profile-v12 .vbd-rates-item:last-child {
+  border-bottom: 0 !important;
+}
+body.vbd-profile-v12 .vbd-rates-row,
+body.page-vbd.vbd-profile-v12 .vbd-rates-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 0.75rem !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0.8rem 0.85rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  text-align: left !important;
+}
+body.vbd-profile-v12 .vbd-rates-name,
+body.page-vbd.vbd-profile-v12 .vbd-rates-name {
+  margin: 0 !important;
+  color: #242522 !important;
+  font-family: var(--booking-sans) !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.3 !important;
+}
+body.vbd-profile-v12 .vbd-rates-cond,
+body.vbd-profile-v12 .vbd-rates-vat,
+body.page-vbd.vbd-profile-v12 .vbd-rates-cond,
+body.page-vbd.vbd-profile-v12 .vbd-rates-vat {
+  color: #686A64 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+body.vbd-profile-v12 .vbd-rates-amount,
+body.page-vbd.vbd-profile-v12 .vbd-rates-amount {
+  color: #242522 !important;
+  font-family: var(--booking-sans) !important;
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+  white-space: nowrap !important;
+}
+body.vbd-profile-v12 .vbd-rates-unit,
+body.page-vbd.vbd-profile-v12 .vbd-rates-unit {
+  color: #686A64 !important;
+  font-size: 11.5px !important;
+  font-weight: 500 !important;
+}
+body.vbd-profile-v12 .vbd-rates-more,
+body.page-vbd.vbd-profile-v12 .vbd-rates-more {
+  margin-top: 0.75rem !important;
+  color: #414932 !important;
+  font-family: var(--booking-sans) !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
 body.vbd-profile-v12 .vbd-rates-disclaimer,
 body.vbd-profile-v12 .vbd-contact-bar-note {
+  margin-top: 0.65rem !important;
   color: #686A64 !important;
   font-size: 12.5px !important;
   line-height: 1.45 !important;
+}
+
+/* ---- Google reviews ---- */
+body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  margin: 0.35rem 0 0.2rem !important;
+}
+body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars {
+  color: #E8B83D !important;
+}
+body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars svg,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-stars svg {
+  width: 14px !important;
+  height: 14px !important;
+  color: #E8B83D !important;
+}
+body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score strong,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-score strong {
+  color: #242522 !important;
+  font-family: var(--booking-sans) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.015em !important;
+}
+body.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-source,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-reviews-source,
+body.vbd-profile-v12 .lab-google .lab-hint {
+  margin: 0 0 0.55rem !important;
+  color: #686A64 !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+}
+body.vbd-profile-v12 .vbd-reviews-band .vbd-fold-nested,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-fold-nested {
+  margin: 0.55rem 0 0 !important;
+  padding: 0.55rem 0 0 !important;
+  border-top: 1px solid #DEDFD9 !important;
+  background: transparent !important;
+}
+body.vbd-profile-v12 .vbd-reviews-band .vbd-fold-title,
+body.page-vbd.vbd-profile-v12 .vbd-reviews-band .vbd-fold-title {
+  color: #242522 !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+body.vbd-profile-v12 .vbd-review,
+body.page-vbd.vbd-profile-v12 .vbd-review,
+body.vbd-profile-v12 .lab-review {
+  margin: 0 0 0.75rem !important;
+  padding: 0.75rem 0.85rem !important;
+  border: 1px solid #DEDFD9 !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+}
+body.vbd-profile-v12 .vbd-review:last-child,
+body.page-vbd.vbd-profile-v12 .vbd-review:last-child {
+  margin-bottom: 0 !important;
+}
+body.vbd-profile-v12 .vbd-review-name,
+body.page-vbd.vbd-profile-v12 .vbd-review-name {
+  margin: 0 !important;
+  color: #242522 !important;
+  font-size: 13.5px !important;
+  font-weight: 700 !important;
+}
+body.vbd-profile-v12 .vbd-review-text,
+body.page-vbd.vbd-profile-v12 .vbd-review-text {
+  margin: 0.35rem 0 0 !important;
+  color: #686A64 !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+body.vbd-profile-v12 .lab-google-score {
+  color: #242522 !important;
+  font-family: var(--booking-sans) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
 }
 
 /* ---- Contact ---- */

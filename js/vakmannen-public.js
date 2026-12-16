@@ -608,17 +608,27 @@
 
   function googleSection(g) {
     if (!(g && g.show && g.status === 'live' && g.rating != null && g.count != null)) return '';
+    var preview = (g.reviews || []).slice(0, 3).map(function (r) {
+      return (
+        '<article class="vbd-review lab-review">' +
+          '<header class="vbd-review-meta"><p class="vbd-review-name"><strong>' + esc(r.author || '') + '</strong></p></header>' +
+          '<p class="vbd-review-text">' + esc(r.text || '') + '</p>' +
+        '</article>'
+      );
+    }).join('');
     return (
-      '<section class="lab-section"><h2>Google-beoordelingen</h2><div class="lab-google">' +
-        '<div class="lab-google-head"><div><div class="lab-google-score">' + esc(String(g.rating).replace('.', ',')) + ' / 5</div>' +
-        '<div class="lab-hint">' + esc(String(g.count)) + ' beoordelingen</div></div>' +
-        (safeUrl(g.url) ? '<a class="btn btn-ghost btn-sm" href="' + esc(safeUrl(g.url)) + '" target="_blank" rel="noopener noreferrer">Bekijk op Google</a>' : '') +
+      '<section class="lab-section vbd-reviews-band" id="lab-reviews">' +
+        '<p class="vk-pro-section-kicker vbd-sec-eyebrow">Reviews</p>' +
+        '<h2 class="vbd-sec-title">Google-beoordelingen</h2>' +
+        '<div class="lab-google">' +
+          '<div class="lab-google-head"><div><div class="lab-google-score">' + esc(String(g.rating).replace('.', ',')) + ' / 5</div>' +
+          '<div class="lab-hint">Google · ' + esc(String(g.count)) + ' beoordelingen</div></div>' +
+          (safeUrl(g.url) ? '<a class="btn btn-ghost btn-sm" href="' + esc(safeUrl(g.url)) + '" target="_blank" rel="noopener noreferrer">Bekijk op Google</a>' : '') +
+          '</div>' +
+          preview +
+          (g.attribution ? '<p class="lab-attr">' + esc(g.attribution) + '</p>' : '') +
         '</div>' +
-        (g.reviews || []).map(function (r) {
-          return '<div class="lab-review"><strong>' + esc(r.author || '') + '</strong>' + esc(r.text || '') + '</div>';
-        }).join('') +
-        (g.attribution ? '<p class="lab-attr">' + esc(g.attribution) + '</p>' : '') +
-      '</div></section>'
+      '</section>'
     );
   }
 
@@ -2099,7 +2109,7 @@
               '<h3 class="lab-subhead vbd-sec-subtitle" id="lab-prices">Prijzen</h3>' + priceIntro +
               '<div class="lab-price-table">' + priceRows + '</div>' +
             '</section>' +
-            (hasReviews ? googleSection(p.google).replace('<section class="lab-section">', '<section class="lab-section" id="lab-reviews"><p class="vk-pro-section-kicker">Vertrouwen</p>') : '') +
+            (hasReviews ? googleSection(p.google) : '') +
             '<section class="lab-section" id="lab-availability">' +
               '<p class="vk-pro-section-kicker">Planning</p>' +
               '<h2>Beschikbaarheid</h2>' +
