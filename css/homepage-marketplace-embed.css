@@ -4,7 +4,7 @@
    Card chrome = prior photo bleed/glow + Dec 11 body IA, with restored breathing room.
    ========================================================================== */
 
-/* Same dark architectural plane as the hero — one continuous first viewport */
+/* Light marketplace surface; hero dark runs through only to the section title */
 #vakbedrijven-bij-elyan,
 #vakbedrijven-bij-elyan.is-mp-demo {
   --hp-mp-brand: #3D4832;
@@ -14,15 +14,40 @@
   --hp-mp-avail: #2F7A3E;
   --hp-mp-white: #FFFFFF;
   --hp-mp-hairline: #EEEEEC;
-  --hp-mp-section: #121410;
-  --hero-olive-soft: #9aaa7a;
+  --hp-mp-section: #F6F6F6;
+  position: relative;
+  isolation: isolate;
   background: var(--hp-mp-section);
-  color: #fff;
+  color: inherit;
   margin-top: -2px;
   padding-top: clamp(1.65rem, 3.6vw, 2.6rem);
   padding-bottom: clamp(2.4rem, 5vw, 3.6rem);
   border: 0;
   box-shadow: none;
+}
+
+#vakbedrijven-bij-elyan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: clamp(5.75rem, 15vw, 7.75rem);
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #121410 0%,
+    #121410 38%,
+    rgba(18, 20, 16, 0.55) 62%,
+    rgba(246, 246, 246, 0.92) 86%,
+    #F6F6F6 100%
+  );
+}
+
+#vakbedrijven-bij-elyan > .hp-container {
+  position: relative;
+  z-index: 1;
 }
 
 #vakbedrijven-bij-elyan .hp-featured-head {
@@ -74,26 +99,12 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: rgba(255, 255, 255, 0.58);
+  color: #656565;
   font-family: Inter, system-ui, sans-serif;
   font-size: 13px;
   font-weight: 450;
   letter-spacing: -0.01em;
   line-height: 1.35;
-}
-
-#vakbedrijven-bij-elyan .hp-pro-empty {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.88);
-}
-
-#vakbedrijven-bij-elyan .hp-pro-empty h3 {
-  color: #fff;
-}
-
-#vakbedrijven-bij-elyan .hp-pro-empty p {
-  color: rgba(255, 255, 255, 0.62);
 }
 
 #vakbedrijven-bij-elyan .hp-mp-demo-note[hidden],

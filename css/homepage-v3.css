@@ -558,9 +558,9 @@ body.hp-v3 .hp-hero-photo::after {
     );
 }
 
-/* Marketplace continues the hero plane — kill the ivory handoff */
+/* Marketplace is light again; dark hero fade only bridges into the title band */
 body.hp-v3 #vakbedrijven-bij-elyan.hp-featured {
-  background: #121410;
+  background: #F6F6F6;
 }
 
 body.hp-v3 .hp-hero-shell {
