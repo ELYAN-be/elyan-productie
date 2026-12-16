@@ -309,7 +309,7 @@
     if (!(r && r.rating != null && r.count != null)) return '';
     var countLabel = esc(String(r.count));
     var n = Number(r.count);
-    var reviewCopy = n === 1 ? '1 beoordeling' : countLabel + ' beoordelingen';
+    var reviewCopy = n === 1 ? '1 review' : countLabel + ' reviews';
     return (
       '<span class="vk-rating" title="' + reviewCopy + '">' +
         '<span class="vk-rating-main">' +
