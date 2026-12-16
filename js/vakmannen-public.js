@@ -2076,9 +2076,9 @@
         '<div class="lab-wrap vk-pro-body">' +
           '<div class="lab-profile-grid"><div>' +
             '<section class="lab-section" id="lab-overview">' +
-              '<p class="vk-pro-section-kicker">Het vakbedrijf</p>' +
-              '<h2>Over ' + esc(p.displayName || 'dit vakbedrijf') + '</h2>' +
-              (introText(p) ? '<p class="vk-pro-lead">' + esc(introText(p)) + '</p>' : '') +
+              '<p class="vk-pro-section-kicker vbd-sec-eyebrow">Overzicht</p>' +
+              '<h2 class="vbd-sec-title">Over ' + esc(p.displayName || 'dit vakbedrijf') + '</h2>' +
+              (introText(p) ? '<p class="vk-pro-lead vbd-about">' + esc(introText(p)) + '</p>' : '') +
               (optionalFacts ? '<div class="lab-facts">' + optionalFacts + '</div>' : '') +
               (strengths.length
                 ? '<div class="lab-strengths">' + strengths.map(function (s) { return '<span class="lab-strength">' + esc(s) + '</span>'; }).join('') + '</div>'
@@ -2091,12 +2091,12 @@
               '</div>' +
             '</section>' +
             '<section class="lab-section" id="lab-offer">' +
-              '<p class="vk-pro-section-kicker">Aanbod</p>' +
-              '<h2>Diensten en prijzen</h2>' +
+              '<p class="vk-pro-section-kicker vbd-sec-eyebrow">Aanbod</p>' +
+              '<h2 class="vbd-sec-title">Diensten en prijzen</h2>' +
               '<div id="lab-diensten">' +
-                (servicesHtml ? '<h3 class="lab-subhead">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
+                (servicesHtml ? '<h3 class="lab-subhead vbd-sec-subtitle">Diensten & specialisaties</h3><div class="lab-strengths">' + servicesHtml + '</div>' : '') +
               '</div>' +
-              '<h3 class="lab-subhead" id="lab-prices">Prijzen</h3>' + priceIntro +
+              '<h3 class="lab-subhead vbd-sec-subtitle" id="lab-prices">Prijzen</h3>' + priceIntro +
               '<div class="lab-price-table">' + priceRows + '</div>' +
             '</section>' +
             (hasReviews ? googleSection(p.google).replace('<section class="lab-section">', '<section class="lab-section" id="lab-reviews"><p class="vk-pro-section-kicker">Vertrouwen</p>') : '') +
