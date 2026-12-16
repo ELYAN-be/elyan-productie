@@ -17,8 +17,9 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Section `--hp-mp-section: #F7F7F4`; soft hero handoff via `#vakbedrijven-bij-elyan::before`.
 - Photo: `.vk-fav` top-right; `.vk-demo-chip` “Voorbeeld” when illustrative; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
 - Body: `.vk-title-row` — prominent name + verify-if-true | larger gold star + score with review count under (no pill).
-- Specialties `.vk-specs` middot line (max 3); `.vk-avail` green dot only when reliable (hide op aanvraag/afspraak).
-- Foot `.vk-body-foot`: hairline; left `Richtprijs` + semibold range (or `Prijs op aanvraag`) with accessible price-basis copy; right olive `Bekijk profiel →`.
+- Specialties `.vk-specs` middot line (max 3), readable ~0.8125rem.
+- Availability always present: `.vk-avail.is-open` (green) for binnen X weken / beschikbaar vanaf / direct; `.vk-avail.is-muted` (grey) for op aanvraag / volzet / tijdelijk niet beschikbaar.
+- Foot `.vk-body-foot`: hairline; left calm `Richtprijs` + semibold range (or `Prijs op aanvraag`); right quieter olive `Bekijk profiel →`. Fav is soft transparent, not a white disc.
 - Full-card `.vk-card-hit`; fav + photo nav independently clickable.
 - Mobile: horizontal swipe + next-card peek; **no** list/photo nav arrows on mobile.
 - Desktop: 3-col (≥768) / 4-col (≥1100); subtle photo arrows on hover; list nav may render but stays non-blocking.

@@ -82,9 +82,11 @@ assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
 assert.ok(js.indexOf('verifiedBadgeHtml(card.verified)') >= 0, 'verify only when flagged');
 assert.ok(js.indexOf('bindListNav') >= 0, 'list carousel nav helper');
-assert.ok(
-  js.indexOf("/^op\\s+aanvraag$/i.test(avail)") >= 0 || js.indexOf('op aanvraag') >= 0,
-  'hides vague availability'
-);
+assert.ok(js.indexOf('availInfo') >= 0, 'availability always resolved');
+assert.ok(js.indexOf("tone: 'muted'") >= 0, 'grey availability tone');
+assert.ok(js.indexOf("tone: 'open'") >= 0, 'green availability tone');
+assert.ok(css.indexOf('.vk-avail.is-open') >= 0, 'open avail style');
+assert.ok(css.indexOf('.vk-avail.is-muted') >= 0, 'muted avail style');
+assert.ok(js.indexOf('Op aanvraag') >= 0, 'op aanvraag remains a valid status');
 
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');

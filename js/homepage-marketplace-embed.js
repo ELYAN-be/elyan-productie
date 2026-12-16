@@ -97,7 +97,7 @@
       displayName: 'Raam & Vorm',
       primaryCategoryId: 'ramen-deuren',
       city: 'Leuven',
-      visitLabel: 'Op afspraak',
+      visitLabel: 'Momenteel volzet',
       demoRating: { rating: 4.9, count: 12 },
       gallery: [COVERS.residence, COVERS.facade],
       features: ['PVC & aluminium', 'Deuren', 'Plaatsing'],
@@ -242,21 +242,35 @@
     );
   }
 
-  function availText(visit) {
+  /** Always returns { label, tone: 'open'|'muted' } — never empty. */
+  function availInfo(visit) {
     var original = String(visit || '').trim().replace(/\s+/g, ' ');
     var raw = original
       .replace(/^beschikbaar\s+/i, '')
       .toLowerCase();
-    if (!raw) return '';
-    /* Directe datumlabels naast de score */
-    if (/^binnen\s*2\s*weken/.test(raw) || /^binnen\s*twee\s*weken/.test(raw)) return 'Binnen 2 weken';
-    if (/^vanaf\s+oktober/.test(raw)) return 'Vanaf oktober';
-    if (/^op\s+aanvraag$/.test(raw)) return 'Op aanvraag';
-    if (/^op\s+afspraak$/.test(raw)) return 'Op afspraak';
-    if (/^direct/.test(raw)) return 'Direct';
-    return original
-      .replace(/\s+beschikbaar$/i, '')
-      .replace(/^./, function (c) { return c.toUpperCase(); });
+
+    if (/^binnen\s*(\d+|twee)\s*weken/.test(raw)) {
+      var weekMatch = raw.match(/^binnen\s*(\d+|twee)\s*weken/);
+      var weeks = weekMatch && weekMatch[1] === 'twee' ? '2' : (weekMatch ? weekMatch[1] : '2');
+      return { label: 'Binnen ' + weeks + ' weken', tone: 'open' };
+    }
+    if (/^vanaf\s+/.test(raw)) {
+      var month = original.replace(/^beschikbaar\s+/i, '').replace(/^vanaf\s+/i, '');
+      month = month.replace(/^./, function (c) { return c.toUpperCase(); });
+      return { label: 'Beschikbaar vanaf ' + month, tone: 'open' };
+    }
+    if (/^direct/.test(raw)) return { label: 'Direct beschikbaar', tone: 'open' };
+    if (/volzet/.test(raw)) return { label: 'Momenteel volzet', tone: 'muted' };
+    if (/tijdelijk\s+niet|niet\s+beschikbaar/.test(raw)) {
+      return { label: 'Tijdelijk niet beschikbaar', tone: 'muted' };
+    }
+    if (/^op\s+aanvraag/.test(raw) || /^op\s+afspraak/.test(raw) || !raw) {
+      return { label: 'Op aanvraag', tone: 'muted' };
+    }
+    return {
+      label: original.replace(/^./, function (c) { return c.toUpperCase(); }),
+      tone: 'open'
+    };
   }
 
   function priceText(raw) {
@@ -346,14 +360,12 @@
     );
   }
 
-  function availHtml(avail) {
-    if (!avail) return '';
-    /* Alleen betrouwbare beschikbaarheid tonen — geen vage labels */
-    if (/^op\s+aanvraag$/i.test(avail) || /^op\s+afspraak$/i.test(avail)) return '';
+  function availHtml(visit) {
+    var info = availInfo(visit);
     return (
-      '<p class="vk-avail">' +
+      '<p class="vk-avail is-' + info.tone + '">' +
         '<span class="vk-avail-dot" aria-hidden="true"></span>' +
-        '<span>' + esc(avail) + '</span>' +
+        '<span>' + esc(info.label) + '</span>' +
       '</p>'
     );
   }
@@ -389,7 +401,6 @@
   function cardHtml(card) {
     var href = card.profilePath || '/vakbedrijf-demo';
     var trade = card.categoryLabel || '';
-    var avail = availText(card.visitLabel);
     var gallery = card.gallery || [];
     var slides = gallery.length
       ? gallery.map(function (src, i) {
@@ -442,7 +453,7 @@
               rating +
             '</div>' +
             featuresHtml(card.features, trade) +
-            availHtml(avail) +
+            availHtml(card.visitLabel) +
             '<div class="vk-body-foot">' +
               priceHtml(card) +
               '<a class="vk-profile-link" href="' + esc(href) + '">Bekijk profiel <span aria-hidden="true">→</span></a>' +
