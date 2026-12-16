@@ -292,8 +292,8 @@
   overflow: visible;
   background: transparent;
   border: 0;
-  /* Subtle neutral elevation — paints inside carousel padding, not clipped */
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  /* Subtle shadow only along the bottom edge */
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.12);
 }
 
 #vakbedrijven-bij-elyan .vk-card-hit {
