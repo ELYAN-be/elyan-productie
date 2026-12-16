@@ -242,34 +242,44 @@
     );
   }
 
-  /** Always returns { label, tone: 'open'|'muted' } — never empty. */
+  /** Always returns { label, tone, kind } — never empty. */
   function availInfo(visit) {
     var original = String(visit || '').trim().replace(/\s+/g, ' ');
     var raw = original
       .replace(/^beschikbaar\s+/i, '')
       .toLowerCase();
 
+    if (!raw || /^onbekend/.test(raw)) {
+      return { label: 'Beschikbaarheid onbekend', tone: 'muted', kind: 'unknown' };
+    }
     if (/^binnen\s*(\d+|twee)\s*weken/.test(raw)) {
       var weekMatch = raw.match(/^binnen\s*(\d+|twee)\s*weken/);
       var weeks = weekMatch && weekMatch[1] === 'twee' ? '2' : (weekMatch ? weekMatch[1] : '2');
-      return { label: 'Binnen ' + weeks + ' weken', tone: 'open' };
+      return { label: 'Binnen ' + weeks + ' weken', tone: 'open', kind: 'weeks' };
     }
     if (/^vanaf\s+/.test(raw)) {
-      var month = original.replace(/^beschikbaar\s+/i, '').replace(/^vanaf\s+/i, '');
-      month = month.replace(/^./, function (c) { return c.toUpperCase(); });
-      return { label: 'Beschikbaar vanaf ' + month, tone: 'open' };
+      var month = original
+        .replace(/^beschikbaar\s+/i, '')
+        .replace(/^vanaf\s+/i, '')
+        .toLowerCase();
+      return { label: 'Beschikbaar vanaf ' + month, tone: 'open', kind: 'from' };
     }
-    if (/^direct/.test(raw)) return { label: 'Direct beschikbaar', tone: 'open' };
-    if (/volzet/.test(raw)) return { label: 'Momenteel volzet', tone: 'muted' };
+    if (/^direct/.test(raw)) {
+      return { label: 'Direct beschikbaar', tone: 'open', kind: 'direct' };
+    }
+    if (/volzet/.test(raw)) {
+      return { label: 'Momenteel volzet', tone: 'muted', kind: 'full' };
+    }
     if (/tijdelijk\s+niet|niet\s+beschikbaar/.test(raw)) {
-      return { label: 'Tijdelijk niet beschikbaar', tone: 'muted' };
+      return { label: 'Tijdelijk niet beschikbaar', tone: 'muted', kind: 'unavailable' };
     }
-    if (/^op\s+aanvraag/.test(raw) || /^op\s+afspraak/.test(raw) || !raw) {
-      return { label: 'Op aanvraag', tone: 'muted' };
+    if (/^op\s+aanvraag/.test(raw) || /^op\s+afspraak/.test(raw)) {
+      return { label: 'Op aanvraag', tone: 'muted', kind: 'ask' };
     }
     return {
       label: original.replace(/^./, function (c) { return c.toUpperCase(); }),
-      tone: 'open'
+      tone: 'open',
+      kind: 'other'
     };
   }
 
@@ -345,13 +355,20 @@
     );
   }
 
+  function categoryHtml(label) {
+    if (!label) return '';
+    return '<p class="vk-trade">' + esc(String(label).toUpperCase()) + '</p>';
+  }
+
   function featuresHtml(features, trade) {
-    var parts = [];
-    if (trade) parts.push(esc(trade));
-    (features || []).filter(Boolean).forEach(function (f) {
-      parts.push(esc(f));
-    });
-    parts = parts.slice(0, 3);
+    var tradeNorm = String(trade || '').trim().toLowerCase();
+    var parts = (features || [])
+      .filter(Boolean)
+      .filter(function (f) {
+        return String(f).trim().toLowerCase() !== tradeNorm;
+      })
+      .slice(0, 3)
+      .map(esc);
     if (!parts.length) return '';
     return (
       '<p class="vk-specs" aria-label="Specialisaties">' +
@@ -363,7 +380,7 @@
   function availHtml(visit) {
     var info = availInfo(visit);
     return (
-      '<p class="vk-avail is-' + info.tone + '">' +
+      '<p class="vk-avail is-' + info.tone + ' is-' + info.kind + '">' +
         '<span class="vk-avail-dot" aria-hidden="true"></span>' +
         '<span>' + esc(info.label) + '</span>' +
       '</p>'
@@ -446,6 +463,7 @@
           '</div>' +
           '<div class="vk-body">' +
             '<div class="vk-title-row">' +
+              categoryHtml(trade) +
               '<h3 class="vk-name">' +
                 '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                 verifiedBadgeHtml(card.verified) +
