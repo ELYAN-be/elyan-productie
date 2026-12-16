@@ -604,7 +604,7 @@ body.hp-v3 .hp-hero h1 .hp-h1-accent {
 body.hp-v3 .hp-hero h1 .hp-h1-accent::after {
   content: '';
   position: absolute;
-  left: 58%;
+  left: 65%;
   width: 55%;
   right: auto;
   bottom: -0.22em;
