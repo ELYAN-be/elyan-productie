@@ -482,9 +482,9 @@ body.hp-v3 .hp-hero {
   overflow: clip;
   background: #2a2c28;
   color: #fff;
-  /* Full-viewport photo plane like the original dark hero */
-  min-height: 100svh;
-  min-height: 100dvh;
+  /* Tall photo plane, lightly shortened vs full viewport */
+  min-height: 94svh;
+  min-height: 94dvh;
   display: flex;
   flex-direction: column;
 }
@@ -1140,15 +1140,15 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 }
 
-/* Mobile: natural hero height so marketplace cards appear sooner */
+/* Mobile: tall again, slightly shorter than full screen */
 @media (max-width: 767px) {
   body.hp-v3 .hp-hero {
-    min-height: 0;
-    min-height: auto;
+    min-height: 90svh;
+    min-height: 90dvh;
   }
 
   body.hp-v3 .hp-hero > .hp-container {
-    justify-content: flex-start;
+    justify-content: center;
     padding-top: 4.75rem;
     padding-bottom: 26px;
   }
