@@ -739,9 +739,9 @@ body.page-vbd.vbd-profile-v12 .vbd-cat {
 body.page-vbd.vbd-profile-v12 .vbd-title,
 body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
   font-family: Inter, system-ui, sans-serif !important;
-  font-size: 26px !important;
+  font-size: 22px !important;
   font-weight: 800 !important;
-  letter-spacing: -0.03em !important;
+  letter-spacing: -0.025em !important;
   color: #242522 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-trust-item strong {
