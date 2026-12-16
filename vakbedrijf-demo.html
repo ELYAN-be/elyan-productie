@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-30">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-31">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -123,7 +123,36 @@
     </button>
   </section>
 
-  <div class="vbd-avail-bar" id="vbdAvailBar" hidden></div>
+  <section class="vbd-bookblock vbd-bookblock-top" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
+    <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
+    <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
+    <div class="vbd-bookblock-card">
+      <button
+        type="button"
+        class="vbd-bookblock-slot"
+        id="vbdAvailSlot"
+        data-vbd-open-book
+        aria-describedby="vbdAvailSlotDate"
+      >
+        <span class="vbd-bookblock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>
+        </span>
+        <span class="vbd-bookblock-slot-copy">
+          <span class="vbd-bookblock-slot-label">Eerst beschikbaar</span>
+          <span class="vbd-bookblock-date" id="vbdAvailSlotDate">—</span>
+        </span>
+        <span class="vbd-bookblock-status">
+          <span class="vbd-bookblock-dot" aria-hidden="true"></span>
+          Beschikbaar
+        </span>
+      </button>
+      <button type="button" class="vbd-bookblock-cta" data-vbd-open-book>
+        Bekijk beschikbaarheid
+      </button>
+    </div>
+    <p class="vbd-bookblock-note">Je aanvraag wordt doorgestuurd naar de vakman. Je ontvangt een bevestiging zodra het plaatsbezoek is ingepland.</p>
+  </section>
+
   <div class="vbd-meta" id="vbdMeta" hidden></div>
 
   <div class="vbd-lead-wrap" id="vbdLeadWrap" hidden>
@@ -167,37 +196,6 @@
   <div class="vbd-layout">
     <div class="vbd-maincol">
       <div class="vbd-support">
-
-      <section class="vbd-support-item vbd-bookblock" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
-    <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
-    <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
-
-    <div class="vbd-bookblock-card">
-      <button
-        type="button"
-        class="vbd-bookblock-slot"
-        id="vbdAvailSlot"
-        data-vbd-open-book
-        aria-describedby="vbdAvailSlotDate"
-      >
-        <span class="vbd-bookblock-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>
-        </span>
-        <span class="vbd-bookblock-slot-copy">
-          <span class="vbd-bookblock-slot-label">Eerst beschikbaar</span>
-          <span class="vbd-bookblock-date" id="vbdAvailSlotDate">—</span>
-        </span>
-        <span class="vbd-bookblock-status">
-          <span class="vbd-bookblock-dot" aria-hidden="true"></span>
-          Beschikbaar
-        </span>
-      </button>
-      <button type="button" class="vbd-bookblock-cta" data-vbd-open-book>
-        Bekijk beschikbaarheid
-      </button>
-    </div>
-    <p class="vbd-bookblock-note">Je aanvraag wordt doorgestuurd naar de vakman. Je ontvangt een bevestiging zodra het plaatsbezoek is ingepland.</p>
-  </section>
 
       <section class="vbd-support-item vbd-about-block" id="vbdOverview" aria-labelledby="vbdAboutLead">
         <div class="vbd-ov-grid">
@@ -3064,36 +3062,6 @@
     return '';
   }
 
-  function paintAvailBar() {
-    var bar = document.getElementById('vbdAvailBar');
-    if (!bar) return;
-    var start = realStartTerm();
-    var status = availStatus();
-    var statusOpen = !!(status && /beschikbaar/i.test(status) &&
-      !/niet\s+beschikbaar|onbekend|volzet|aanvraag/i.test(status));
-    if (!start && !status) {
-      bar.hidden = true;
-      bar.innerHTML = '';
-      return;
-    }
-    var statusLabel = status || (statusOpen ? 'Beschikbaar' : 'Op aanvraag');
-    var tone = statusOpen ? 'is-open' : 'is-muted';
-    bar.innerHTML =
-      '<div class="vbd-avail-line ' + tone + '">' +
-        '<div class="vbd-avail-line-main">' +
-          '<span class="vbd-avail-line-label">Beschikbaarheid</span>' +
-          (start
-            ? '<p class="vbd-avail-line-value">Eerst beschikbaar <strong>' + esc(start) + '</strong></p>'
-            : '<p class="vbd-avail-line-value"><strong>' + esc(statusLabel) + '</strong></p>') +
-        '</div>' +
-        (status
-          ? '<p class="vbd-avail-line-state"><span class="vbd-avail-line-dot" aria-hidden="true"></span>' +
-              esc(statusLabel) + '</p>'
-          : '') +
-      '</div>';
-    bar.hidden = false;
-  }
-
   function paintMeta() {
     var host = document.getElementById('vbdMeta');
     if (!host) return;
@@ -3165,7 +3133,6 @@
   }
 
   window.vbdPaintTrustRow(window.__vbdReviewPack || null);
-  paintAvailBar();
   paintMeta();
   paintLead();
 

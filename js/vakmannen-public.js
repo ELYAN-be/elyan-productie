@@ -1868,35 +1868,6 @@
     return 'Prijs op aanvraag';
   }
 
-  function profileAvailBarHtml(p) {
-    var avail = p.availability || {};
-    var start = String(
-      avail.startTerm || avail.leadTimeLabel || avail.startMonthLabel || ''
-    ).trim();
-    var status = String(p.availabilityLabel || avail.capacityLabel || '').trim();
-    var statusOpen = !!(status && /beschikbaar|nieuwe projecten|mogelijk|direct/i.test(status) &&
-      !/niet\s+beschikbaar|onbekend|volzet|aanvraag|afspraak/i.test(status));
-    if (!start && !status) return '';
-    var statusLabel = status || (statusOpen ? 'Beschikbaar' : 'Op aanvraag');
-    var tone = statusOpen ? 'is-open' : 'is-muted';
-    return (
-      '<div class="vbd-avail-bar">' +
-        '<div class="vbd-avail-line ' + tone + '">' +
-          '<div class="vbd-avail-line-main">' +
-            '<span class="vbd-avail-line-label">Beschikbaarheid</span>' +
-            (start
-              ? '<p class="vbd-avail-line-value">Eerst beschikbaar <strong>' + esc(start) + '</strong></p>'
-              : '<p class="vbd-avail-line-value"><strong>' + esc(statusLabel) + '</strong></p>') +
-          '</div>' +
-          (status
-            ? '<p class="vbd-avail-line-state"><span class="vbd-avail-line-dot" aria-hidden="true"></span>' +
-                esc(statusLabel) + '</p>'
-            : '') +
-        '</div>' +
-      '</div>'
-    );
-  }
-
   function profileMetaHtml(p) {
     var cells = [];
     var priced = (p.pricing || []).filter(function (row) {
@@ -2074,7 +2045,6 @@
       ? '<div class="vbd-logo-tile"><img src="' + esc(logoUrl) + '" alt=""></div>'
       : '<div class="vbd-logo-tile" aria-hidden="true"><svg class="icon"><use href="#i-logo"></use></svg></div>';
     var placeOnly = (p.location && p.location.gemeente) || '';
-    var availBarHtml = profileAvailBarHtml(p);
     var metaHtml = profileMetaHtml(p);
     var trustRowHtml = profileTrustHtml(p, placeOnly);
     var leadHtml = profileLeadHtml(p);
@@ -2109,7 +2079,6 @@
           '</div>' +
         '</header>' +
         mosaicHtml(imgs) +
-        availBarHtml +
         metaHtml +
         leadHtml +
         '<div class="vbd-cta-row" id="vbdCtaRow">' +
