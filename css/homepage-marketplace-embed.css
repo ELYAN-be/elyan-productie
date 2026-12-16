@@ -539,19 +539,20 @@
   overflow: hidden;
 }
 
-/* Exact same verified mark as marketplace/account cards (.page-vakmannen .vk-verified) */
 #vakbedrijven-bij-elyan .vk-verified {
   display: inline-flex;
-  color: #3d4832;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.22em;
+  color: #4f5c38;
   flex: 0 0 auto;
-  width: 12.5px;
-  height: 12.5px;
-  margin-top: 0.28em;
-  opacity: 1;
+  opacity: 0.92;
 }
 #vakbedrijven-bij-elyan .vk-verified svg {
-  width: 12.5px;
-  height: 12.5px;
+  width: 14px;
+  height: 14px;
   display: block;
 }
 
