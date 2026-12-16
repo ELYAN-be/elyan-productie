@@ -32,7 +32,7 @@ assert.ok(hero.indexOf('id="hpLocation"') >= 0);
 assert.ok(hero.indexOf('hp-search-cta') >= 0);
 assert.ok(hero.indexOf('hp-audience-tabs') < 0, 'no audience tabs in search');
 assert.ok(hero.indexOf('hp-hero-cat-row') < 0, 'no hero category image row');
-assert.ok(hero.indexOf('hp-hero-benefits') >= 0, 'benefits card');
+assert.ok(hero.indexOf('hp-hero-benefits') < 0, 'no benefits card');
 
 assert.ok(hero.indexOf('De wereldwijde renovatiemarktplaats') < 0, 'eyebrow removed');
 assert.ok(hero.indexOf('hp-hero-eyebrow') < 0, 'no eyebrow node');
@@ -57,9 +57,8 @@ assert.ok(hero.indexOf('hp-hero-trust') >= 0, 'trust row present');
 assert.ok(hero.indexOf('Geverifieerde vakbedrijven') >= 0, 'trust line 1');
 assert.ok(hero.indexOf('Echte reviews') >= 0, 'trust line 2');
 assert.ok(hero.indexOf('Veilig &amp; transparant') >= 0 || hero.indexOf('Veilig & transparant') >= 0, 'trust line 3');
-assert.ok(hero.indexOf('Wereldwijd platform') >= 0, 'benefit 1');
-assert.ok(hero.indexOf('Betrouwbaar &amp; veilig') >= 0 || hero.indexOf('Betrouwbaar & veilig') >= 0, 'benefit 2');
-assert.ok(hero.indexOf('Van idee tot realisatie') >= 0, 'benefit 3');
+assert.ok(hero.indexOf('Wereldwijd platform') < 0, 'no benefit 1');
+assert.ok(hero.indexOf('Van idee tot realisatie') < 0, 'no benefit 3');
 
 assert.ok(
   hero.indexOf('/assets/photos/elyan-hero-dark-arch.jpg') >= 0,
@@ -70,7 +69,6 @@ assert.ok(css.indexOf('body.hp-v3 .hp-hero') >= 0, 'hero CSS namespace');
 assert.ok(css.indexOf('body.hp-v3 .hp-hero-photo') >= 0, 'hero photo CSS');
 assert.ok(css.indexOf('--hero-olive: #3D4832') >= 0, 'hero olive token');
 assert.ok(css.indexOf('.hp-hero-trust') >= 0, 'trust CSS');
-assert.ok(css.indexOf('.hp-hero-benefits') >= 0, 'benefits CSS');
 assert.ok(js.indexOf('buildHeroSearch') >= 0, 'hero search builder present');
 assert.ok(html.indexOf('hp-nav-pro') >= 0, 'contractor menu entry');
 assert.ok(html.indexOf('Ik ben een vakbedrijf') >= 0, 'contractor menu label');
