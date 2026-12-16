@@ -39,7 +39,7 @@ assert.ok(hero.indexOf('Renovatie') >= 0, 'frozen H1 line 1');
 assert.ok(hero.indexOf('begint hier.') >= 0, 'frozen H1 line 2');
 assert.ok(hero.indexOf('hp-hero-lead') < 0, 'no separate lead line');
 assert.ok(
-  hero.indexOf('Vind, vergelijk en contacteer betrouwbare vakbedrijven voor jouw renovatie.') >= 0,
+  hero.indexOf('Vind, vergelijk en contacteer vakbedrijven voor jouw renovatie.') >= 0,
   'frozen subcopy'
 );
 assert.ok(hero.indexOf('Wat wil je renoveren?') >= 0, 'frozen category label');
