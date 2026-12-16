@@ -484,8 +484,8 @@ body.hp-v3 .hp-hero {
   background: #F5F5F4;
   color: #fff;
   /* Tall photo plane, nudged up so marketplace peeks sooner */
-  min-height: 88svh;
-  min-height: 88dvh;
+  min-height: 91svh;
+  min-height: 91dvh;
   display: flex;
   flex-direction: column;
 }
@@ -1136,8 +1136,8 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 /* Mobile: tall, subtly shorter so vakbedrijven sit a bit higher */
 @media (max-width: 767px) {
   body.hp-v3 .hp-hero {
-    min-height: 84svh;
-    min-height: 84dvh;
+    min-height: 87svh;
+    min-height: 87dvh;
   }
 
   body.hp-v3 .hp-hero > .hp-container {
@@ -1150,8 +1150,8 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 
 @media (min-width: 960px) {
   body.hp-v3 .hp-hero {
-    min-height: 90svh;
-    min-height: 90dvh;
+    min-height: 93svh;
+    min-height: 93dvh;
   }
 
   body.hp-v3 .hp-hero > .hp-container {
