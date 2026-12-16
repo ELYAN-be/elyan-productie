@@ -34,7 +34,7 @@ This overrides generic redesign, polish, optimization, accessibility “improvem
 ## Live copy (locked as shipped)
 
 - H1: `Renovatie` / `begint hier.` (no eyebrow capsule)
-- Sub: `Vind, vergelijk en contacteer vakbedrijven voor jouw renovatie.`
+- Sub: `Vind, vergelijk en contacteer betrouwbare vakbedrijven voor jouw renovatie.`
 - Fields: `Wat wil je renoveren?`, `Gemeente of postcode` (location stays optional — no `required`, no "(optioneel)" suffix; international matching may remain backend-capable)
 - No audience tabs in the search card
 - CTA: `Vind jouw vakman →`
