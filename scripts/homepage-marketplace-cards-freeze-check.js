@@ -72,6 +72,11 @@ assert.ok(js.indexOf('vk-deal-main') < 0, 'no split price main markup');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
 assert.ok(css.indexOf('.vk-body-foot') >= 0, 'price + profile foot');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
+assert.ok(
+  css.indexOf('font-family: var(--font-display, Inter, sans-serif)') >= 0 &&
+    css.indexOf('font-variant-numeric: lining-nums tabular-nums') >= 0,
+  'price figures use display font as one unit'
+);
 assert.ok(css.indexOf('.vk-profile-link') >= 0, 'Bekijk profiel link');
 assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive profile link');
 assert.ok(css.indexOf('border-top: 1px solid var(--hp-mp-line)') >= 0, 'foot hairline');

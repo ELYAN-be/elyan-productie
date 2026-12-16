@@ -761,12 +761,13 @@
 }
 
 #vakbedrijven-bij-elyan .vk-deal-price {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 0.8125rem;
+  font-family: var(--font-display, Inter, sans-serif);
+  font-size: 0.9rem;
   font-weight: 650;
-  letter-spacing: -0.018em;
-  color: #3a3a3a;
-  line-height: 1.25;
+  letter-spacing: -0.025em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #3d3d3d;
+  line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -774,7 +775,7 @@
 }
 
 #vakbedrijven-bij-elyan .vk-deal.is-ask .vk-deal-price {
-  font-size: 0.78rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #555;
 }
