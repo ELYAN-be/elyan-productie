@@ -15,11 +15,12 @@
   /* Match body.hp-v3 .hp-container gutters so first card aligns with title */
   --hp-mp-gutter: 1.25rem;
   position: relative;
+  z-index: 1;
   isolation: isolate;
   background: var(--hp-mp-section);
   color: var(--hp-mp-text);
-  /* Sit under the inward hero bite so ivory fills the center arch */
-  --hp-mp-curve-overlap: clamp(2.5rem, 8vh, 4.75rem);
+  /* Tuck under the subtle inward hero bite */
+  --hp-mp-curve-overlap: clamp(1.15rem, 2.4vh, 1.85rem);
   margin-top: calc(-1 * var(--hp-mp-curve-overlap));
   padding-top: clamp(1.5rem, 3.8vw, 2.25rem);
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem);

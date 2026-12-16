@@ -487,9 +487,11 @@ body.hp-v3 .hp-hero {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  /* Owner: hero image ends in one broad shallow full-width curve */
+  /* Owner: subtle inward full-width curve — clipped on the hero box so it holds while scrolling */
   -webkit-clip-path: url(#hpHeroBottomCurve);
   clip-path: url(#hpHeroBottomCurve);
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 body.hp-v3 .hp-hero > .hp-container {
