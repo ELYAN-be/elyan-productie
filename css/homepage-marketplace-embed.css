@@ -292,8 +292,8 @@
   overflow: visible;
   background: transparent;
   border: 0;
-  /* Subtle shadow only along the bottom edge */
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.12);
+  /* Bright olive shadow only along the bottom edge */
+  box-shadow: 0 6px 16px -4px rgba(108, 124, 59, 0.45);
 }
 
 #vakbedrijven-bij-elyan .vk-card-hit {

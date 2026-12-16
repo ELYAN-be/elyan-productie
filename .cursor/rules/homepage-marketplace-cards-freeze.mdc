@@ -13,7 +13,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 
 ## Locked visual direction
 
-- Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border on shell; subtle neutral **bottom-only** shadow `box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.12)` (no side/top glow). Mobile carousel is full-bleed to both screen edges with title-alignment padding inside the scrollport so shadows never clip and iOS rubber-banding shows section `#F5F5F4`, not a white strip.
+- Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border on shell; bright olive **bottom-only** shadow `box-shadow: 0 6px 16px -4px rgba(108, 124, 59, 0.45)` (no side/top glow). Mobile carousel is full-bleed to both screen edges with title-alignment padding inside the scrollport so shadows never clip and iOS rubber-banding shows section `#F5F5F4`, not a white strip.
 - Section `--hp-mp-section: #F5F5F4`; subtle outward handoff via `.hp-mp-curve-top` SVG (dark slightly longer in the middle; no dissolve, mist, waves, or hero clip-path). Tight padding above the section intro.
 - Intro: olive kicker `VAKBEDRIJVEN`; title `Ontdek top vakbedrijven` (compact editorial scale); lead `Vind een vakbedrijf voor jouw renovatie.`; link `Bekijk alle →` on the right; **no** demo note.
 - Photo: `.vk-fav` top-right; **no** visible “Voorbeeld” chip; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
