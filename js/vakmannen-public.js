@@ -1857,16 +1857,123 @@
 
   function introText(p) {
     var story = p.story || {};
-    if (story.intro) return story.intro;
-    if (story.whyChoose) return story.whyChoose;
-    if (story.care) return story.care;
-    if (p.specialtyLine) return (p.displayName || 'Dit vakbedrijf') + ' is gespecialiseerd in ' + p.specialtyLine + '.';
-    return (p.displayName || 'Dit vakbedrijf') + ' is actief op ELYAN voor renovatieprojecten in de regio.';
+    if (story.intro) return String(story.intro).trim();
+    if (story.whyChoose) return String(story.whyChoose).trim();
+    if (story.care) return String(story.care).trim();
+    return '';
   }
 
   function priceDisplay(p) {
     if (p.pricing && p.pricing.length && p.pricing[0].displayString) return p.pricing[0].displayString;
     return 'Prijs op aanvraag';
+  }
+
+  function profileMetaHtml(p) {
+    var cells = [];
+    var priced = (p.pricing || []).filter(function (row) {
+      return row && row.priceSource === 'partner' && row.displayString && row.displayString !== 'Prijs op aanvraag';
+    });
+    if (priced.length) {
+      var raw = String(priced[0].displayString || '').trim();
+      var amount = raw;
+      var unit = '';
+      var m2 = raw.match(/^(.*?)(?:\s*\/\s*m²|\s*per\s*m²)\s*$/i);
+      if (m2) {
+        amount = m2[1].replace(/\s*–\s*/g, '–').replace(/\s+/g, ' ').trim();
+        unit = 'per m²';
+      }
+      cells.push(
+        '<div class="vbd-meta-cell">' +
+          '<span class="vbd-meta-label">Richtprijs</span>' +
+          '<strong class="vbd-meta-value"><span class="vbd-meta-amount">' + esc(amount) + '</span></strong>' +
+          (unit ? '<span class="vbd-meta-sub">' + esc(unit) + '</span>' : '') +
+        '</div>'
+      );
+    }
+
+    var avail = p.availability || {};
+    var start = String(
+      avail.startTerm || avail.leadTimeLabel || avail.startMonthLabel || ''
+    ).trim();
+    var status = String(p.availabilityLabel || avail.capacityLabel || '').trim();
+    var statusOpen = status && /beschikbaar|nieuwe projecten|mogelijk|direct/i.test(status) &&
+      !/niet\s+beschikbaar|onbekend|volzet|aanvraag|afspraak/i.test(status);
+    if (start || status) {
+      var valueHtml = start
+        ? '<strong class="vbd-meta-value">' + esc(start) + '</strong>'
+        : '<strong class="vbd-meta-value' + (statusOpen ? ' is-avail' : '') + '">' +
+          (statusOpen ? '<span class="vbd-meta-dot" aria-hidden="true"></span>' : '') +
+          esc(status) + '</strong>';
+      var subHtml = '';
+      if (start && status) {
+        subHtml = statusOpen
+          ? '<span class="vbd-meta-sub is-avail"><span class="vbd-meta-dot" aria-hidden="true"></span>' + esc(status) + '</span>'
+          : '<span class="vbd-meta-sub">' + esc(status) + '</span>';
+      }
+      cells.push(
+        '<div class="vbd-meta-cell">' +
+          '<span class="vbd-meta-label">' + (start ? 'Starttermijn' : 'Beschikbaarheid') + '</span>' +
+          valueHtml +
+          subHtml +
+        '</div>'
+      );
+    }
+
+    var years = p.story && p.story.yearsActive ? parseInt(String(p.story.yearsActive), 10) : NaN;
+    if (isFinite(years) && years > 0) {
+      cells.push(
+        '<div class="vbd-meta-cell">' +
+          '<span class="vbd-meta-label">Ervaring</span>' +
+          '<strong class="vbd-meta-value">' + esc(String(years)) + ' jaar</strong>' +
+          '<span class="vbd-meta-sub">Vakervaring</span>' +
+        '</div>'
+      );
+    }
+    if (!cells.length) return '';
+    return '<div class="vbd-meta">' + cells.join('') + '</div>';
+  }
+
+  function profileTrustHtml(p, place) {
+    var g = p.google;
+    var hasRating = !!(g && g.show && g.status === 'live' && g.rating != null && Number(g.count) > 0);
+    var parts = [];
+    if (hasRating) {
+      parts.push(
+        '<a class="vbd-trust-item vbd-trust-rating" href="#lab-reviews">' +
+          '<svg class="vbd-trust-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
+          '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
+          '<span class="vbd-trust-reviews">(' + esc(String(g.count)) +
+          (Number(g.count) === 1 ? ' review' : ' reviews') + ')</span>' +
+        '</a>'
+      );
+    } else {
+      parts.push('<span class="vbd-trust-item vbd-trust-empty">Nog geen beoordelingen</span>');
+    }
+    if (place) {
+      parts.push(
+        '<span class="vbd-trust-item vbd-trust-place">' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"></use></svg>' +
+          '<span>' + esc(place) + '</span>' +
+        '</span>'
+      );
+    }
+    var html = [];
+    parts.forEach(function (part, i) {
+      if (i) html.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
+      html.push(part);
+    });
+    return '<div class="vbd-trust-row">' + html.join('') + '</div>';
+  }
+
+  function profileLeadHtml(p) {
+    var text = introText(p);
+    if (!text) return '';
+    return (
+      '<div class="vbd-lead-wrap">' +
+        '<p class="vbd-lead is-clamped">' + esc(text) + '</p>' +
+        '<button type="button" class="vbd-lead-more" hidden>Lees meer</button>' +
+      '</div>'
+    );
   }
 
   function partnerPriceSourceLabel(p, row) {
@@ -1937,72 +2044,33 @@
     var hasReviews = !!googleSection(p.google);
     var verified = !(p.elyanVerified === false || p.verified === false);
     if (p.illustrative || p.isSample || p.isExample) verified = isExplicitD1Preview();
-    var g = p.google;
-    var hasRating = !!(g && g.show && g.status === 'live' && g.rating != null && g.count != null);
     var logoUrl = safeUrl(p.logoUrl || p.avatarUrl || (p.brand && p.brand.logoUrl));
     var catLabel = categoryLabel(p.primaryCategoryId) || '';
-    var years = story.yearsActive ? parseInt(String(story.yearsActive), 10) : NaN;
-    var trustParts = [];
-    if (hasRating) {
-      trustParts.push(
-        '<a class="vbd-trust-item vbd-trust-rating" href="#lab-reviews">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
-          '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
-        '</a>'
-      );
-      if (g.count != null && Number(g.count) > 0) {
-        trustParts.push(
-          '<a class="vbd-trust-item vbd-trust-reviews" href="#lab-reviews">' +
-            '<span>' + esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + '</span>' +
-          '</a>'
-        );
-      }
-    }
-    if (verified) {
-      trustParts.push(
-        '<span class="vbd-trust-item vbd-trust-verified">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 3.5 19 6.2v5.6c0 4.4-3 7.6-7 8.7-4-1.1-7-4.3-7-8.7V6.2l7-2.7z"/><path d="m9 12 2.2 2.2L15.5 9.8"/></svg>' +
-          '<span>Geverifieerd bedrijf</span>' +
-        '</span>'
-      );
-    }
-    if (isFinite(years) && years > 0) {
-      trustParts.push(
-        '<span class="vbd-trust-item vbd-trust-years">' +
-          '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></svg>' +
-          '<span>' + esc(String(years)) + ' jaar ervaring</span>' +
-        '</span>'
-      );
-    }
-    var trustHtml = [];
-    trustParts.forEach(function (part, i) {
-      if (i) trustHtml.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
-      trustHtml.push(part);
-    });
     var logoTile = logoUrl
       ? '<div class="vbd-logo-tile"><img src="' + esc(logoUrl) + '" alt=""></div>'
       : '<div class="vbd-logo-tile" aria-hidden="true"><svg class="icon"><use href="#i-logo"></use></svg></div>';
+    var placeOnly = (p.location && p.location.gemeente) || '';
+    var metaHtml = profileMetaHtml(p);
+    var trustRowHtml = profileTrustHtml(p, placeOnly);
+    var leadHtml = profileLeadHtml(p);
 
     var imgs = gallerySources(p);
-    var coverHtml = imgs.length
-      ? '<section class="vbd-cover-block" aria-label="Projectfoto\'s">' +
-          '<button type="button" class="vbd-cover" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
-            '<img src="' + esc(imgs[0]) + '" alt="Projectfoto 1" fetchpriority="high" decoding="async">' +
-            (imgs.length > 1
-              ? '<span class="vbd-cover-count"><span>1 / ' + imgs.length + '</span></span>'
-              : '') +
+    var photoSlides = imgs.map(function (src, idx) {
+      return (
+        '<button type="button" class="vbd-photo-slide" data-gallery-open="' + idx + '" aria-label="Bekijk foto ' + (idx + 1) + '">' +
+          '<img src="' + esc(src) + '" alt="Projectfoto ' + (idx + 1) + '"' +
+          (idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"') +
+          ' decoding="async">' +
+        '</button>'
+      );
+    }).join('');
+    var photoStageHtml = imgs.length
+      ? '<section class="vbd-photo-stage" aria-label="Projectfoto\'s">' +
+          '<div class="vbd-photo-rail">' + photoSlides + '</div>' +
+          '<button type="button" class="vbd-photo-count" data-gallery-open="0" aria-label="Bekijk alle foto\'s">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-photos"></use></svg>' +
+            '<span>1 / ' + imgs.length + '</span>' +
           '</button>' +
-          '<div class="vbd-cover-tools">' +
-            logoTile +
-            '<div class="vbd-cover-actions">' +
-              '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></svg>' +
-              '</button>' +
-              '<button type="button" class="vbd-icon-btn" id="vkShare" aria-label="Deel dit profiel">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>' +
-              '</button>' +
-            '</div>' +
-          '</div>' +
         '</section>'
       : '';
 
@@ -2016,9 +2084,19 @@
         '<span class="vbd-crumb-chev" aria-hidden="true">›</span>' +
         '<span class="vbd-crumb-current">' + esc(p.displayName || 'Vakbedrijf') + '</span>' +
       '</nav>' +
-      coverHtml +
       '<div class="lab-profile vk-pro vbd-shell">' +
         '<header class="vbd-identity">' +
+          '<div class="vbd-identity-brand">' +
+            logoTile +
+            '<div class="vbd-identity-actions">' +
+              '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></svg>' +
+              '</button>' +
+              '<button type="button" class="vbd-icon-btn" id="vkShare" aria-label="Deel dit profiel">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/><path d="M5 14v4.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V14"/></svg>' +
+              '</button>' +
+            '</div>' +
+          '</div>' +
           '<div class="vbd-identity-top">' +
             (catLabel ? '<p class="vbd-cat">' + esc(catLabel) + '</p>' : '') +
             (verified
@@ -2026,12 +2104,16 @@
               : '') +
           '</div>' +
           '<h1 class="vbd-title">' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
-          (trustParts.length ? '<div class="vbd-trust-row">' + trustHtml.join('') + '</div>' : '') +
-          (introText(p) ? '<p class="vbd-lead">' + esc(introText(p)) + '</p>' : '') +
+          trustRowHtml +
+          leadHtml +
         '</header>' +
-        '<div class="vbd-cta-row">' +
+        metaHtml +
+      '</div>' +
+      photoStageHtml +
+      '<div class="lab-profile vk-pro vbd-shell vbd-shell-after-photos">' +
+        '<div class="vbd-cta-row" id="vbdCtaRow">' +
           '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +
-          '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">＋ Toevoegen aan vergelijking</button>' +
+          '<button type="button" class="vbd-cta-secondary" id="vkCompare" data-slug="' + esc(p.slug || '') + '">Vergelijk</button>' +
         '</div>' +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
@@ -2046,7 +2128,7 @@
             '<section class="lab-section" id="lab-overview">' +
               '<p class="vk-pro-section-kicker">Het vakbedrijf</p>' +
               '<h2>Over ' + esc(p.displayName || 'dit vakbedrijf') + '</h2>' +
-              '<p class="vk-pro-lead">' + esc(introText(p)) + '</p>' +
+              (introText(p) ? '<p class="vk-pro-lead">' + esc(introText(p)) + '</p>' : '') +
               (optionalFacts ? '<div class="lab-facts">' + optionalFacts + '</div>' : '') +
               (strengths.length
                 ? '<div class="lab-strengths">' + strengths.map(function (s) { return '<span class="lab-strength">' + esc(s) + '</span>'; }).join('') + '</div>'
@@ -3086,8 +3168,28 @@
     }
     var sq = $('#startQuote');
     var sqs = $('#startQuoteSide');
+    var sqt = $('#startQuoteTop');
     if (sq) sq.addEventListener('click', goAanvraag);
     if (sqs) sqs.addEventListener('click', goAanvraag);
+    if (sqt) sqt.addEventListener('click', goAanvraag);
+
+    var compareBtn = $('#vkCompare');
+    if (compareBtn && !compareBtn.getAttribute('data-bound')) {
+      compareBtn.setAttribute('data-bound', '1');
+      compareBtn.addEventListener('click', function () {
+        try {
+          var key = 'elyan.compare.slugs';
+          var slug = compareBtn.getAttribute('data-slug') || '';
+          if (!slug) return;
+          var list = [];
+          try { list = JSON.parse(localStorage.getItem(key) || '[]'); } catch (e) { list = []; }
+          if (!Array.isArray(list)) list = [];
+          if (list.indexOf(slug) === -1) list.push(slug);
+          localStorage.setItem(key, JSON.stringify(list.slice(0, 4)));
+          compareBtn.textContent = 'Toegevoegd';
+        } catch (err) {}
+      });
+    }
   }
 
   /** Query keys come only from SearchIntent.toApiQuery: dienst, availability, includeUnpriced, location, sort, page, pageSize. */
@@ -3659,8 +3761,27 @@
       });
   }
 
+  function bindLeadMore() {
+    var wrap = document.querySelector('.vbd-lead-wrap');
+    if (!wrap || wrap.getAttribute('data-bound') === '1') return;
+    wrap.setAttribute('data-bound', '1');
+    var lead = wrap.querySelector('.vbd-lead');
+    var more = wrap.querySelector('.vbd-lead-more');
+    if (!lead || !more) return;
+    requestAnimationFrame(function () {
+      var needsMore = lead.scrollHeight > lead.clientHeight + 2;
+      more.hidden = !needsMore;
+    });
+    more.addEventListener('click', function () {
+      var open = lead.classList.contains('is-clamped');
+      lead.classList.toggle('is-clamped', !open);
+      more.textContent = open ? 'Toon minder' : 'Lees meer';
+    });
+  }
+
   /* Profile section navigation: smooth scroll + active section. */
   function bindProfileNav() {
+    bindLeadMore();
     var nav = document.getElementById('labSubnav');
     if (!nav || nav.getAttribute('data-bound') === '1') return;
     nav.setAttribute('data-bound', '1');
