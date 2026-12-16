@@ -14,7 +14,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 ## Locked visual direction
 
 - Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border; **no heavy shadows / no left brand glow**.
-- Section `--hp-mp-section: #F7F7F4`; soft hero handoff via `#vakbedrijven-bij-elyan::before`.
+- Section `--hp-mp-section: #F7F7F4`; hero handoff via responsive asymmetrical SVG curve (`.hp-mp-hero-curve`) — no shadows/gradients.
 - Photo: `.vk-fav` top-right; **no** visible “Voorbeeld” chip; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
 - Body: balanced padding (~1rem) and calm vertical rhythm. `.vk-title-row` — uppercase muted-olive `.vk-trade` (`#4f5c38`) tight above dominant name; then clearer space before specialties; name + verify; rating top-right (star/score + compact reviews).
 - Specialties `.vk-specs` middot line (max 3, no duplicate category), quieter ~0.8125rem, wrap up to 2 lines.
