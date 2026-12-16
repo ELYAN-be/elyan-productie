@@ -64,7 +64,7 @@ assert.ok(css.indexOf('-webkit-line-clamp: 2') >= 0, 'specialties wrap to two li
 assert.ok(css.indexOf('width: 44px') >= 0 && css.indexOf('height: 44px') >= 0, 'fav 44px hit target');
 assert.ok(css.indexOf('.vk-deal-main') >= 0, 'editorial price main row');
 assert.ok(css.indexOf('.vk-deal-unit') >= 0, 'optional price unit');
-assert.ok(css.indexOf('rgba(108, 124, 59, 0.11)') < 0, 'no olive price badge fill');
+assert.ok(css.indexOf('rgba(108, 124, 59, 0.1)') >= 0, 'subtle olive price background');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
 assert.ok(css.indexOf('.vk-body-foot') >= 0, 'price + profile foot');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
