@@ -466,21 +466,23 @@ body.hp-v3.hp-hero-dark-live .hp-fav-text {
 
 body.hp-v3 .hp-hero {
   --hero-olive: #3D4832;
-  --hero-olive-soft: #9aaa7a;
+  --hero-olive-soft: #C4CEAA;
+  --hero-olive-deep: #2A3224;
   --hero-olive-dark: #2f3626;
   --hero-ink: #292929;
   --hero-muted: #656565;
-  --hero-line: #E5E5E5;
+  --hero-line: #E8E8E6;
   --hero-surface: #FFFFFF;
   --hero-soft: #F6F6F6;
+  --hero-radius: 12px;
   position: relative;
   padding: 0;
   overflow: clip;
   background: #2a2c28;
   color: #fff;
-  /* Full-viewport photo plane like the original dark hero */
-  min-height: 100svh;
-  min-height: 100dvh;
+  /* Shorter than full viewport so next section peeks on mobile */
+  min-height: 86svh;
+  min-height: 86dvh;
   display: flex;
   flex-direction: column;
 }
@@ -491,10 +493,10 @@ body.hp-v3 .hp-hero > .hp-container {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   width: 100%;
-  padding-top: 4.25rem;
-  padding-bottom: 1.75rem;
+  padding-top: 4.1rem;
+  padding-bottom: 1.15rem;
   box-sizing: border-box;
 }
 
@@ -537,7 +539,7 @@ body.hp-v3 .hp-hero-photo img {
   object-position: 55% 40%;
   transform: none;
   opacity: 1;
-  filter: none;
+  filter: brightness(1.12) saturate(1.06) contrast(1.02);
 }
 
 body.hp-v3 .hp-hero-photo::after {
@@ -549,11 +551,11 @@ body.hp-v3 .hp-hero-photo::after {
   background:
     linear-gradient(
       180deg,
-      rgba(20, 22, 18, 0.38) 0%,
-      rgba(20, 22, 18, 0.22) 22%,
-      rgba(20, 22, 18, 0.18) 48%,
-      rgba(18, 18, 16, 0.32) 78%,
-      rgba(14, 14, 12, 0.48) 100%
+      rgba(28, 26, 22, 0.28) 0%,
+      rgba(24, 22, 18, 0.14) 28%,
+      rgba(22, 20, 16, 0.12) 52%,
+      rgba(18, 16, 14, 0.22) 78%,
+      rgba(14, 12, 10, 0.34) 100%
     );
 }
 
@@ -571,17 +573,16 @@ body.hp-v3 .hp-hero-copy {
   max-width: 28rem;
   order: 1;
   width: 100%;
-  /* Keep H1 at the same vertical start as when the eyebrow capsule was present */
-  padding-top: 2.4rem;
+  padding-top: 0.85rem;
 }
 
 body.hp-v3 .hp-hero h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.15rem, 8vw, 2.65rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.035em;
-  margin: 0 0 0.7rem;
+  font-size: clamp(2.35rem, 8.4vw, 2.85rem);
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  margin: 0 0 0.55rem;
   color: #fff;
 }
 
@@ -596,17 +597,8 @@ body.hp-v3 .hp-hero h1 .hp-h1-accent {
 }
 
 body.hp-v3 .hp-hero h1 .hp-h1-accent::after {
-  content: '';
-  position: absolute;
-  left: 0.05em;
-  right: 0.15em;
-  bottom: -0.12em;
-  height: 3px;
-  border-radius: 2px;
-  background: transparent;
-  border-bottom: 2.5px solid var(--hero-olive-soft);
-  transform: rotate(-1.5deg);
-  opacity: 0.9;
+  content: none;
+  display: none;
 }
 
 body.hp-v3 .hp-hero-lead {
@@ -618,12 +610,12 @@ body.hp-v3 .hp-hero-lead {
 }
 
 body.hp-v3 .hp-hero-sub {
-  margin: 0 0 1.1rem;
+  margin: 0 0 0.9rem;
   max-width: 34em;
-  font-size: 0.98rem;
-  line-height: 1.45;
+  font-size: 0.94rem;
+  line-height: 1.4;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.9);
   display: block;
   overflow: visible;
 }
@@ -634,19 +626,19 @@ body.hp-v3 .hp-search {
 
 body.hp-v3 .hp-search-unit {
   background: var(--hero-surface);
-  border: 1px solid rgba(229, 229, 229, 0.9);
-  border-radius: 16px;
-  padding: 0.75rem;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(229, 229, 229, 0.72);
+  border-radius: var(--hero-radius);
+  padding: 0.55rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
   box-sizing: border-box;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 body.hp-v3 .hp-search-unit:focus-within {
-  border-color: rgba(61, 72, 50, 0.35);
+  border-color: rgba(61, 72, 50, 0.28);
   box-shadow:
-    0 0 0 3px rgba(61, 72, 50, 0.12),
-    0 12px 36px rgba(0, 0, 0, 0.2);
+    0 0 0 3px rgba(61, 72, 50, 0.1),
+    0 10px 28px rgba(0, 0, 0, 0.14);
 }
 
 /* Audience tabs removed — contractor entry lives in the header menu */
@@ -688,7 +680,7 @@ body.hp-v3 .hp-audience-tab[aria-selected='true'] {
 
 body.hp-v3 .hp-search-row {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.45rem;
 }
 
 body.hp-v3 .hp-field {
@@ -753,13 +745,13 @@ body.hp-v3 .hp-field select,
 body.hp-v3 .hp-field input,
 body.hp-v3 .hp-category-trigger {
   width: 100%;
-  min-height: 48px;
-  border: 1px solid var(--hero-line);
-  border-radius: 12px;
+  min-height: 44px;
+  border: 1px solid rgba(229, 229, 229, 0.95);
+  border-radius: var(--hero-radius);
   background: #fff;
   color: var(--hero-ink);
-  padding: 0.45rem 2.4rem 0.45rem 2.45rem;
-  font-size: 0.9rem;
+  padding: 0.4rem 2.25rem 0.4rem 2.35rem;
+  font-size: 0.88rem;
   font-weight: 500;
   appearance: none;
   -webkit-appearance: none;
@@ -889,12 +881,12 @@ body.hp-v3 .hp-search-actions {
 
 body.hp-v3 .hp-search-cta {
   width: 100%;
-  min-height: 48px;
-  border-radius: 12px;
-  font-size: 0.95rem;
+  min-height: 44px;
+  border-radius: var(--hero-radius);
+  font-size: 0.92rem;
   font-weight: 650;
-  background: #3D4832;
-  border-color: #3D4832;
+  background: var(--hero-olive-deep);
+  border-color: var(--hero-olive-deep);
   color: #fff;
   box-shadow: none;
   transition: background 0.18s ease, box-shadow 0.18s ease;
@@ -902,9 +894,9 @@ body.hp-v3 .hp-search-cta {
 
 body.hp-v3 .hp-search-cta:hover,
 body.hp-v3 .hp-search-cta:focus-visible {
-  background: #2f3626;
-  border-color: #2f3626;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+  background: #1f2619;
+  border-color: #1f2619;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
 }
 
 body.hp-v3 .hp-search-cta .hp-cta-arrow {
@@ -993,20 +985,28 @@ body.hp-v3 .hp-hero-cat--meer {
 
 body.hp-v3 .hp-hero-trust {
   list-style: none;
-  margin: 0.85rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem 0.55rem;
+  align-items: center;
 }
 
 body.hp-v3 .hp-hero-trust li {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.7rem;
+  justify-content: flex-start;
+  gap: 0.32rem;
+  min-width: 0;
+  font-size: 0.68rem;
   font-weight: 500;
+  line-height: 1.25;
   color: rgba(255, 255, 255, 0.92);
+}
+
+body.hp-v3 .hp-hero-trust li span {
+  min-width: 0;
 }
 
 body.hp-v3 .hp-hero-trust svg {
@@ -1107,9 +1107,14 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 }
 
 @media (min-width: 960px) {
+  body.hp-v3 .hp-hero {
+    min-height: 88svh;
+    min-height: 88dvh;
+  }
+
   body.hp-v3 .hp-hero > .hp-container {
-    padding-top: 5.5rem;
-    padding-bottom: 2.5rem;
+    padding-top: 5.25rem;
+    padding-bottom: 1.75rem;
   }
 
   body.hp-v3 .hp-hero-shell {
@@ -1119,10 +1124,19 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 
   body.hp-v3 .hp-hero-copy {
     max-width: 420px;
+    padding-top: 1.1rem;
   }
 
   body.hp-v3 .hp-hero h1 {
-    font-size: 3rem;
+    font-size: 3.15rem;
+  }
+
+  body.hp-v3 .hp-hero-trust {
+    gap: 0.55rem 1rem;
+  }
+
+  body.hp-v3 .hp-hero-trust li {
+    font-size: 0.74rem;
   }
 
   body.hp-v3 .hp-hero-photo img {
@@ -1213,9 +1227,16 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
     display: none;
   }
 
+  body.hp-v3 .hp-hero {
+    min-height: 84svh;
+    min-height: 84dvh;
+  }
+
   body.hp-v3 .hp-hero > .hp-container {
     padding-left: 1.1rem;
     padding-right: 1.1rem;
+    padding-top: 3.85rem;
+    padding-bottom: 1rem;
   }
 
   body.hp-v3 .hp-hero-eyebrow,
