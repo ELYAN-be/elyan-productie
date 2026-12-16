@@ -307,13 +307,12 @@
   function ratingHtml(card) {
     var r = card.demoRating;
     if (!(r && r.rating != null && r.count != null)) return '';
-    var n = Number(r.count);
-    var reviewLabel = n === 1 ? '1 beoordeling' : esc(String(r.count)) + ' beoordelingen';
+    var countLabel = esc(String(r.count));
     return (
-      '<span class="vk-rating" title="' + esc(String(r.count)) + ' reviews">' +
+      '<span class="vk-rating" title="' + countLabel + ' beoordelingen">' +
         '<svg class="vk-star" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 15.6 7.2 18.1l.9-5.4L4.2 8.9l5.4-.8L12 3.2z"/></svg>' +
         '<strong>' + esc(String(r.rating).replace('.', ',')) + '</strong>' +
-        '<span class="vk-rating-n">' + reviewLabel + '</span>' +
+        '<span class="vk-rating-n">(' + countLabel + ')</span>' +
       '</span>'
     );
   }
@@ -329,10 +328,12 @@
   }
 
   function featuresHtml(features, trade) {
-    var list = (features || []).slice(0, 3).filter(Boolean);
     var parts = [];
     if (trade) parts.push(esc(trade));
-    list.forEach(function (f) { parts.push(esc(f)); });
+    (features || []).filter(Boolean).forEach(function (f) {
+      parts.push(esc(f));
+    });
+    parts = parts.slice(0, 3);
     if (!parts.length) return '';
     return (
       '<p class="vk-specs" aria-label="Specialisaties">' +

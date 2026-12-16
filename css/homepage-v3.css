@@ -494,7 +494,8 @@ body.hp-v3 .hp-hero > .hp-container {
   justify-content: center;
   width: 100%;
   padding-top: 4.25rem;
-  padding-bottom: 1.75rem;
+  /* Trim dead space under trust without shifting title/search (owner refine) */
+  padding-bottom: 0.85rem;
   box-sizing: border-box;
 }
 
@@ -1003,7 +1004,7 @@ body.hp-v3 .hp-hero-cat--meer {
 
 body.hp-v3 .hp-hero-trust {
   list-style: none;
-  margin: 0.95rem 0 0;
+  margin: 0.75rem 0 0;
   padding: 0;
   display: flex;
   align-items: center;
@@ -1116,7 +1117,7 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 @media (min-width: 960px) {
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
-    padding-bottom: 2.5rem;
+    padding-bottom: 1.35rem;
   }
 
   body.hp-v3 .hp-hero-shell {
