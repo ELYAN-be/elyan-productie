@@ -2045,7 +2045,6 @@
       ? '<div class="vbd-logo-tile"><img src="' + esc(logoUrl) + '" alt=""></div>'
       : '<div class="vbd-logo-tile" aria-hidden="true"><svg class="icon"><use href="#i-logo"></use></svg></div>';
     var placeOnly = (p.location && p.location.gemeente) || '';
-    var metaHtml = profileMetaHtml(p);
     var trustRowHtml = profileTrustHtml(p, placeOnly);
     var leadHtml = profileLeadHtml(p);
 
@@ -2079,7 +2078,6 @@
           '</div>' +
         '</header>' +
         mosaicHtml(imgs) +
-        metaHtml +
         leadHtml +
         '<div class="vbd-cta-row" id="vbdCtaRow">' +
           '<button type="button" class="vbd-cta-primary" id="startQuoteTop">Contacteer vakbedrijf →</button>' +

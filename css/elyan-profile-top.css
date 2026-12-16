@@ -608,23 +608,10 @@ body.vbd-profile-v12 .vbd-bookblock-top .vbd-bookblock-note {
   line-height: 1.4;
 }
 
-/* Meta — under photos (price + experience) */
+/* Meta panel removed from profile top */
 body.vbd-profile-v12 .vbd-meta {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.2fr) minmax(0, 0.95fr);
-  align-items: start;
-  column-gap: 0;
-  margin: 0 0 0.65rem;
-  padding: 0;
-  border: 1px solid #DEDFD9;
-  border-radius: 9px !important;
-  background: #F7F7F5;
-  overflow: hidden;
+  display: none !important;
 }
-body.vbd-profile-v12 .vbd-meta.is-split-2 {
-  grid-template-columns: 1fr 1fr;
-}
-body.vbd-profile-v12 .vbd-meta[hidden] { display: none !important; }
 body.vbd-profile-v12 .vbd-meta-cell {
   min-width: 0;
   padding: 0.7rem 0.65rem;
