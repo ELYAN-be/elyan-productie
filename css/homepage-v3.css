@@ -478,9 +478,9 @@ body.hp-v3 .hp-hero {
   overflow: clip;
   background: #2a2c28;
   color: #fff;
-  /* Shortened so the next section peeks into the first viewport */
-  min-height: 88svh;
-  min-height: 88dvh;
+  /* Full-viewport photo plane like the original dark hero */
+  min-height: 100svh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
@@ -491,10 +491,10 @@ body.hp-v3 .hp-hero > .hp-container {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: center;
   width: 100%;
-  padding-top: 4.1rem;
-  padding-bottom: 1.25rem;
+  padding-top: 4.25rem;
+  padding-bottom: 1.75rem;
   box-sizing: border-box;
 }
 
@@ -537,7 +537,7 @@ body.hp-v3 .hp-hero-photo img {
   object-position: 55% 40%;
   transform: none;
   opacity: 1;
-  filter: brightness(1.06) contrast(0.98);
+  filter: none;
 }
 
 body.hp-v3 .hp-hero-photo::after {
@@ -549,11 +549,11 @@ body.hp-v3 .hp-hero-photo::after {
   background:
     linear-gradient(
       180deg,
-      rgba(20, 22, 18, 0.32) 0%,
-      rgba(20, 22, 18, 0.16) 28%,
-      rgba(20, 22, 18, 0.1) 55%,
-      rgba(18, 18, 16, 0.14) 78%,
-      rgba(14, 14, 12, 0.2) 100%
+      rgba(20, 22, 18, 0.38) 0%,
+      rgba(20, 22, 18, 0.22) 22%,
+      rgba(20, 22, 18, 0.18) 48%,
+      rgba(18, 18, 16, 0.32) 78%,
+      rgba(14, 14, 12, 0.48) 100%
     );
 }
 
@@ -571,8 +571,8 @@ body.hp-v3 .hp-hero-copy {
   max-width: 28rem;
   order: 1;
   width: 100%;
-  /* ~30px higher than the previous centered block */
-  padding-top: 0.55rem;
+  /* Keep H1 at the same vertical start as when the eyebrow capsule was present */
+  padding-top: 2.4rem;
 }
 
 body.hp-v3 .hp-hero h1 {
@@ -598,17 +598,17 @@ body.hp-v3 .hp-hero h1 .hp-h1-accent {
 body.hp-v3 .hp-hero h1 .hp-h1-accent::after {
   content: '';
   position: absolute;
-  left: 0.04em;
-  right: 0.1em;
-  bottom: -0.16em;
-  height: 0.32em;
+  left: 0.02em;
+  right: 0.06em;
+  bottom: -0.22em;
+  height: 0.45em;
   border: 0;
   border-radius: 0;
   background: transparent
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' fill='none' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 28 11.2, 52 12.4, 72 9.1 C 92 5.8, 106 4.2, 118 6.4' stroke='%239aaa7a' stroke-width='1.55' stroke-linecap='round'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' fill='none' preserveAspectRatio='none'%3E%3Cpath d='M2 5.2 C 28 11.2, 52 12.4, 72 9.1 C 92 5.8, 106 4.2, 118 6.4' stroke='%239aaa7a' stroke-width='2.35' stroke-linecap='round'/%3E%3C/svg%3E")
     no-repeat center / 100% 100%;
   transform: none;
-  opacity: 0.58;
+  opacity: 0.95;
   pointer-events: none;
 }
 
@@ -1110,14 +1110,9 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 }
 
 @media (min-width: 960px) {
-  body.hp-v3 .hp-hero {
-    min-height: 90svh;
-    min-height: 90dvh;
-  }
-
   body.hp-v3 .hp-hero > .hp-container {
-    padding-top: 5.15rem;
-    padding-bottom: 1.75rem;
+    padding-top: 5.5rem;
+    padding-bottom: 2.5rem;
   }
 
   body.hp-v3 .hp-hero-shell {
@@ -1221,16 +1216,9 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
     display: none;
   }
 
-  body.hp-v3 .hp-hero {
-    min-height: 86svh;
-    min-height: 86dvh;
-  }
-
   body.hp-v3 .hp-hero > .hp-container {
     padding-left: 1.1rem;
     padding-right: 1.1rem;
-    padding-top: 3.85rem;
-    padding-bottom: 1rem;
   }
 
   body.hp-v3 .hp-hero-eyebrow,
