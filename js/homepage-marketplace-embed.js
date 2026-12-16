@@ -230,13 +230,23 @@
     return list.indexOf(slug) >= 0;
   }
 
+  /** Alleen bij echte geverifieerde vakbedrijven — nooit fictief op voorbeeldkaarten. */
+  function isVerifiedFlag(def) {
+    if (!def || def.illustrative || def.isSample) return false;
+    var path = String(def.profilePath || '');
+    if (path.indexOf('vakbedrijf-demo') >= 0) return false;
+    if (def.verified === true || def.isVerified === true) return true;
+    var status = String(def.verificationStatus || def.verifyStatus || '').toLowerCase();
+    return status === 'verified' || status === 'geverifieerd';
+  }
+
   function verifiedBadgeHtml(verified) {
     if (!verified) return '';
     return (
-      '<span class="vk-verified" title="Geverifieerd" aria-label="Geverifieerd">' +
+      '<span class="vk-verified" title="Geverifieerd vakbedrijf" aria-label="Geverifieerd">' +
         '<svg viewBox="0 0 24 24" aria-hidden="true">' +
           '<path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>' +
-          '<path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
         '</svg>' +
       '</span>'
     );
@@ -318,7 +328,7 @@
         visitLabel: def.visitLabel,
         topChoice: !!def.topChoice,
         featured: !!def.featured,
-        verified: !!def.verified,
+        verified: isVerifiedFlag(def),
         demoRating: def.demoRating || null,
         gallery: def.gallery || [],
         features: featuresFor(def),

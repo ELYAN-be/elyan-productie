@@ -518,8 +518,8 @@
 #vakbedrijven-bij-elyan .vk-name {
   grid-area: name;
   display: flex;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 5px;
   margin: 0;
   min-width: 0;
   font-family: Inter, system-ui, sans-serif;
@@ -539,16 +539,21 @@
   overflow: hidden;
 }
 
+/* Subtiel verificatie-icoon — alleen bij echte geverifieerde vakbedrijven */
 #vakbedrijven-bij-elyan .vk-verified {
   display: inline-flex;
-  width: 15px;
-  height: 15px;
-  color: #3D4832;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-top: 0.22em;
+  color: #4f5c38;
   flex: 0 0 auto;
+  opacity: 0.92;
 }
 #vakbedrijven-bij-elyan .vk-verified svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   display: block;
 }
 

@@ -93,6 +93,12 @@ assert.ok(js.indexOf('vk-card-hit') >= 0, 'card hit markup');
 assert.ok(js.indexOf('vk-deal-price') >= 0, 'price markup');
 assert.ok(js.indexOf('slice(0, 3)') >= 0, 'max three specialties');
 assert.ok(js.indexOf('verifiedBadgeHtml(card.verified)') >= 0, 'verify only when flagged');
+assert.ok(js.indexOf('isVerifiedFlag') >= 0, 'real verified firms only');
+assert.ok(css.indexOf('.vk-verified') >= 0, 'verified icon styles');
+assert.ok(
+  /illustrative[\s\S]*isSample[\s\S]*return false/.test(js) || js.indexOf('def.illustrative || def.isSample') >= 0,
+  'no fictional verify on demo cards'
+);
 assert.ok(js.indexOf('bindListNav') >= 0, 'list carousel nav helper');
 assert.ok(js.indexOf('availInfo') >= 0, 'availability always resolved');
 assert.ok(js.indexOf("tone: 'muted'") >= 0, 'grey availability tone');
