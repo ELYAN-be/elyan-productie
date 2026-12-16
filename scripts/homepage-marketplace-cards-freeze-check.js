@@ -28,7 +28,9 @@ assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked')
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
 assert.ok(css.indexOf('--hp-mp-section: #F7F7F4') >= 0, 'warm off-white section surface');
-assert.ok(css.indexOf('#vakbedrijven-bij-elyan::before') >= 0, 'soft hero → section handoff');
+assert.ok(html.indexOf('hpHeroBottomCurve') >= 0, 'hero bottom curve clipPath');
+assert.ok(!/#vakbedrijven-bij-elyan::before\s*\{[\s\S]*?linear-gradient/.test(css), 'no gradient handoff strip');
+assert.ok(css.indexOf('hp-mp-curve-overlap') >= 0, 'section tucks under hero curve');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');
 assert.ok(css.indexOf('border-radius: 14px') >= 0, 'card radius 12–16px band');
 assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card border');

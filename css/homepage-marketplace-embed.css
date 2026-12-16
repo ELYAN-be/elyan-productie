@@ -18,8 +18,10 @@
   isolation: isolate;
   background: var(--hp-mp-section);
   color: var(--hp-mp-text);
-  margin-top: -2px;
-  padding-top: clamp(1.15rem, 3vw, 1.85rem);
+  /* Sit under the hero curve cutouts (~9.5% of hero height) */
+  --hp-mp-curve-overlap: clamp(3rem, 9.5vh, 5.5rem);
+  margin-top: calc(-1 * var(--hp-mp-curve-overlap));
+  padding-top: clamp(1.35rem, 3.5vw, 2rem);
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
   border: 0;
   box-shadow: none;
@@ -31,25 +33,6 @@
   #vakbedrijven-bij-elyan.is-mp-demo {
     --hp-mp-gutter: 1.75rem;
   }
-}
-
-/* Soft bridge from dark hero into warm off-white */
-#vakbedrijven-bij-elyan::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: clamp(3.25rem, 9vw, 5rem);
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 20, 16, 0.28) 0%,
-    rgba(18, 20, 16, 0.1) 40%,
-    rgba(247, 247, 244, 0.92) 78%,
-    #F7F7F4 100%
-  );
 }
 
 #vakbedrijven-bij-elyan > .hp-container {
