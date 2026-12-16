@@ -196,10 +196,10 @@
   max-width: none;
   margin: 0 calc(var(--hp-mp-gutter) * -1) 0 0;
   /* Generous room: overflow-x:auto otherwise clips left + top of the glow */
-  padding: 2rem 0 2.1rem 2rem;
+  padding: 2rem 0 2.1rem 2.75rem;
   padding-inline-end: 0;
   box-sizing: border-box;
-  overflow-clip-margin: 2.5rem;
+  overflow-clip-margin: 3rem;
 }
 
 /* End spacer only — keeps last card reachable without a visible right gutter at rest */
@@ -857,8 +857,8 @@
     max-width: none;
     margin: 0;
     /* Same glow room on desktop grid — left + top must stay unclipped */
-    padding: 2rem 0.35rem 2.1rem 2rem;
-    overflow-clip-margin: 2.5rem;
+    padding: 2rem 0.35rem 2.1rem 2.75rem;
+    overflow-clip-margin: 3rem;
     align-items: stretch;
   }
 

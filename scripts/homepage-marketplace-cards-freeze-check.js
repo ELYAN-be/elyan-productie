@@ -83,7 +83,7 @@ assert.ok(
     css.indexOf('rgba(61, 72, 50, 0.48)') >= 0,
   'olijfgroene left glow behind profiles'
 );
-assert.ok(css.indexOf('padding: 2rem 0 2.1rem 2rem') >= 0, 'carousel room so left/top glow is not clipped');
+assert.ok(css.indexOf('padding: 2rem 0 2.1rem 2.75rem') >= 0, 'carousel room so left/top glow is not clipped');
 assert.ok(css.indexOf('.vk-card::before') >= 0, 'soft left glow fade pseudo');
 assert.ok(css.indexOf('0 0 40px rgba(61, 72, 50') < 0, 'no surround olive glow');
 assert.ok(css.indexOf('grid-template-columns: 34%') < 0, 'no 34/66 media split');
