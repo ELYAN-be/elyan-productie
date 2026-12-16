@@ -525,9 +525,25 @@ body.hp-v3 .hp-hero-photo {
   aspect-ratio: auto;
   width: 100%;
   height: 100%;
-  /* Solid photo edge — no cream dissolve / no fog mask */
-  -webkit-mask-image: none;
-  mask-image: none;
+  /* Soft clean dissolve into warm #F3F1EC — no muddy haze */
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.88) 82%,
+    rgba(0, 0, 0, 0.45) 91%,
+    rgba(0, 0, 0, 0.12) 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0.88) 82%,
+    rgba(0, 0, 0, 0.45) 91%,
+    rgba(0, 0, 0, 0.12) 97%,
+    transparent 100%
+  );
 }
 
 body.hp-v3 .hp-hero-photo picture,
@@ -556,22 +572,35 @@ body.hp-v3 .hp-hero-photo::after {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  /* Readability + a short dark footing so the warm section meets the photo cleanly */
+  /* Keep mid-hero readable; clear before the soft dissolve */
   background:
     linear-gradient(
       180deg,
       rgba(28, 26, 22, 0.26) 0%,
-      rgba(32, 30, 24, 0.12) 28%,
-      rgba(30, 28, 22, 0.08) 55%,
-      rgba(22, 20, 16, 0.18) 82%,
-      rgba(18, 16, 14, 0.42) 100%
+      rgba(32, 30, 24, 0.12) 26%,
+      rgba(30, 28, 22, 0.08) 52%,
+      rgba(24, 22, 18, 0.06) 70%,
+      rgba(20, 18, 15, 0.02) 85%,
+      transparent 100%
     );
 }
 
-/* No cream lip — architectural hard join into warm #F3F1EC */
+/* Soft tip into warm neutral — completes the dissolve cleanly */
 body.hp-v3 .hp-hero-stage::after {
-  content: none;
-  display: none;
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: clamp(1.25rem, 3.5vw, 1.75rem);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(243, 241, 236, 0) 0%,
+    rgba(243, 241, 236, 0.35) 55%,
+    #F3F1EC 100%
+  );
 }
 
 /* Marketplace warm neutral */
@@ -1143,6 +1172,30 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
     padding-bottom: 14px;
   }
 
+  body.hp-v3 .hp-hero-photo {
+    -webkit-mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 70%,
+      rgba(0, 0, 0, 0.85) 80%,
+      rgba(0, 0, 0, 0.4) 90%,
+      rgba(0, 0, 0, 0.1) 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      180deg,
+      #000 0%,
+      #000 70%,
+      rgba(0, 0, 0, 0.85) 80%,
+      rgba(0, 0, 0, 0.4) 90%,
+      rgba(0, 0, 0, 0.1) 96%,
+      transparent 100%
+    );
+  }
+
+  body.hp-v3 .hp-hero-stage::after {
+    height: 1.25rem;
+  }
 }
 
 @media (min-width: 960px) {
@@ -1154,6 +1207,10 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
     padding-bottom: 16px;
+  }
+
+  body.hp-v3 .hp-hero-stage::after {
+    height: 1.5rem;
   }
 
   body.hp-v3 .hp-hero-shell {
