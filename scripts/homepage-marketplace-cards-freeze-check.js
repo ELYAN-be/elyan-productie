@@ -62,14 +62,16 @@ assert.ok(css.indexOf('.vk-rating-main') >= 0, 'rating main cluster');
 assert.ok(css.indexOf('.vk-specs') >= 0, 'middot specialties');
 assert.ok(css.indexOf('-webkit-line-clamp: 2') >= 0, 'specialties wrap to two lines');
 assert.ok(css.indexOf('width: 44px') >= 0 && css.indexOf('height: 44px') >= 0, 'fav 44px hit target');
-assert.ok(css.indexOf('rgba(108, 124, 59, 0.11)') >= 0, 'light olive price badge');
-assert.ok(css.indexOf('color: #4f5c38') >= 0, 'olive Richtprijs label on badge');
+assert.ok(css.indexOf('.vk-deal-main') >= 0, 'editorial price main row');
+assert.ok(css.indexOf('.vk-deal-unit') >= 0, 'optional price unit');
+assert.ok(css.indexOf('rgba(108, 124, 59, 0.11)') < 0, 'no olive price badge fill');
 assert.ok(css.indexOf('.vk-avail') >= 0, 'subtle availability');
 assert.ok(css.indexOf('.vk-body-foot') >= 0, 'price + profile foot');
 assert.ok(css.indexOf('.vk-deal-price') >= 0, 'price range');
 assert.ok(css.indexOf('.vk-profile-link') >= 0, 'Bekijk profiel link');
 assert.ok(css.indexOf('color: #3D4832') >= 0, 'olive profile link');
 assert.ok(css.indexOf('border-top: 1px solid var(--hp-mp-line)') >= 0, 'foot hairline');
+assert.ok(js.indexOf('vk-deal-main') >= 0, 'price main markup');
 
 /* Mobile: no list/photo nav clutter; desktop photo nav present */
 assert.ok(/#vakbedrijven-bij-elyan \.vk-media-nav\s*\{[\s\S]*?display:\s*none/.test(css), 'photo nav hidden by default (mobile)');
