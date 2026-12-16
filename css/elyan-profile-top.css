@@ -533,3 +533,110 @@ body.page-vakmannen.vbd-profile-v12 .lab-wrap.vk-pro-body {
 body.page-vakmannen.vbd-profile-v12 .vk-pro-hero {
   display: none !important;
 }
+
+/* Beat vakbedrijf-demo.css nuclear "*: 15px !important" for profile top */
+body.page-vbd.vbd-profile-v12 .vbd-cat {
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #414B36 !important;
+  line-height: 1.2 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-title,
+body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.12 !important;
+  color: #222420 !important;
+}
+@media (min-width: 390px) {
+  body.page-vbd.vbd-profile-v12 .vbd-title,
+  body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
+    font-size: 26px !important;
+  }
+}
+@media (min-width: 600px) {
+  body.page-vbd.vbd-profile-v12 .vbd-title,
+  body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
+    font-size: 28px !important;
+  }
+}
+body.page-vbd.vbd-profile-v12 .vbd-place,
+body.page-vbd.vbd-profile-v12 .vbd-place span {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #656565 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-place svg {
+  color: #414B36 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-back {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #222420 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-trust-item,
+body.page-vbd.vbd-profile-v12 .vbd-trust-item span,
+body.page-vbd.vbd-profile-v12 .vbd-trust-item strong {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: #222420 !important;
+  line-height: 1.25 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-trust-item strong {
+  font-weight: 700 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-trust-sep {
+  margin: 0 0.1rem;
+  color: #9a9c92 !important;
+  font-weight: 400 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-gallery-label,
+body.page-vbd.vbd-profile-v12 .vbd-gallery-all-link {
+  font-size: 13px !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-gallery-all-link {
+  font-weight: 600 !important;
+  color: #414B36 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-subnav a,
+body.page-vbd.vbd-profile-v12 .lab-subnav.vbd-subnav a {
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #8a8c84 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-subnav a.is-on,
+body.page-vbd.vbd-profile-v12 .lab-subnav.vbd-subnav a.is-on {
+  background: transparent !important;
+  color: #414B36 !important;
+  font-weight: 600 !important;
+  border-bottom: 2px solid #414B36 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-title .vbd-trust-mark {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+}
+body.page-vakmannen.vbd-profile-v12 .vbd-title {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+}
+body.page-vakmannen.vbd-profile-v12 .vbd-cat {
+  font-size: 11.5px !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #414B36 !important;
+}
+body.page-vakmannen.vbd-profile-v12 .lab-subnav.vbd-subnav a.is-on {
+  border-bottom: 2px solid #414B36 !important;
+  background: transparent !important;
+  color: #414B36 !important;
+}

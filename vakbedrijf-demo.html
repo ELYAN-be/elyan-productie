@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-2">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-3">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -118,7 +118,7 @@
     </div>
   </header>
 
-  <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
+  <div class="vbd-trust-row" id="vbdTrustRow" data-rating="4,9" data-review-count="31" hidden></div>
 
   <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
     <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
@@ -2882,12 +2882,21 @@
     var parts = [];
     var rating = reviewPack && reviewPack.rating != null ? String(reviewPack.rating).trim() : '';
     var count = reviewPack && reviewPack.count != null ? Number(reviewPack.count) : NaN;
+    if ((!rating || !isFinite(count) || count <= 0) && row) {
+      var attrRating = row.getAttribute('data-rating');
+      var attrCount = parseInt(row.getAttribute('data-review-count') || '', 10);
+      if (attrRating && isFinite(attrCount) && attrCount > 0) {
+        rating = attrRating;
+        count = attrCount;
+      }
+    }
     if (rating && isFinite(count) && count > 0) {
-      var ratingLabel = rating.replace('.', ',');
+      var ratingLabel = String(rating).replace('.', ',');
       parts.push(
         '<a class="vbd-trust-item vbd-trust-rating" href="#vbdReviews">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
           '<strong>' + esc(ratingLabel) + '</strong>' +
+          '<span class="vbd-trust-sep" aria-hidden="true">·</span>' +
           '<span>' + esc(String(count)) + (count === 1 ? ' review' : ' reviews') + '</span>' +
         '</a>'
       );

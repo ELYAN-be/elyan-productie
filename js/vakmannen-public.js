@@ -1960,6 +1960,7 @@
         '<a class="vbd-trust-item vbd-trust-rating" href="#lab-reviews">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
           '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
+          '<span class="vbd-trust-sep" aria-hidden="true">·</span>' +
           '<span>' + esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + '</span>' +
         '</a>'
       );
