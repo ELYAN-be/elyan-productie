@@ -33,7 +33,7 @@ assert.ok(css.indexOf('.hp-mp-curve-top') < 0, 'no curve top styles');
 assert.ok(css.indexOf('hp-mp-curve-h') < 0, 'no curve height token');
 assert.ok(html.indexOf('hp-mp-lead') >= 0, 'section lead under title');
 assert.ok(html.indexOf('Vind een vakbedrijf voor jouw renovatie.') >= 0, 'frozen section lead copy');
-assert.ok(css.indexOf('padding-top: 30px') >= 0, '28–32px band above title');
+assert.ok(css.indexOf('padding-top: 28px') >= 0, 'tight band above title after hero fade');
 assert.ok(!/#vakbedrijven-bij-elyan::before\s*\{[\s\S]*?linear-gradient/.test(css), 'no gradient handoff strip');
 assert.ok(css.indexOf('clip-path: url(#hpHeroBottomCurve)') < 0, 'no hero clip that squares off on scroll');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');

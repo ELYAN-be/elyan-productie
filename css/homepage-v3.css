@@ -498,8 +498,8 @@ body.hp-v3 .hp-hero > .hp-container {
   justify-content: center;
   width: 100%;
   padding-top: 4.25rem;
-  /* Owner: 28–36px between trust line and hero end */
-  padding-bottom: 32px;
+  /* Short handoff under trust — fade lives on the photo plane */
+  padding-bottom: 28px;
   box-sizing: border-box;
 }
 
@@ -551,16 +551,37 @@ body.hp-v3 .hp-hero-photo::after {
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  /* Soften only at the bottom so the handoff fade can meet #F7F7F3 cleanly */
   background:
     linear-gradient(
       180deg,
       rgba(28, 26, 22, 0.26) 0%,
       rgba(32, 30, 24, 0.12) 26%,
       rgba(30, 28, 22, 0.08) 52%,
-      rgba(24, 22, 18, 0.14) 76%,
-      rgba(20, 18, 15, 0.28) 92%,
-      rgba(18, 20, 16, 0.55) 100%
+      rgba(24, 22, 18, 0.12) 72%,
+      rgba(22, 20, 16, 0.16) 88%,
+      rgba(20, 18, 15, 0.1) 100%
     );
+}
+
+/* Short refined fade: photo → marketplace surface (no hard edge / no haze) */
+body.hp-v3 .hp-hero-stage::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  height: clamp(3.5rem, 9vw, 5.25rem);
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(247, 247, 243, 0) 0%,
+    rgba(247, 247, 243, 0.06) 28%,
+    rgba(247, 247, 243, 0.28) 58%,
+    rgba(247, 247, 243, 0.68) 82%,
+    #F7F7F3 100%
+  );
 }
 
 /* Marketplace warm off-white; soft bridge from dark hero lives in embed CSS */
@@ -1008,7 +1029,7 @@ body.hp-v3 .hp-hero-cat--meer {
 
 body.hp-v3 .hp-hero-trust {
   list-style: none;
-  margin: 0.75rem 0 0;
+  margin: 0.55rem 0 0;
   padding: 0;
   display: flex;
   align-items: center;
@@ -1017,7 +1038,8 @@ body.hp-v3 .hp-hero-trust {
   font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 2px rgba(18, 16, 12, 0.35);
   text-align: center;
 }
 
@@ -1128,14 +1150,22 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   body.hp-v3 .hp-hero > .hp-container {
     justify-content: flex-start;
     padding-top: 4.75rem;
-    padding-bottom: 30px;
+    padding-bottom: 26px;
+  }
+
+  body.hp-v3 .hp-hero-stage::after {
+    height: clamp(3.25rem, 14vw, 4.5rem);
   }
 }
 
 @media (min-width: 960px) {
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
-    padding-bottom: 34px;
+    padding-bottom: 28px;
+  }
+
+  body.hp-v3 .hp-hero-stage::after {
+    height: clamp(4rem, 7vw, 5.25rem);
   }
 
   body.hp-v3 .hp-hero-shell {

@@ -20,8 +20,8 @@
   background: var(--hp-mp-section);
   color: var(--hp-mp-text);
   margin-top: 0;
-  /* 28–32px above section title */
-  padding-top: 30px;
+  /* Tight join under hero fade — still ~26–30px above title */
+  padding-top: 28px;
   padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
   border: 0;
   box-shadow: none;
@@ -115,7 +115,7 @@
 
 @media (max-width: 719px) {
   #vakbedrijven-bij-elyan {
-    padding-top: 28px;
+    padding-top: 26px;
   }
 
   #vakbedrijven-bij-elyan .hp-featured-head {
