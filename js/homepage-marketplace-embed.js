@@ -402,15 +402,32 @@
   var PRICE_BASIS =
     'Richtprijs ter indicatie, geen gegarandeerde eindprijs. Kan verschillen naargelang btw-regime, materialen en werkzaamheden.';
 
+  function splitPriceDisplay(raw) {
+    var text = String(raw || '').trim();
+    var match = text.match(/^(.*?)(\s*\/\s*(?:m²|m2|uur|u|dag|stuk|beurt).*)$/i);
+    if (match && match[1].trim()) {
+      return { amount: match[1].trim(), unit: match[2].replace(/^\s+/, '') };
+    }
+    return { amount: text, unit: '' };
+  }
+
   function priceHtml(card) {
     var raw = String(card.priceLine || '').trim();
     var isAsk = !raw || /^op\s+aanvraag$/i.test(raw) || /^prijs\s+op\s+aanvraag$/i.test(raw);
-    var display = isAsk ? 'Prijs op aanvraag' : raw;
     var label = card.priceLabel || 'Richtprijs';
+    var parts = isAsk
+      ? { amount: 'Prijs op aanvraag', unit: '' }
+      : splitPriceDisplay(raw);
+    var unitHtml = parts.unit
+      ? '<span class="vk-deal-unit">' + esc(parts.unit) + '</span>'
+      : '';
     return (
       '<div class="vk-deal' + (isAsk ? ' is-ask' : '') + '" title="' + esc(PRICE_BASIS) + '">' +
         '<span class="vk-deal-label">' + esc(label) + '</span>' +
-        '<span class="vk-deal-price">' + esc(display) + '</span>' +
+        '<span class="vk-deal-price">' +
+          '<span class="vk-deal-amount">' + esc(parts.amount) + '</span>' +
+          unitHtml +
+        '</span>' +
         '<span class="vk-sr-only">' + esc(PRICE_BASIS) + '</span>' +
       '</div>'
     );
