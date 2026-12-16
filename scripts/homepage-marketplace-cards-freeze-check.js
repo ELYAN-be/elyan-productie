@@ -16,8 +16,13 @@ var css = fs.readFileSync(path.join(ROOT, 'css/homepage-marketplace-embed.css'),
 var js = fs.readFileSync(path.join(ROOT, 'js/homepage-marketplace-embed.js'), 'utf8');
 
 assert.ok(html.indexOf('id="vakbedrijven-bij-elyan"') >= 0, 'marketplace section present');
-assert.ok(html.indexOf('Ontdek vakbedrijven') >= 0, 'frozen section title');
-assert.ok(html.indexOf('Bekijk alle') >= 0 && html.indexOf('→') >= 0, 'Bekijk alle → text link');
+assert.ok(html.indexOf('Ontdek vakbedrijven.') >= 0, 'frozen section title');
+assert.ok(html.indexOf('Vind de juiste expertise') >= 0, 'section eyebrow');
+assert.ok(
+  html.indexOf('Vind de juiste specialisten voor jouw renovatie, van eerste idee tot realisatie.') >= 0,
+  'section lead'
+);
+assert.ok(html.indexOf('Bekijk alle vakbedrijven') >= 0 && html.indexOf('→') >= 0, 'Bekijk alle vakbedrijven → link');
 assert.ok(
   html.indexOf('Voorbeeldprofielen · Illustratieve bedrijfsgegevens') >= 0,
   'frozen compact demo note'
@@ -27,8 +32,11 @@ assert.ok(html.indexOf('homepage-marketplace-embed.css') >= 0, 'embed CSS linked
 assert.ok(html.indexOf('homepage-marketplace-embed.js') >= 0, 'embed JS linked');
 
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan .vk-card') >= 0, 'card CSS present');
-assert.ok(css.indexOf('--hp-mp-section: #F7F7F4') >= 0, 'warm off-white section surface');
+assert.ok(css.indexOf('--hp-mp-section: #F7F6F2') >= 0, 'warm off-white section surface');
 assert.ok(css.indexOf('#vakbedrijven-bij-elyan::before') >= 0, 'soft hero → section handoff');
+assert.ok(css.indexOf('.hp-mp-eyebrow') >= 0, 'section eyebrow styles');
+assert.ok(css.indexOf('.hp-mp-lead') >= 0, 'section lead styles');
+assert.ok(css.indexOf('font-weight: 500') >= 0, 'elegant section title weight');
 assert.ok(css.indexOf('aspect-ratio: 4 / 3') >= 0, '4:3 photo ratio');
 assert.ok(css.indexOf('border-radius: 14px') >= 0, 'card radius 12–16px band');
 assert.ok(css.indexOf('border: 1px solid var(--hp-mp-line)') >= 0, 'subtle card border');
