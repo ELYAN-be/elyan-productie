@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-3">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-4">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -107,8 +107,11 @@
       <p class="vbd-cat" data-vbd-category>Dakwerken</p>
       <h1 class="vbd-title">
         <span data-vbd-company>Noord Dakatelier</span>
-        <button type="button" class="vbd-trust-mark" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" aria-label="Bedrijfsgegevens gecontroleerd" hidden>
-          <span class="vbd-trust-check" aria-hidden="true"></span>
+        <button type="button" class="vbd-trust-mark vk-verified" id="vbdTrustOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="vbdTrustPop" aria-label="Bedrijfsgegevens gecontroleerd" title="Geverifieerd vakbedrijf" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>
+            <path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </button>
       </h1>
       <p class="vbd-place" data-vbd-place>
@@ -118,7 +121,7 @@
     </div>
   </header>
 
-  <div class="vbd-trust-row" id="vbdTrustRow" data-rating="4,9" data-review-count="31" hidden></div>
+  <div class="vbd-trust-row" id="vbdTrustRow" hidden></div>
 
   <section class="vbd-gallery" id="vbdPhotos" aria-label="Projectfoto's">
     <button type="button" class="vbd-gallery-main" id="vbdOpenGallery" aria-label="Bekijk alle foto's">
@@ -2882,21 +2885,18 @@
     var parts = [];
     var rating = reviewPack && reviewPack.rating != null ? String(reviewPack.rating).trim() : '';
     var count = reviewPack && reviewPack.count != null ? Number(reviewPack.count) : NaN;
-    if ((!rating || !isFinite(count) || count <= 0) && row) {
-      var attrRating = row.getAttribute('data-rating');
-      var attrCount = parseInt(row.getAttribute('data-review-count') || '', 10);
-      if (attrRating && isFinite(attrCount) && attrCount > 0) {
-        rating = attrRating;
-        count = attrCount;
-      }
-    }
-    if (rating && isFinite(count) && count > 0) {
+    if (rating) {
       var ratingLabel = String(rating).replace('.', ',');
       parts.push(
         '<a class="vbd-trust-item vbd-trust-rating" href="#vbdReviews">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
           '<strong>' + esc(ratingLabel) + '</strong>' +
-          '<span class="vbd-trust-sep" aria-hidden="true">·</span>' +
+        '</a>'
+      );
+    }
+    if (isFinite(count) && count > 0) {
+      parts.push(
+        '<a class="vbd-trust-item vbd-trust-reviews" href="#vbdReviews">' +
           '<span>' + esc(String(count)) + (count === 1 ? ' review' : ' reviews') + '</span>' +
         '</a>'
       );
@@ -2916,11 +2916,16 @@
       parts.push(
         '<span class="vbd-trust-item vbd-trust-years">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-cal"></use></svg>' +
-          '<span>' + esc(String(years)) + (years === 1 ? ' jaar ervaring' : ' jaar ervaring') + '</span>' +
+          '<span>' + esc(String(years)) + ' jaar ervaring</span>' +
         '</span>'
       );
     }
-    row.innerHTML = parts.join('');
+    var html = [];
+    parts.forEach(function (part, i) {
+      if (i) html.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
+      html.push(part);
+    });
+    row.innerHTML = html.join('');
     row.hidden = parts.length === 0;
   };
 

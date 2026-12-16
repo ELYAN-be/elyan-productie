@@ -1960,10 +1960,15 @@
         '<a class="vbd-trust-item vbd-trust-rating" href="#lab-reviews">' +
           '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
           '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
-          '<span class="vbd-trust-sep" aria-hidden="true">·</span>' +
-          '<span>' + esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + '</span>' +
         '</a>'
       );
+      if (g.count != null && Number(g.count) > 0) {
+        trustParts.push(
+          '<a class="vbd-trust-item vbd-trust-reviews" href="#lab-reviews">' +
+            '<span>' + esc(String(g.count)) + (Number(g.count) === 1 ? ' review' : ' reviews') + '</span>' +
+          '</a>'
+        );
+      }
     }
     if (verified) {
       trustParts.push(
@@ -1981,6 +1986,11 @@
         '</span>'
       );
     }
+    var trustHtml = [];
+    trustParts.forEach(function (part, i) {
+      if (i) trustHtml.push('<span class="vbd-trust-pipe" aria-hidden="true"></span>');
+      trustHtml.push(part);
+    });
     var logoTile = logoUrl
       ? '<div class="vbd-logo-tile"><img src="' + esc(logoUrl) + '" alt=""></div>'
       : '<div class="vbd-logo-tile" aria-hidden="true"><svg class="icon"><use href="#i-logo"></use></svg></div>';
@@ -2010,7 +2020,12 @@
             '<h1 class="vbd-title">' +
               esc(p.displayName || 'Vakbedrijf') +
               (verified
-                ? '<span class="vbd-trust-mark" aria-label="Geverifieerd bedrijf"></span>'
+                ? '<span class="vbd-trust-mark vk-verified" title="Geverifieerd vakbedrijf" aria-label="Geverifieerd">' +
+                    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+                      '<path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/>' +
+                      '<path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>' +
+                    '</svg>' +
+                  '</span>'
                 : '') +
             '</h1>' +
             (place
@@ -2020,7 +2035,7 @@
               : '') +
           '</div>' +
         '</header>' +
-        (trustParts.length ? '<div class="vbd-trust-row">' + trustParts.join('') + '</div>' : '') +
+        (trustParts.length ? '<div class="vbd-trust-row">' + trustHtml.join('') + '</div>' : '') +
         galleryHtml(p) +
         '<nav class="lab-subnav vbd-subnav" id="labSubnav" aria-label="Secties van dit profiel">' +
           '<a href="#lab-overview" class="is-on" aria-current="true">Overzicht</a>' +
