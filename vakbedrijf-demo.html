@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-84">
 <link rel="stylesheet" href="/css/vakbedrijf-demo.css?v=315">
-<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-27">
+<link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-28">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium">
 <a class="vbd-skip" href="#vbd-content">Ga naar inhoud</a>
@@ -3076,21 +3076,21 @@
       bar.innerHTML = '';
       return;
     }
-    var statusLabel = status || (statusOpen ? 'Beschikbaar' : '');
-    if (!statusLabel && start) statusLabel = 'Op aanvraag';
+    var statusLabel = status || (statusOpen ? 'Beschikbaar' : 'Op aanvraag');
     var tone = statusOpen ? 'is-open' : 'is-muted';
+    var dateLine = start || statusLabel;
+    var kicker = start ? 'Eerst beschikbaar' : 'Beschikbaarheid';
     bar.innerHTML =
-      '<div class="vbd-avail-bar-inner ' + tone + '">' +
-        '<span class="vbd-avail-bar-status">' +
-          '<span class="vbd-avail-bar-dot" aria-hidden="true"></span>' +
-          '<strong>' + esc(statusLabel) + '</strong>' +
+      '<div class="vbd-avail-card ' + tone + '">' +
+        '<span class="vbd-avail-card-ico" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>' +
         '</span>' +
-        (start
-          ? '<span class="vbd-avail-bar-sep" aria-hidden="true"></span>' +
-            '<span class="vbd-avail-bar-start">' +
-              '<span class="vbd-avail-bar-label">Eerst beschikbaar</span>' +
-              '<span class="vbd-avail-bar-date">' + esc(start) + '</span>' +
-            '</span>'
+        '<div class="vbd-avail-card-copy">' +
+          '<span class="vbd-avail-card-kicker">' + esc(kicker) + '</span>' +
+          '<strong class="vbd-avail-card-date">' + esc(dateLine) + '</strong>' +
+        '</div>' +
+        (status
+          ? '<span class="vbd-avail-card-pill">' + esc(statusLabel) + '</span>'
           : '') +
       '</div>';
     bar.hidden = false;

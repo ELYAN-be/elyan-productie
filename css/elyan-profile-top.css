@@ -470,80 +470,81 @@ body.vbd-profile-v12 .vbd-lead {
   overflow: hidden;
 }
 
-/* Availability bar — under photos, status strip (not a meta column) */
+/* Availability card — under photos, date-first (not a status strip) */
 body.vbd-profile-v12 .vbd-avail-bar {
-  margin: 0 0 0.65rem;
+  margin: 0 0 0.7rem;
 }
 body.vbd-profile-v12 .vbd-avail-bar[hidden] { display: none !important; }
-body.vbd-profile-v12 .vbd-avail-bar-inner {
+body.vbd-profile-v12 .vbd-avail-card {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  min-height: 44px;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid #DEDFD9;
-  border-radius: 9px !important;
-  background: #F7F7F5;
+  gap: 0.7rem;
+  min-height: 56px;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-radius: 10px !important;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #DEDFD9;
 }
-body.vbd-profile-v12 .vbd-avail-bar-inner.is-open {
-  border-color: rgba(57, 123, 64, 0.28);
-  background: rgba(57, 123, 64, 0.06);
-}
-body.vbd-profile-v12 .vbd-avail-bar-status {
+body.vbd-profile-v12 .vbd-avail-card-ico {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  color: #242522;
-  white-space: nowrap;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 9px !important;
+  background: #F0F1EC;
+  color: #414932;
 }
-body.vbd-profile-v12 .vbd-avail-bar-status strong {
-  font-size: 14px !important;
-  font-weight: 700 !important;
-  letter-spacing: -0.01em;
+body.vbd-profile-v12 .vbd-avail-card-ico svg {
+  width: 20px;
+  height: 20px;
 }
-body.vbd-profile-v12 .vbd-avail-bar-inner.is-open .vbd-avail-bar-status strong {
-  color: #397B40;
-}
-body.vbd-profile-v12 .vbd-avail-bar-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #9AA095;
-  flex: 0 0 7px;
-}
-body.vbd-profile-v12 .vbd-avail-bar-inner.is-open .vbd-avail-bar-dot {
-  background: #397B40;
-  box-shadow: 0 0 0 3px rgba(57, 123, 64, 0.16);
-}
-body.vbd-profile-v12 .vbd-avail-bar-sep {
-  width: 1px;
-  align-self: stretch;
-  min-height: 22px;
-  background: #DEDFD9;
-  flex: 0 0 1px;
-}
-body.vbd-profile-v12 .vbd-avail-bar-start {
+body.vbd-profile-v12 .vbd-avail-card-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.12rem;
   min-width: 0;
+  flex: 1 1 auto;
 }
-body.vbd-profile-v12 .vbd-avail-bar-label {
+body.vbd-profile-v12 .vbd-avail-card-kicker {
   color: #686A64;
   font-size: 11px !important;
   font-weight: 500 !important;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   line-height: 1.2;
 }
-body.vbd-profile-v12 .vbd-avail-bar-date {
+body.vbd-profile-v12 .vbd-avail-card-date {
   color: #242522;
-  font-size: 13.5px !important;
-  font-weight: 650 !important;
-  letter-spacing: -0.01em;
+  font-size: 16px !important;
+  font-weight: 750 !important;
+  letter-spacing: -0.02em;
   line-height: 1.2;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+body.vbd-profile-v12 .vbd-avail-card-pill {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px !important;
+  background: #ECEDE8;
+  color: #686A64;
+  font-size: 11px !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+body.vbd-profile-v12 .vbd-avail-card.is-open .vbd-avail-card-ico {
+  background: rgba(57, 123, 64, 0.1);
+  color: #397B40;
+}
+body.vbd-profile-v12 .vbd-avail-card.is-open .vbd-avail-card-pill {
+  background: rgba(57, 123, 64, 0.12);
+  color: #397B40;
 }
 
 /* Meta — under photos (price + experience) */
