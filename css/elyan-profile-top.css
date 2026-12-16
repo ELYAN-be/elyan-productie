@@ -49,7 +49,7 @@ body.vbd-profile-v12 .site-header {
   height: 56px;
   padding: 0 !important;
   background: #fff !important;
-  border-bottom: 1px solid #DEDFD9 !important;
+  border-bottom: none !important;
   border-radius: 0 !important;
   backdrop-filter: none;
   box-shadow: none !important;
@@ -97,19 +97,9 @@ body.vbd-profile-v12 .hp-mobile-nav {
 }
 body.vbd-profile-v12 .hp-mobile-nav a:not(.btn) { color: #242522; }
 
-/* ---- Breadcrumb ---- */
+/* ---- Breadcrumb (hidden — identity starts under header) ---- */
 body.vbd-profile-v12 .vbd-crumb {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  min-height: 34px;
-  padding: 0 var(--vbd-pad);
-  border-bottom: 1px solid #DEDFD9;
-  background: #F7F7F5;
-  color: #686A64;
-  font-size: 12.5px;
-  font-weight: 500;
-  line-height: 1.2;
+  display: none !important;
 }
 body.vbd-profile-v12 .vbd-crumb-back {
   display: inline-flex;
