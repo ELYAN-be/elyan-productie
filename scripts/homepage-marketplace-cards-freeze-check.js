@@ -76,7 +76,10 @@ assert.ok(/#vakbedrijven-bij-elyan \.vk-media-nav\s*\{[\s\S]*?display:\s*none/.t
 assert.ok(css.indexOf('@media (min-width: 768px)') >= 0, 'desktop breakpoint');
 
 /* Removed chrome */
-assert.ok(css.indexOf('box-shadow: -12px 0 16px') < 0, 'no left brand glow');
+assert.ok(
+  css.indexOf('box-shadow: -8px 0 18px -2px rgba(61, 72, 50, 0.38)') >= 0,
+  'left olive brand glow behind profiles'
+);
 assert.ok(css.indexOf('grid-template-columns: 34%') < 0, 'no 34/66 media split');
 assert.ok(css.indexOf('background: #3D4928') < 0, 'no dark olive CTA button');
 
