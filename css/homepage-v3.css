@@ -303,8 +303,7 @@ body.hp-v3 .hp-section-head--center {
 }
 
 body.hp-v3 .hp-section-head h2,
-body.hp-v3 .hp-insight-intro h2,
-body.hp-v3 .hp-pros-copy h2 {
+body.hp-v3 .hp-insight-intro h2 {
   font-family: var(--font-display);
   font-size: clamp(1.6rem, 2.6vw, 2.25rem);
   font-weight: 650;
@@ -2609,65 +2608,218 @@ body.hp-v3 .hp-how-clarify {
   }
 }
 
-/* ---- Voor vakbedrijven: soft cappuccino accent band ---- */
+/* ---- ELYAN Professionals (Voor vakbedrijven) — dark architectural panel ---- */
 body.hp-v3 .hp-pros-band {
-  background: var(--hp-warm-beige);
-  padding-top: clamp(2.6rem, 4.6vw, 3.3rem);
-  padding-bottom: clamp(2.6rem, 4.6vw, 3.3rem);
+  --hp-pros-bg: #282C23;
+  --hp-pros-text: #FFFFFF;
+  --hp-pros-accent: #A3B38B;
+  --hp-pros-muted: #D1D4CB;
+  --hp-pros-cta-bg: #F5F5EF;
+  --hp-pros-cta-ink: #414B36;
+  background: transparent;
+  border: 0;
+  padding-top: 32px;
+  padding-bottom: 32px;
 }
 
-body.hp-v3 .hp-pros-cta {
+body.hp-v3 .hp-pros-panel {
   display: grid;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--hp-pros-bg);
+  border: 0;
+  box-shadow: none;
+  color: var(--hp-pros-text);
+}
+
+body.hp-v3 .hp-pros-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #1c1f19;
+}
+
+body.hp-v3 .hp-pros-media picture,
+body.hp-v3 .hp-pros-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+body.hp-v3 .hp-pros-media img {
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+body.hp-v3 .hp-pros-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 0;
-  max-width: 36rem;
+  padding: 1.45rem 1.25rem 1.55rem;
 }
 
-body.hp-v3 .hp-pros-eyebrow {
-  margin: 0 0 0.55rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+body.hp-v3 .hp-pros-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+}
+
+body.hp-v3 .hp-pros-mark {
+  width: 18px;
+  height: 18px;
+  color: var(--hp-pros-accent);
+  flex: 0 0 auto;
+}
+
+body.hp-v3 .hp-pros-brand-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--hp-olive-dark);
+  color: var(--hp-pros-accent);
+  line-height: 1.2;
 }
 
-body.hp-v3 .hp-pros-copy h2 {
-  color: var(--hp-ink);
-  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-  max-width: 16ch;
-  margin: 0 0 0.7rem;
-  letter-spacing: -0.02em;
+body.hp-v3 .hp-pros-body h2,
+body.hp-v3 #hpBizTitle {
+  margin: 0 0 0.85rem;
+  font-family: var(--font-display, Inter, sans-serif);
+  font-size: clamp(1.75rem, 6.4vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  max-width: none;
+}
+
+body.hp-v3 .hp-pros-title-line,
+body.hp-v3 .hp-pros-title-accent {
+  display: block;
+}
+
+body.hp-v3 .hp-pros-title-line {
+  color: var(--hp-pros-text);
+}
+
+body.hp-v3 .hp-pros-title-accent {
+  color: var(--hp-pros-accent);
 }
 
 body.hp-v3 .hp-pros-lead {
-  margin: 0 0 1.4rem;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: rgba(47, 49, 43, 0.76);
-  max-width: 34ch;
+  margin: 0 0 1.15rem;
+  max-width: 34rem;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.96875rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--hp-pros-muted);
 }
 
-@media (max-width: 899px) {
-  body.hp-v3 .hp-pros-band {
-    /* Exact desktop secondary neutral */
-    background: var(--hp-warm-beige);
-    border-top: 0;
-    padding-top: 3rem;
-    padding-bottom: 3.1rem;
+body.hp-v3 .hp-pros-benefits {
+  list-style: none;
+  margin: 0 0 1.45rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  width: 100%;
+}
+
+body.hp-v3 .hp-pros-benefits li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--hp-pros-text);
+}
+
+body.hp-v3 .hp-pros-benefits svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 0.15rem;
+  flex: 0 0 auto;
+  color: var(--hp-pros-accent);
+}
+
+body.hp-v3 .hp-pros-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  padding: 0.85rem 1.1rem;
+  border: 0;
+  border-radius: 14px;
+  background: var(--hp-pros-cta-bg);
+  color: var(--hp-pros-cta-ink);
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.96875rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+body.hp-v3 .hp-pros-cta-btn:hover,
+body.hp-v3 .hp-pros-cta-btn:focus-visible {
+  background: #fff;
+  color: #2f3626;
+  outline: none;
+}
+
+body.hp-v3 .hp-pros-footnote {
+  margin: 0.85rem 0 0;
+  width: 100%;
+  text-align: center;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: rgba(209, 212, 203, 0.72);
+}
+
+@media (min-width: 900px) {
+  body.hp-v3 .hp-pros-panel {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   }
 
-  body.hp-v3 .hp-pros-eyebrow {
-    margin-bottom: 0.7rem;
+  body.hp-v3 .hp-pros-media {
+    aspect-ratio: auto;
+    min-height: 100%;
+    height: 100%;
   }
 
-  body.hp-v3 .hp-pros-copy h2 {
-    margin-bottom: 0.85rem;
-    font-size: 1.48rem;
+  body.hp-v3 .hp-pros-body {
+    justify-content: center;
+    padding: 2rem 2rem 2.1rem 1.85rem;
+  }
+
+  body.hp-v3 .hp-pros-body h2,
+  body.hp-v3 #hpBizTitle {
+    font-size: clamp(1.9rem, 2.4vw, 2.35rem);
   }
 
   body.hp-v3 .hp-pros-lead {
-    margin-bottom: 1.55rem;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
 }
 

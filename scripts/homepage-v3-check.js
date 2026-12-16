@@ -72,7 +72,9 @@ assert.ok(js.indexOf('MAX_FEATURED') >= 0, 'preview size constant');
 assert.ok(css.indexOf('--hp-warm-sand') >= 0, 'warm sand token');
 assert.ok(css.indexOf('--hp-warm-page') >= 0, 'warm page token');
 assert.ok(css.indexOf('var(--hp-warm-sand)') >= 0, 'insight warm sand bg');
-assert.ok(css.indexOf('hp-pros-band') >= 0 && css.indexOf('var(--hp-warm-beige)') >= 0, 'warm beige pros band');
+assert.ok(css.indexOf('hp-pros-band') >= 0 && css.indexOf('--hp-pros-bg: #282C23') >= 0, 'ELYAN Professionals dark panel');
+assert.ok(css.indexOf('hp-pros-cta-btn') >= 0 && h.indexOf('Ontdek ELYAN Professionals') >= 0, 'professionals CTA');
+assert.ok(h.indexOf('Jouw vakmanschap.') >= 0 && h.indexOf('Meer mogelijkheden.') >= 0, 'professionals title');
 assert.ok(css.indexOf('content: none') >= 0 || css.indexOf('hp-insight::before') >= 0, 'insight haze disabled');
 
 var SearchIntent = require('../shared/vakmannen/search-intent');
