@@ -16,7 +16,7 @@ The homepage **hero** remains separately frozen — do not touch `section.hp-her
 - Vertical card: full-width **4:3** photo; radius ~14px; subtle `1px` border; **no heavy shadows / no left brand glow**.
 - Section `--hp-mp-section: #F7F7F4`; soft hero handoff via `#vakbedrijven-bij-elyan::before`.
 - Photo: `.vk-fav` top-right; `.vk-demo-chip` “Voorbeeld” when illustrative; `.vk-place-on-photo` bottom-left dark translucent chip (white pin + text); photo arrows **desktop only**.
-- Body: roomier padding (~1.15rem) and calm vertical rhythm. `.vk-title-row` — uppercase muted-olive `.vk-trade` (`#4f5c38`) tight above dominant name; then clearer space before specialties; name + verify; rating top-right (star/score + compact reviews).
+- Body: balanced padding (~1rem) and calm vertical rhythm. `.vk-title-row` — uppercase muted-olive `.vk-trade` (`#4f5c38`) tight above dominant name; then clearer space before specialties; name + verify; rating top-right (star/score + compact reviews).
 - Specialties `.vk-specs` middot line (max 3, no duplicate category), quieter ~0.8125rem, wrap up to 2 lines.
 - Availability always present and clearly spaced: green open statuses; grey ask / full / unknown distinguished by label (`Op aanvraag`, `Momenteel volzet`, `Beschikbaarheid onbekend`); month names lowercase.
 - Foot `.vk-body-foot`: extra space above hairline from availability; darker `Richtprijs` label + elegant weighted range; quieter olive `Bekijk profiel →`. Fav: soft transparent visual, ≥44×44 hit target.
