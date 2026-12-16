@@ -996,25 +996,22 @@ body.hp-v3 .hp-hero-cat--meer {
 
 body.hp-v3 .hp-hero-trust {
   list-style: none;
-  margin: 0.85rem 0 0;
+  margin: 0.95rem 0 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem 0.75rem;
-}
-
-body.hp-v3 .hp-hero-trust li {
-  display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.7rem;
+  justify-content: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.01em;
+  color: rgba(255, 255, 255, 0.9);
+  text-align: center;
 }
 
 body.hp-v3 .hp-hero-trust svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   flex: 0 0 auto;
   color: var(--hero-olive-soft);
 }
