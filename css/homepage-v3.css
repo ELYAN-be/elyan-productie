@@ -32,11 +32,11 @@ body.hp-v3 {
 }
 
 html:has(body.hp-v3) {
-  background: #F7F7F4;
+  background: #F7F7F3;
 }
 
 body.hp-v3.hp-hero-dark-live {
-  background: #F7F7F4;
+  background: #F7F7F3;
 }
 
 body.hp-v3 .hp-container {
@@ -498,8 +498,8 @@ body.hp-v3 .hp-hero > .hp-container {
   justify-content: center;
   width: 100%;
   padding-top: 4.25rem;
-  /* Trim dead space under trust without shifting title/search (owner refine) */
-  padding-bottom: 0.85rem;
+  /* Owner: 28–36px between trust line and hero end */
+  padding-bottom: 32px;
   box-sizing: border-box;
 }
 
@@ -565,7 +565,7 @@ body.hp-v3 .hp-hero-photo::after {
 
 /* Marketplace warm off-white; soft bridge from dark hero lives in embed CSS */
 body.hp-v3 #vakbedrijven-bij-elyan.hp-featured {
-  background: #F7F7F4;
+  background: #F7F7F3;
 }
 
 body.hp-v3 .hp-hero-shell {
@@ -1118,10 +1118,24 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 }
 
+/* Mobile: natural hero height so marketplace cards appear sooner */
+@media (max-width: 767px) {
+  body.hp-v3 .hp-hero {
+    min-height: 0;
+    min-height: auto;
+  }
+
+  body.hp-v3 .hp-hero > .hp-container {
+    justify-content: flex-start;
+    padding-top: 4.75rem;
+    padding-bottom: 30px;
+  }
+}
+
 @media (min-width: 960px) {
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
-    padding-bottom: 1.35rem;
+    padding-bottom: 34px;
   }
 
   body.hp-v3 .hp-hero-shell {
