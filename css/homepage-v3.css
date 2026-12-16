@@ -483,9 +483,9 @@ body.hp-v3 .hp-hero {
   /* Match marketplace surface so the photo dissolve joins cleanly */
   background: #F7F7F3;
   color: #fff;
-  /* Tall photo plane, lightly shortened vs full viewport */
-  min-height: 94svh;
-  min-height: 94dvh;
+  /* Shorter than viewport so marketplace cards are visible on first paint */
+  min-height: 78svh;
+  min-height: 78dvh;
   display: flex;
   flex-direction: column;
 }
@@ -500,7 +500,7 @@ body.hp-v3 .hp-hero > .hp-container {
   width: 100%;
   padding-top: 4.25rem;
   /* Short handoff under trust — fade lives on the photo plane */
-  padding-bottom: 28px;
+  padding-bottom: 22px;
   box-sizing: border-box;
 }
 
@@ -1159,17 +1159,17 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 }
 
-/* Mobile: tall again, slightly shorter than full screen */
+/* Mobile: natural hero height — cards visible without scrolling */
 @media (max-width: 767px) {
   body.hp-v3 .hp-hero {
-    min-height: 90svh;
-    min-height: 90dvh;
+    min-height: 0;
+    min-height: auto;
   }
 
   body.hp-v3 .hp-hero > .hp-container {
-    justify-content: center;
+    justify-content: flex-start;
     padding-top: 4.75rem;
-    padding-bottom: 26px;
+    padding-bottom: 20px;
   }
 
   body.hp-v3 .hp-hero-photo {
@@ -1199,9 +1199,14 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
 }
 
 @media (min-width: 960px) {
+  body.hp-v3 .hp-hero {
+    min-height: 82svh;
+    min-height: 82dvh;
+  }
+
   body.hp-v3 .hp-hero > .hp-container {
     padding-top: 5.5rem;
-    padding-bottom: 28px;
+    padding-bottom: 24px;
   }
 
   body.hp-v3 .hp-hero-stage::after {
@@ -1382,6 +1387,12 @@ body.hp-v3 [data-hp-reveal] {
   opacity: 0;
   transform: translateY(12px);
   transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Marketplace must be visible on first paint — never wait for scroll reveal */
+body.hp-v3 #vakbedrijven-bij-elyan {
+  opacity: 1;
+  transform: none;
 }
 
 body.hp-v3 [data-hp-reveal].is-inview {
