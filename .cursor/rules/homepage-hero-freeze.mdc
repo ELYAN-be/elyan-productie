@@ -5,7 +5,7 @@ alwaysApply: true
 
 # ELYAN HOMEPAGE HERO — DO NOT MODIFY
 
-The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 dark architectural marketplace unlock (full-bleed photo, olive search card, trust row; no hero category tiles / benefits card / audience tabs). Owner-approved handoff to marketplace: clean hard join into warm `#F3F1EC` (no dissolve, mist, curve SVG, waves, or hero clip-path); keep trust line readable; keep vertical space under search/trust tight.
+The homepage hero on `elyan.be` (first viewport of `/` / `index.html`) is **FINAL and IMMUTABLE** as owner-approved after the Dec 15, 2026 dark architectural marketplace unlock (full-bleed photo, olive search card, trust row; no hero category tiles / benefits card / audience tabs). Owner-approved handoff to marketplace: subtle outward curve via `#vakbedrijven-bij-elyan .hp-mp-curve-top` into warm `#F3F1EC` (dark slightly longer in the middle; no dissolve, mist, waves, or hero clip-path); keep trust line readable; keep vertical space under search/trust tight.
 
 This overrides generic redesign, polish, optimization, accessibility “improvements”, responsive tweaks, or “small fixes” to the hero. Only an **explicit owner instruction that specifically names the homepage hero** may override this freeze.
 

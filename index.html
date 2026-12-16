@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/css/styles.css">
 <link rel="stylesheet" href="/css/elyan-public-tokens.css?v=tokens-1">
 <link rel="stylesheet" href="/css/calculator2.css?v=6.5-polish">
-<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-69">
-<link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-259">
+<link rel="stylesheet" href="/css/homepage-v3.css?v=hp-hero-dark-70">
+<link rel="stylesheet" href="/css/homepage-marketplace-embed.css?v=hp-mp-260">
 <link rel="stylesheet" href="/css/sort-panel.css?v=sp-2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebSite","name":"ELYAN","url":"https://www.elyan.be/"}
@@ -287,62 +287,70 @@
 </section>
 
 <section class="hp-section hp-featured" id="vakbedrijven-bij-elyan" aria-labelledby="hpProTitle" data-hp-reveal>
-  <div class="hp-container">
-    <div class="hp-featured-head">
-      <div class="hp-mp-intro">
-        <p class="hp-mp-kicker">Vakbedrijven</p>
-        <h2 id="hpProTitle">Ontdek top vakbedrijven</h2>
-        <p class="hp-mp-lead">Vind een vakbedrijf voor jouw renovatie.</p>
-      </div>
-      <a class="hp-mp-all-link" href="/vakmannen">Bekijk alle <span aria-hidden="true">→</span></a>
-    </div>
-
-    <div id="hpMpCats" class="hp-mp-cats" hidden></div>
-
-    <form class="hp-compare-bar" id="hpCompareBar" action="/vakmannen" method="get" autocomplete="off">
-      <div class="hp-compare-search">
-        <div class="hp-compare-field hp-compare-field--work">
-          <svg class="hp-compare-search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
-          <label class="hp-sr-only" for="hpWorkSelect">Vakgebied</label>
-          <select class="hp-compare-select" id="hpWorkSelect" name="work">
-            <option value="">Alle vakgebieden</option>
-          </select>
+  <div class="hp-mp-curve-top" aria-hidden="true">
+    <svg viewBox="0 0 1440 28" preserveAspectRatio="none" focusable="false">
+      <!-- Subtle outward curve: dark extends slightly lower in the middle -->
+      <path fill="#F3F1EC" d="M0 5C400 20 1040 20 1440 5V28H0Z"/>
+    </svg>
+  </div>
+  <div class="hp-mp-fill">
+    <div class="hp-container">
+      <div class="hp-featured-head">
+        <div class="hp-mp-intro">
+          <p class="hp-mp-kicker">Vakbedrijven</p>
+          <h2 id="hpProTitle">Ontdek top vakbedrijven</h2>
+          <p class="hp-mp-lead">Vind een vakbedrijf voor jouw renovatie.</p>
         </div>
-        <div class="hp-compare-field hp-compare-field--loc">
-          <label class="hp-sr-only" for="hpCompareLoc">Locatie</label>
-          <input class="hp-compare-loc" id="hpCompareLoc" name="location" type="text" placeholder="Gemeente of postcode" role="combobox" aria-expanded="false" aria-controls="hpCompareLocList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
-          <button type="button" class="hp-compare-loc-clear" id="hpCompareLocClear" aria-label="Wis locatie" hidden>×</button>
-          <ul class="hp-compare-loc-list" id="hpCompareLocList" role="listbox" aria-label="Locaties" hidden></ul>
-        </div>
+        <a class="hp-mp-all-link" href="/vakmannen">Bekijk alle <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hp-compare-tools">
-        <div class="hp-compare-sortbox" id="hpSortHost" hidden></div>
-        <button type="button" class="hp-compare-tool hp-compare-filters" id="hpCompareFilters" hidden aria-label="Filters openen op de resultatenpagina">
-          <svg aria-hidden="true"><use href="#i-sliders"></use></svg>
-          Filters
-        </button>
-      </div>
-    </form>
-    <p class="hp-compare-count" id="hpCompareCount" hidden></p>
 
-    <div id="hpProfessionals">
-      <div id="hpProLoading" class="hp-pro-list" hidden>
-        <div class="hp-pro-skeleton" aria-hidden="true"></div>
-        <div class="hp-pro-skeleton" aria-hidden="true"></div>
-        <div class="hp-pro-skeleton" aria-hidden="true"></div>
-      </div>
-      <div id="hpProGrid" class="hp-pro-list" hidden></div>
-      <div id="hpProEmpty" class="hp-pro-empty" hidden>
-        <h3 id="hpProEmptyTitle">Geen vakbedrijven gevonden</h3>
-        <p id="hpProEmptyText">Pas je zoekopdracht aan of bekijk alle vakbedrijven.</p>
-      </div>
-      <div id="hpProError" class="hp-pro-empty" hidden>
-        <h3>Vakbedrijven kunnen nu niet geladen worden</h3>
-        <p>Probeer het zo meteen opnieuw.</p>
-        <button type="button" class="btn btn-ghost btn-sm" id="hpProRetry">Opnieuw proberen</button>
-      </div>
-      <div class="hp-featured-foot" id="hpProFoot" hidden>
-        <a class="hp-market-pros-link" href="/vakmannen" id="hpProAllLink">Toon alle vakbedrijven <span aria-hidden="true">→</span></a>
+      <div id="hpMpCats" class="hp-mp-cats" hidden></div>
+
+      <form class="hp-compare-bar" id="hpCompareBar" action="/vakmannen" method="get" autocomplete="off">
+        <div class="hp-compare-search">
+          <div class="hp-compare-field hp-compare-field--work">
+            <svg class="hp-compare-search-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+            <label class="hp-sr-only" for="hpWorkSelect">Vakgebied</label>
+            <select class="hp-compare-select" id="hpWorkSelect" name="work">
+              <option value="">Alle vakgebieden</option>
+            </select>
+          </div>
+          <div class="hp-compare-field hp-compare-field--loc">
+            <label class="hp-sr-only" for="hpCompareLoc">Locatie</label>
+            <input class="hp-compare-loc" id="hpCompareLoc" name="location" type="text" placeholder="Gemeente of postcode" role="combobox" aria-expanded="false" aria-controls="hpCompareLocList" aria-autocomplete="list" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="button" class="hp-compare-loc-clear" id="hpCompareLocClear" aria-label="Wis locatie" hidden>×</button>
+            <ul class="hp-compare-loc-list" id="hpCompareLocList" role="listbox" aria-label="Locaties" hidden></ul>
+          </div>
+        </div>
+        <div class="hp-compare-tools">
+          <div class="hp-compare-sortbox" id="hpSortHost" hidden></div>
+          <button type="button" class="hp-compare-tool hp-compare-filters" id="hpCompareFilters" hidden aria-label="Filters openen op de resultatenpagina">
+            <svg aria-hidden="true"><use href="#i-sliders"></use></svg>
+            Filters
+          </button>
+        </div>
+      </form>
+      <p class="hp-compare-count" id="hpCompareCount" hidden></p>
+
+      <div id="hpProfessionals">
+        <div id="hpProLoading" class="hp-pro-list" hidden>
+          <div class="hp-pro-skeleton" aria-hidden="true"></div>
+          <div class="hp-pro-skeleton" aria-hidden="true"></div>
+          <div class="hp-pro-skeleton" aria-hidden="true"></div>
+        </div>
+        <div id="hpProGrid" class="hp-pro-list" hidden></div>
+        <div id="hpProEmpty" class="hp-pro-empty" hidden>
+          <h3 id="hpProEmptyTitle">Geen vakbedrijven gevonden</h3>
+          <p id="hpProEmptyText">Pas je zoekopdracht aan of bekijk alle vakbedrijven.</p>
+        </div>
+        <div id="hpProError" class="hp-pro-empty" hidden>
+          <h3>Vakbedrijven kunnen nu niet geladen worden</h3>
+          <p>Probeer het zo meteen opnieuw.</p>
+          <button type="button" class="btn btn-ghost btn-sm" id="hpProRetry">Opnieuw proberen</button>
+        </div>
+        <div class="hp-featured-foot" id="hpProFoot" hidden>
+          <a class="hp-market-pros-link" href="/vakmannen" id="hpProAllLink">Toon alle vakbedrijven <span aria-hidden="true">→</span></a>
+        </div>
       </div>
     </div>
   </div>
@@ -695,7 +703,7 @@
 <script src="/shared/vakmannen/sort-registry.js?v=sp-2" defer></script>
 <script src="/shared/vakmannen/sort-panel.js?v=sp-2" defer></script>
 <script src="/shared/vakmannen/filter-registry.js?v=sp-2" defer></script>
-<script src="/js/homepage-marketplace-embed.js?v=hp-mp-259" defer></script>
+<script src="/js/homepage-marketplace-embed.js?v=hp-mp-260" defer></script>
 <script src="/js/homepage-v3.js?v=hp-hero-dark-1" defer></script>
 <script src="/shared/market-data-2026.js" defer></script>
 <script src="/shared/pricing.js" defer></script>

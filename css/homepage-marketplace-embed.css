@@ -12,20 +12,21 @@
   --hp-mp-white: #FFFFFF;
   --hp-mp-line: #E8E8E4;
   --hp-mp-section: #F3F1EC;
+  --hp-mp-curve-h: clamp(1.15rem, 2.8vw, 1.55rem);
   /* Match body.hp-v3 .hp-container gutters so first card aligns with title */
   --hp-mp-gutter: 1.25rem;
   position: relative;
   z-index: 1;
   isolation: isolate;
-  background: var(--hp-mp-section);
+  /* Transparent so only the curved SVG edge covers the hero */
+  background: transparent;
   color: var(--hp-mp-text);
-  margin-top: 0;
-  /* Tight editorial intro under short hero join */
-  padding-top: 18px;
-  padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
+  margin-top: calc(-1 * var(--hp-mp-curve-h));
+  padding-top: 0;
+  padding-bottom: 0;
   border: 0;
   box-shadow: none;
-  overflow: hidden;
+  overflow: visible;
 }
 
 @media (min-width: 900px) {
@@ -35,7 +36,29 @@
   }
 }
 
-#vakbedrijven-bij-elyan > .hp-container {
+/* Subtle outward curve — dark longer in the middle; scrolls with the section */
+#vakbedrijven-bij-elyan .hp-mp-curve-top {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  pointer-events: none;
+}
+
+#vakbedrijven-bij-elyan .hp-mp-curve-top svg {
+  display: block;
+  width: 100%;
+  height: var(--hp-mp-curve-h);
+}
+
+#vakbedrijven-bij-elyan .hp-mp-fill {
+  background: var(--hp-mp-section);
+  padding-top: 18px;
+  padding-bottom: clamp(2.5rem, 5.5vw, 4rem);
+}
+
+#vakbedrijven-bij-elyan > .hp-mp-fill > .hp-container {
   position: relative;
   z-index: 1;
 }
@@ -126,7 +149,7 @@
 }
 
 @media (max-width: 719px) {
-  #vakbedrijven-bij-elyan {
+  #vakbedrijven-bij-elyan .hp-mp-fill {
     padding-top: 14px;
   }
 

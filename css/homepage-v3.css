@@ -571,9 +571,9 @@ body.hp-v3 .hp-hero-stage::after {
   display: none;
 }
 
-/* Marketplace warm neutral */
+/* Marketplace warm neutral lives on .hp-mp-fill; section stays transparent for the curve */
 body.hp-v3 #vakbedrijven-bij-elyan.hp-featured {
-  background: #F3F1EC;
+  background: transparent;
 }
 
 body.hp-v3 .hp-hero-shell {
