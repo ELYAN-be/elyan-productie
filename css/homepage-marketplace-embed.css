@@ -539,21 +539,19 @@
   overflow: hidden;
 }
 
-/* Subtiel verificatie-icoon — alleen bij echte geverifieerde vakbedrijven */
+/* Exact same verified mark as marketplace/account cards (.page-vakmannen .vk-verified) */
 #vakbedrijven-bij-elyan .vk-verified {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 14px;
-  margin-top: 0.22em;
-  color: #4f5c38;
+  color: #3d4832;
   flex: 0 0 auto;
-  opacity: 0.92;
+  width: 12.5px;
+  height: 12.5px;
+  margin-top: 0.28em;
+  opacity: 1;
 }
 #vakbedrijven-bij-elyan .vk-verified svg {
-  width: 14px;
-  height: 14px;
+  width: 12.5px;
+  height: 12.5px;
   display: block;
 }
 
