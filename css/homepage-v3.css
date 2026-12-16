@@ -32,7 +32,11 @@ body.hp-v3 {
 }
 
 html:has(body.hp-v3) {
-  background: #F7F3EA;
+  background: #F7F5F0;
+}
+
+body.hp-v3.hp-hero-dark-live {
+  background: #F7F5F0;
 }
 
 body.hp-v3 .hp-container {
@@ -483,6 +487,9 @@ body.hp-v3 .hp-hero {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  /* Owner: photo ends in broad shallow nearly-symmetrical curve into marketplace */
+  -webkit-clip-path: url(#hpHeroBottomCurve);
+  clip-path: url(#hpHeroBottomCurve);
 }
 
 body.hp-v3 .hp-hero > .hp-container {
@@ -559,9 +566,9 @@ body.hp-v3 .hp-hero-photo::after {
     );
 }
 
-/* Marketplace warm off-white; soft bridge from dark hero lives in embed CSS */
+/* Marketplace ivory; hero photo curve reveals this surface */
 body.hp-v3 #vakbedrijven-bij-elyan.hp-featured {
-  background: #F7F7F4;
+  background: #F7F5F0;
 }
 
 body.hp-v3 .hp-hero-shell {
