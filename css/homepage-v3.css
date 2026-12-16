@@ -1365,6 +1365,12 @@ body.hp-v3 .hp-insight[data-hp-reveal].is-inview {
   transform: none;
 }
 
+/* Professionals: always visible on first paint — never wait for scroll */
+body.hp-v3 .hp-pros-band {
+  opacity: 1;
+  transform: none;
+}
+
 body.hp-v3 .hp-demo-flag {
   position: fixed;
   left: 10px;
@@ -2616,9 +2622,9 @@ body.hp-v3 .hp-pros-band {
   --hp-pros-cta-ink: #1f2418;
   background: transparent;
   border: 0;
-  /* Marketplace already provides the section break + bottom space */
-  padding-top: 28px;
-  padding-bottom: 32px;
+  /* Sit closer under marketplace cards */
+  padding-top: 12px;
+  padding-bottom: 28px;
 }
 
 /* Edge-to-edge against the screen — no container gutter */

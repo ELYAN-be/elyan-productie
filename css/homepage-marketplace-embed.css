@@ -61,19 +61,19 @@
 #vakbedrijven-bij-elyan .hp-mp-fill {
   background: var(--hp-mp-section);
   padding-top: 18px;
-  /* Clear breathing room under the carousel before Professionals */
-  padding-bottom: clamp(3.5rem, 7.5vw, 5.25rem);
+  /* Tighter handoff under the carousel into Professionals */
+  padding-bottom: clamp(1.75rem, 4vw, 2.6rem);
   overflow: visible;
 }
 
-/* Subtle section break before the next homepage block */
+/* Subtle section break before Professionals */
 #vakbedrijven-bij-elyan .hp-mp-fill::after {
   content: '';
   display: block;
   width: calc(100% - (var(--hp-mp-gutter) * 2));
   max-width: 1160px;
   height: 1px;
-  margin: 2.35rem auto 0;
+  margin: 1.35rem auto 0;
   background: rgba(45, 48, 42, 0.1);
   border: 0;
 }
