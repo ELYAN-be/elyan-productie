@@ -82,8 +82,8 @@ assert.ok(css.indexOf('@media (min-width: 768px)') >= 0, 'desktop breakpoint');
 
 /* Removed chrome */
 assert.ok(
-  css.indexOf('box-shadow: 0 6px 16px -4px rgba(108, 124, 59, 0.45)') >= 0,
-  'bright olive bottom-only card shadow'
+  css.indexOf('box-shadow: 0 6px 16px -4px rgba(61, 72, 50, 0.5)') >= 0,
+  'dark true-olive bottom-only card shadow'
 );
 assert.ok(css.indexOf('rgba(61, 72, 50, 0.48)') < 0, 'no olive left glow pseudo');
 assert.ok(css.indexOf('-14px 0 30px rgba(61, 72, 50') < 0, 'no olive left box-shadow');
