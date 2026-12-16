@@ -139,30 +139,29 @@ body.vbd-profile-v12 .vbd-crumb-current {
   text-overflow: ellipsis;
 }
 
-/* ---- Logo + identity tools ---- */
-body.vbd-profile-v12 .vbd-identity-brand {
+/* ---- Identity: logo + copy side by side ---- */
+body.vbd-profile-v12 .vbd-identity-row {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
   gap: 0.75rem;
-  margin: 0 0 0.85rem;
+  margin: 0;
 }
 body.vbd-profile-v12 .vbd-logo-tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   margin: 0;
-  padding: 6px 5px;
+  padding: 5px 4px;
   border: 1px solid #DEDFD9;
   background: #2A2C28;
   color: #A5B18A;
-  border-radius: 14px !important;
+  border-radius: 12px !important;
   box-shadow: none !important;
   overflow: hidden;
-  flex: 0 0 72px;
+  flex: 0 0 64px;
 }
 body.vbd-profile-v12 .vbd-logo-tile img {
   width: 100%;
@@ -170,8 +169,8 @@ body.vbd-profile-v12 .vbd-logo-tile img {
   object-fit: cover;
 }
 body.vbd-profile-v12 .vbd-logo-tile svg {
-  width: 26px;
-  height: 26px;
+  width: 22px;
+  height: 22px;
   margin-bottom: 2px;
   flex: none;
   color: #A5B18A;
@@ -180,18 +179,25 @@ body.vbd-profile-v12 .vbd-logo-tile span {
   display: block;
   max-width: 100%;
   color: #fff;
-  font-size: 0.42rem !important;
+  font-size: 0.38rem !important;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  line-height: 1.2;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
   text-align: center;
   white-space: nowrap;
 }
+body.vbd-profile-v12 .vbd-identity-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-top: 0.05rem;
+}
 body.vbd-profile-v12 .vbd-identity-actions {
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
-  margin-top: 0.15rem;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  margin-top: 0;
 }
 body.vbd-profile-v12 .vbd-icon-btn {
   display: inline-flex;
@@ -307,61 +313,67 @@ body.vbd-profile-v12 .vbd-identity-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.55rem;
-  margin: 0 0 0.45rem;
+  gap: 0.35rem;
+  margin: 0 0 0.2rem;
 }
 body.vbd-profile-v12 .vbd-cat {
   margin: 0;
   color: #414932;
-  font-size: 11.5px !important;
+  font-size: 10.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 1.5px !important;
+  letter-spacing: 1.2px !important;
   text-transform: uppercase;
   line-height: 1.2;
 }
+body.vbd-profile-v12 .vbd-verified-icon,
 body.vbd-profile-v12 .vbd-verified-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.28rem;
+  justify-content: center;
   margin: 0;
-  padding: 0.22rem 0.5rem 0.22rem 0.35rem;
+  padding: 0;
   border: 0;
-  border-radius: 999px !important;
-  background: rgba(165, 177, 138, 0.28);
+  border-radius: 0 !important;
+  background: transparent;
   color: #414932;
-  font-size: 11px !important;
-  font-weight: 600 !important;
   line-height: 1;
   cursor: pointer;
 }
+body.vbd-profile-v12 .vbd-verified-pill {
+  /* legacy label hidden — icon only */
+  font-size: 0 !important;
+  gap: 0;
+}
+body.vbd-profile-v12 .vbd-verified-icon[hidden],
 body.vbd-profile-v12 .vbd-verified-pill[hidden] { display: none !important; }
+body.vbd-profile-v12 .vbd-verified-icon svg,
 body.vbd-profile-v12 .vbd-verified-pill svg {
-  width: 14px;
-  height: 14px;
-  color: #414932;
-  flex: 0 0 14px;
+  width: 15px;
+  height: 15px;
+  color: #6c7c3b;
+  flex: 0 0 15px;
 }
 body.vbd-profile-v12 .vbd-title {
-  margin: 0 0 0.55rem;
+  margin: 0 0 0.35rem;
   color: #242522;
   font-family: var(--display);
-  font-size: 29px !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.035em !important;
-  line-height: 1.08 !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
 }
 body.vbd-profile-v12 .vbd-title [data-vbd-company] {
   font: inherit;
   color: inherit;
 }
 
-/* Trust / rating row — ★ 4,9 (31 reviews) | Antwerpen */
+/* Trust — rating score + place are primary signals */
 body.vbd-profile-v12 .vbd-trust-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0.5rem;
-  margin: 0 0 0.55rem;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
 }
 body.vbd-profile-v12 .vbd-trust-row[hidden] { display: none !important; }
 body.vbd-profile-v12 .vbd-trust-item {
@@ -369,7 +381,7 @@ body.vbd-profile-v12 .vbd-trust-item {
   align-items: center;
   gap: 0.28rem;
   color: #242522;
-  font-size: 13px !important;
+  font-size: 14px !important;
   font-weight: 500 !important;
   text-decoration: none;
   white-space: nowrap;
@@ -378,15 +390,15 @@ body.vbd-profile-v12 .vbd-trust-rating {
   cursor: pointer;
 }
 body.vbd-profile-v12 .vbd-trust-star {
-  width: 13px;
-  height: 13px;
+  width: 15px;
+  height: 15px;
   color: #E8B83D;
-  flex: 0 0 13px;
+  flex: 0 0 15px;
 }
 body.vbd-profile-v12 .vbd-trust-item strong {
-  font-weight: 700 !important;
-  font-size: 13px !important;
-  letter-spacing: -0.01em;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  letter-spacing: -0.02em;
 }
 body.vbd-profile-v12 .vbd-trust-reviews {
   color: #686A64 !important;
@@ -400,19 +412,20 @@ body.vbd-profile-v12 .vbd-trust-empty {
 }
 body.vbd-profile-v12 .vbd-trust-pipe {
   width: 1px;
-  height: 13px;
+  height: 14px;
   background: #DEDFD9;
   flex: 0 0 1px;
 }
 body.vbd-profile-v12 .vbd-trust-place {
-  color: #686A64;
-  font-weight: 400 !important;
+  color: #242522;
+  font-weight: 600 !important;
+  font-size: 14px !important;
 }
 body.vbd-profile-v12 .vbd-trust-place svg {
-  width: 12px;
-  height: 12px;
-  color: #686A64;
-  flex: 0 0 12px;
+  width: 13px;
+  height: 13px;
+  color: #414932;
+  flex: 0 0 13px;
 }
 
 /* Lead — compact, optional Lees meer */
@@ -742,17 +755,26 @@ body.vbd-profile-v12 .vbd-trust-mark {
 
 /* Beat nuclear 15px */
 body.page-vbd.vbd-profile-v12 .vbd-cat {
-  font-size: 11.5px !important;
+  font-size: 10.5px !important;
   font-weight: 700 !important;
-  letter-spacing: 1.5px !important;
+  letter-spacing: 1.2px !important;
   color: #414932 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-title,
 body.page-vbd.vbd-profile-v12 .vbd-title [data-vbd-company] {
   font-family: Inter, system-ui, sans-serif !important;
-  font-size: 29px !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  color: #242522 !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-trust-item strong {
+  font-size: 16px !important;
   font-weight: 800 !important;
-  letter-spacing: -0.035em !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-trust-place {
+  font-size: 14px !important;
+  font-weight: 600 !important;
   color: #242522 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-lead {
@@ -811,11 +833,16 @@ body.page-vbd.vbd-profile-v12 .vbd-subnav a.is-on {
   font-weight: 600 !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-logo-tile {
-  border-radius: 14px !important;
+  border-radius: 12px !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-logo-tile span {
-  font-size: 0.42rem !important;
+  font-size: 0.38rem !important;
   color: #fff !important;
+}
+body.page-vbd.vbd-profile-v12 .vbd-verified-icon,
+body.page-vbd.vbd-profile-v12 .vbd-verified-pill {
+  border-radius: 0 !important;
+  background: transparent !important;
 }
 body.page-vbd.vbd-profile-v12 .vbd-photo-slide {
   border-radius: 0 !important;

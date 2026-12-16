@@ -1942,12 +1942,11 @@
         '<a class="vbd-trust-item vbd-trust-rating" href="#lab-reviews">' +
           '<svg class="vbd-trust-star" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>' +
           '<strong>' + esc(String(g.rating).replace('.', ',')) + '</strong>' +
-          '<span class="vbd-trust-reviews">(' + esc(String(g.count)) +
-          (Number(g.count) === 1 ? ' review' : ' reviews') + ')</span>' +
+          (Number(g.count) > 0
+            ? '<span class="vbd-trust-reviews">(' + esc(String(g.count)) + ')</span>'
+            : '') +
         '</a>'
       );
-    } else {
-      parts.push('<span class="vbd-trust-item vbd-trust-empty">Nog geen beoordelingen</span>');
     }
     if (place) {
       parts.push(
@@ -1956,6 +1955,9 @@
           '<span>' + esc(place) + '</span>' +
         '</span>'
       );
+    }
+    if (!hasRating && !place) {
+      parts.push('<span class="vbd-trust-item vbd-trust-empty">Nog geen beoordelingen</span>');
     }
     var html = [];
     parts.forEach(function (part, i) {
@@ -2052,7 +2054,6 @@
     var placeOnly = (p.location && p.location.gemeente) || '';
     var metaHtml = profileMetaHtml(p);
     var trustRowHtml = profileTrustHtml(p, placeOnly);
-    var leadHtml = profileLeadHtml(p);
 
     var imgs = gallerySources(p);
     var photoSlides = imgs.map(function (src, idx) {
@@ -2086,8 +2087,18 @@
       '</nav>' +
       '<div class="lab-profile vk-pro vbd-shell">' +
         '<header class="vbd-identity">' +
-          '<div class="vbd-identity-brand">' +
+          '<div class="vbd-identity-row">' +
             logoTile +
+            '<div class="vbd-identity-main">' +
+              '<div class="vbd-identity-top">' +
+                (catLabel ? '<p class="vbd-cat">' + esc(catLabel) + '</p>' : '') +
+                (verified
+                  ? '<span class="vbd-verified-icon" aria-label="Geverifieerd bedrijf"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
+                  : '') +
+              '</div>' +
+              '<h1 class="vbd-title">' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
+              trustRowHtml +
+            '</div>' +
             '<div class="vbd-identity-actions">' +
               '<button type="button" class="vbd-icon-btn" id="vkFav" data-slug="' + esc(p.slug || '') + '" aria-label="Bewaar als favoriet" aria-pressed="false">' +
                 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 20.2 4.8 13.4a4.6 4.6 0 0 1 6.5-6.5L12 8l.7-1.1a4.6 4.6 0 0 1 6.5 6.5L12 20.2z"/></svg>' +
@@ -2097,15 +2108,6 @@
               '</button>' +
             '</div>' +
           '</div>' +
-          '<div class="vbd-identity-top">' +
-            (catLabel ? '<p class="vbd-cat">' + esc(catLabel) + '</p>' : '') +
-            (verified
-              ? '<span class="vbd-verified-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Geverifieerd</span>'
-              : '') +
-          '</div>' +
-          '<h1 class="vbd-title">' + esc(p.displayName || 'Vakbedrijf') + '</h1>' +
-          trustRowHtml +
-          leadHtml +
         '</header>' +
         metaHtml +
       '</div>' +
