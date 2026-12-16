@@ -513,14 +513,7 @@ body.hp-v3 .hp-hero-stage {
   min-height: 100%;
   margin: 0;
   pointer-events: none;
-  /* Dark carries the dissolve; cream only at the very tip */
-  background: linear-gradient(
-    180deg,
-    #2a2c28 0%,
-    #2a2c28 86%,
-    #232521 93%,
-    #F7F7F3 100%
-  );
+  background: #F7F7F3;
 }
 
 body.hp-v3 .hp-hero-photo {
@@ -532,23 +525,23 @@ body.hp-v3 .hp-hero-photo {
   aspect-ratio: auto;
   width: 100%;
   height: 100%;
-  /* Soft dissolve biased to dark, not white */
+  /* Soft dissolve like the reference — photo fades into page color, no muddy overlay */
   -webkit-mask-image: linear-gradient(
     180deg,
     #000 0%,
-    #000 78%,
-    rgba(0, 0, 0, 0.94) 87%,
-    rgba(0, 0, 0, 0.7) 93%,
-    rgba(0, 0, 0, 0.32) 97%,
+    #000 72%,
+    rgba(0, 0, 0, 0.88) 82%,
+    rgba(0, 0, 0, 0.45) 91%,
+    rgba(0, 0, 0, 0.12) 97%,
     transparent 100%
   );
   mask-image: linear-gradient(
     180deg,
     #000 0%,
-    #000 78%,
-    rgba(0, 0, 0, 0.94) 87%,
-    rgba(0, 0, 0, 0.7) 93%,
-    rgba(0, 0, 0, 0.32) 97%,
+    #000 72%,
+    rgba(0, 0, 0, 0.88) 82%,
+    rgba(0, 0, 0, 0.45) 91%,
+    rgba(0, 0, 0, 0.12) 97%,
     transparent 100%
   );
 }
@@ -592,7 +585,7 @@ body.hp-v3 .hp-hero-photo::after {
     );
 }
 
-/* Hairline cream tip only — dark owns the handoff */
+/* Tiny polish lip only — main dissolve is the photo mask */
 body.hp-v3 .hp-hero-stage::after {
   content: '';
   position: absolute;
@@ -600,12 +593,12 @@ body.hp-v3 .hp-hero-stage::after {
   right: 0;
   bottom: 0;
   z-index: 2;
-  height: 0.55rem;
+  height: clamp(1.25rem, 3.5vw, 1.75rem);
   pointer-events: none;
   background: linear-gradient(
     180deg,
     rgba(247, 247, 243, 0) 0%,
-    rgba(247, 247, 243, 0.18) 55%,
+    rgba(247, 247, 243, 0.35) 55%,
     #F7F7F3 100%
   );
 }
@@ -1183,25 +1176,25 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
     -webkit-mask-image: linear-gradient(
       180deg,
       #000 0%,
-      #000 76%,
-      rgba(0, 0, 0, 0.92) 86%,
-      rgba(0, 0, 0, 0.65) 92%,
-      rgba(0, 0, 0, 0.28) 97%,
+      #000 70%,
+      rgba(0, 0, 0, 0.85) 80%,
+      rgba(0, 0, 0, 0.4) 90%,
+      rgba(0, 0, 0, 0.1) 96%,
       transparent 100%
     );
     mask-image: linear-gradient(
       180deg,
       #000 0%,
-      #000 76%,
-      rgba(0, 0, 0, 0.92) 86%,
-      rgba(0, 0, 0, 0.65) 92%,
-      rgba(0, 0, 0, 0.28) 97%,
+      #000 70%,
+      rgba(0, 0, 0, 0.85) 80%,
+      rgba(0, 0, 0, 0.4) 90%,
+      rgba(0, 0, 0, 0.1) 96%,
       transparent 100%
     );
   }
 
   body.hp-v3 .hp-hero-stage::after {
-    height: 0.5rem;
+    height: 1.25rem;
   }
 }
 
@@ -1212,7 +1205,7 @@ body.hp-v3 .hp-lang-btn .hp-lang-caret {
   }
 
   body.hp-v3 .hp-hero-stage::after {
-    height: 0.6rem;
+    height: 1.5rem;
   }
 
   body.hp-v3 .hp-hero-shell {
