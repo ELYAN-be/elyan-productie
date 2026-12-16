@@ -719,40 +719,39 @@
   box-shadow: none;
 }
 
-/* Compact inline price — subtle olive wash, tied to the foot */
+/* Price with olive accent rule — no fill, no pill */
 #vakbedrijven-bij-elyan .vk-deal {
-  display: inline-flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.28rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
   min-width: 0;
-  flex: 0 1 auto;
-  max-width: 72%;
+  flex: 1 1 auto;
+  max-width: 68%;
   margin: 0;
-  padding: 0.28rem 0.55rem;
-  border: 1px solid rgba(79, 92, 56, 0.08);
-  border-radius: 7px;
-  background: rgba(108, 124, 59, 0.1);
+  padding: 0.05rem 0 0.05rem 0.55rem;
+  border: 0;
+  border-left: 2px solid rgba(108, 124, 59, 0.55);
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
 }
 
-#vakbedrijven-bij-elyan .vk-deal-main {
-  display: inline-flex;
-  flex-wrap: nowrap;
-  align-items: baseline;
-  gap: 0.2rem;
-  margin: 0;
-  padding: 0;
-  min-width: 0;
-  max-width: 100%;
+#vakbedrijven-bij-elyan .vk-deal-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5a6844;
+  line-height: 1.15;
 }
 
 #vakbedrijven-bij-elyan .vk-deal-price {
   font-family: Inter, system-ui, sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 650;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.018em;
   color: #3a3a3a;
   line-height: 1.25;
   overflow: hidden;
@@ -761,30 +760,9 @@
   max-width: 100%;
 }
 
-#vakbedrijven-bij-elyan .vk-deal-unit {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: #6b6b6b;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-#vakbedrijven-bij-elyan .vk-deal-label {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  color: #8a8a8a;
-  line-height: 1.25;
-}
-
 #vakbedrijven-bij-elyan .vk-deal.is-ask .vk-deal-price {
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
   color: #555;
 }
 

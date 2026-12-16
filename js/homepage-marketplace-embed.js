@@ -406,25 +406,11 @@
     var raw = String(card.priceLine || '').trim();
     var isAsk = !raw || /^op\s+aanvraag$/i.test(raw) || /^prijs\s+op\s+aanvraag$/i.test(raw);
     var label = card.priceLabel || 'Richtprijs';
-    if (isAsk) {
-      return (
-        '<div class="vk-deal is-ask" title="' + esc(PRICE_BASIS) + '">' +
-          '<p class="vk-deal-main"><span class="vk-deal-price">Prijs op aanvraag</span></p>' +
-          '<span class="vk-deal-label">' + esc(label) + '</span>' +
-          '<span class="vk-sr-only">' + esc(PRICE_BASIS) + '</span>' +
-        '</div>'
-      );
-    }
-    var unitMatch = raw.match(/^(.*?)\s*(\/\s*\S.*)$/);
-    var amount = unitMatch ? String(unitMatch[1]).trim() : raw;
-    var unit = unitMatch ? String(unitMatch[2]).trim() : '';
+    var display = isAsk ? 'Prijs op aanvraag' : raw;
     return (
-      '<div class="vk-deal" title="' + esc(PRICE_BASIS) + '">' +
-        '<p class="vk-deal-main">' +
-          '<span class="vk-deal-price">' + esc(amount) + '</span>' +
-          (unit ? '<span class="vk-deal-unit">' + esc(unit) + '</span>' : '') +
-        '</p>' +
+      '<div class="vk-deal' + (isAsk ? ' is-ask' : '') + '" title="' + esc(PRICE_BASIS) + '">' +
         '<span class="vk-deal-label">' + esc(label) + '</span>' +
+        '<span class="vk-deal-price">' + esc(display) + '</span>' +
         '<span class="vk-sr-only">' + esc(PRICE_BASIS) + '</span>' +
       '</div>'
     );
