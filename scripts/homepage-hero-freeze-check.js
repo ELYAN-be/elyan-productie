@@ -17,8 +17,7 @@ var css = fs.readFileSync(path.join(ROOT, 'css/homepage-v3.css'), 'utf8');
 var js = fs.readFileSync(path.join(ROOT, 'js/homepage-v3.js'), 'utf8');
 
 var start = html.indexOf('class="hp-hero"');
-var end = html.indexOf('id="hp-categories"');
-if (end < 0) end = html.indexOf('id="vakbedrijven-bij-elyan"');
+var end = html.indexOf('id="vakbedrijven-bij-elyan"');
 assert.ok(start >= 0 && end > start, 'hero section bounds');
 var hero = html.slice(start, end);
 
