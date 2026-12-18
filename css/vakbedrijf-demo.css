@@ -244,12 +244,12 @@
 .vbd-trust-panel {
   position: relative;
   z-index: 1;
-  width: min(17.5rem, calc(100vw - 2.5rem));
-  padding: 0.85rem 0.9rem 0.95rem;
+  width: min(22rem, calc(100vw - 2.5rem));
+  padding: 0.95rem 1rem 1.05rem;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--white);
-  box-shadow: 0 14px 36px rgba(47, 49, 43, 0.14);
+  box-shadow: 0 10px 28px rgba(47, 49, 43, 0.12);
 }
 .vbd-trust-panel-top {
   display: flex;
@@ -5872,12 +5872,46 @@ body.page-vbd .vbd-trust-explain {
   font-weight: 400 !important;
   line-height: 1.4;
 }
+body.page-vbd .vbd-trust-points {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+body.page-vbd .vbd-trust-points li {
+  margin: 0;
+  padding: 0 0 0 0;
+  color: #555;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+body.page-vbd .vbd-trust-points strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #292929;
+  font-size: 12.5px;
+  font-weight: 650;
+}
 body.page-vbd .vbd-trust-note {
-  margin: 8px 0 0;
+  margin: 12px 0 0;
   color: #8a8a8a !important;
-  font-size: 13px !important;
+  font-size: 12.5px !important;
   font-weight: 400 !important;
   line-height: 1.35;
+}
+body.page-vbd .vbd-trust-more {
+  display: inline-block;
+  margin-top: 12px;
+  color: #3d4832 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+}
+body.page-vbd .vbd-trust-more:hover,
+body.page-vbd .vbd-trust-more:focus-visible {
+  text-decoration: underline !important;
 }
 
 /* Fixed contact bar: call about a quarter, visit request the rest. */

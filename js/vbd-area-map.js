@@ -148,23 +148,44 @@
         .setLngLat([pc.lng, pc.lat])
         .addTo(map);
     }
+    function preferDutchLabels() {
+      var style = map.getStyle();
+      if (!style || !style.layers) return;
+      var field = [
+        'coalesce',
+        ['get', 'name:nl'],
+        ['get', 'name_nl'],
+        ['get', 'name:latin'],
+        ['get', 'name']
+      ];
+      style.layers.forEach(function (layer) {
+        if (!layer || layer.type !== 'symbol') return;
+        var layout = layer.layout || {};
+        if (!layout['text-field']) return;
+        try {
+          map.setLayoutProperty(layer.id, 'text-field', field);
+        } catch (err) { /* ignore unsupported layers */ }
+      });
+    }
+
     map.on('load', function () {
+      preferDutchLabels();
       map.addSource('elyan-service', { type: 'geojson', data: pack.collection });
       map.addLayer({
         id: 'elyan-service-fill',
         type: 'fill',
         source: 'elyan-service',
-        paint: { 'fill-color': '#3F4A32', 'fill-opacity': 0.16 }
+        paint: { 'fill-color': '#3F4A32', 'fill-opacity': 0.26 }
       });
       map.addLayer({
         id: 'elyan-service-line',
         type: 'line',
         source: 'elyan-service',
         paint: {
-          'line-color': '#3F4A32',
-          'line-width': 1.25,
-          'line-opacity': 0.9,
-          'line-dasharray': [1.1, 1.5]
+          'line-color': '#4f5c38',
+          'line-width': 1.6,
+          'line-opacity': 0.95,
+          'line-dasharray': [1.2, 1.2]
         }
       });
       map.fitBounds(pack.bounds, { padding: 28, maxZoom: 11.4, duration: 0 });

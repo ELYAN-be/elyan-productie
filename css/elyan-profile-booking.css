@@ -17,10 +17,13 @@ body.page-vbd.vbd-profile-v12 .vbd-cat {
 }
 body.vbd-profile-v12 .vbd-verified-pill,
 body.page-vbd.vbd-profile-v12 .vbd-verified-pill {
-  background: #F0F1EC !important;
-  color: #414932 !important;
+  background: rgba(108, 124, 59, 0.16) !important;
+  color: #3d4832 !important;
 }
-body.vbd-profile-v12 .vbd-verified-pill svg { color: #414932 !important; }
+body.vbd-profile-v12 .vbd-verified-pill svg { color: #6c7c3b !important; }
+/* Check stays white on the olive badge fill; keep stroke visible */
+body.vbd-profile-v12 .vbd-verified-pill svg path[stroke] { stroke: #fff !important; }
+body.vbd-profile-v12 .vbd-verified-pill svg path[fill="currentColor"] { fill: #6c7c3b !important; }
 body.vbd-profile-v12 .vbd-icon-btn { color: #414932 !important; }
 body.vbd-profile-v12 .vbd-trust-star { color: #E8B83D !important; }
 body.vbd-profile-v12 .vbd-trust-item strong { color: #414932 !important; }
