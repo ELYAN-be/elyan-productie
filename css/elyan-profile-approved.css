@@ -505,3 +505,9 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-link-light{c
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-band .sr-cta{background:#3d4832!important;color:#fff!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-band .sr-cta:hover{background:#536044!important;color:#fff!important;}
 }
+
+/* Plain ELYAN charcoal calendar, retaining the existing layout. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon{background:transparent!important;border:0!important;border-radius:0!important;color:#292929!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon svg{color:#292929!important;}
+}
