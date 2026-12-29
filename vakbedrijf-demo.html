@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-slim-availability-20261229">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-editorial-nav-20261229">
 <script defer src="/js/elyan-profile-approved.js?v=ey-profile-about-atelier-20261229"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -134,34 +134,7 @@
     </div>
   </header>
 
-  <section class="vbd-bookblock vbd-bookblock-top" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
-    <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
-    <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
-    <div class="vbd-bookblock-card">
-      <button
-        type="button"
-        class="vbd-bookblock-slot"
-        id="vbdAvailSlot"
-        data-vbd-open-book
-        aria-describedby="vbdAvailSlotDate"
-      >
-        <span class="vbd-bookblock-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>
-        </span>
-        <span class="vbd-bookblock-slot-copy">
-          <span class="vbd-bookblock-slot-label">Eerst beschikbaar</span>
-          <span class="vbd-bookblock-date" id="vbdAvailSlotDate">—</span>
-        </span>
-        <span class="vbd-bookblock-status">
-          <span class="vbd-bookblock-dot" aria-hidden="true"></span>
-          Beschikbaar
-        </span>
-      </button>
-      <button type="button" class="vbd-bookblock-cta" data-vbd-open-book>
-        <span class="ey-avail-cta-mobile">Bekijk momenten</span><span class="ey-avail-cta-desktop">Bekijk beschikbaarheid</span>
-      </button>
-    </div>
-  </section>
+
 
   <div class="vbd-lightbox" id="vbdLightbox" hidden>
     <button type="button" class="vbd-lb-close" id="vbdLbClose" aria-label="Sluiten">×</button>
@@ -230,6 +203,35 @@
       </div>
     </div>
   </div>
+
+  <section class="vbd-bookblock vbd-bookblock-top" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
+    <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
+    <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
+    <div class="vbd-bookblock-card">
+      <button
+        type="button"
+        class="vbd-bookblock-slot"
+        id="vbdAvailSlot"
+        data-vbd-open-book
+        aria-describedby="vbdAvailSlotDate"
+      >
+        <span class="vbd-bookblock-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><use href="#i-cal"></use></svg>
+        </span>
+        <span class="vbd-bookblock-slot-copy">
+          <span class="vbd-bookblock-slot-label">Eerst beschikbaar</span>
+          <span class="vbd-bookblock-date" id="vbdAvailSlotDate">—</span>
+        </span>
+        <span class="vbd-bookblock-status">
+          <span class="vbd-bookblock-dot" aria-hidden="true"></span>
+          Beschikbaar
+        </span>
+      </button>
+      <button type="button" class="vbd-bookblock-cta" data-vbd-open-book>
+        <span class="ey-avail-cta-mobile">Bekijk momenten</span><span class="ey-avail-cta-desktop">Bekijk beschikbaarheid</span>
+      </button>
+    </div>
+  </section>
 
 
 
@@ -2492,7 +2494,8 @@
       var primaryInView = true;
       var contactInView = false;
       function syncSticky() {
-        sticky.classList.toggle('is-away', primaryInView || contactInView);
+        var beforePrimary = ctaRow && window.matchMedia('(max-width:767px)').matches && ctaRow.getBoundingClientRect().top >= 0;
+        sticky.classList.toggle('is-away', primaryInView || contactInView || beforePrimary);
       }
       if (ctaRow) {
         new IntersectionObserver(function (entries) {
