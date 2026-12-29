@@ -556,3 +556,6 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .vbd-about{font
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-reveal{opacity:0;transform:translateY(12px);}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-reveal.is-visible{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1);}
 }
+
+/* Company portrait precedes the booking strip; retain the approved section styling. */
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-overview-root{margin-top:0!important;background:#fff!important;}

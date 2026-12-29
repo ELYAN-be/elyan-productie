@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-facts-editorial-20261229">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-overview-first-20261229">
 <script defer src="/js/elyan-profile-approved.js?v=ey-profile-about-atelier-20261229"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -164,6 +164,22 @@
           </li>
         </ul>
 
+  <div class="sr-root ey-profile-overview-root">
+    <div class="sr-main vbd-maincol">
+      <div class="sr-stack vbd-support">
+      <section class="sr-sec sr-about vbd-support-item vbd-about-block" id="vbdOverview" aria-labelledby="vbdAboutLead">
+        <h2 class="sr-title sr-title-mark" id="vbdAboutLead">Over dit vakbedrijf</h2>
+        <p class="sr-lead vbd-about">
+          Noord Dakatelier is gespecialiseerd in dakrenovatie en dakisolatie in de ruime regio Antwerpen. Met 18 jaar ervaring en een eigen plaatsingsteam begeleiden we elk project van de eerste inspectie tot de uiteindelijke oplevering. Of het nu om een hellend of plat dak gaat, een goede voorbereiding vormt de basis van ons werk.
+        </p>
+        <p class="sr-lead vbd-about">
+          We bekijken de bestaande situatie, bespreken de mogelijkheden en stemmen de uitvoering af op de woning. Daarbij gaat onze aandacht naar een degelijke isolatie, de juiste materialen en een verzorgde afwerking. Zo brengen we techniek, uitstraling en duurzaamheid samen in één renovatie.
+        </p>
+      </section>
+      </div>
+    </div>
+  </div>
+
   <section class="vbd-bookblock vbd-bookblock-top" id="vbdAvail" data-avail="open" aria-labelledby="vbdBookBlockTitle">
     <h2 class="vbd-bookblock-title" id="vbdBookBlockTitle">Beschikbaarheid</h2>
     <p class="vbd-bookblock-lead">Kies een moment dat voor jou past.</p>
@@ -230,15 +246,7 @@
     <div class="sr-main vbd-maincol">
       <div class="sr-stack vbd-support">
 
-      <section class="sr-sec sr-about vbd-support-item vbd-about-block" id="vbdOverview" aria-labelledby="vbdAboutLead">
-        <h2 class="sr-title sr-title-mark" id="vbdAboutLead">Over dit vakbedrijf</h2>
-        <p class="sr-lead vbd-about">
-          Noord Dakatelier is gespecialiseerd in dakrenovatie en dakisolatie in de ruime regio Antwerpen. Met 18 jaar ervaring en een eigen plaatsingsteam begeleiden we elk project van de eerste inspectie tot de uiteindelijke oplevering. Of het nu om een hellend of plat dak gaat, een goede voorbereiding vormt de basis van ons werk.
-        </p>
-        <p class="sr-lead vbd-about">
-          We bekijken de bestaande situatie, bespreken de mogelijkheden en stemmen de uitvoering af op de woning. Daarbij gaat onze aandacht naar een degelijke isolatie, de juiste materialen en een verzorgde afwerking. Zo brengen we techniek, uitstraling en duurzaamheid samen in één renovatie.
-        </p>
-      </section>
+
 
       <section class="sr-sec sr-services vbd-support-item vbd-offer" id="vbdServices" aria-labelledby="vbdOfferTitle">
         <h2 class="sr-title" id="vbdOfferTitle">Diensten</h2>
@@ -3421,7 +3429,8 @@
     var stickyTop = parseFloat(getComputedStyle(nav).top) || 56;
     var navBox = nav.getBoundingClientRect();
     var stuck = navBox.top <= stickyTop + 1;
-    var offset = (stuck ? navBox.bottom : stickyTop + nav.offsetHeight) + 18;
+    var aboveNav = el.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING;
+    var offset = (aboveNav ? stickyTop : (stuck ? navBox.bottom : stickyTop + nav.offsetHeight)) + 18;
     var y = window.pageYOffset + el.getBoundingClientRect().top - offset;
     window.scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
     forced = targets.filter(function (t) { return t.a === a; })[0] || null;
