@@ -137,4 +137,13 @@ assert.ok(css.indexOf('.vk-avail.is-full') >= 0, 'full avail style');
 assert.ok(css.indexOf('.vk-avail.is-unknown') >= 0, 'unknown avail style');
 assert.ok(js.indexOf('toLowerCase()') >= 0, 'month names lowercase');
 
+// The owner approved this mobile-only refinement on Dec 29. All original
+// structural, functional and desktop checks above remain active.
+var mobileRefinement = css.slice(css.indexOf('/* Owner-approved mobile marketplace refinement'));
+assert.ok(mobileRefinement.includes('@media(max-width:767px)'), 'mobile-only refinement');
+assert.ok(mobileRefinement.includes('font-family: Montserrat, Inter, sans-serif'), 'approved typeface');
+assert.ok(/#vakbedrijven-bij-elyan \.vk-card\s*\{\s*border-radius:\s*0;/.test(mobileRefinement), 'square mobile card');
+assert.ok(!mobileRefinement.includes('.hp-hero'), 'no changes to protected hero');
+assert.ok(html.includes('homepage-marketplace-embed.css?v=hp-mp-montserrat-20261229'), 'new marketplace cache version');
+
 console.log('OK  homepage-marketplace-cards-freeze-check: protected card markers intact');
