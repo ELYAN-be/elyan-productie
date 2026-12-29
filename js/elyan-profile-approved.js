@@ -114,3 +114,23 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
   else init();
 })();
+
+/* Mobile editorial reveal; progressively enhanced and disabled for reduced motion. */
+(function () {
+  'use strict';
+  const init = () => {
+    if (!window.IntersectionObserver || !window.matchMedia('(max-width:767px) and (prefers-reduced-motion:no-preference)').matches) return;
+    const section = document.getElementById('vbdOverview');
+    if (!section) return;
+    const nodes = [...section.querySelectorAll('.sr-title,.vbd-about,.sr-fact')];
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, {rootMargin:'0px 0px -5% 0px',threshold:.08});
+    nodes.forEach((node,i) => {node.classList.add('ey-about-reveal');if(i>1)node.style.transitionDelay=((i-2)*65)+'ms';observer.observe(node);});
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
