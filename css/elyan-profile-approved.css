@@ -382,3 +382,15 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity .vbd-trust-row .vbd-tru
 body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity .vbd-trust-row .vbd-trust-rating strong{font:700 16px/1.3 Inter,Arial,sans-serif!important}
 }
 @media(max-width:340px){body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity .vbd-trust-row .vbd-trust-rating strong{font-size:15px!important}body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity .vbd-trust-row .vbd-trust-rating svg{width:15px!important;height:15px!important;flex-basis:15px!important}}
+
+/* Seamless gallery joins and translucent controls. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos,body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .vbd-mosaic-track{background:#282c25!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .vbd-mosaic-track{margin-bottom:0!important;padding-bottom:0!important;border-bottom:0!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .vbd-mosaic-card{border:0!important;margin-bottom:0!important;padding-bottom:0!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .vbd-mosaic-card img{display:block!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-thumb-strip{margin-top:-1px!important;padding-top:0!important;border-top:0!important;position:relative!important;z-index:2!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-thumb[aria-current=true]::after{border-top:0!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-rail-arrow::before{background:rgba(255,255,255,.52)!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-rail-arrow:hover::before,body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-rail-arrow:focus-visible::before{background:rgba(255,255,255,.72)!important}
+}
