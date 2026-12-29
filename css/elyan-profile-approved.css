@@ -519,3 +519,10 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-card{padding
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-slot{min-height:52px!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail] #vbdAvailSlot .vbd-bookblock-status{top:1px!important;}
 }
+
+/* The open badge is redundant with the date; center the still-accessible booking action. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"] #vbdAvailSlot .vbd-bookblock-status{display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"] .vbd-bookblock-card{grid-template-columns:minmax(0,56fr) minmax(0,44fr)!important;align-items:center!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"].vbd-bookblock-top .vbd-bookblock-cta{align-self:center!important;justify-self:center!important;justify-content:center!important;padding:0!important;}
+}
