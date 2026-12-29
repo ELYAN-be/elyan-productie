@@ -489,3 +489,19 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title{positi
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title::before,body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title::after{display:none!important;content:none!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-card{border-top:0!important;border-bottom:0!important;padding-top:8px!important;padding-bottom:8px!important;}
 }
+
+/* White profile content rhythm; preserve the approved availability and site chrome. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom,body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-shell,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-support{background:#fff!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-support > :is(#vbdOverview,#vbdServices,#vbdRates,#vbdReviews,#vbdCredentials,#vbdArea,#vbdContact){background:#fff!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .sr-rates-band,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-band,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-band{background:#fff!important;color:#292d27!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-title-on-dark,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-title-on-dark,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-mini{color:#292d27!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-lead,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-footnote,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-note{color:#565951!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card{background:#fff!important;color:#292d27!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card .sr-list li,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .vbd-plain-list.is-muted li{color:#42483c!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .vbd-plain-list.is-muted li::before{background:#87946d!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-ico,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-ico svg use{color:#65794a!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-link-light{color:#3d4832!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-band .sr-cta{background:#3d4832!important;color:#fff!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-band .sr-cta:hover{background:#536044!important;color:#fff!important;}
+}
