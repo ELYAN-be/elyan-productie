@@ -559,3 +559,10 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-revea
 
 /* Company portrait precedes the booking strip; retain the approved section styling. */
 body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-overview-root{margin-top:0!important;background:#fff!important;}
+
+/* Slim availability strip, retaining accessible 44px booking controls. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"]{padding:1px 16px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"] .vbd-bookblock-slot{min-height:44px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"] .vbd-bookblock-slot-label{margin-bottom:2px!important;}
+}
