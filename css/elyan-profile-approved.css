@@ -394,3 +394,12 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-thumb[aria-current=tru
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-rail-arrow::before{background:rgba(255,255,255,.52)!important}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-rail-arrow:hover::before,body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .ey-rail-arrow:focus-visible::before{background:rgba(255,255,255,.72)!important}
 }
+
+/* Mobile profile action placement and icon visibility. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb{overflow:visible!important;position:relative!important;z-index:3!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb .vbd-identity-actions{gap:0!important;transform:translate(-3px,27px)!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb .vbd-icon-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb .vbd-icon-btn svg{width:25px!important;height:25px!important}
+}
+@media(max-width:350px){body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb .vbd-identity-actions{transform:translate(-1px,20px)!important}}
