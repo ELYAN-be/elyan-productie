@@ -469,3 +469,15 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail] #vbdAvailSlot .
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail.vbd-bookblock-top .vbd-bookblock-cta::after{width:25px!important;height:25px!important;flex-basis:25px!important;font-size:16px!important;}
 }
 @media(max-width:350px){body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon{width:30px!important;height:30px!important;flex-basis:30px!important}body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon svg{width:18px!important;height:18px!important}body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail #vbdAvailSlotDate{font-size:15px!important}body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail.vbd-bookblock-top .vbd-bookblock-cta::after{width:24px!important;height:24px!important;flex-basis:24px!important}}
+
+/* Separate framed mobile availability panel without redundant introductory line. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail{width:auto!important;max-width:none!important;margin:14px -4px 15px!important;padding:17px 12px 15px!important;background:#fff!important;border:1px solid #d5d8ce!important;border-radius:4px!important;box-shadow:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-card{border-top-color:#e0e2d9!important;border-bottom-color:#e0e2d9!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title::after{border-top-color:#85946b!important;}
+}
+@media(max-width:350px){body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail{margin-left:-8px!important;margin-right:-8px!important;padding-left:8px!important;padding-right:8px!important}}
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-lead{display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title{margin-bottom:13px!important;}
+}
