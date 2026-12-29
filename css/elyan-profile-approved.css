@@ -511,3 +511,11 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdContact .sr-contact-band
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon{background:transparent!important;border:0!important;border-radius:0!important;color:#292929!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon svg{color:#292929!important;}
 }
+
+/* Compact 60px booking strip; preserve the 44px action targets. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail{padding:4px 16px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-card{padding:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-slot{min-height:52px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail] #vbdAvailSlot .vbd-bookblock-status{top:1px!important;}
+}
