@@ -46,7 +46,38 @@
       const match = u.origin===location.origin && u.pathname.match(/^\/assets\/photos\/([^/]+)\.jpg$/);
       return match && thumbNames.has(match[1]) ? '/assets/photos/'+match[1]+'-thumb.webp' : src;
     }
+    // Keep the verification button accessible and retain its original desktop presentation.
+    const main = document.querySelector('.vbd-identity-main');
+    const title = document.querySelector('.vbd-title');
+    const badge = document.getElementById('vbdTrustOpen');
+    const category = main && main.querySelector('.vbd-identity-top');
+    const badgeParent = badge && badge.parentElement;
+    const badgeHtml = badge && badge.innerHTML;
+    const badgeLabel = badge && badge.getAttribute('aria-label');
+    const badgeTitle = badge && badge.getAttribute('title');
+    let titleLine = null;
+    function setIdentityMode() {
+      if (!main || !title || !badge || !category || !badgeParent) return;
+      if (mobile.matches && !titleLine) {
+        titleLine = document.createElement('div');
+        titleLine.className = 'ey-title-line';
+        badge.setAttribute('aria-label','Geverifieerd bedrijf');
+        badge.setAttribute('title','Geverifieerd bedrijf');
+        badge.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#3d4832" d="M11.26 1.48 Q12.00 0.80 12.74 1.48 L14.63 3.19 Q15.37 3.87 16.37 3.92 L18.92 4.03 Q19.92 4.08 19.97 5.08 L20.08 7.63 Q20.13 8.63 20.81 9.37 L22.52 11.26 Q23.20 12.00 22.52 12.74 L20.81 14.63 Q20.13 15.37 20.08 16.37 L19.97 18.92 Q19.92 19.92 18.92 19.97 L16.37 20.08 Q15.37 20.13 14.63 20.81 L12.74 22.52 Q12.00 23.20 11.26 22.52 L9.37 20.81 Q8.63 20.13 7.63 20.08 L5.08 19.97 Q4.08 19.92 4.03 18.92 L3.92 16.37 Q3.87 15.37 3.19 14.63 L1.48 12.74 Q0.80 12.00 1.48 11.26 L3.19 9.37 Q3.87 8.63 3.92 7.63 L4.03 5.08 Q4.08 4.08 5.08 4.03 L7.63 3.92 Q8.63 3.87 9.37 3.19 L11.26 1.48 Z"/><path d="m7.6 12 2.8 2.8 5.9-5.8" fill="none" stroke="#fff" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        titleLine.append(title,badge);
+        category.after(titleLine);
+      } else if (!mobile.matches && titleLine) {
+        badgeParent.append(badge);
+        badge.innerHTML = badgeHtml;
+        if (badgeLabel===null) badge.removeAttribute('aria-label'); else badge.setAttribute('aria-label',badgeLabel);
+        if (badgeTitle===null) badge.removeAttribute('title'); else badge.setAttribute('title',badgeTitle);
+        category.after(title);
+        titleLine.remove();
+        titleLine = null;
+      }
+    }
     function setMode() {
+      setIdentityMode();
       if (!mobile.matches) {
         originalParent.append(actions);
         back.lastChild.textContent=initialLabel;
