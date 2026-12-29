@@ -19,6 +19,8 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-approved-20261229">
+<script defer src="/js/elyan-profile-approved.js?v=ey-profile-approved-20261229"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium vbd-showroom">
@@ -724,7 +726,9 @@
   var photos = (VBD_CO && VBD_CO.photos) || [
     { src: '/assets/photos/demo-roof-1.jpg', alt: 'Voorbeeld: dakrenovatie', demo: true },
     { src: '/assets/photos/demo-roof-2.jpg', alt: 'Voorbeeld: dakafwerking', demo: true },
-    { src: '/assets/photos/demo-roof-3.jpg', alt: 'Voorbeeld: dakdetail', demo: true }
+    { src: '/assets/photos/demo-roof-3.jpg', alt: 'Voorbeeld: dakdetail', demo: true },
+    { src: '/assets/photos/elyan-hero-dark-arch.jpg', alt: 'Voorbeeld: dakvensters', demo: true },
+    { src: '/assets/photos/elyan-business-residence.jpg', alt: 'Voorbeeld: plat dak', demo: true }
   ];
   var photosAreDemo = !(VBD_CO && VBD_CO.photos && VBD_CO.photos.length) ||
     photos.some(function (ph) { return ph && ph.demo; });
