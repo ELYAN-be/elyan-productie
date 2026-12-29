@@ -508,12 +508,12 @@
         banner.hidden = false;
         banner.className = 'prof-banner prof-banner-ok';
         banner.textContent = state.profileStatus === 'ready'
-          ? 'Goedgekeurd — jullie profielstatus is klaar voor publicatie door ELYAN.'
-          : 'Goedgekeurd — ELYAN zet jullie profiel verder klaar.';
+          ? 'Goedgekeurd. Jullie profielstatus is klaar voor publicatie door ELYAN.'
+          : 'Goedgekeurd. ELYAN zet jullie profiel verder klaar.';
       } else if (state.onboardingStatus === 'submitted') {
         banner.hidden = false;
         banner.className = 'prof-banner prof-banner-ok';
-        banner.textContent = 'Ingediend — ELYAN bereidt jullie profiel voor (meestal binnen 3 werkdagen).';
+        banner.textContent = 'Ingediend. ELYAN bereidt jullie profiel voor (meestal binnen 3 werkdagen).';
       } else {
         banner.hidden = true;
       }
@@ -707,7 +707,7 @@
         }
         if (code === 'version_conflict' && res.body.currentVersion) {
           state.version = res.body.currentVersion;
-          setSaveUi('error', 'Conflict — opnieuw proberen…');
+          setSaveUi('error', 'Conflict. Opnieuw proberen…');
           state.submitting = false;
           return submitOrResubmit();
         }
@@ -1126,7 +1126,7 @@
     if (countEl) {
       countEl.textContent = state.assets.length
         ? state.assets.length + ' / ' + Draft.PORTFOLIO_MAX_ASSETS + ' foto’s'
-        : 'Nog geen foto’s — dat is oké voor later.';
+        : 'Nog geen foto’s. Die kan je later toevoegen.';
     }
   }
 
@@ -1530,7 +1530,7 @@
         var code = res.body && res.body.error;
         if (code === 'version_conflict' && res.body.currentVersion) {
           state.version = res.body.currentVersion;
-          setSaveUi('error', 'Conflict — opnieuw proberen…');
+          setSaveUi('error', 'Conflict. Opnieuw proberen…');
           state.saving = false;
           return saveStep(stepId, opts);
         }

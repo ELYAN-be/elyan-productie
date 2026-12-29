@@ -86,7 +86,7 @@
 
   var CATEGORY_SEO = {
     dakwerken:
-      'Op ELYAN vind je nagekeken dakwerkbedrijven actief in Vlaanderen en Brussel. Je bekijkt eerst de categorie en geeft daarna je locatie door. Aanvragen lopen via ELYAN — niet rechtstreeks naar het bedrijf.',
+      'Op ELYAN vind je nagekeken dakwerkbedrijven actief in Vlaanderen en Brussel. Je bekijkt eerst de categorie en geeft daarna je locatie door. Aanvragen lopen via ELYAN, niet rechtstreeks naar het bedrijf.',
     badkamer:
       'Op ELYAN vind je nagekeken badkamerspecialisten in Vlaanderen en Brussel. Kies deze categorie, bekijk relevante diensten en geef je locatie door. Aanvragen lopen via ELYAN.',
     keuken:

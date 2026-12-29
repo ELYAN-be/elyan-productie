@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cookiebeleid | ELYAN</title>
-<meta name="description" content="Welke cookies en vergelijkbare technologieën ELYAN gebruikt — op basis van de huidige implementatie.">
+<meta name="description" content="Welke cookies en vergelijkbare technologieën ELYAN gebruikt op basis van de huidige implementatie.">
 <link rel="canonical" href="https://www.elyan.be/cookiebeleid.html">
 <meta name="theme-color" content="#3F4A32">
 <meta name="robots" content="index, follow">
@@ -56,23 +56,23 @@
   <h2>1. Wat is een cookie?</h2>
   <p>Een cookie is een klein bestandje dat een website op je toestel kan plaatsen. Vergelijkbare technologieën zijn onder meer localStorage (browseropslag) en sessie-identificatie zonder permanente cookies.</p>
 
-  <h2>2. Overzicht — huidige implementatie</h2>
+  <h2>2. Overzicht van de huidige implementatie</h2>
   <p>De volledige technische inventaris staat in <code>scripts/cookie-storage-inventory.md</code> (intern). Samengevat voor bezoekers:</p>
 
   <h3>Strikt noodzakelijk / functioneel</h3>
   <ul>
-    <li><strong>Supabase authenticatie (professionals)</strong> — op pagina’s onder <code>/professionals</code> slaat de login-sessie tokens op in de browser (localStorage, PKCE-flow). Doel: veilig inloggen en sessiebeheer voor vakbedrijven. Alleen actief wanneer je een professioneel account gebruikt. Bron: <code>js/professionals/core.js</code>.</li>
+    <li><strong>Supabase authenticatie (professionals)</strong>: op pagina’s onder <code>/professionals</code> slaat de login-sessie tokens op in de browser (localStorage, PKCE-flow). Doel: veilig inloggen en sessiebeheer voor vakbedrijven. Alleen actief wanneer je een professioneel account gebruikt. Bron: <code>js/professionals/core.js</code>.</li>
   </ul>
 
   <h3>Statistiek / productmeting (geen tracking)</h3>
   <ul>
-    <li><strong>ELYAN aggregate analytics</strong> — anonieme dagtellingen van productgebeurtenissen (bv. calculator gestart, aanvraag ingediend). Geen cookies, geen persistente browser-ID, geen IP-opslag in analytics. Client roept <code>/api/analytics</code> aan; server telt geaggregeerd op.</li>
+    <li><strong>ELYAN aggregate analytics</strong>: anonieme dagtellingen van productgebeurtenissen (bv. calculator gestart, aanvraag ingediend). Geen cookies, geen persistente browser-ID, geen IP-opslag in analytics. Client roept <code>/api/analytics</code> aan; server telt geaggregeerd op.</li>
   </ul>
 
   <h3>Niet actief (uitgeschakeld)</h3>
   <ul>
-    <li>Vercel Web Analytics client scripts — <strong>uitgeschakeld</strong> (niet geladen).</li>
-    <li>Vercel Speed Insights client scripts — <strong>uitgeschakeld</strong> (niet geladen).</li>
+    <li>Vercel Web Analytics client scripts: <strong>uitgeschakeld</strong> (niet geladen).</li>
+    <li>Vercel Speed Insights client scripts: <strong>uitgeschakeld</strong> (niet geladen).</li>
     <li>geen Google Analytics, Meta Pixel of vergelijkbare advertentietrackers;</li>
     <li>geen tag manager met marketingpixels;</li>
     <li>geen retargeting;</li>

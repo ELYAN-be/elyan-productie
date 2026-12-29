@@ -113,7 +113,7 @@
   }
 
   function sampleBanner(text) {
-    return '<p class="eb-sample" role="note">' + esc(text || 'Demo · illustratief — geen live accountgegevens.') + '</p>';
+    return '<p class="eb-sample" role="note">' + esc(text || 'Demo (illustratief): geen live accountgegevens.') + '</p>';
   }
 
   function mountShell(opts) {

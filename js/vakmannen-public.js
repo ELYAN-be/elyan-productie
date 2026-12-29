@@ -995,7 +995,7 @@
       ? gallery.map(function (src, i) {
           return (
             '<div class="vk-slide' + (i === 0 ? ' is-active' : '') + '" data-slide="' + i + '">' +
-              '<img src="' + esc(src) + '" alt="' + esc((card.displayName || 'Vakbedrijf') + ' — projectfoto ' + (i + 1)) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">' +
+              '<img src="' + esc(src) + '" alt="' + esc((card.displayName || 'Vakbedrijf') + ': projectfoto ' + (i + 1)) + '" loading="' + (i === 0 ? 'eager' : 'lazy') + '" decoding="async">' +
             '</div>'
           );
         }).join('')
@@ -1028,7 +1028,7 @@
         (illustrative ? ' is-illustrative' : '') +
         (topChoice ? ' is-top-choice' : '') +
         '" data-slug="' + esc(card.slug) + '">' +
-        '<a class="vk-card-hit" href="' + href + '" aria-label="' + esc(card.displayName || 'Vakbedrijf') + ' — bekijk profiel"></a>' +
+        '<a class="vk-card-hit" href="' + href + '" aria-label="' + esc(card.displayName || 'Vakbedrijf') + ': bekijk profiel"></a>' +
         '<div class="vk-card-shell">' +
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
@@ -1982,7 +1982,7 @@
   function requestCtaHtml(full) {
     if (full) {
       return (
-        '<p class="vk-capacity-note" role="status"><strong>Tijdelijk volzet</strong> — dit vakbedrijf kan momenteel geen nieuwe aanvragen ontvangen.</p>' +
+        '<p class="vk-capacity-note" role="status"><strong>Tijdelijk volzet</strong>: dit vakbedrijf kan momenteel geen nieuwe aanvragen ontvangen.</p>' +
         '<button type="button" class="btn btn-ghost btn-block" disabled aria-disabled="true">Vraag via ELYAN aan</button>'
       );
     }
@@ -2126,7 +2126,7 @@
             '<div id="lab-contact">' +
               '<p class="vk-pro-side-kicker">Via ELYAN</p>' +
               '<h3>Volgende stap</h3>' +
-              '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
+              '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag zonder rechtstreeks contact met het vakbedrijf.</p>' +
               requestCtaHtml(full) +
               '<p class="lab-hint" id="vk-aanvraag-note" hidden>Je aanvraag loopt via ELYAN. Er wordt geen telefoon of e-mail van het vakbedrijf gedeeld.</p>' +
             '</div>' +
@@ -3695,7 +3695,7 @@
         });
         updateSeoMeta({
           title: (demo.displayName || 'Vakman') + ' | ELYAN demo',
-          description: 'Illustratief demoprofiel — geen live vakbedrijf.',
+          description: 'Illustratief demoprofiel, geen live vakbedrijf.',
           canonical: 'https://www.elyan.be/vakmannen',
           robots: 'noindex, nofollow'
         });

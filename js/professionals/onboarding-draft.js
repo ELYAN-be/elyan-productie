@@ -1709,7 +1709,7 @@ function sanitizeP2Patch(draft) {
       softNudge: count === 0,
       message:
         count === 0
-          ? 'Foto’s helpen klanten jullie werk te zien — je mag ook verder zonder.'
+          ? 'Foto’s helpen klanten jullie werk te zien. Je mag ook verder zonder.'
           : ''
     };
   }
@@ -2163,11 +2163,11 @@ function sanitizeP2Patch(draft) {
     else if (score >= 50) level = 'Sterk';
 
     var tip = 'Vul de verplichte gegevens verder aan.';
-    if (!p2.ok) tip = 'Vervolledig Bedrijf & bereik — zo herkennen klanten jullie meteen.';
+    if (!p2.ok) tip = 'Vervolledig Bedrijf & bereik. Zo herkennen klanten jullie meteen.';
     else if (!p3.ok) tip = 'Kies categorie en diensten onder Ambacht.';
     else if (!p4.ok) tip = 'Vul richtprijzen of “op aanvraag” in bij Aanbod.';
     else if (!p5.ok) tip = 'Schrijf kort waar jullie sterk in zijn onder Verhaal.';
-    else if (photoCount === 0) tip = 'Voeg een coverfoto toe — dat maakt jullie profiel tastbaar.';
+    else if (photoCount === 0) tip = 'Voeg een coverfoto toe om jullie profiel tastbaar te maken.';
     else if (!hasCover) tip = 'Kies een coverfoto voor jullie marketplace-voorbeeld.';
     else if (optionalFilled < 2) tip = 'Vul optionele verhaalvelden aan, zoals materialen of garantiezin.';
     else if (photoCount < 3) tip = 'Voeg nog een paar projectfoto’s toe voor een sterker portfolio.';
@@ -2178,7 +2178,7 @@ function sanitizeP2Patch(draft) {
     if (p5.ok && !trimStr(story.why_choose)) tips.push('Vul “Waarom klanten kiezen” in (optioneel, wel sterk).');
     if (p5.ok && !trimStr(story.guarantee_line)) tips.push('Voeg een korte garantiezin toe.');
     if (p2.ok && !trimStr(pickCompany(d.company).website)) {
-      tips.push('Website is optioneel — handig als klanten meer willen zien.');
+      tips.push('Een website is optioneel en handig als klanten meer willen zien.');
     }
     if (!tips.length) tips.push(tip);
 

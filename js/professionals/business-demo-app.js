@@ -36,7 +36,7 @@
 
   function banner() {
     return Shell.sampleBanner(
-      'Interactieve simulatie — Dakwerken Van Hecke. Geen e-mails, betalingen of productiedata.'
+      'Interactieve simulatie: Dakwerken Van Hecke. Geen e-mails, betalingen of productiedata.'
     );
   }
 
@@ -367,7 +367,7 @@
       toast(
         bodyDetail,
         attachCount
-          ? 'Simulatie: ' + attachCount + ' bijlage(n) — geen bestanden geopend of gedownload.'
+          ? 'Simulatie: ' + attachCount + ' bijlage(n). Geen bestanden geopend of gedownload.'
           : 'Geen foto’s of documenten gekoppeld aan deze aanvraag.'
       );
     });
@@ -490,7 +490,7 @@
     });
 
     document.getElementById('ebReqAdd').addEventListener('click', function () {
-      var customerName = window.prompt('Klantnaam (simulatie — handmatige aanvraag)');
+      var customerName = window.prompt('Klantnaam (simulatie: handmatige aanvraag)');
       if (!customerName) return;
       var title = window.prompt('Dienst / onderwerp', 'Nieuwe aanvraag') || 'Nieuwe aanvraag';
       var city = window.prompt('Gemeente', '') || '';
@@ -2615,7 +2615,7 @@
         addNote.addEventListener('click', function () {
           custOpenDlg({
             title: 'Notitie toevoegen',
-            subtitle: 'Interne notitie — niet zichtbaar voor de klant.',
+            subtitle: 'Interne notitie, niet zichtbaar voor de klant.',
             confirmLabel: 'Bewaren',
             bodyHtml:
               '<label class="eb-dlg-label" for="ebCustNoteText">Notitie</label>' +
@@ -2731,7 +2731,7 @@
       esc(Demo.COMPANY) +
       '</p>' +
       '<h1>Klanten</h1>' +
-      '<p class="eb-cust-dir-sub">Uw klantenbestand — ' +
+      '<p class="eb-cust-dir-sub">Uw klantenbestand: ' +
       esc(String(counts.active)) +
       ' actief</p>' +
       '</div>' +
@@ -2846,7 +2846,7 @@
   function renderOffertes() {
     var data = Demo.load();
     var id = qs('id');
-    var body = mount('meer', 'Offertes', 'Commerciële opvolging — niet hetzelfde als potentiële omzet.', 'Offertes');
+    var body = mount('meer', 'Offertes', 'Commerciële opvolging, niet hetzelfde als potentiële omzet.', 'Offertes');
     if (id) {
       var q = Demo.findById(data.quotes, id);
       if (!q) {
@@ -3019,7 +3019,7 @@
       title: isEdit ? 'Project bewerken' : 'Nieuw project',
       subtitle: isEdit
         ? 'Pas de projectgegevens aan.'
-        : 'Voeg een project toe — ook buiten ELYAN verworven.',
+        : 'Voeg een project toe, ook als het buiten ELYAN werd verworven.',
       confirmLabel: isEdit ? 'Bewaren' : 'Project aanmaken',
       wide: true,
       bodyHtml:
@@ -3507,7 +3507,7 @@
         if (kind === 'notes') {
           custOpenDlg({
             title: 'Interne notities',
-            subtitle: 'Alleen zichtbaar voor u — niet voor de klant.',
+            subtitle: 'Alleen zichtbaar voor u, niet voor de klant.',
             confirmLabel: 'Notitie toevoegen',
             wide: true,
             bodyHtml:
@@ -3549,8 +3549,8 @@
           custOpenDlg({
             title: isPhoto ? 'Foto’s' : 'Documenten',
             subtitle: isPhoto
-              ? 'Simulatie — geen echte fotoupload.'
-              : 'Simulatie — geen echte bestandsupload.',
+              ? 'Simulatie: geen echte fotoupload.'
+              : 'Simulatie: geen echte bestandsupload.',
             confirmLabel: isPhoto ? 'Foto toevoegen' : 'Document toevoegen',
             bodyHtml:
               (items.length
@@ -3614,7 +3614,7 @@
         completeBtn.addEventListener('click', function () {
           custOpenDlg({
             title: 'Project afronden?',
-            subtitle: 'Voortgang wordt op 100% gezet. Facturatie volgt later — hier geen factuur.',
+            subtitle: 'Voortgang wordt op 100% gezet. Facturatie volgt later. Hier wordt geen factuur gemaakt.',
             confirmLabel: 'Afronden',
             onConfirm: function () {
               Demo.completeProject(p.id);
@@ -3736,7 +3736,7 @@
       esc(Demo.COMPANY) +
       '</p>' +
       '<h1>Projecten</h1>' +
-      '<p class="eb-proj-sub">Uitvoering — ' +
+      '<p class="eb-proj-sub">Uitvoering: ' +
       esc(String(counts.active)) +
       ' lopend</p>' +
       '</div>' +
@@ -3861,7 +3861,7 @@
     document.getElementById('ebCopyLink').addEventListener('click', function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(url).then(function () {
-          toast(body, 'Link gekopieerd (simulatie — geen tracking).');
+          toast(body, 'Link gekopieerd (simulatie zonder tracking).');
         }).catch(function () {
           toast(body, url);
         });
@@ -3876,14 +3876,14 @@
   function renderFinancieel() {
     var data = Demo.load();
     var f = data.finance;
-    var body = mount('meer', 'Financieel inzicht', 'Gescheiden begrippen — geen accounting-suite.', 'Financieel');
+    var body = mount('meer', 'Financieel inzicht', 'Gescheiden begrippen, geen accounting-suite.', 'Financieel');
     body.innerHTML =
       banner() +
       '<section class="eb-card">' +
       '<p class="eb-meta">POTENTIËLE OMZET</p>' +
       '<p class="eb-value">' + esc(Demo.money(f.potentialEur)) + '</p>' +
       '<p class="eb-meta">' + esc(f.potentialBasis) + ' · ' + esc(f.potentialMom) + '</p>' +
-      '<p class="eb-hint">Geschatte waarde open kansen — geen garantie, geen winst.</p>' +
+      '<p class="eb-hint">Geschatte waarde van open kansen. Geen garantie of winst.</p>' +
       '</section>' +
       '<section class="eb-kpis" aria-label="Geldstromen">' +
       '<div class="eb-kpi"><span class="eb-kpi-value">' + esc(Demo.money(f.wonEur)) + '</span><span class="eb-kpi-label">Gewonnen</span></div>' +
@@ -3928,7 +3928,7 @@
     var hist = m.history || {};
     var body = mount(
       'overzicht',
-      'ELYAN — Uw maandrapport',
+      'ELYAN: uw maandrapport',
       'Kanaalresultaten via ELYAN, gescheiden van eigen acquisitie.',
       'Maandrapport'
     );
@@ -3950,12 +3950,12 @@
 
     body.innerHTML =
       banner() +
-      '<p class="eb-sample">Illustratief maandrapport — bezoek- en contactcijfers zijn gesimuleerd; aanvragen/opdrachten hergebruiken gekoppelde demodossiers.</p>' +
+      '<p class="eb-sample">Illustratief maandrapport. Bezoek- en contactcijfers zijn gesimuleerd; aanvragen/opdrachten hergebruiken gekoppelde demodossiers.</p>' +
       '<section class="eb-card">' +
       '<p class="eb-meta">' +
       esc(m.periodLabel) +
       ' · ELYAN-kanaal</p>' +
-      '<p class="eb-hint">Contactacties zijn klikken op bel/mail of vrijgave van contactgegevens — geen afgeronde gesprekken. Gewonnen opdrachtwaarde is contractwaarde via ELYAN, geen omzet of winst.</p>' +
+      '<p class="eb-hint">Contactacties zijn klikken op bel/mail of vrijgave van contactgegevens, geen afgeronde gesprekken. Gewonnen opdrachtwaarde is contractwaarde via ELYAN, geen omzet of winst.</p>' +
       '</section>' +
       '<div class="eb-month-split" aria-label="Kerncijfers ELYAN">' +
       '<div class="eb-month-stat"><span class="eb-month-stat-label">Profielbezoeken</span><span class="eb-month-stat-value">' +
@@ -3972,7 +3972,7 @@
       '</span><span class="eb-month-stat-hint">Status won · ELYAN-bron</span></div>' +
       '<div class="eb-month-stat"><span class="eb-month-stat-label">Gewonnen opdrachtwaarde via ELYAN</span><span class="eb-month-stat-value">' +
       esc(Demo.money(m.wonValueEur)) +
-      '</span><span class="eb-month-stat-hint">Contractwaarde — geen omzet/winst</span></div>' +
+      '</span><span class="eb-month-stat-hint">Contractwaarde, geen omzet of winst</span></div>' +
       '<div class="eb-month-stat"><span class="eb-month-stat-label">Eigen acquisitie (ter vergelijking)</span><span class="eb-month-stat-value">' +
       esc(String(m.ownRequestsReceived)) +
       ' / ' +
@@ -4011,7 +4011,7 @@
       '<p class="eb-hint">Illustratieve reeks · productie-tracking ontbreekt nog.</p>' +
       '</section>' +
       '<section class="eb-card">' +
-      '<h2 class="eb-card-title">Aanvragen — ELYAN vs eigen kanaal</h2>' +
+      '<h2 class="eb-card-title">Aanvragen: ELYAN tegenover eigen kanaal</h2>' +
       '<div class="eb-month-chart" aria-hidden="true">' +
       '<svg viewBox="0 0 ' +
       w +
@@ -4024,7 +4024,7 @@
       '<div class="eb-month-legend"><span><i class="eb-month-swatch" aria-hidden="true"></i>ELYAN</span><span><i class="eb-month-swatch is-own" aria-hidden="true"></i>Eigen acquisitie</span></div>' +
       '</section>' +
       '<section class="eb-card">' +
-      '<h2 class="eb-card-title">Gewonnen opdrachtwaarde — vergelijking</h2>' +
+      '<h2 class="eb-card-title">Vergelijking gewonnen opdrachtwaarde</h2>' +
       '<div class="eb-month-chart" aria-hidden="true">' +
       '<svg viewBox="0 0 ' +
       w +
@@ -4077,7 +4077,7 @@
 
   /* ——— Instellingen (demo-aware) ——— */
   function renderInstellingen() {
-    var body = mount('meer', 'Instellingen', 'Account — beperkte demomodus.', 'Instellingen');
+    var body = mount('meer', 'Instellingen', 'Account in beperkte demomodus.', 'Instellingen');
     body.innerHTML =
       banner() +
       '<section class="eb-card">' +

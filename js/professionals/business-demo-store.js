@@ -510,7 +510,7 @@
         trackingGaps: [
           'Profielbezoeken en contactacties zijn in productie nog niet betrouwbaar gekoppeld aan Business.',
           'Contactacties tellen geen gesprekken, offertes of gewonnen opdrachten.',
-          'Gewonnen opdrachtwaarde via ELYAN is contractwaarde — geen omzet of winst.'
+          'Gewonnen opdrachtwaarde via ELYAN is contractwaarde, geen omzet of winst.'
         ],
         illustrative: true
       },
@@ -751,7 +751,7 @@
           activity: [{ at: nowIso, kind: 'created', text: 'Klant aangemaakt' }],
           createdAt: nowIso
         });
-        pushLog(data, 'Simulatie: klant toegevoegd — ' + (payload.name || 'Nieuwe klant'));
+        pushLog(data, 'Simulatie: klant toegevoegd: ' + (payload.name || 'Nieuwe klant'));
       });
       return createdId;
     },
@@ -777,7 +777,7 @@
         c.activity = c.activity || [];
         c.activity.unshift({ at: c.updatedAt, kind: 'updated', text: 'Contactgegevens bijgewerkt' });
         c.activity = c.activity.slice(0, 40);
-        pushLog(data, 'Simulatie: klant bijgewerkt — ' + c.name);
+        pushLog(data, 'Simulatie: klant bijgewerkt: ' + c.name);
       });
     },
 
@@ -791,7 +791,7 @@
         c.activity = c.activity || [];
         c.activity.unshift({ at: nowIso, kind: 'archived', text: 'Klant gearchiveerd' });
         c.activity = c.activity.slice(0, 40);
-        pushLog(data, 'Simulatie: klant gearchiveerd — ' + c.name);
+        pushLog(data, 'Simulatie: klant gearchiveerd: ' + c.name);
       });
     },
 
@@ -805,7 +805,7 @@
         c.activity = c.activity || [];
         c.activity.unshift({ at: nowIso, kind: 'restored', text: 'Klant hersteld uit archief' });
         c.activity = c.activity.slice(0, 40);
-        pushLog(data, 'Simulatie: klant hersteld — ' + c.name);
+        pushLog(data, 'Simulatie: klant hersteld: ' + c.name);
       });
     },
 
@@ -821,10 +821,10 @@
         c.activity.unshift({
           at: nowIso,
           kind: 'deleted',
-          text: 'Klant verwijderd — gekoppelde dossiers blijven bewaard'
+          text: 'Klant verwijderd. Gekoppelde dossiers blijven bewaard'
         });
         c.activity = c.activity.slice(0, 40);
-        pushLog(data, 'Simulatie: klant soft-deleted — ' + c.name + ' (koppelingen behouden)');
+        pushLog(data, 'Simulatie: klant soft-deleted: ' + c.name + ' (koppelingen behouden)');
       });
     },
 
@@ -841,7 +841,7 @@
         c.activity = c.activity || [];
         c.activity.unshift({ at: nowIso, kind: 'note', text: 'Notitie toegevoegd' });
         c.activity = c.activity.slice(0, 40);
-        pushLog(data, 'Simulatie: notitie op klant — ' + c.name);
+        pushLog(data, 'Simulatie: notitie op klant: ' + c.name);
       });
     },
 
@@ -962,7 +962,7 @@
           o.needsResponse = false;
           if (o.status === 'new') o.status = 'visit_planned';
         }
-        pushLog(data, 'Simulatie: afspraak bevestigd — ' + a.title);
+        pushLog(data, 'Simulatie: afspraak bevestigd: ' + a.title);
       });
     },
 
@@ -1006,7 +1006,7 @@
         a.status = 'cancelled';
         a.cancelledAt = new Date().toISOString();
         /* Record retained for history; cancelled slots free capacity in conflict checks. */
-        pushLog(data, 'Simulatie: afspraak geannuleerd (historiek behouden) — ' + a.title);
+        pushLog(data, 'Simulatie: afspraak geannuleerd (historiek behouden): ' + a.title);
       });
     },
 
@@ -1015,7 +1015,7 @@
         var a = findById(data.appointments, id);
         if (!a || a.status === 'cancelled') return;
         a.status = 'completed';
-        pushLog(data, 'Simulatie: afspraak afgerond — ' + a.title);
+        pushLog(data, 'Simulatie: afspraak afgerond: ' + a.title);
       });
     },
 
@@ -1064,7 +1064,7 @@
               address: address,
               source: nc.source || 'phone'
             });
-            pushLog(data, 'Simulatie: klant toegevoegd bij afspraak — ' + (nc.name || 'Nieuwe klant'));
+            pushLog(data, 'Simulatie: klant toegevoegd bij afspraak: ' + (nc.name || 'Nieuwe klant'));
           }
         }
         var c = findById(data.customers, customerId);
@@ -1116,7 +1116,7 @@
             o.needsResponse = false;
           }
         }
-        pushLog(data, 'Simulatie: afspraak aangemaakt — ' + c.name + ' ' + dateYmd + ' ' + time);
+        pushLog(data, 'Simulatie: afspraak aangemaakt: ' + c.name + ' ' + dateYmd + ' ' + time);
       });
     },
 
@@ -1194,7 +1194,7 @@
         var q = findById(data.quotes, id);
         if (!q) return;
         q.followUpDue = false;
-        pushLog(data, 'Simulatie: opvolging offerte gemarkeerd — geen e-mail verzonden');
+        pushLog(data, 'Simulatie: opvolging offerte gemarkeerd. Geen e-mail verzonden');
       });
     },
 
@@ -1292,7 +1292,7 @@
           project.completedAt = new Date().toISOString();
         }
         data.projects.unshift(project);
-        pushLog(data, 'Simulatie: project aangemaakt — ' + project.title);
+        pushLog(data, 'Simulatie: project aangemaakt: ' + project.title);
       });
       return id;
     },
@@ -1319,7 +1319,7 @@
             p.completedAt = p.completedAt || new Date().toISOString();
           }
         }
-        pushLog(data, 'Simulatie: project bijgewerkt — ' + p.title);
+        pushLog(data, 'Simulatie: project bijgewerkt: ' + p.title);
       });
     },
 
@@ -1350,7 +1350,7 @@
         if (!p || p.status === 'deleted') return;
         p.status = 'archived';
         p.archivedAt = new Date().toISOString();
-        pushLog(data, 'Simulatie: project gearchiveerd — ' + p.title);
+        pushLog(data, 'Simulatie: project gearchiveerd: ' + p.title);
       });
     },
 
@@ -1360,7 +1360,7 @@
         if (!p || p.status === 'deleted') return;
         p.status = Number(p.progress) >= 100 ? 'completed' : Number(p.progress) > 0 ? 'active' : 'planned';
         p.archivedAt = null;
-        pushLog(data, 'Simulatie: project hersteld — ' + p.title);
+        pushLog(data, 'Simulatie: project hersteld: ' + p.title);
       });
     },
 
@@ -1370,7 +1370,7 @@
         if (!p) return;
         p.status = 'deleted';
         p.deletedAt = new Date().toISOString();
-        pushLog(data, 'Simulatie: project verwijderd (soft) — ' + p.title);
+        pushLog(data, 'Simulatie: project verwijderd (soft): ' + p.title);
       });
     },
 

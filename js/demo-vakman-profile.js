@@ -223,7 +223,7 @@
           '</div>' +
           '<div class="lab-identity-actions">' +
             '<button type="button" class="btn btn-primary" id="demoCta">Vraag via ELYAN aan <span aria-hidden="true">→</span></button>' +
-            '<p class="lab-hint" id="demoCtaNote" hidden>Dit is een demoprofiel — er wordt geen echte aanvraag verstuurd.</p>' +
+            '<p class="lab-hint" id="demoCtaNote" hidden>Dit is een demoprofiel. Er wordt geen echte aanvraag verstuurd.</p>' +
           '</div>' +
         '</header>' +
         '<div class="lab-glance">' +
@@ -255,7 +255,7 @@
         '</div>' +
         '<aside class="lab-side-sticky">' +
           '<h3>Volgende stap</h3>' +
-          '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
+          '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag zonder rechtstreeks contact met het vakbedrijf.</p>' +
           '<button type="button" class="btn btn-primary btn-block" id="demoCtaSide">Vraag via ELYAN aan <span aria-hidden="true">→</span></button>' +
           '<p class="lab-hint">Demopagina · geen echte aanvraag.</p>' +
         '</aside></div></div>'

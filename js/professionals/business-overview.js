@@ -175,7 +175,7 @@
       : 'Profielbezoeken en contactacties zijn nog niet beschikbaar. Geen illustratieve cijfers op uw account.';
 
     return (
-      '<section class="eb-elyan-month" aria-label="ELYAN — Uw maand">' +
+      '<section class="eb-elyan-month" aria-label="ELYAN: uw maand">' +
       '<div class="eb-elyan-month-head">' +
       '<h2><span class="eb-elyan-month-brand">ELYAN</span> Uw maand</h2>' +
       '<span class="eb-elyan-month-period">' +
@@ -230,7 +230,7 @@
       '<div class="eb-potential-copy">' +
       '<p class="eb-potential-label">Potentiële omzet</p>' +
       '<p class="eb-potential-value">—</p>' +
-      '<p class="eb-potential-meta">Nog niet beschikbaar — open pipelinewaarde vereist geprijsde opportuniteiten.</p>' +
+      '<p class="eb-potential-meta">Nog niet beschikbaar. Open pipelinewaarde vereist geprijsde opportuniteiten.</p>' +
       '</div>' +
       potentialChart(false) +
       '</section>';
@@ -287,7 +287,7 @@
       actionBanner =
         '<a class="eb-action-banner is-soft" href="' + linkHref('/professionals/mijn-profiel') + '">' +
         '<span class="eb-action-dot" aria-hidden="true"></span>' +
-        '<span class="eb-action-text">Publiek profiel nog niet live — ' + esc(model.profileLabel || 'rond af om vindbaar te zijn') + '</span>' +
+        '<span class="eb-action-text">Publiek profiel nog niet live: ' + esc(model.profileLabel || 'rond af om vindbaar te zijn') + '</span>' +
         '<span class="eb-action-cta">Bekijken →</span></a>';
     }
 
@@ -307,7 +307,7 @@
 
     body.innerHTML =
       (sample
-        ? '<p class="eb-sample">Voorbeeldweergave — cijfers en afspraken zijn illustratief.</p>'
+        ? '<p class="eb-sample">Voorbeeldweergave. Cijfers en afspraken zijn illustratief.</p>'
         : '') +
       '<header class="eb-intro">' +
       '<div class="eb-intro-main">' +

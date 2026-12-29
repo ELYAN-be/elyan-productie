@@ -65,7 +65,7 @@
     if (page === 'instellingen') {
       var sample = Shell.isSamplePreview();
       body.innerHTML =
-        (sample ? Shell.sampleBanner('Demo · illustratief — instellingen zonder live account.') : '') +
+        (sample ? Shell.sampleBanner('Demo (illustratief): instellingen zonder live account.') : '') +
         '<div class="prof-card"><p>Wachtwoord wijzigen via de bestaande herstelpagina.</p>' +
         '<div class="prof-actions">' +
         (sample
@@ -96,7 +96,7 @@
       return;
     }
     body.innerHTML =
-      (Shell.isSamplePreview() ? Shell.sampleBanner('Demo · illustratief — module nog niet beschikbaar.') : '') +
+      (Shell.isSamplePreview() ? Shell.sampleBanner('Demo (illustratief): module nog niet beschikbaar.') : '') +
       '<div class="prof-card"><p>' + spec.text + '</p>' +
       (spec.moduleStatus === 'missing'
         ? '<p class="lab-hint">Deze module bestaat als navigatiescherm, maar heeft nog geen werkende backend.</p>'

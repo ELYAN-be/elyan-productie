@@ -263,7 +263,7 @@
       '</div>' +
       '<aside class="mp-side-sticky" id="mp-next-step">' +
       '<h3>Volgende stap</h3>' +
-      '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag — zonder rechtstreeks contact met het vakbedrijf.</p>' +
+      '<p>Vertel wat je wilt laten uitvoeren. ELYAN begeleidt je aanvraag zonder rechtstreeks contact met het vakbedrijf.</p>' +
       '<button type="button" class="btn btn-primary btn-block" id="mp-start-aanvraag-side">Offerte aanvragen</button>' +
       '<p class="mp-aanvraag-note" id="mp-aanvraag-note" hidden>Je aanvraag loopt via ELYAN. De volledige aanvraagflow volgt; er wordt geen telefoon of e-mail van het vakbedrijf gedeeld.</p>' +
       '</aside></div></div>'
