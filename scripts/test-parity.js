@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Client/server pricing parity — shared engine vs api bridge */
 var shared = require('../shared/pricing');
-var server = require('../api/lib/pricing');
+var server = require('../api/lib/_pricing');
 
 var samples = [
   {

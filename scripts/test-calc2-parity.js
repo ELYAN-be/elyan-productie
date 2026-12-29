@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* ============================================================
    ELYAN Calc2 — Client/server parity via shared modules
-   (api/lib/pricing re-exports shared/pricing — same path as Calc1)
+   (api/lib/_pricing re-exports shared/pricing — same path as Calc1)
    ============================================================ */
 'use strict';
 
@@ -9,7 +9,7 @@ var Adapters = require('../shared/calc2/answer-adapters');
 var EngineShared = require('../shared/calc2/package-engine');
 var Scope = require('../shared/calc2/scope-model');
 var sharedPricing = require('../shared/pricing');
-var serverPricing = require('../api/lib/pricing');
+var serverPricing = require('../api/lib/_pricing');
 
 var fails = [];
 

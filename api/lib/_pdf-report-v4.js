@@ -8,8 +8,8 @@
 var path = require('path');
 var fs = require('fs');
 var PDFDocument = require('pdfkit');
-var pricing = require('./pricing');
-var insightsLib = require('./insights');
+var pricing = require('./_pricing');
+var insightsLib = require('./_insights');
 
 var C = {
   /* Deep olive — logo, rules, labels, accents. Solid RGB. */

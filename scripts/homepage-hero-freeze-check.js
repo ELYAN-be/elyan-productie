@@ -60,7 +60,7 @@ assert.ok(hero.indexOf('Wereldwijd platform') < 0, 'no benefit 1');
 assert.ok(hero.indexOf('Van idee tot realisatie') < 0, 'no benefit 3');
 
 assert.ok(
-  hero.indexOf('/assets/photos/elyan-hero-dark-arch.jpg') >= 0,
+  hero.indexOf('/assets/photos/elyan-hero-natuursteen.webp') >= 0,
   'frozen dark architectural hero asset'
 );
 

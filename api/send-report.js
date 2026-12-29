@@ -4,9 +4,9 @@
    genereert premium PDF en verstuurt via Resend.
    ============================================================ */
 
-var pricing = require('./lib/pricing');
-var questions = require('./lib/questions');
-var buildReportPdf = require('./lib/pdf-report').buildReportPdf;
+var pricing = require('./lib/_pricing');
+var questions = require('./lib/_questions');
+var buildReportPdf = require('./lib/_pdf-report').buildReportPdf;
 var featureFlags = require('../shared/feature-flags');
 var { rateLimit, clientKey } = require('../server/rate-limit');
 var { incrementAnalyticsEvent } = require('../server/analytics');

@@ -234,8 +234,8 @@ function main() {
   console.log('  engine: shared/pricing.js → calcEstimate → calc* → finalize');
   console.log('  calc1 UI: js/calculator.js');
   console.log('  calc2: shared/calc2/answer-adapters.js → package-engine.js → Pricing.calcEstimate');
-  console.log('  report: api/lib/pdf-report.js consumes calcEstimate result');
-  console.log('  legacy bridge: api/lib/pricing.js re-exports shared/pricing.js\n');
+  console.log('  report: api/lib/_pdf-report.js consumes calcEstimate result');
+  console.log('  legacy bridge: api/lib/_pricing.js re-exports shared/pricing.js\n');
 
   console.log('Scenario results (excl. VAT, €):');
   Object.keys(scenarios).forEach(function (cat) {

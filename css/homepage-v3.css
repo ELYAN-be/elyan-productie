@@ -3575,3 +3575,94 @@ body.hp-v3 .hp-featured a.vk-card .vk-name {
   font-weight: 600;
   letter-spacing: -0.012em;
 }
+
+
+/* Owner-approved hero update (2026-12-29): taller image, compact search,
+   Montserrat typography, centered title and original olive accent/underline. */
+@media (max-width: 767px) {
+  body.hp-v3 .hp-hero {
+    min-height: 97svh;
+    min-height: 97dvh;
+  }
+  body.hp-v3 .hp-hero > .hp-container {
+    padding-bottom: 3.75rem;
+  }
+  body.hp-v3 .hp-hero #hpSearchForm {
+    width: calc(100% - 1rem);
+    margin-inline: auto;
+  }
+  body.hp-v3 #hpSearchForm .hp-search-unit {
+    padding: .5rem .65rem;
+    border-color: #e5e5e5;
+  }
+  body.hp-v3 #hpSearchForm .hp-category-trigger,
+  body.hp-v3 #hpSearchForm .hp-field--location input,
+  body.hp-v3 #hpSearchForm .hp-field--service select {
+    min-height: 44px;
+    font-size: .88rem;
+  }
+  body.hp-v3 #hpSearchForm .hp-field--location input::placeholder {
+    font-size: .88rem;
+  }
+  body.hp-v3 #hpSearchForm .hp-search-actions {
+    padding-top: .55rem;
+  }
+  body.hp-v3 #hpSearchForm .hp-search-cta {
+    min-height: 44px;
+    height: auto;
+    padding-block: .55rem;
+    font-size: .9rem;
+  }
+  body.hp-v3 .hp-hero-photo img {
+    filter: brightness(1) contrast(.99) saturate(1.02);
+  }
+  body.hp-v3 .hp-hero-photo::after {
+    background:
+      radial-gradient(ellipse at 15% 40%, rgba(17, 18, 12, .57) 0%, rgba(17, 18, 12, .36) 32%, rgba(17, 18, 12, .08) 64%, transparent 85%),
+      linear-gradient(180deg, rgba(28, 26, 22, .24) 0%, rgba(28, 26, 22, .08) 25%, rgba(28, 26, 22, .20) 50%, rgba(28, 26, 22, .12) 76%, transparent 100%);
+  }
+  body.hp-v3 .hp-hero h1 {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 8.3vw, 2.7rem);
+    line-height: 1.09;
+    letter-spacing: -.025em;
+    text-align: center;
+    margin-bottom: .95rem;
+  }
+  body.hp-v3 .hp-hero-sub {
+    font-family: Montserrat, Inter, sans-serif;
+    font-size: .88rem;
+    font-weight: 400;
+    line-height: 1.44;
+    letter-spacing: -.008em;
+    text-align: center;
+    margin-bottom: 1.25rem;
+  }
+  body.hp-v3 .hp-hero-trust {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 400;
+    font-size: .75rem;
+  }
+  body.hp-v3 #hpSearchForm .hp-field input,
+  body.hp-v3 #hpSearchForm .hp-field input::placeholder,
+  body.hp-v3 #hpSearchForm .hp-category-trigger,
+  body.hp-v3 #hpSearchForm .hp-field select {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 400;
+    letter-spacing: -.02em;
+  }
+  body.hp-v3 #hpSearchForm .hp-search-cta {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 600;
+    letter-spacing: -.012em;
+  }
+}
+
+/* The portrait image is also used on desktop; keep the existing desktop
+   layout and maintain contrast where the stone sits behind hero text. */
+@media (min-width: 768px) {
+  body.hp-v3 .hp-hero-photo::after {
+    background: linear-gradient(90deg, rgba(17, 18, 12, .66) 0%, rgba(17, 18, 12, .59) 30%, rgba(17, 18, 12, .24) 48%, rgba(17, 18, 12, .06) 72%, rgba(17, 18, 12, .10) 100%);
+  }
+}

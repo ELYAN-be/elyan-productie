@@ -27,7 +27,7 @@ assert('send-project-report gate', read('api/send-project-report.js').indexOf('r
 assert('calc2 email empty', /function buildEmailCaptureHtml\(\)\s*\{\s*\/\* Launch/.test(read('js/calc2-ui-results.js')) ||
   read('js/calc2-ui-results.js').indexOf('return \'\';') >= 0 &&
   read('js/calc2-ui-results.js').indexOf('buildEmailCaptureHtml') >= 0);
-assert('pdf code retained', fs.existsSync(path.join(__dirname, '..', 'api/lib/pdf-report-v4.js')));
+assert('pdf code retained', fs.existsSync(path.join(__dirname, '..', 'api/lib/_pdf-report-v4.js')));
 assert('pricing untouched path', fs.existsSync(path.join(__dirname, '..', 'shared/pricing.js')));
 
 /* Smoke: APIs refuse without generating */

@@ -5,8 +5,8 @@
    ============================================================ */
 
 var PDFDocument = require('pdfkit');
-var pricing = require('./pricing');
-var insightsLib = require('./insights');
+var pricing = require('./_pricing');
+var insightsLib = require('./_insights');
 
 var COLOR = {
   olive: '#3F4A32',
@@ -312,7 +312,7 @@ function drawCover(doc, cat, prov, reportId, reportDate) {
 
 /* ---------- main builder ---------- */
 
-var buildMasterV4 = require('./pdf-report-v4').buildMasterV4;
+var buildMasterV4 = require('./_pdf-report-v4').buildMasterV4;
 
 function normalizeReportAnswers(data) {
   var answers = data.answers || {

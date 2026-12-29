@@ -5,7 +5,7 @@
 var Scope = require('../shared/calc2/scope-model');
 var ProjectEngine = require('../shared/calc2/project-engine');
 var FinanceEngine = require('../shared/calc2/investor/finance-engine');
-var buildProjectReportPdf = require('../api/lib/pdf-project-report').buildProjectReportPdf;
+var buildProjectReportPdf = require('../api/lib/_pdf-project-report').buildProjectReportPdf;
 
 function empty() { return Scope.emptyScope(); }
 function d(pkg) {

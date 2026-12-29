@@ -33,7 +33,7 @@ if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === '[SENSITIVE]')
 
 var Scope = require('../shared/calc2/scope-model');
 var ProjectEngine = require('../shared/calc2/project-engine');
-var buildProjectReportPdf = require('../api/lib/pdf-project-report').buildProjectReportPdf;
+var buildProjectReportPdf = require('../api/lib/_pdf-project-report').buildProjectReportPdf;
 
 var TO = process.env.ELYAN_TEST_EMAIL || 'elyan.info@gmail.com';
 

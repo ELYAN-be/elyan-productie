@@ -8,7 +8,7 @@
 var ProjectEngine = require('../shared/calc2/project-engine');
 var FinanceEngine = require('../shared/calc2/investor/finance-engine');
 var Acq = require('../shared/calc2/investor/acquisition-costs');
-var buildProjectReportPdf = require('./lib/pdf-project-report').buildProjectReportPdf;
+var buildProjectReportPdf = require('./lib/_pdf-project-report').buildProjectReportPdf;
 var featureFlags = require('../shared/feature-flags');
 var { rateLimit, clientKey } = require('../server/rate-limit');
 var { incrementAnalyticsEvent } = require('../server/analytics');

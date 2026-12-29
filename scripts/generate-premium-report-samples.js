@@ -7,7 +7,7 @@
 var fs = require('fs');
 var path = require('path');
 var pricing = require('../shared/pricing');
-var buildReportPdf = require('../api/lib/pdf-report').buildReportPdf;
+var buildReportPdf = require('../api/lib/_pdf-report').buildReportPdf;
 var buildEmailHtml = require('../api/send-report').buildEmailHtml;
 
 var OUT = path.join(__dirname, '..', 'tmp-pdf-premium-redesign');

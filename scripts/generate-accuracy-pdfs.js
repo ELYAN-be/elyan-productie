@@ -4,7 +4,7 @@
 var fs = require('fs');
 var path = require('path');
 var pricing = require('../shared/pricing');
-var buildReportPdf = require('../api/lib/pdf-report').buildReportPdf;
+var buildReportPdf = require('../api/lib/_pdf-report').buildReportPdf;
 
 var OUT = path.join(__dirname, '..', 'tmp-pdf-qa-accuracy');
 if (!fs.existsSync(OUT)) fs.mkdirSync(OUT, { recursive: true });
