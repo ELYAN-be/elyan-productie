@@ -484,8 +484,8 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title{margin
 
 /* Compact mobile booking panel: visually remove the redundant heading, keep its accessible name. */
 @media(max-width:767px){
-body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail{margin-top:10px!important;padding-top:5px!important;padding-bottom:12px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail{margin-top:10px!important;padding-top:5px!important;padding-bottom:5px!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;border:0!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title::before,body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title::after{display:none!important;content:none!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-card{border-top:0!important;padding-top:8px!important;padding-bottom:10px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-card{border-top:0!important;border-bottom:0!important;padding-top:8px!important;padding-bottom:8px!important;}
 }
