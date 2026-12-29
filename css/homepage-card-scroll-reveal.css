@@ -1,0 +1,5 @@
+@media (prefers-reduced-motion:no-preference){
+body.hp-v3 #vakbedrijven-bij-elyan #hpProGrid .vk-card.ey-home-scroll-pending{opacity:0!important;transform:translateY(30px)!important;pointer-events:none;}
+body.hp-v3 #vakbedrijven-bij-elyan #hpProGrid .vk-card.ey-home-scroll-in{animation:ey-home-card-enter .68s cubic-bezier(.22,1,.36,1) var(--ey-scroll-delay,0ms) both!important;}
+@keyframes ey-home-card-enter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+}
