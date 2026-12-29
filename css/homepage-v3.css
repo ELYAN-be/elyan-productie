@@ -3666,3 +3666,84 @@ body.hp-v3 .hp-featured a.vk-card .vk-name {
     background: linear-gradient(90deg, rgba(17, 18, 12, .66) 0%, rgba(17, 18, 12, .59) 30%, rgba(17, 18, 12, .24) 48%, rgba(17, 18, 12, .06) 72%, rgba(17, 18, 12, .10) 100%);
   }
 }
+
+/* Owner-approved mobile Professionals and footer refinement (2026-12-29). */
+@media(max-width:767px) {
+  body.hp-v3 #voor-vakbedrijven .hp-pros-panel {
+    min-height: clamp(29rem, 121vw, 35rem);
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-body {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.15rem 2.2rem;
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-brand {
+    justify-content: center;
+    gap: .45rem;
+    margin-bottom: 1.05rem;
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-brand-label {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 600;
+    font-size: .66rem;
+    letter-spacing: .14em;
+    color: #b7c5a1;
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-mark { color: #b7c5a1; }
+  body.hp-v3 #voor-vakbedrijven #hpBizTitle {
+    font-family: Montserrat, Inter, sans-serif;
+    font-size: clamp(1.75rem, 7.7vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-title-line,
+  body.hp-v3 #voor-vakbedrijven .hp-pros-title-accent { display: block; }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-title-accent { color: #aabb8e; }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-lead {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 400;
+    font-size: .85rem;
+    letter-spacing: -.01em;
+    line-height: 1.55;
+    color: rgba(255,255,255,.96);
+    max-width: 21rem;
+    margin-bottom: 1.35rem;
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-cta-btn {
+    font-family: Montserrat, Inter, sans-serif;
+    font-weight: 600;
+    font-size: .8rem;
+    min-height: 44px;
+    padding: .7rem 1rem;
+    width: auto;
+    border-radius: 0;
+    background: #fff;
+    color: #292929;
+  }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-media::after {
+    background: linear-gradient(180deg,rgba(18,20,16,.20) 0%,rgba(18,20,16,.46) 26%,rgba(18,20,16,.49) 65%,rgba(18,20,16,.35) 100%);
+  }
+  body.hp-v3 .hp-footer {
+    padding-top: 30px;
+    color: #e0e2dc;
+  }
+  body.hp-v3 .hp-footer :is(.footer-brand,.footer-tagline,.footer-col-title,.footer-col a,.hp-footer-lang-btn,.footer-meta) {
+    font-family: Montserrat, Inter, sans-serif;
+  }
+  body.hp-v3 .hp-footer .footer-brand { font-size: 1.05rem; font-weight: 600; letter-spacing: .09em; }
+  body.hp-v3 .hp-footer .footer-tagline { font-size: .9rem; font-weight: 400; }
+  body.hp-v3 .hp-footer .footer-col-title { font-size: .65rem; font-weight: 600; letter-spacing: .13em; }
+  body.hp-v3 .hp-footer .footer-col a { font-size: .81rem; font-weight: 400; }
+  body.hp-v3 .hp-footer .footer-meta { font-size: .72rem; }
+  body.hp-v3 .hp-footer .hp-footer-lang-btn { min-height:44px; font-size: .76rem; font-weight: 600; }
+  body.hp-v3 #voor-vakbedrijven .hp-pros-cta-btn:focus-visible,
+  body.hp-v3 .hp-footer a:focus-visible,
+  body.hp-v3 .hp-footer-lang-btn:focus-visible {
+    outline: 2px solid #b7c5a1;
+    outline-offset: 3px;
+  }
+}
