@@ -1770,3 +1770,153 @@ body.page-vbd.vbd-showroom .vbd-rates-sheet-item:last-child {
   border-bottom: 0 !important;
 }
 
+/* Owner-approved mobile profile refinement (2026-12-29). */
+@media(max-width:767px) {
+  body.page-vbd.vbd-profile-v12.vbd-showroom {
+    --booking-sans: Montserrat, Inter, sans-serif;
+    --ey-sans: Montserrat, Inter, sans-serif;
+    --ey-display: Montserrat, Inter, sans-serif;
+    --ey-r: 0px;
+    --ey-sec-y: 1.65rem;
+    --ey-bg: #f5f5f4;
+    --ey-char: #272924;
+    --ey-char-2: #272924;
+    --ey-olive-wash: #f0f1ec;
+    --ey-ink: #292929;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity-row {
+    display: grid !important;
+    grid-template-columns: 58px minmax(0,1fr) !important;
+    align-items: start !important;
+    gap: 12px !important;
+    position: relative;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-logo-tile {
+    width: 58px !important; height:58px !important;
+    border-radius:0 !important; box-shadow:none !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-logo-tile img {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity-main {
+    min-width:0 !important; padding: 0 !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity-top {
+    margin:0 0 7px !important; gap:5px 9px !important; padding-right:0 !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-cat {
+    font:600 10px/1.3 Montserrat,Inter,sans-serif !important; letter-spacing:.12em !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-verified-pill {
+    border-radius:0 !important; background:transparent !important; padding: 4px 0 !important;
+    font:600 10px/1.2 Montserrat,Inter,sans-serif !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-title,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-title [data-vbd-company] {
+    font:600 clamp(21px,5.75vw,25px)/1.14 Montserrat,Inter,sans-serif !important;
+    letter-spacing:-.034em !important;
+    overflow-wrap:anywhere; margin:0 !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-trust-row {
+    margin:8px 0 0 !important; gap:6px 12px !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-trust-item,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-trust-reviews,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-trust-place {font-size:11.5px !important;font-weight:400 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-trust-item strong {font-weight:600 !important;font-size:13px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity-actions {
+    grid-column:2; justify-self:end; margin:-5px 0 0 !important; gap:2px !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-icon-btn {width:44px !important;height:44px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity {padding-bottom:10px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-mosaic-card,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-mosaic-card img,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-mosaic-demo,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-photo-count {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-mosaic-demo,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-photo-count {
+    font:600 11px/1.25 Montserrat,Inter,sans-serif !important; background:rgba(39,41,36,.88) !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail {margin-top:22px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-title {
+    font:600 20px/1.2 Montserrat,Inter,sans-serif !important;letter-spacing:-.03em !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-lead,
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-note {font-size:12px !important;line-height:1.55 !important;font-weight:400 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail.vbd-bookblock-top .vbd-bookblock-card,
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-icon,
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-slot,
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-cta {border-radius:0 !important;box-shadow:none !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-slot {min-height:60px !important;gap:8px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail #vbdAvailSlotDate {font-weight:600 !important;font-size:13px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-slot-label,
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail .vbd-bookblock-status {font-size:11px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail.vbd-bookblock-top .vbd-bookblock-cta {min-height:46px !important;background:#3d4832 !important;font-size:12.5px !important;font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-nav {background:#fff !important; border-radius:0 !important;backdrop-filter:none !important;box-shadow:none !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-nav a {font-size:12px !important;font-weight:400 !important; min-height:46px !important;padding-inline:11px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-nav a:first-child {padding-left:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-nav a.is-on {font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-title {
+    font:600 21px/1.24 Montserrat,Inter,sans-serif !important;letter-spacing:-.032em !important; margin-bottom:15px !important;
+  }
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-title-mark::after {width:36px !important;margin-top:6px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-title-bar::after {width:32px !important;height:2px !important;border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-lead,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-about-block .vbd-about {font-size:13px !important;line-height:1.65 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-facts {border-radius:0 !important;border-inline:0 !important;background:transparent !important;margin-top:21px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-facts .sr-fact {padding:13px 10px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-fact-ico {border-radius:0 !important;background:transparent !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-fact-val {font-size:12px !important;font-weight:600 !important;overflow-wrap:anywhere;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-fact-lbl {font-size:11px !important;font-weight:400 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-textlink,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-urgent-link {font-weight:600 !important;font-size:12.5px !important;min-height:44px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-urgent {margin-top:14px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-svc-item {border-radius:0 !important;min-height:47px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-rates-row {column-gap:8px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-rates-name {font-size:13px !important;font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-rates-amount {font-size:14px !important;font-weight:600 !important;letter-spacing:-.025em !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-rates-unit {font-size:10px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-bk-score-num {border-radius:0 !important;font-size:16px !important;font-weight:600 !important;background:#3d4832 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-review-name {font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-review-text {font-size:13px !important;line-height:1.6 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-trust-band,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-contact-band {background:#272924 !important;border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-title-on-dark {color:#fff !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-trust-card {border-radius:0 !important;box-shadow:none !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-trust-card.is-elyan {background:#333b2d !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-trust-lead,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-contact-note {font-size:13px !important;line-height:1.6 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-postcode,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-map,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-area-input,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-area-check,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-cta {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .sr-cta {min-height:46px !important;font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot * {font-family:Montserrat,Inter,sans-serif !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot {background:#272924 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot-brand {font-size:1.05rem !important;letter-spacing:.09em !important;font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot-col-title {font-size:10px !important;letter-spacing:.13em !important;font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot-col a {font-size:13px !important;font-weight:400 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-sticky {background:#fff !important;border-radius:0 !important;box-shadow:none !important;border-top:1px solid #e5e5e5 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-sticky .vbd-sticky-call,
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-sticky .vbd-cta {border-radius:0 !important;min-height:46px !important;font:600 12px/1.25 Montserrat, Inter, sans-serif !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-sticky .vbd-cta {background:#3d4832 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom :is(.vbd-book,.vbd-trust-panel,.vbd-svc-sheet,.vbd-rates-sheet,.vbd-reviews-sheet) {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom :is(.vbd-book,.vbd-trust-panel,.vbd-svc-sheet,.vbd-rates-sheet,.vbd-reviews-sheet) :is(button,input,select,textarea) {font-family:Montserrat,Inter,sans-serif !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom :is(.vbd-book,.vbd-svc-sheet,.vbd-rates-sheet,.vbd-reviews-sheet) :is(h2,h3,.vbd-flow-title) {font-family:Montserrat,Inter,sans-serif !important;font-weight:600 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom :is(.vbd-icon-btn,.vbd-bookblock-cta,.vbd-sticky-call,.vbd-cta):focus-visible {outline:2px solid #839661 !important;outline-offset:3px !important;}
+}
+
+@media(max-width:767px) {
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity-row .vbd-identity-actions {position:absolute !important;top:-46px !important;right:0 !important;margin:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity {padding-bottom:18px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .vbd-mosaic-track,
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotos .vbd-mosaic-card {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdArea :is(.vbd-area-map,.vbd-area-input,.vbd-area-check) {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdReviews .vbd-bk-score-num {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdRates .sr-rates-band {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdServices .sr-urgent {margin-top:16px !important;padding-top:12px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom #vbdServices .sr-urgent-link {border-radius:0 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom :is(#vbdRates,#vbdReviews) .sr-textlink span {font-weight:600 !important;font-size:12.5px !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot .sr-foot-col-title {color:#b7c5a1 !important;}
+  body.page-vbd.vbd-profile-v12.vbd-showroom .sr-foot .sr-foot-meta {color:#c3c6bd !important;font-size:11px !important;}
+}
