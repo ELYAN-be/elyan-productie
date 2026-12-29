@@ -528,29 +528,30 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"].vbd-book
 }
 
 
-/* Atelier overview: editorial composition with an illustrative project detail. */
-.ey-about-photo{display:none}.ey-about-atelier{display:contents}
+/* The profile essentials sit directly beneath the gallery, above booking. */
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:17px 0;margin:0;background:#fff;gap:0;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact{display:flex;align-items:center;justify-content:center;gap:12px;min-width:0;margin:0;padding:0 12px;color:#292d27;border-radius:0!important;background:transparent!important;box-shadow:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact+.ey-profile-fact{border-left:1px solid #e4e6e1;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-ico{display:flex;align-items:center;justify-content:center;width:22px;height:22px;flex-shrink:0;color:#46543b;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-ico svg{display:block;width:100%;height:100%;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-copy{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;min-width:0;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-lbl{font:500 11px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.045em!important;text-transform:uppercase!important;color:#62665d!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-val{font:600 16px/1.2 "Space Grotesk",Inter,sans-serif!important;color:#292d27!important;letter-spacing:-.02em!important;overflow-wrap:anywhere;}
+/* Editorial company portrait, with no secondary photography. */
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .vbd-about{margin-bottom:13px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .vbd-about:last-child{margin-bottom:0!important;}
 @media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-facts{padding:12px 0;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact{gap:7px;padding:0 6px;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-ico{width:18px;height:18px;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-lbl{font-size:10px!important;letter-spacing:.035em!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-val{font-size:14px!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview{background:#fff!important;padding-top:24px!important;padding-bottom:24px!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-title-mark{margin:0 0 15px!important;font:600 18px/1.25 "Space Grotesk",Inter,sans-serif!important;letter-spacing:0!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-title-mark::after{width:53px!important;height:8px!important;margin-top:3px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 12' fill='none'%3E%3Cpath d='M3 9 Q32 1 61 9' stroke='%23839465' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .vbd-about{font:400 15.5px/1.55 Inter,Arial,sans-serif!important;letter-spacing:0!important;color:#333630!important;width:100%!important;max-width:none!important;min-width:0!important;padding:0!important;margin:0 0 22px!important;text-align:left!important;text-align-last:auto!important;text-wrap:wrap;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-atelier{display:flex;flex-direction:column;gap:14px;align-items:stretch;min-height:0;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-photo{display:block;position:relative;margin:0;min-width:0;height:clamp(112px,33vw,164px);overflow:hidden;background:#e8e8e5;border-radius:2px!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 58%;border-radius:0!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-photo figcaption{position:absolute;bottom:0;left:0;right:0;padding:6px;color:#fff;background:rgba(35,35,35,.6);font:500 9px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.025em!important;margin:0!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-facts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0!important;overflow:visible!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-facts .sr-fact{display:block!important;position:relative!important;min-width:0!important;gap:0!important;padding:0!important;margin:0!important;border:0!important;background:transparent!important;text-align:left!important;min-height:0!important;flex:1;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-facts .sr-fact + .sr-fact{border-top:0!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-facts .sr-fact:first-child{padding-top:0!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-facts .sr-fact:last-child{padding-bottom:0!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-fact-ico{position:absolute!important;right:1px!important;top:1px!important;flex:0 0 15px!important;width:15px!important;height:15px!important;color:#434c36!important;background:transparent!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-fact-ico svg{width:14px!important;height:14px!important;margin:0!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-fact-copy{min-width:0!important;width:100%!important;display:flex!important;flex-direction:column-reverse!important;align-items:flex-start!important;text-align:left!important;gap:5px!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-fact .sr-fact-val{font:600 15px/1.25 "Space Grotesk",Inter,sans-serif!important;color:#30332d!important;letter-spacing:-.02em!important;overflow-wrap:anywhere!important;text-align:left!important;}
-body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-fact .sr-fact-lbl{font:500 10.5px/1.25 Inter,Arial,sans-serif!important;letter-spacing:.025em!important;text-transform:capitalize!important;color:#62665d!important;padding-right:19px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .vbd-about{font:400 15px/1.62 Inter,Arial,sans-serif!important;letter-spacing:0!important;color:#333630!important;width:100%!important;max-width:none!important;min-width:0!important;padding:0!important;text-align:left!important;text-align-last:auto!important;text-wrap:wrap;}
 }
-@media(max-width:350px){body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-atelier{gap:12px;}body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .sr-fact .sr-fact-val{font-size:13px!important}}
+@media(max-width:350px){body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact{gap:4px;padding-inline:4px;}body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-ico{width:15px;height:15px;}body.page-vbd.vbd-profile-v12.vbd-showroom .ey-profile-fact-val{font-size:12.5px!important;}}
 @media(max-width:767px) and (prefers-reduced-motion:no-preference){
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-reveal{opacity:0;transform:translateY(12px);}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .ey-about-reveal.is-visible{opacity:1;transform:none;transition:opacity .62s cubic-bezier(.2,.7,.2,1),transform .62s cubic-bezier(.2,.7,.2,1);}
