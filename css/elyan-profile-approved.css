@@ -297,8 +297,8 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail.vbd-bookblock-top .vbd-book
 
 /* Approved compact company identification and heading scale. */
 @media(max-width:767px){
-body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb{background:#faf8f3!important;border-bottom:0!important}
-body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity{background:#faf8f3!important;padding:10px 16px 16px!important;margin-bottom:0!important;border-bottom:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-crumb{background:#fff!important;border-bottom:0!important}
+body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity{background:#fff!important;padding:10px 16px 16px!important;margin-bottom:0!important;border-bottom:0!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-identity-row{display:grid!important;grid-template-columns:62px minmax(0,1fr)!important;gap:12px!important;align-items:center!important;text-align:left!important;justify-items:stretch!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-logo-tile{grid-column:1!important;grid-row:1!important;width:62px!important;height:62px!important;margin:0!important;border-radius:5px!important;justify-self:start!important;align-self:center!important;box-shadow:none!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-logo-tile svg{width:30px!important;height:30px!important}
