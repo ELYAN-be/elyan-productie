@@ -134,3 +134,24 @@
   };
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+(function(){
+  function initAboutDisclosure(){
+    const toggle=document.getElementById('eyAboutToggle');
+    const extra=document.getElementById('eyAboutExtra');
+    if(!toggle||!extra)return;
+    const mobile=window.matchMedia('(max-width:767px)');
+    let expanded=false;
+    function render(){
+      const show=!mobile.matches||expanded;
+      extra.hidden=!show;
+      toggle.hidden=!mobile.matches;
+      toggle.setAttribute('aria-expanded',String(show));
+      toggle.querySelector('span').textContent=show?'Lees minder':'Lees meer';
+    }
+    toggle.addEventListener('click',()=>{expanded=!expanded;render();});
+    mobile.addEventListener('change',render);
+    render();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAboutDisclosure,{once:true});else initAboutDisclosure();
+})();

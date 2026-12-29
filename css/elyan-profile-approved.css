@@ -596,3 +596,15 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a.is-on::after{content:"";
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"]{background:#f1f1ef!important;box-shadow:inset 0 1px 0 #e6e6e2,inset 0 -1px 0 #e6e6e2!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail[data-avail="open"].vbd-bookblock-top .vbd-bookblock-cta{color:#3d4832!important;font-weight:600!important;}
 }
+/* Compact company portrait with an accessible disclosure on mobile. */
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview .ey-about-toggle[hidden],body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview #eyAboutExtra[hidden]{display:none!important;}
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview{padding-top:20px!important;padding-bottom:13px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdOverview .vbd-about{font:400 14.5px/1.6 Inter,Arial,sans-serif!important;color:#333630!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview .ey-about-toggle{display:inline-flex!important;align-items:center;justify-content:flex-start;gap:8px;min-height:44px;background:transparent!important;color:#3d4832!important;border:0!important;padding:0!important;box-shadow:none!important;font:600 13px/1.3 Inter,Arial,sans-serif!important;cursor:pointer;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview .ey-about-toggle span{font:inherit!important;color:inherit!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview .ey-about-toggle svg{width:15px;height:15px;color:inherit;transition:transform .2s ease;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview .ey-about-toggle[aria-expanded="true"] svg{transform:rotate(180deg);}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview .ey-about-toggle:focus-visible{outline:2px solid #46543b;outline-offset:3px;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdOverview #eyAboutExtra .vbd-about{margin-bottom:13px!important;}
+}
