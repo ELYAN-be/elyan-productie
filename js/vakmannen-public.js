@@ -428,6 +428,12 @@
 
   function applyIntentFromUrl() {
     var intent = SearchUrl.parse(location.pathname, location.search);
+    if (intent.work && intent.work.serviceId) {
+      var categoryInput = intentToCreateInput(intent);
+      categoryInput.serviceId = null;
+      categoryInput.page = 1;
+      intent = SearchIntent.createIntent(categoryInput);
+    }
     ensureMarketplacePaging(intent);
     coerceConsumerSort(intent);
     state.applied = intent;
@@ -1293,16 +1299,6 @@
       html += filterSectionHtml('Plaatsbezoek', p, 'Visit',
         checkHtml(p + 'FreeVisit', 'free_visit', !!draft.freeVisit, 'Gratis eerste plaatsbezoek'));
     }
-    /* Category-specific decision filter (e.g. roof type) — only with real, differing provider data. */
-    if (!sup.category && ctx.work.categoryId) {
-      var serviceChoices = listServicesFor(ctx.work.categoryId).map(function (item) {return {value:item.id,label:item.label};});
-      html += filterSectionHtml('Specialisatie', p, 'Cat',
-        radiosHtml(p + 'CatService', p + 'CatTitle', draft.serviceId || '', [{value:'',label:'Alle diensten'}].concat(serviceChoices)));
-    } else if (sup.category) {
-      var catOpts = [{ value: '', label: sup.category.allLabel }].concat(sup.category.options);
-      html += filterSectionHtml(sup.category.label, p, 'Cat',
-        radiosHtml(p + 'CatService', p + 'CatTitle', draft.serviceId || '', catOpts));
-    }
     html += '</div>';
     return html;
   }
@@ -1691,33 +1687,24 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var id=state.applied.work.categoryId;
     var images={dakwerken:'demo-roof-1',badkamer:'demo-bath-1',keuken:'demo-kitchen-1',gevel:'elyan-business-facade'};
     var name=id?categoryLabel(id):'Ontdek jouw vakman';
-    var text=id==='dakwerken'?'Vergelijk dakwerkers en richtprijzen in jouw regio.':'Vergelijk vakbedrijven, prijzen en reviews.';
+    var text='Vergelijk vakbedrijven, prijzen en reviews.';
     return '<section class="intro"><picture>'+(id?'':'<source media="(max-width:767px)" srcset="/assets/photos/elyan-hero-natuursteen.webp?v=hero1">')+'<img src="/assets/photos/'+(images[id]||'elyan-business-residence')+'.jpg" alt="" fetchpriority="high"></picture>'+
       '<small><a href="/">Home</a>　›　<a href="/vakmannen">Vakbedrijven</a></small><h1>'+(id?esc(name):'Ontdek jouw <span>vakman</span>')+'</h1><p>'+text+'</p></section>'+
-      '<div class="facts"><div class="flex">'+icon('shield')+'Bedrijfs&shy;gegevens<br>bekijken</div><div class="flex">'+icon('doc')+'Richtprijzen<br>vergelijken</div><div class="flex">'+icon('users')+'Zoeken<br>in je regio</div></div>'+
-      (id==='dakwerken'?'<section class="guide"><div class="line"><b>Richtprijzen voor dakwerken</b><button type="button" id="eyPrice" aria-expanded="false" aria-controls="eyInfo">Prijsinfo　→</button></div>'+
-      '<div class="price"><div>Nieuw dak<b>€ 120 – 200</b><span>per m²</span></div><div>Dakrenovatie<b>€ 80 – 150</b><span>per m²</span></div><div>Dakisolatie<b>€ 45 – 90</b><span>per m²</span></div></div>'+
-      '<p>Voorbeeldprijzen excl. btw</p><p id="eyInfo" hidden>Dit zijn rekenvoorbeelden, geen offertes. De prijs hangt af van onder meer de staat van je dak, het materiaal en de uitvoering.</p></section>':'');
+      '<div class="facts"><div class="flex">'+icon('shield')+'Bedrijfs&shy;gegevens<br>bekijken</div><div class="flex">'+icon('doc')+'Richtprijzen<br>vergelijken</div><div class="flex">'+icon('users')+'Zoeken<br>in je regio</div></div>';
   }
 
   function directoryTools() {
-    var id=state.applied.work.categoryId, work=state.applied.work;
+    var id=state.applied.work.categoryId;
     var cats=categoryList();
     var opts=cats.map(function(c){return '<option value="'+esc(c.id)+'"'+(id===c.id?' selected':'')+'>'+esc(c.label)+'</option>';}).join('');
-    var choices=id?listServicesFor(id):cats;
-    if(id==='dakwerken') choices=choices.slice().sort(function(a,b){
-      function rank(v){var k=['hellend','plat','isolatie','volledig'].indexOf(v.id);return k<0?10:k;}
-      return rank(a)-rank(b);
-    });
-    var attr=id?'data-ey-service':'data-cat-chip';
     var location=state.locationQuery || '';
     return '<form class="tools" id="eySearch" role="search"><div class="query"><label><span>'+icon('pin')+'</span>Locatie<input type="search" enterkeyhint="search" autocomplete="off" placeholder="Postcode of stad" id="vkFindLoc" list="eyPlaces" pattern="(?:[1-9][0-9]{3}|[^0-9]+)" title="Vul vier cijfers of een gemeente in" value="'+esc(location)+'"></label>'+
       '<label><span>'+icon('roof')+'</span>Vakgebied<select id="eyTrade"><option value="">Alle vakgebieden</option>'+opts+'</select></label></div>'+
       '<datalist id="eyPlaces"></datalist><button type="submit" class="go" aria-label="Zoeken">'+icon('search')+'</button>'+
       '<button type="button" id="eyFilters" data-open-filter="'+((id || filtersAvailable())?'filters':'search')+'" aria-label="Filters openen">'+icon('filter')+'</button></form>'+
-      '<div class="chips" aria-label="Kies je specialisatie">'+[{id:'',label:'Alles'}].concat(choices).map(function(c){
-        var on=(work.serviceId||'')===c.id;
-        return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" '+attr+'="'+esc(c.id)+'">'+esc(c.label)+'</button>';
+      '<div class="chips" aria-label="Kies je vakgebied">'+[{id:'',label:'Alles'}].concat(cats).map(function(c){
+        var on=(id||'')===c.id;
+        return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-cat-chip="'+esc(c.id)+'">'+esc(c.label)+'</button>';
       }).join('')+'</div>';
   }
 
@@ -1812,11 +1799,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     });
     form.addEventListener('submit',function(e){e.preventDefault();submit(state.applied.work.serviceId);});
     trade.addEventListener('change',function(){submit(null);});
-    $all('[data-ey-service]').forEach(function(b){b.onclick=function(){submit(b.getAttribute('data-ey-service'));};});
     var active=$('.chips .on');
-    if(active)active.parentNode.scrollLeft=Math.max(0,active.offsetLeft-active.parentNode.offsetLeft-30);
-    var price=$('#eyPrice');
-    if(price)price.onclick=function(){var info=$('#eyInfo'); info.hidden=!info.hidden;price.setAttribute('aria-expanded',String(!info.hidden));};
+    if(active)active.parentNode.scrollLeft=Math.max(0,active.offsetLeft-active.parentNode.offsetLeft+active.offsetWidth-active.parentNode.clientWidth+12);
     }
     var fav=$('#eySaved');
     if($('#eySavedNav') && fav) $('#eySavedNav').onclick=function(){fav.click();};
