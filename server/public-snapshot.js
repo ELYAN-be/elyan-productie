@@ -347,6 +347,11 @@ function buildPublicSnapshotV1(opts) {
     story: storyOut,
     assets: assets,
     coverUrl: cover ? cover.url : null,
+    // Use only an explicitly designated, already public profile asset.
+    logoUrl: (assets.find(function (asset) {
+      return (opts.logoAssetId && asset.id === opts.logoAssetId) ||
+        (!opts.logoAssetId && /^logo$/i.test(String(asset.title || '').trim()));
+    }) || {}).url || null,
     publishedAt: opts.publishedAt || null
   };
 
@@ -436,6 +441,7 @@ function toPublicCard(snapshot) {
     primaryCategoryId: snapshot.primaryCategoryId,
     specialtyLine: snapshot.specialtyLine || null,
     coverUrl: snapshot.coverUrl || null,
+    logoUrl: snapshot.logoUrl || snapshot.avatarUrl || (snapshot.brand && snapshot.brand.logoUrl) || null,
     serviceChips: chips,
     serviceAreaText: snapshot.serviceArea && snapshot.serviceArea.publicText,
     priceLine: priceLine,

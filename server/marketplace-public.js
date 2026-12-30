@@ -147,8 +147,8 @@ function parseDiensten(raw) {
 async function searchProfessionals(query) {
   query = query || {};
   var category = query.category ? String(query.category).trim() : '';
-  if (!category) return { ok: false, code: 'category_required' };
-  if (!engine().getCategory(category)) {
+  var valid = new Set(engine().listCategories().map(function (c) { return c.id; }));
+  if (category && !valid.has(category)) {
     return { ok: false, code: 'not_found' };
   }
 
@@ -175,53 +175,28 @@ async function searchProfessionals(query) {
   var paging = parsePage(query);
 
   var admin = createAdminClient();
-  var { data: rows, error } = await admin
-    .from('partner_profiles')
-    .select(
-      'partner_id, profile_status, slug, public_snapshot, public_snapshot_version, published_at, primary_category_id'
-    )
-    .eq('profile_status', 'published')
-    .eq('primary_category_id', category);
-
-  if (error) {
-    var searchSchemaCode = schemaFailureCode(error);
-    if (searchSchemaCode) return { ok: false, code: searchSchemaCode };
-    console.error('public_search_failed', error.message);
-    return { ok: false, code: 'server_error' };
-  }
-
-  var partnerIds = (rows || []).map(function (r) {
-    return r.partner_id;
-  });
-  var partnersById = {};
-  if (partnerIds.length) {
-    var { data: partners, error: pErr } = await admin
-      .from('partners')
-      .select('id, account_status')
-      .in('id', partnerIds);
-    if (pErr) {
-      console.error('public_search_partners_failed', pErr.message);
-      return { ok: false, code: 'server_error' };
-    }
-    (partners || []).forEach(function (p) {
-      partnersById[p.id] = p;
-    });
-  }
-
-  // Need draft service_area for geo — load onboarding for candidates only
-  var onboardingByPartner = {};
-  if (partnerIds.length) {
-    var { data: onbs, error: oErr } = await admin
-      .from('partner_onboarding')
-      .select('partner_id, draft')
-      .in('partner_id', partnerIds);
-    if (oErr) {
-      console.error('public_search_onboarding_failed', oErr.message);
-      return { ok: false, code: 'server_error' };
-    }
-    (onbs || []).forEach(function (o) {
-      onboardingByPartner[o.partner_id] = o;
-    });
+  // Read only published profiles. Bound each partner lookup to keep URLs short.
+  var rows = [], partnersById = Object.create(null), onboardingByPartner = Object.create(null);
+  var batchSize = 100;
+  for (var offset = 0; ; offset += batchSize) {
+    var request = admin.from('partner_profiles')
+      .select('partner_id,profile_status,slug,public_snapshot,public_snapshot_version,published_at,primary_category_id')
+      .eq('profile_status', 'published');
+    if (category) request = request.eq('primary_category_id', category);
+    var batch = await request.order('partner_id').range(offset, offset + batchSize - 1);
+    if (batch.error) return { ok: false, code: schemaFailureCode(batch.error) || 'server_error' };
+    var profiles = batch.data || [];
+    if (!profiles.length) break;
+    var ids = profiles.map(function (r) { return r.partner_id; });
+    var details = await Promise.all([
+      admin.from('partners').select('id,account_status').in('id', ids),
+      admin.from('partner_onboarding').select('partner_id,draft').in('partner_id', ids)
+    ]);
+    if (details[0].error || details[1].error) return { ok: false, code: 'server_error' };
+    (details[0].data || []).forEach(function (p) { partnersById[p.id] = p; });
+    (details[1].data || []).forEach(function (o) { onboardingByPartner[o.partner_id] = o; });
+    rows.push.apply(rows, profiles);
+    if (profiles.length < batchSize) break;
   }
 
   var now = Date.now();
@@ -232,7 +207,8 @@ async function searchProfessionals(query) {
     var partner = partnersById[row.partner_id];
     if (!isPubliclyVisible(partner, row)) return;
     var snap = row.public_snapshot;
-    if (snap.primaryCategoryId !== category) return;
+    if (!valid.has(snap.primaryCategoryId) || snap.primaryCategoryId !== row.primary_category_id) return;
+    if (category && snap.primaryCategoryId !== category) return;
 
     var draft = (onboardingByPartner[row.partner_id] && onboardingByPartner[row.partner_id].draft) || {};
     var area = (draft.service_area && typeof draft.service_area === 'object' ? draft.service_area : {}) || {};
@@ -285,7 +261,7 @@ async function searchProfessionals(query) {
       hasStoryCore: hasStoryCore
     });
     var score = relevanceScore({
-      categoryFit: categoryFit(snap.primaryCategoryId, category),
+      categoryFit: category ? categoryFit(snap.primaryCategoryId, category) : 1,
       serviceFit: serviceFit(serviceIds, diensten),
       geoFit: G,
       availability: A,
