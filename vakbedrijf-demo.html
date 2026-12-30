@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-area-atlas-20261230">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-area-easy-20261230">
 <script defer src="/js/elyan-profile-approved.js?v=ey-profile-motion-20261230"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -406,7 +406,10 @@
         <h2 class="sr-title" id="vbdAreaTitle">Werkgebied</h2>
         <h2 class="vbd-sr">Werkgebied</h2>
         <p class="sr-place vbd-area-region vbd-avail-meta" id="vbdAreaRegion">Antwerpen en omgeving</p>
-        <button type="button" id="eyAtlas" aria-controls="vbdAreaForm" aria-expanded="false" hidden>Check postcode <span aria-hidden="true">→</span></button>
+        <button type="button" id="eyAtlas" aria-haspopup="dialog" hidden>Vergroot kaart <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 7V2h5m2 0h5v5m0 2v5H9m-2 0H2V9"/></svg></button>
+        <dialog id="eyAreaDialog" aria-label="Werkgebied">
+          <div class="ey-map-tools"><strong>Werkgebied</strong><button type="button" autofocus>Sluiten ×</button></div>
+        </dialog>
         <div class="sr-area-compose">
           <div class="sr-map vbd-area-map" id="vbdAreaMap" role="region" aria-label="Kaart van het werkgebied Antwerpen en omgeving"></div>
           <form class="sr-postcode vbd-area-form" id="vbdAreaForm" novalidate>
@@ -742,7 +745,7 @@
 <script src="/js/be-postcodes.js?v=1"></script>
 <script src="/js/vbd-area-geo.js?v=2"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
-<script src="/js/vbd-area-map.js?v=6"></script>
+<script src="/js/vbd-area-map.js?v=7"></script>
 <script>
 (function () {
   var MONTHS_NL = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
@@ -1606,23 +1609,29 @@
     }
     var atlas = document.getElementById('eyAtlas');
     var narrow = window.matchMedia('(max-width:767px)');
+    var dialog = document.getElementById('eyAreaDialog');
+    var home = mapHost.parentNode;
     function syncAtlas() {
-      if (!atlas || !form) return;
-      atlas.hidden = !narrow.matches;
-      form.hidden = narrow.matches && atlas.getAttribute('aria-expanded') !== 'true';
+      atlas.hidden = !narrow.matches || mapHost.hidden || !areaMap || !areaMap.expand || !dialog.showModal;
+      if (!narrow.matches && dialog.open) dialog.close();
     }
-    if (atlas && form) {
-      atlas.addEventListener('click', function () {
-        var open = atlas.getAttribute('aria-expanded') !== 'true';
-        atlas.setAttribute('aria-expanded', String(open));
-        atlas.firstChild.nodeValue = open ? 'Sluiten ' : 'Check postcode ';
-        atlas.lastElementChild.textContent = open ? '×' : '→';
-        syncAtlas();
-        if (open) input.focus();
-      });
-      narrow.addEventListener('change', syncAtlas);
-      syncAtlas();
+    function openMap() {
+      if (atlas.hidden || dialog.open) return;
+      dialog.showModal();
+      dialog.appendChild(mapHost);
+      areaMap.expand(true);
     }
+    atlas.addEventListener('click', openMap);
+    mapHost.addEventListener('click', function (e) {
+      if (!e.target.closest('button,a,.maplibregl-control-container')) openMap();
+    });
+    dialog.querySelector('button').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('close', function () {
+      home.insertBefore(mapHost, form);
+      areaMap.expand(false);
+      if (!atlas.hidden) atlas.focus({preventScroll:true});
+    });
+    narrow.addEventListener('change', syncAtlas);
     var areaMap = null;
     function drawMap(markZip) {
       if (!mapHost) return;
@@ -1662,6 +1671,7 @@
       else showResult(false, 'Buiten het opgegeven werkgebied.');
     }
     drawMap(null);
+    syncAtlas();
     if (form && input) {
       form.addEventListener('submit', function (e) {
         e.preventDefault();

@@ -205,6 +205,14 @@
     map.on('idle', collapseAttrib);
     map.on('resize', function () { setTimeout(collapseAttrib, 40); });
     return {
+      expand: function (active) {
+        if (map.cooperativeGestures) {
+          if (active) map.cooperativeGestures.disable();
+          else map.cooperativeGestures.enable();
+        }
+        map.resize();
+        if (ready) map.fitBounds(pack.bounds, { padding: 28, maxZoom: 11.4, duration: 0 });
+      },
       resize: function () { map.resize(); },
       mark: function (zip) {
         pendingZip = zip || null;
