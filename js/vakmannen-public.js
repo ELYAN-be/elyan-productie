@@ -1692,8 +1692,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var images={dakwerken:'demo-roof-1',badkamer:'demo-bath-1',keuken:'demo-kitchen-1',gevel:'elyan-business-facade'};
     var name=id?categoryLabel(id):'Ontdek jouw vakman';
     var text=id==='dakwerken'?'Vergelijk dakwerkers en richtprijzen in jouw regio.':'Vergelijk vakbedrijven, prijzen en reviews.';
-    return '<section class="intro"><img src="/assets/photos/'+(images[id]||'elyan-business-residence')+'.jpg" alt="" fetchpriority="high">'+
-      '<small><a href="/">Home</a>　›　<a href="/vakmannen">Vakbedrijven</a></small><h1>'+esc(name)+'</h1><p>'+text+'</p></section>'+
+    return '<section class="intro"><picture>'+(id?'':'<source media="(max-width:767px)" srcset="/assets/photos/elyan-hero-natuursteen.webp?v=hero1">')+'<img src="/assets/photos/'+(images[id]||'elyan-business-residence')+'.jpg" alt="" fetchpriority="high"></picture>'+
+      '<small><a href="/">Home</a>　›　<a href="/vakmannen">Vakbedrijven</a></small><h1>'+(id?esc(name):'Ontdek jouw <span>vakman</span>')+'</h1><p>'+text+'</p></section>'+
       '<div class="facts"><div class="flex">'+icon('shield')+'Bedrijfs&shy;gegevens<br>bekijken</div><div class="flex">'+icon('doc')+'Richtprijzen<br>vergelijken</div><div class="flex">'+icon('users')+'Zoeken<br>in je regio</div></div>'+
       (id==='dakwerken'?'<section class="guide"><div class="line"><b>Richtprijzen voor dakwerken</b><button type="button" id="eyPrice" aria-expanded="false" aria-controls="eyInfo">Prijsinfo　→</button></div>'+
       '<div class="price"><div>Nieuw dak<b>€ 120 – 200</b><span>per m²</span></div><div>Dakrenovatie<b>€ 80 – 150</b><span>per m²</span></div><div>Dakisolatie<b>€ 45 – 90</b><span>per m²</span></div></div>'+
