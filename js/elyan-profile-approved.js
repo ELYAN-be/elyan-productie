@@ -195,7 +195,7 @@
         el.style.setProperty('--ey-delay',delay+'ms');
         targets.push(el);
       }
-      register(document.querySelector('#vbdMosaicTrack'),'reveal');
+      register(document.querySelector('#vbdMosaicTrack'),'photo');
       document.querySelectorAll('.ey-profile-facts .ey-profile-fact').forEach((el,i)=>register(el,'rise',i*115));
       register(intro,'rise');register(toggle,'left',160);
       register(document.querySelector('#vbdOfferTitle'),'reveal');
@@ -206,6 +206,18 @@
       register(document.querySelector('#vbdReviewsTitle'),'left');
       register(document.querySelector('.vbd-reviews-summary'),'zoom',100);
       document.querySelectorAll('#vbdReviews .vbd-review:not([hidden])').forEach((el,i)=>register(el,'rise',i*90));
+      register(document.querySelector('#vbdCredTitle'),'left');
+      register(document.querySelector('#vbdCredentials .sr-trust-lead'),'lift',55);
+      document.querySelectorAll('#vbdCredentials .sr-trust-card').forEach((el,i)=>register(el,'rise',i*95));
+      register(document.querySelector('#vbdAreaMap'),'map');
+      register(document.querySelector('#vbdAreaTitle'),'lift');
+      register(document.querySelector('#vbdAreaRegion'),'lift',65);
+      register(document.querySelector('#eyAtlas'),'lift',105);
+      register(document.querySelector('#vbdAreaForm'),'lift',110);
+      register(document.querySelector('#vbdContact .ey-contact-logo'),'zoom');
+      register(document.querySelector('#vbdContactLead'),'lift',50);
+      register(document.querySelector('#vbdContactTitle'),'lift',90);
+      register(document.querySelector('#vbdContact .sr-contact-actions'),'lift',150);
       observer=new IntersectionObserver(entries=>{
         entries.forEach(entry=>{
           if(!entry.isIntersecting)return;
