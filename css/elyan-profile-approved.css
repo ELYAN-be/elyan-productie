@@ -636,3 +636,14 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise 
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise .vbd-svc-detail[hidden]{display:none!important;}
 }
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdAvail,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .sr-urgent{display:none!important;}
+
+/* Four essential mobile profile navigation links. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav{display:flex!important;overflow-x:hidden!important;justify-content:space-between!important;min-height:44px!important;padding:0 12px!important;background:#f6f6f4!important;border:0!important;box-shadow:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a[href="#vbdCredentials"],body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a[href="#vbdArea"],body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a[href="#vbdContact"],body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a[href="#vbdRealisaties"]{display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a:not([hidden]){flex:1 1 0!important;min-width:0!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;font:500 12px/1.2 Inter,Arial,sans-serif!important;letter-spacing:.015em!important;color:#646861!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a:first-child{padding:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a.is-on{color:#3d4832!important;font-weight:600!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a.is-on::after{height:3px!important;width:32px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:5px!important;background:#53643e!important;}
+}
+@media(max-width:767px){body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a:not([hidden]):is([href='#vbdCredentials'],[href='#vbdArea'],[href='#vbdContact'],[href='#vbdRealisaties']){display:none!important;}}
