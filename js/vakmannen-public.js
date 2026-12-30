@@ -1725,7 +1725,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var n=state.resultsTotal, roof=state.applied.work.categoryId==='dakwerken';
     if(state.resultsStatus!=='ready'||!n)return '';
     var noun=roof?(n===1?' dakwerker':' dakwerkers'):(n===1?' vakbedrijf':' vakbedrijven');
-    return '<div class="line results"><h2>'+esc(String(n)+noun+(hasLocationIntent(state.applied)?' in jouw regio':''))+'</h2>'+
+    return '<div class="line results"><h2>'+esc(String(n)+(presenting?(n===1&&!roof?" fictief":" fictieve"):"")+noun+(hasLocationIntent(state.applied)?' in jouw regio':''))+'</h2>'+
       (isExplicitD1Preview()?'<span class="demo">Voorbeelden</span>':sortSelectHtml())+'</div>';
   }
 
@@ -1887,7 +1887,6 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
         directoryIntro() +
         '<div class="panel" id="vk-search">' +
           directoryTools() +
-          (presenting ? '<p class="ey-demo-notice">Demo · Fictieve bedrijven, beoordelingen en verificaties</p>' : '') +
           directoryResults() +
           activeFilterChipsHtml() +
           '<div class="lab-results-layout' + (showFilters ? '' : ' lab-results-layout--solo') + '">' +
