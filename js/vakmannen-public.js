@@ -1678,11 +1678,12 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
       ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
-      (rating?'<div class="match-score"><b>'+esc(String(g.rating).replace('.',','))+'</b><strong>'+(g.rating>=4.8?'Uitstekend':g.rating>=4.5?'Zeer goed':'Beoordeling')+'</strong><span>· '+esc(String(g.count))+' reviews</span></div>':'')+
-      '<div class="ey-meta">'+icon('pin')+''+esc([trade,city].filter(Boolean).join(' · '))+'</div>'+
+      (city?'<div class="licht-city">'+esc(city)+'</div>':'')+
+      '<div class="ey-meta">'+esc(trade)+'</div>'+
+      (rating?'<div class="match-score"><b><em>★</em> '+esc(String(g.rating).replace('.',','))+'</b><span>'+esc(String(g.count))+' reviews</span></div>':'')+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
       '<div class="flex tags">'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
-      (visit?'<span class="ey-visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
+      (visit?'<span class="ey-visit'+(/^op aanvraag/i.test(visit)?' muted':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(/^vanaf /i.test(visit)?'Beschikbaar '+visit:visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
       '<div class="base"><div><small>Richtprijs</small><b>'+esc(price||'Op aanvraag')+'</b></div><a class="primary" href="'+esc(href)+'">Bekijk profiel</a></div></div></article>';
   }
 
@@ -1728,13 +1729,66 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       (isExplicitD1Preview()?'<span class="demo">Voorbeelden</span>':sortSelectHtml())+'</div>';
   }
 
-  function bindDirectory(){
-    $all('.ey-brand').forEach(function(img) {
+  function bindSavedCards(root){
+    $all('[data-fav-slug]',root).forEach(function (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var slug = btn.getAttribute('data-fav-slug');
+        var on = toggleFavoriteSlug(slug);
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.setAttribute('aria-label', on ? 'Verwijder uit favorieten' : 'Bewaar als favoriet');
+        btn.innerHTML =
+          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+          (on
+            ? '<path fill="currentColor" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>'
+            : '<path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>') +
+          '</svg>';
+      });
+    });
+
+  }
+  function bindLogos(root){
+    $all('.ey-brand',root).forEach(function(img) {
       function ready() { if (img.naturalWidth) img.parentElement.classList.add('with-brand'); }
       img.addEventListener('load', ready);
       img.addEventListener('error', function(){ img.remove(); });
       if (img.complete) ready();
     });
+  }
+  var moreWatcher, nextBatch;
+  function bindDirectory(){
+    bindLogos(document);
+    if(moreWatcher)moreWatcher.disconnect();
+    var more=$('#eyMore'), list=$('.ey-list'), seq=searchSequence;
+    if(more && list){
+      function appendBatch(){
+        if(more.disabled||!more.isConnected||seq!==searchSequence)return;
+        more.disabled=true;
+        var intent=Object.assign({},state.applied,{page:nextBatch});
+        fetchJson(buildSearchUrl(intent)).then(function(data){
+          if(!more.isConnected||seq!==searchSequence)return;
+          if(!data||!data.ok||!Array.isArray(data.results))throw Error('load');
+          var wrap=document.createElement('div');
+          wrap.innerHTML=data.results.map(directoryCard).join('');
+          bindSavedCards(wrap);bindLogos(wrap);
+          list.append.apply(list,Array.from(wrap.children));
+          state.results=state.results.concat(data.results);
+          nextBatch++;
+          if(data.total!=null)state.resultsTotal=data.total;
+          if(!data.results.length||state.results.length>=state.resultsTotal){more.remove();return;}
+          more.disabled=false;
+          if(moreWatcher){moreWatcher.unobserve(more);moreWatcher.observe(more);}
+        }).catch(function(){more.disabled=false;more.textContent='Opnieuw proberen';});
+      }
+      more.onclick=appendBatch;
+      if(window.IntersectionObserver){
+        moreWatcher=new IntersectionObserver(function(entries){if(entries[0].isIntersecting)appendBatch();},{rootMargin:'350px'});
+        moreWatcher.observe(more);
+      }
+    }
+
     var form=$('#eySearch');
     if(form){
     var loc=$('#vkFindLoc'), trade=$('#eyTrade');
@@ -1820,10 +1874,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     }
     return (
       '<div class="ey-list">' +
-        list.map(function (card,i) { return directoryCard(card).replace('<article class="ey-card"', '<article class="ey-card'+(i>=3?' beyond':'')+'"'); }).join('') +
-      '</div><div class="ey-pages">'+(list.length>3?'<button disabled data-step="-1" aria-label="Vorige drie">←</button><span aria-live="polite">1 – 3 van '+list.length+'</span><button data-step="1" aria-label="Volgende drie">→</button>':'') +
-      '</div>' +
-      paginationHtml()
+        list.map(directoryCard).join('') + '</div>' +
+        (list.length<state.resultsTotal?'<button type="button" class="btn" id="eyMore">Meer vakbedrijven laden</button>':'')
     );
   }
 
@@ -2861,24 +2913,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       });
     });
 
-    $all('[data-fav-slug]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        var slug = btn.getAttribute('data-fav-slug');
-        var on = toggleFavoriteSlug(slug);
-        btn.classList.toggle('is-on', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.setAttribute('aria-label', on ? 'Verwijder uit favorieten' : 'Bewaar als favoriet');
-        btn.innerHTML =
-          '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
-          (on
-            ? '<path fill="currentColor" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>'
-            : '<path fill="none" stroke="currentColor" stroke-width="1.75" d="M12 20.3 4.7 13.7A5.2 5.2 0 0 1 12 5.6a5.2 5.2 0 0 1 7.3 8.1L12 20.3z"/>') +
-          '</svg>';
-      });
-    });
-
+    bindSavedCards(document);
     $all('[data-card-carousel]').forEach(function (root) {
       var slides = $all('.vk-slide', root);
       var dots = $all('.vk-dot', root);
@@ -3332,6 +3367,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
   var searchSequence = 0;
   function loadResults(retried) {
     var currentSearch = ++searchSequence;
+    nextBatch=2;state.applied.page=1;
     if(presenting){
       state.results=showroomCards(state.applied);
       state.resultsTotal=state.results.length;
@@ -3640,16 +3676,3 @@ document.addEventListener('scroll',function(e){
   var index=Math.round(strip.scrollLeft/strip.clientWidth);
   strip.parentNode.querySelectorAll('.ey-dots i').forEach(function(dot,i){dot.classList.toggle('chosen',i===index);});
 },true);
-
-document.addEventListener('click',function(e){
-  var b=e.target.closest('.ey-pages button');
-  if(!b)return;
-  var nav=b.parentElement,list=nav.previousElementSibling,rows=list.children;
-  var start=Math.max(0,Math.min(Math.floor((rows.length-1)/3)*3,Number(nav.dataset.start||0)+Number(b.dataset.step)*3));
-  nav.dataset.start=start;
-  Array.from(rows).forEach(function(row,i){row.classList.toggle('beyond',i<start||i>=start+3);});
-  nav.firstElementChild.disabled=start===0;
-  nav.lastElementChild.disabled=start+3>=rows.length;
-  nav.querySelector('span').textContent=(start+1)+' – '+Math.min(start+3,rows.length)+' van '+rows.length;
-  list.scrollIntoView({block:'start',behavior:'instant'});
-});
