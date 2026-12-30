@@ -244,7 +244,7 @@ html body.page-vakmannen #vk-app .ey-directory {
 }}
 @media(max-width:767px){
 html body.page-vakmannen #vk-app .ey-directory {
-.ey-list{margin-inline:-12px;padding:10px;gap:12px;background:#f5f4ee}
+.ey-list{margin-inline:-12px;padding:10px 0;gap:12px;background:#f5f4ee}
 .ey-card{display:grid;grid-template-columns:44% minmax(0,1fr);margin:0;min-height:0;border:none;border-radius:0;box-shadow:none;background:white;color:#252923;position:relative;isolation:isolate;cursor:pointer}
 .ey-card .info{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:31px 10px 31px 27px;font:400 13px/normal Inter,sans-serif}
 .id,.id>div{display:contents}
