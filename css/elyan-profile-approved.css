@@ -747,3 +747,38 @@ body.ey-profile-motion .ey-motion-intro[data-ready].ey-motion-visible::before{tr
 body.ey-profile-motion .ey-motion-target[data-motion="reveal"][data-ready]{clip-path:none!important;opacity:0;transform-origin:left center;transform:scaleX(.90);}
 body.ey-profile-motion .ey-motion-target[data-motion="reveal"][data-ready].ey-motion-visible{clip-path:none!important;opacity:1;transform:scaleX(1);transition:transform .8s cubic-bezier(.21,.76,.31,1),opacity .5s ease;transition-delay:var(--ey-delay,0ms);}
 }
+
+/* Approved compact mobile pricing table. Desktop remains unchanged. */
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .ey-rates-table-head{display:none;}
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates.sr-rates-sec{padding:18px 16px 15px!important;background:#fff!important;border-top:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .sr-rates-band{position:relative!important;background:#fff!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates #vbdRatesLead{display:flex!important;align-items:center!important;min-height:44px!important;margin:0 0 4px!important;border:0!important;padding:0 125px 0 0!important;font:600 19px/1.3 'Space Grotesk',Inter,Arial,sans-serif!important;letter-spacing:-.025em!important;color:#292d27!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates #vbdRatesMore{position:absolute!important;top:0!important;right:0!important;left:auto!important;display:inline-flex!important;align-items:center!important;justify-content:flex-end!important;padding:0!important;margin:0!important;min-height:44px!important;width:auto!important;font:500 12px/1.3 Inter,Arial,sans-serif!important;color:#46543b!important;text-decoration:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates #vbdRatesMore[hidden]{display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates #vbdRatesMore span{font:inherit!important;color:inherit!important;text-decoration:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-note{font:400 12px/1.45 Inter,Arial,sans-serif!important;display:flex!important;align-items:center!important;gap:7px!important;color:#666c61!important;margin:0 0 13px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-note svg{width:13px!important;height:13px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .ey-rates-table-head{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;background:#eeefec;border:1px solid #e0e2dc;border-bottom:0;font:600 10.5px/1.3 Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.065em;color:#51594a;border-radius:0!important;min-height:35px;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates #vbdRatesList{border:1px solid #e0e2dc!important;border-top:0!important;list-style:none;padding:0!important;margin:0!important;overflow:hidden!important;background:#fff!important;border-radius:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-item{padding:0!important;margin:0!important;border:0!important;border-bottom:1px solid #e0e2dc!important;background:white!important;border-radius:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-item:last-child{border-bottom:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,auto)!important;align-items:center!important;gap:10px!important;padding:13px 13px!important;min-height:72px!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-copy{min-width:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-name{font:600 14px/1.3 Inter,Arial,sans-serif!important;color:#292d27!important;margin:0 0 5px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates :is(.vbd-rates-cond,.vbd-rates-vat){font:400 11px/1.35 Inter,Arial,sans-serif!important;color:#646861!important;margin:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-price{text-align:right!important;min-width:0!important;justify-self:end!important;align-self:center!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-amount{display:block!important;font:600 18px/1.2 'Space Grotesk',Inter,Arial,sans-serif!important;color:#3d4832!important;letter-spacing:-.025em!important;white-space:nowrap!important;font-variant-numeric:tabular-nums;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-unit{display:block!important;font:400 11px/1.3 Inter,Arial,sans-serif!important;color:#62675c!important;margin:3px 0 0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-disclaimer{margin:11px 0 0!important;font:400 11px/1.5 Inter,Arial,sans-serif!important;color:#666c61!important;}
+}
+@media(max-width:350px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-row{padding:11px 10px!important;gap:7px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-amount{font-size:15px!important;}
+}
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .ey-rates-table-head span{font:600 10.5px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.065em!important;color:#646b5b!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-row{grid-template-columns:minmax(0,1fr) max-content!important;grid-template-rows:auto!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-row .vbd-rates-copy{grid-column:1!important;grid-row:1!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .vbd-rates-row .vbd-rates-price{grid-column:2!important;grid-row:1!important;margin:0!important;}
+}
