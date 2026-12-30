@@ -155,3 +155,101 @@
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAboutDisclosure,{once:true});else initAboutDisclosure();
 })();
+/* Mobile company portrait and owner-approved, varied on-scroll presentation.
+   The original company description remains available on desktop, with JS off,
+   and through the existing disclosure on mobile. Motion never blocks navigation. */
+(function(){
+  function initProfileMotion(){
+    const about=document.getElementById('vbdOverview');
+    const title=document.getElementById('vbdAboutLead');
+    const toggle=document.getElementById('eyAboutToggle');
+    const extra=document.getElementById('eyAboutExtra');
+    const first=about&&about.querySelector(':scope > p.vbd-about');
+    if(!about||!title||!toggle||!extra||!first)return;
+    const mobile=matchMedia('(max-width:767px)');
+    const motion=matchMedia('(prefers-reduced-motion:no-preference)');
+    const intro=document.createElement('div');intro.className='ey-motion-intro';
+    const lead=document.createElement('p');lead.className='ey-motion-headline';lead.textContent='Dakrenovatie en dakisolatie';
+    const sub=document.createElement('p');sub.className='ey-motion-summary';sub.textContent='Noord Dakatelier begeleidt projecten in de ruime regio Antwerpen, van inspectie tot oplevering.';
+    let observer=null,mounted=false,started=false;
+    const targets=[];
+    function settle(el){
+      el.classList.add('ey-motion-visible');
+      delete el.dataset.ready;
+      if(observer)observer.unobserve(el);
+    }
+    function clearMotion(){
+      if(observer)observer.disconnect();
+      observer=null;
+      targets.forEach(settle);
+      targets.length=0;
+      document.body.classList.remove('ey-profile-motion');
+    }
+    function setupMotion(){
+      if(started||!mounted||!motion.matches||!('IntersectionObserver'in window))return;
+      started=true;
+      function register(el,kind,delay=0){
+        if(!el||el.hidden||getComputedStyle(el).display==='none')return;
+        el.classList.add('ey-motion-target');
+        el.dataset.motion=kind;
+        el.style.setProperty('--ey-delay',delay+'ms');
+        targets.push(el);
+      }
+      register(document.querySelector('#vbdMosaicTrack'),'reveal');
+      document.querySelectorAll('.ey-profile-facts .ey-profile-fact').forEach((el,i)=>register(el,'rise',i*115));
+      register(intro,'rise');register(toggle,'left',160);
+      register(document.querySelector('#vbdOfferTitle'),'reveal');
+      register(document.querySelector('#vbdSvcMore'),'left',110);
+      document.querySelectorAll('#vbdSvcGrid>li:not([hidden])').forEach((el,i)=>register(el,'left',i*100));
+      register(document.querySelector('#vbdRatesLead'),'reveal');
+      document.querySelectorAll('#vbdRatesList>li:not([hidden])').forEach((el,i)=>register(el,'zoom',i*100));
+      register(document.querySelector('#vbdReviewsTitle'),'left');
+      register(document.querySelector('.vbd-reviews-summary'),'zoom',100);
+      document.querySelectorAll('#vbdReviews .vbd-review:not([hidden])').forEach((el,i)=>register(el,'rise',i*90));
+      observer=new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{
+          if(!entry.isIntersecting)return;
+          const el=entry.target;
+          el.classList.add('ey-motion-visible');
+          observer&&observer.unobserve(el);
+          setTimeout(()=>settle(el),1600);
+        });
+      },{threshold:.12,rootMargin:'0px 0px -12% 0px'});
+      document.body.classList.add('ey-profile-motion');
+      targets.forEach(el=>{el.dataset.ready='true';observer.observe(el);});
+    }
+    function refresh(){
+      if(mobile.matches&&!mounted){
+        intro.append(title,lead,sub);
+        extra.prepend(first);
+        about.prepend(intro);
+        intro.after(toggle);
+        mounted=true;started=false;
+        setupMotion();
+      }else if(!mobile.matches&&mounted){
+        clearMotion();
+        about.prepend(title,first);
+        extra.after(toggle);
+        intro.remove();
+        mounted=false;started=false;
+      }else if(mounted&&!motion.matches){
+        clearMotion();
+        // Respect changes in accessibility preferences without replaying visible content.
+        started=true;
+      }
+    }
+    function watch(query,callback){
+      if(query.addEventListener)query.addEventListener('change',callback);
+      else if(query.addListener)query.addListener(callback);
+    }
+    document.addEventListener('focusin',event=>{
+      const el=event.target.closest('.ey-motion-target');
+      if(el&&el.hasAttribute('data-ready'))settle(el);
+    });
+    window.addEventListener('pageshow',event=>{if(event.persisted)clearMotion();});
+    watch(mobile,refresh);watch(motion,refresh);
+    refresh();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initProfileMotion,{once:true});
+  else initProfileMotion();
+})();
