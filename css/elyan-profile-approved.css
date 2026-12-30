@@ -647,3 +647,6 @@ body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a.is-on{color:#3d4832!impo
 body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a.is-on::after{height:3px!important;width:32px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;bottom:5px!important;background:#53643e!important;}
 }
 @media(max-width:767px){body.page-vbd.vbd-profile-v12.vbd-showroom #vbdSubnav a:not([hidden]):is([href='#vbdCredentials'],[href='#vbdArea'],[href='#vbdContact'],[href='#vbdRealisaties']){display:none!important;}}
+
+/* Keep the example-photo description accessible via the gallery label, without obscuring the image. */
+body.page-vbd.vbd-profile-v12.vbd-showroom #vbdPhotoDemoLabel{display:none!important;}
