@@ -19,6 +19,8 @@
   var robot=$('meta[name="robots"]');if(robot)robot.content='noindex,nofollow';
   var done=$('#vbdFlowDone .vbd-flow-intro');
   if(done)done.textContent='Dit is een demo. Er werd geen aanvraag verzonden.';
+  var crumb = document.querySelector('[data-vbd-category]');
+  if(crumb) crumb.insertAdjacentText('beforeend', ' · Demo');
   if(c.primaryCategoryId==='dakwerken')return;
   // Per trade: category, headline, experience, coverage, optional trades, rates, details.
   var data={
@@ -36,7 +38,7 @@
   var names=c.serviceChips.concat(data[4].split('|'));
   var services=names.map(function(work,i){return {id:'work'+i,work:work,price:i<data[5].length,text:i===0?data[6]:work+' in '+c.city+' en omgeving. Bij een plaatsbezoek bekijken we de afmetingen, materialen en uitvoering.'};});
   var rates=data[5].map(function(r,i){return {id:services[i].id,name:names[i],icon:'i-home',type:r[0]?'range':'on_request',min:r[0],max:r[1],unit:r[2],conditions:i?'Afhankelijk van de uitvoering':'Afhankelijk van het project',sheetCond:'Na opmeting ter plaatse',text:services[i].text};});
-  var co=window.VBD_COMPANY={slug:slug,displayName:c.displayName,category:data[0],headline:data[1],intro:c.intro,yearsActive:data[2],place:c.city,verified:true,google:c.google,services:services,rates:rates,photos:c.gallery.map(function(src,i){return {src:src,alt:c.displayName+' · '+names[i]};})};
+  var co=window.VBD_COMPANY={slug:slug,displayName:c.displayName,category:data[0]+' · Demo',headline:data[1],intro:c.intro,yearsActive:data[2],place:c.city,verified:true,google:c.google,services:services,rates:rates,photos:c.gallery.map(function(src,i){return {src:src,alt:c.displayName+' · '+names[i]};})};
   document.title=c.displayName+' | ELYAN';
   $('meta[name=description]').content=co.intro;
   $('[data-company]').dataset.company=c.displayName;

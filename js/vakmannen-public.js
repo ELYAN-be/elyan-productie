@@ -79,6 +79,7 @@
   /** Capacity options exposed in the UI — real API states only (unknown capacity is never inferred). */
   var VISIBLE_CAPACITY = ['', 'available', 'limited'];
 
+  var allowShowroom = new URLSearchParams(location.search).get('presentatie') !== '0';
   var presenting = (function(){
     var value=new URLSearchParams(location.search).get('presentatie');
     try {
@@ -1826,7 +1827,9 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="vk-marketplace lab-results"><div class="ey-directory">' +
         directoryIntro() +
         '<div class="panel" id="vk-search">' +
-          directoryTools() + directoryResults() +
+          directoryTools() +
+          (presenting ? '<p class="ey-demo-notice">Demo · Fictieve bedrijven, beoordelingen en verificaties</p>' : '') +
+          directoryResults() +
           activeFilterChipsHtml() +
           '<div class="lab-results-layout' + (showFilters ? '' : ' lab-results-layout--solo') + '">' +
             (showFilters
@@ -3142,7 +3145,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     state.platformSupplyStatus = 'loading';
     return fetchJson('/api/public/v1/search?page=1&pageSize=1&sort=relevance')
       .then(function (data) {
-        var total = data && data.ok && data.total != null ? data.total : 0;
+        if (!data || !data.ok || !Number.isInteger(data.total)) throw new Error('bad_supply_count');
+        var total = data.total;
         state.platformHasSupply = total > 0;
         state.platformSupplyStatus = 'ready';
       })
@@ -3567,6 +3571,19 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var openSheet = openSheetOnBoot;
     openSheetOnBoot = false;
     state.pendingSheet = !!openSheet;
+    // Keep demo rows separate from actual supply, including on filtered searches.
+    if (!presenting && allowShowroom && window.EYShowroom && state.platformSupplyStatus !== 'ready') {
+      var pending = ++searchSequence;
+      return checkPlatformSupply().then(function () {
+        if (pending !== searchSequence) return;
+        if (state.platformHasSupply === false) {
+          presenting = true;
+          FAV_STORAGE_KEY = 'elyan.presentation.favorites';
+          document.body.classList.add('ey-presenting');
+        }
+        loadResults();
+      });
+    }
     loadResults();
   }
 
