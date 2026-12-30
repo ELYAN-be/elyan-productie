@@ -191,3 +191,27 @@ html body.page-vakmannen #vk-app .ey-directory .ey-demo-notice{
     .count{left:8px;bottom:9px;font-size:11px}
   }
 }
+@media(max-width:767px){
+html body.page-vakmannen #vk-app .ey-directory {
+.ey-list{gap:16px;margin-inline:-12px;background:#f4f4f0}
+.ey-card{position:relative;display:block;border:0;border-radius:0}
+.photo{height:max(clamp(170px,46vw,260px),calc(50dvh - 234px))}
+.photo a:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#13181321,transparent 30%,transparent 55%,#101610a8)}
+.photo .heart{right:12px;top:10px;width:42px;height:42px;background:#15181152}
+.photo .count{background:none;left:auto;right:17px;bottom:14px;padding:0;font-size:12px}
+.sub{position:absolute;left:17px;bottom:calc(100% + 14px);color:white;font-size:13px;font-weight:500;pointer-events:none}
+.info{position:relative;padding:16px 18px 10px;gap:8px}
+.id{gap:12px}
+.id b{font:700 clamp(19px,5vw,25px)/1.15 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.id b svg{width:16px;height:16px}
+.stars{margin-top:4px}
+.tags{gap:0}
+.tag{background:none;padding:0;color:#575c51;font-size:13px}
+.tag+.tag:before{content:'·';margin:0 8px}
+.base{padding-top:7px;border-color:#e1e4dc;justify-content:space-between}
+.base>div{border-left:2px solid #99a57b;padding-left:9px}
+.base small{text-transform:uppercase;letter-spacing:.13em;font-weight:600;color:#596549;font-size:10px}
+.base b{font-size:15px}
+.base .primary{padding:14px 0;color:#38452d;background:none;font-size:14px;font-weight:600}
+.base .primary:after{content:'⟶';margin-left:7px}
+}}
