@@ -170,24 +170,26 @@
 
     map.on('load', function () {
       preferDutchLabels();
-      map.addSource('elyan-service', { type: 'geojson', data: pack.collection });
+      var labels = map.getStyle().layers.find(function (l) { return l.type === 'symbol' && l.layout && l.layout['text-field']; });
+      var before = labels && labels.id;
+      map.addSource('elyan-service', { type: 'geojson', data: pack.collection, tolerance: 0.1 });
       map.addLayer({
         id: 'elyan-service-fill',
         type: 'fill',
         source: 'elyan-service',
-        paint: { 'fill-color': '#3F4A32', 'fill-opacity': 0.26 }
-      });
+        paint: { 'fill-color': '#3F4A32', 'fill-opacity': 0.20, 'fill-outline-color': 'transparent' }
+      }, before);
       map.addLayer({
         id: 'elyan-service-line',
         type: 'line',
+        layout: { 'line-join': 'round', 'line-cap': 'round' },
         source: 'elyan-service',
         paint: {
           'line-color': '#4f5c38',
-          'line-width': 1.6,
-          'line-opacity': 0.95,
-          'line-dasharray': [1.2, 1.2]
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.85, 10, 1.35, 14, 2],
+          'line-opacity': 0.88
         }
-      });
+      }, before);
       map.fitBounds(pack.bounds, { padding: 28, maxZoom: 11.4, duration: 0 });
       ready = true;
       applyMark();
