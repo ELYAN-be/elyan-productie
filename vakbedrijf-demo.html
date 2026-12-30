@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-lens-20261230">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-edgeatlas-20261230">
 <script defer src="/js/elyan-profile-approved.js?v=ey-zoom-20261230"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -421,7 +421,7 @@
                 class="vbd-area-input"
                 type="text"
                 inputmode="numeric"
-                autocomplete="postal-code"
+                autocomplete="off"
                 maxlength="4"
                 pattern="[0-9]{4}"
                 placeholder="Jouw postcode"
@@ -1555,7 +1555,7 @@
     toastTimer = setTimeout(function () { toast.classList.remove('is-on'); }, 2200);
   }
 
-  /* Werkgebied: kaart van het ingestelde postcodegebied + sessie-postcode */
+  /* Werkgebied: kaart van het ingestelde postcodegebied + postcodecheck */
   (function initAreaCheck() {
     var area = document.getElementById('vbdArea');
     if (!area) return;
@@ -1564,7 +1564,7 @@
     var result = document.getElementById('vbdAreaResult');
     var mapHost = document.getElementById('vbdAreaMap');
     var regionEl = document.getElementById('vbdAreaRegion');
-    var STORE = 'elyan.profilePostcode';
+    try { sessionStorage.removeItem('elyan.profilePostcode'); } catch (err) {}
     var configured = area.getAttribute('data-areas-configured') === 'true';
     if (!configured) {
       if (form) form.hidden = true;
@@ -1595,12 +1595,6 @@
     if (regionEl && region) regionEl.textContent = region;
     if (mapHost) mapHost.setAttribute('aria-label', 'Kaart van het werkgebied ' + (region || ''));
 
-    function readStore() {
-      try { return sessionStorage.getItem(STORE) || ''; } catch (err) { return ''; }
-    }
-    function writeStore(code) {
-      try { sessionStorage.setItem(STORE, code); } catch (err) {}
-    }
     function loadPcs() {
       return String(window.ELYAN_BE_PC || '').split('|').map(function (row) {
         var bits = row.split(';');
@@ -1669,7 +1663,6 @@
         return;
       }
       window.__vbdLastPostcode = code;
-      writeStore(code);
       marked = parseInt(code, 10);
       drawMap(marked);
       if (inArea(code)) showResult(true, 'Dit bedrijf werkt in jouw regio.');
@@ -1692,11 +1685,21 @@
           result.classList.remove('is-ok', 'is-no');
         }
       });
-      var saved = readStore().replace(/\D/g, '').slice(0, 4);
-      if (saved.length === 4) {
-        input.value = saved;
-        checkCode(saved);
+      function resetAreaCheck() {
+        input.value = '';
+        window.__vbdLastPostcode = '';
+        result.hidden = true;
+        result.textContent = '';
+        result.classList.remove('is-ok', 'is-no');
+        if (marked !== null) {
+          marked = null;
+          drawMap(null);
+        }
       }
+      resetAreaCheck();
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) resetAreaCheck();
+      });
     }
     var resizeTimer;
     window.addEventListener('resize', function () {
