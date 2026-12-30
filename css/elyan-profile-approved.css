@@ -662,3 +662,30 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-svc-arrow 
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise .vbd-svc-detail{padding:0 20px 10px 27px!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcMore{margin-top:5px!important;margin-bottom:0!important;font:600 14px/1.4 Inter,Arial,sans-serif!important;min-height:44px!important;}
 }
+
+/* Approved two-column mobile services. All other profile sections retain their current styling. */
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices.sr-services.vbd-support-item{padding:21px 16px 21px!important;background:#fff!important;border:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdOfferTitle{position:static!important;padding:0!important;margin:0!important;border:0!important;width:auto!important;min-height:0!important;font:600 18px/1.2 'Space Grotesk',Inter,sans-serif!important;color:#292d27!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdOfferTitle::before,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdOfferTitle::after{content:none!important;display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcMore{margin:0!important;min-height:44px!important;color:#46543b!important;font:500 12px/1.3 Inter,Arial,sans-serif!important;text-decoration:none!important;padding:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcMore *{text-decoration:none!important;border:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px!important;padding:0!important;margin:0!important;align-items:start!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcGrid>li{border:0!important;background:white!important;margin:0!important;padding:0!important;min-width:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcGrid>li[hidden]{display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcGrid>li:has(.vbd-svc-item[aria-expanded=true]){grid-column:1/-1;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise .vbd-svc-item{min-height:44px!important;padding:3px 0!important;gap:8px!important;display:flex!important;width:100%!important;align-items:center!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-svc-name{font:500 14px/1.3 Inter,Arial,sans-serif!important;white-space:normal!important;text-align:left!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise .vbd-svc-item .vbd-svc-mark{width:14px!important;height:14px!important;flex-basis:14px!important;background-size:12px 12px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise .vbd-svc-item .vbd-svc-arrow{margin-left:auto!important;width:12px!important;height:12px!important;color:#7a8275!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-svc-arrow svg{width:11px!important;height:11px!important;}
+}
+@media(max-width:350px){body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcGrid{gap:0 12px!important;}body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-svc-name{font-size:13px!important;}}
+
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices.sr-services.vbd-support-item{position:relative!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices .vbd-expertise{position:static!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdOfferTitle{display:flex!important;align-items:center!important;min-height:44px!important;margin-bottom:9px!important;padding-right:160px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcMore{position:absolute!important;top:21px!important;right:16px!important;left:auto!important;bottom:auto!important;max-width:calc(100% - 115px)!important;width:auto!important;display:inline-flex!important;align-items:center!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdServices #vbdSvcMore[hidden]{display:none!important;}
+}
