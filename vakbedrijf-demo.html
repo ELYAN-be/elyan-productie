@@ -492,7 +492,7 @@
   </footer>
 </div>
 
-<div class="vbd-sticky is-away" id="vbdSticky">
+<div class="vbd-sticky is-away" id="vbdSticky" data-ey-sticky="from-start">
   <a class="vbd-sticky-call" id="vbdStickyCall" href="tel:+3230000000">
     <svg aria-hidden="true"><use href="#i-phone"></use></svg>
     Bellen
@@ -2501,8 +2501,8 @@
       var primaryInView = true;
       var contactInView = false;
       function syncSticky() {
-        var beforePrimary = ctaRow && window.matchMedia('(max-width:767px)').matches && ctaRow.getBoundingClientRect().top >= 0;
-        sticky.classList.toggle('is-away', primaryInView || contactInView || beforePrimary);
+        var mobileProfile = window.matchMedia('(max-width:767px)').matches;
+        sticky.classList.toggle('is-away', contactInView || (!mobileProfile && primaryInView));
       }
       if (ctaRow) {
         new IntersectionObserver(function (entries) {
