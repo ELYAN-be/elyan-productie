@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-reviews-borderless-20261230">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-area-atlas-20261230">
 <script defer src="/js/elyan-profile-approved.js?v=ey-profile-motion-20261230"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -406,6 +406,7 @@
         <h2 class="sr-title" id="vbdAreaTitle">Werkgebied</h2>
         <h2 class="vbd-sr">Werkgebied</h2>
         <p class="sr-place vbd-area-region vbd-avail-meta" id="vbdAreaRegion">Antwerpen en omgeving</p>
+        <button type="button" id="eyAtlas" aria-controls="vbdAreaForm" aria-expanded="false" hidden>Check postcode <span aria-hidden="true">→</span></button>
         <div class="sr-area-compose">
           <div class="sr-map vbd-area-map" id="vbdAreaMap" role="region" aria-label="Kaart van het werkgebied Antwerpen en omgeving"></div>
           <form class="sr-postcode vbd-area-form" id="vbdAreaForm" novalidate>
@@ -1602,6 +1603,25 @@
         if (!zip || !isFinite(lat) || !isFinite(lng)) return null;
         return { zip: zip, lat: lat, lng: lng, city: bits[3], main: bits[4] === '1' };
       }).filter(Boolean);
+    }
+    var atlas = document.getElementById('eyAtlas');
+    var narrow = window.matchMedia('(max-width:767px)');
+    function syncAtlas() {
+      if (!atlas || !form) return;
+      atlas.hidden = !narrow.matches;
+      form.hidden = narrow.matches && atlas.getAttribute('aria-expanded') !== 'true';
+    }
+    if (atlas && form) {
+      atlas.addEventListener('click', function () {
+        var open = atlas.getAttribute('aria-expanded') !== 'true';
+        atlas.setAttribute('aria-expanded', String(open));
+        atlas.firstChild.nodeValue = open ? 'Sluiten ' : 'Check postcode ';
+        atlas.lastElementChild.textContent = open ? '×' : '→';
+        syncAtlas();
+        if (open) input.focus();
+      });
+      narrow.addEventListener('change', syncAtlas);
+      syncAtlas();
     }
     var areaMap = null;
     function drawMap(markZip) {
