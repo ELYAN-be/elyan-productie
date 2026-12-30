@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-rates-table-20261230">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-rates-carousel-20261230">
 <script defer src="/js/elyan-profile-approved.js?v=ey-profile-motion-20261230"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -1431,6 +1431,88 @@
     });
 
     section.hidden = false;
+
+    /* Mobile price carousel: render the same approved rate records, up to four.
+       Desktop retains the original two-record summary, and all rates remain
+       accessible via the existing detail sheet. */
+    (function initRateCarousel() {
+      var media = window.matchMedia('(max-width:767px)');
+      var band = list.closest('.sr-rates-band');
+      if (!band) return;
+      var nav = document.createElement('div');
+      nav.className = 'ey-price-controls';
+      var progress = document.createElement('span');
+      progress.className = 'ey-price-progress';
+      progress.setAttribute('aria-hidden', 'true');
+      var marker = document.createElement('b');
+      progress.appendChild(marker);
+      var buttons = document.createElement('div');
+      buttons.className = 'ey-price-buttons';
+      function control(text, label) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ey-price-control-btn';
+        b.textContent = text;
+        b.setAttribute('aria-label', label);
+        b.setAttribute('aria-controls', 'vbdRatesList');
+        buttons.appendChild(b);
+        return b;
+      }
+      var prev = control('←', 'Vorige richtprijs');
+      var next = control('→', 'Volgende richtprijs');
+      nav.appendChild(progress);
+      nav.appendChild(buttons);
+      var extras = [];
+      var mounted = false;
+      function sync() {
+        if (!mounted) return;
+        var count = list.querySelectorAll('li.vbd-rates-item').length;
+        var max = Math.max(0, list.scrollWidth - list.clientWidth);
+        var ratio = max > 0 ? Math.min(1, Math.max(0, list.scrollLeft / max)) : 0;
+        marker.style.width = (100 / Math.max(1, count)) + '%';
+        marker.style.transform = 'translateX(' + ratio * Math.max(0, count - 1) * 100 + '%)';
+        prev.disabled = ratio < .02;
+        next.disabled = max < 1 || ratio > .98;
+      }
+      function jump(dir) {
+        var item = list.querySelector('li.vbd-rates-item');
+        if (!item) return;
+        list.scrollBy({ left: dir * (item.offsetWidth + 10), behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+      }
+      prev.addEventListener('click', function () { jump(-1); });
+      next.addEventListener('click', function () { jump(1); });
+      list.addEventListener('scroll', sync, { passive: true });
+      window.addEventListener('resize', sync);
+      function refresh() {
+        if (media.matches && !mounted) {
+          visible.slice(PREVIEW, 4).forEach(function (rate) {
+            var row = buildLine(rate, false);
+            list.appendChild(row);
+            extras.push(row);
+          });
+          mounted = true;
+          band.classList.add('ey-price-carousel');
+          list.setAttribute('aria-label', 'Richtprijzen, horizontaal bladerbaar');
+          if (list.children.length > 1) {
+            list.setAttribute('tabindex', '0');
+            list.after(nav);
+          }
+          window.requestAnimationFrame(sync);
+        } else if (!media.matches && mounted) {
+          mounted = false;
+          extras.forEach(function (row) { row.remove(); });
+          extras = [];
+          nav.remove();
+          list.removeAttribute('tabindex');
+          list.removeAttribute('aria-label');
+          band.classList.remove('ey-price-carousel');
+          list.scrollLeft = 0;
+        }
+      }
+      if (media.addEventListener) media.addEventListener('change', refresh);
+      else if (media.addListener) media.addListener(refresh);
+      refresh();
+    })();
 
     function closeSheet() {
       if (!sheet || sheet.hidden) return;
