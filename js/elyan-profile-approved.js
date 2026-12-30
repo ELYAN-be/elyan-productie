@@ -217,6 +217,7 @@
       register(document.querySelector('#vbdContact .ey-contact-logo'),'zoom');
       register(document.querySelector('#vbdContactLead'),'lift',50);
       register(document.querySelector('#vbdContactTitle'),'lift',90);
+      register(document.querySelector('#eyContactDate'),'lift',120);
       register(document.querySelector('#vbdContact .sr-contact-actions'),'lift',150);
       observer=new IntersectionObserver(entries=>{
         entries.forEach(entry=>{
