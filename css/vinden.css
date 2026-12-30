@@ -342,33 +342,34 @@ html body.page-vakmannen #vk-app .ey-directory {
 }}
 @media(max-width:767px){
 html body.page-vakmannen #vk-app .ey-directory {
-.intro:has(h1 span){padding:89px 0 49px clamp(10px,3.72vw,16px);text-align:left;background:#f4f2ec}
-.intro:has(h1 span) img{width:49%;object-position:70% 50%}
-.intro:has(h1 span):after,.intro:has(h1 span) p{display:none}
-.intro:has(h1 span) h1,.intro h1 span{text-align:left;color:#36452f;font-size:clamp(21px,6.98vw,30px);margin:0}
-.intro:has(h1 span)+.facts+.panel .tools{margin-top:15px}
+.intro:has(h1 span){padding:107px 10px 50px}
+.intro:has(h1 span) h1{font-size:clamp(22px,7vw,30px)}
+.intro h1 span{display:inline}
+.intro:has(h1 span) p,.chips{display:none}
+.intro+.facts+.panel .tools{margin-top:15px}
 .panel,.ey-list{background:#f7f6f0}
 .results{margin:0;padding:14px 5px;gap:14px}
 .results h2{font:600 10px Montserrat;letter-spacing:1.5px;text-transform:uppercase;color:#556344}
 .results:after{content:'';flex:1;background:#d3d5ca;height:1px}
 .ey-list{padding:0;gap:9px}
-.ey-card{grid-template-columns:54% minmax(0,1fr);background:none;min-height:218px}
-.ey-card .info{position:static;z-index:3;margin:15px 0 15px -34px;padding:16px;background:white;font:400 12px/1.35 Montserrat,sans-serif}
-.id>:first-child{left:auto;top:0;right:8px;transform:none;box-shadow:0 0 0 1px #fff9;width:31px!important;height:31px!important}
-.id b a:after{inset:0 0 0 calc(54% - 34px)}
-.ey-card .ey-meta{order:-2;font:600 10.5px Montserrat;letter-spacing:1.3px;color:#556344;max-width:calc(100% - 26px)}
-.id b{font:600 clamp(14px,4.2vw,18px)/1.2 Montserrat;letter-spacing:-.6px;margin:5px 0}
-.id b svg{width:13px;height:13px}
-.licht-city{order:0;color:#626459}
+.ey-card{grid-template-columns:48% minmax(0,1fr);min-height:209px;container-type:inline-size;overflow:clip}
+.ey-card .info{position:static;padding:17px;font:400 12px/1.35 Montserrat,sans-serif}
+.id>:first-child{left:11px;top:11px;transform:none;box-shadow:0 0 0 1px #fff9;width:36px!important;height:36px!important}
+.ey-card .ey-meta{font:600 12px Montserrat;letter-spacing:1.3px;color:#556344}
+.id b,.licht-city{position:absolute;left:13px;width:calc(48% - 23px);bottom:39px;color:white;z-index:3;pointer-events:none;margin:0;text-shadow:0 1px 3px #0005}
+.id b{font:600 clamp(14px,3.8vw,16px)/1.2 Montserrat;letter-spacing:-.6px}
+.id b svg{width:13px;height:13px;color:#e0e9ce}
+.id b a:after{inset:-400px calc(10px - 52cqw) -39px calc(100% + 10px);pointer-events:auto}
+.licht-city{bottom:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .match-score{margin:10px 0 6px;color:#242820;line-height:19px}
 .match-score b{font-weight:700}
 .ey-visit{font-size:clamp(10.5px,2.8vw,12px);line-height:1.35}
-.base{margin-top:14px;width:100%;padding-top:10px;border-top:1px solid #ddd}
+.base{margin-top:22px;border-left:2px solid #9aaa7a;padding-left:10px}
 .base small{font:600 10.5px Montserrat;letter-spacing:1.3px}
 .base b{font:600 clamp(13px,3.73vw,16px) Montserrat;letter-spacing:-.45px}
-.photo .heart{left:1px;right:auto}
 .ey-card .photo .ey-dots,.ey-strip a:after{display:none}
-@media(max-width:399px){.ey-card .info{padding-inline:10px}.ey-card .ey-meta{font-size:10px;letter-spacing:1px}}
+.ey-card .photo:after{content:'';position:absolute;inset:38% 0 0;background:linear-gradient(transparent,#131910f5);pointer-events:none}
+@media(max-width:399px){.ey-card .info{padding-inline:10px}}
 }
-html body.page-vakmannen.ey-presenting #vk-app .ey-directory .ey-card .id svg.ey-symbol{width:31px!important;height:31px!important}
+html body.page-vakmannen.ey-presenting #vk-app .ey-directory .ey-card .id svg.ey-symbol{width:36px!important;height:36px!important}
 }
