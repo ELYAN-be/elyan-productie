@@ -826,3 +826,29 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .ey-price-carousel
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .ey-price-carousel #vbdRatesList{scroll-behavior:auto!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdRates .ey-price-carousel .ey-price-progress b{transition:none!important;}
 }
+
+/* Restore the original charcoal trust panel and precisely centred check marks. */
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .vbd-plain-list.is-checked li::before{
+  content:""!important;left:0!important;top:calc(8px + (1.4em - 14px)/2)!important;width:14px!important;height:14px!important;
+  border-radius:50%!important;background:#9aaa7a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.2 7.1 6.1 9 9.8 5' fill='none' stroke='%231c2127' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center/14px 14px!important;
+}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .vbd-plain-list.is-checked li::after{content:none!important;display:none!important;}
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root .vbd-support > #vbdCredentials{background:#1c2127!important;margin:0 -16px!important;width:calc(100% + 32px)!important;max-width:none!important;padding:0!important;border:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-band{background:#1c2127!important;color:#f4f4f2!important;margin:0!important;padding:22px 16px 20px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials #vbdCredTitle{font:600 19px/1.3 Inter,Arial,sans-serif!important;letter-spacing:-.02em!important;color:#fff!important;padding:0!important;margin:0 0 14px!important;border:0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials #vbdCredTitle::before{content:""!important;display:block!important;position:static!important;width:24px!important;height:3px!important;background:#9aaa7a!important;border:0!important;border-radius:2px!important;margin:0 0 9px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials #vbdCredTitle::after{content:none!important;display:none!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-lead{font:400 13.5px/1.5 Inter,Arial,sans-serif!important;color:#bfc3c5!important;margin:0 0 16px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-grid{gap:12px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card{padding:15px!important;border-radius:8px!important;min-width:0!important;color:#f4f4f2!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card.is-elyan{background:#2a3128!important;border:1px solid #546049!important;box-shadow:inset 3px 0 #9aaa7a!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card.is-soft{background:#24292f!important;border:1px solid #3c4248!important;box-shadow:none!important;padding-inline:15px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-mini{font:600 13.5px/1.4 Inter,Arial,sans-serif!important;color:#f4f4f2!important;margin:0 0 10px!important;gap:8px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-ico,body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-ico svg use{color:#9aaa7a!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card .sr-list li{font:400 13.5px/1.4 Inter,Arial,sans-serif!important;color:#e3e5e0!important;padding:8px 0 8px 21px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-trust-card.is-elyan .sr-list li{color:#e3e5e0!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .vbd-plain-list.is-muted li{color:#bfc3c5!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .vbd-plain-list.is-muted li::before{width:6px!important;height:6px!important;top:calc(8px + (1.4em - 6px)/2)!important;background:#81878a!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdCredentials .sr-footnote{font:400 12px/1.4 Inter,Arial,sans-serif!important;color:#bfc3c5!important;margin:7px 0 0!important;}
+}
