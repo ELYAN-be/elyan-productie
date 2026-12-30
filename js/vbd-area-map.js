@@ -170,6 +170,18 @@
 
     map.on('load', function () {
       preferDutchLabels();
+      if (map.getLayer('water')) map.setPaintProperty('water', 'fill-color', '#9dcae0');
+      if (map.getLayer('waterway')) {
+        map.setPaintProperty('waterway', 'line-color', '#83b8d5');
+        map.setPaintProperty('waterway', 'line-width', ['match',['get','class'],'river',2.2,0.8]);
+      }
+      if (map.getLayer('park')) map.setPaintProperty('park','fill-color','#d5e6cf');
+      if (map.getLayer('label_town')) {
+        map.setLayoutProperty('label_town','text-size',['interpolate',['linear'],['zoom'],7,10.5,10,12.5,13,14]);
+        map.setLayoutProperty('label_town','text-padding',3);
+        map.setPaintProperty('label_town','text-color','#354338');
+        map.setPaintProperty('label_town','text-halo-width',1.5);
+      }
       var labels = map.getStyle().layers.find(function (l) { return l.type === 'symbol' && l.layout && l.layout['text-field']; });
       var before = labels && labels.id;
       map.addSource('elyan-service', { type: 'geojson', data: pack.collection, tolerance: 0.1 });
@@ -177,7 +189,7 @@
         id: 'elyan-service-fill',
         type: 'fill',
         source: 'elyan-service',
-        paint: { 'fill-color': '#3F4A32', 'fill-opacity': 0.20, 'fill-outline-color': 'transparent' }
+        paint: { 'fill-color': '#3F4A32', 'fill-opacity': 0.14, 'fill-outline-color': 'transparent' }
       }, before);
       map.addLayer({
         id: 'elyan-service-line',
@@ -186,7 +198,7 @@
         source: 'elyan-service',
         paint: {
           'line-color': '#4f5c38',
-          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.85, 10, 1.35, 14, 2],
+          'line-width': ['interpolate', ['linear'], ['zoom'], 7, 0.72, 10, 1.15, 14, 2],
           'line-opacity': 0.88
         }
       }, before);
