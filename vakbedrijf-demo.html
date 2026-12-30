@@ -19,7 +19,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-top.css?v=pt-55">
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
-<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-area-cities-20261230">
+<link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-profile-contact-direct-20261230">
 <script defer src="/js/elyan-profile-approved.js?v=ey-profile-motion-20261230"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
@@ -436,12 +436,12 @@
 
       <section class="sr-sec sr-contact vbd-support-item vbd-contact-bar" id="vbdContact" aria-labelledby="vbdContactLead">
         <div class="sr-contact-band">
-          <span class="sr-contact-mark" aria-hidden="true"></span>
-          <h2 class="sr-title sr-title-on-dark" id="vbdContactLead">Contact</h2>
+          <span class="sr-contact-mark" aria-hidden="true"></span><span class="ey-contact-logo" aria-hidden="true"></span>
+          <h2 class="sr-title sr-title-on-dark" id="vbdContactLead"><span class="ey-contact-label">Contact</span><span class="ey-contact-name" data-vbd-company>Noord Dakatelier</span></h2>
           <p class="sr-contact-note vbd-contact-bar-note" id="vbdContactTitle">Vraag een plaatsbezoek aan via ELYAN. Het vakbedrijf bevestigt vervolgens je afspraak.</p>
           <div class="sr-contact-actions vbd-contact-bar-actions">
             <button type="button" class="sr-cta vbd-btn vbd-btn-primary vbd-contact-bar-cta" data-vbd-open-book>Plaatsbezoek aanvragen</button>
-            <a class="sr-link-light vbd-contact-bar-call" href="tel:+3230000000">Bel het vakbedrijf</a>
+            <a class="sr-link-light vbd-contact-bar-call" href="tel:+3230000000"><span class="ey-contact-tel"><svg width="17" height="17" fill="currentColor" aria-hidden="true"><use href="#i-phone"/></svg>Bellen</span><span class="ey-contact-long">Bel het vakbedrijf</span></a>
           </div>
         </div>
       </section>
@@ -3563,6 +3563,21 @@
     if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
   });
   update();
+})();
+</script>
+<script>
+(function(){
+  var logo=document.querySelector('.vbd-identity [data-vbd-logo]');
+  var target=document.querySelector('#vbdContact .ey-contact-logo');
+  if(!logo || !target)return;
+  function refresh(){
+    var copy=logo.cloneNode(true);
+    copy.removeAttribute('data-vbd-logo');
+    copy.querySelectorAll('[id]').forEach(function(n){n.removeAttribute('id');});
+    target.replaceChildren(copy);
+  }
+  refresh();
+  new MutationObserver(refresh).observe(logo,{subtree:true,childList:true,characterData:true,attributes:true});
 })();
 </script>
 </body>
