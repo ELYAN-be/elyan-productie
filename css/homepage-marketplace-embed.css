@@ -1053,3 +1053,10 @@
     text-underline-offset: .3em;
   }
 }
+
+@media (max-width: 767px) {
+  #vakbedrijven-bij-elyan #hpProGrid.hp-mp-list {
+    padding-left: 0;
+    scroll-padding-left: 0;
+  }
+}
