@@ -1663,28 +1663,33 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     else if (card.profilePath === '/vakbedrijf-demo') href = card.profilePath;
     var name=card.displayName || 'Vakbedrijf';
     var initials=name.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('').toUpperCase();
-    var pic=cardGalleryUrls(card)[0], loc=cardLocationText(card), price=cardPriceValue(card);
+    var shots=cardGalleryUrls(card),pic=shots[0], loc=cardLocationText(card), price=cardPriceValue(card);
     var fav=isFavoriteSlug(card.slug), g=card.google;
     var rating=g && g.show && g.status==='live' && g.rating!=null && g.count!=null;
     var tags=(card.serviceChips || card.specialisations || []).slice(0,2);
     var photos=Number(card.photoCount)||cardGalleryUrls(card).length;
-    return '<article class="ey-card"><div class="photo"><a href="'+esc(href)+'" aria-label="'+esc(name)+'">'+
-      (pic?'<img loading="lazy" src="'+esc(pic)+'" alt="">':'<span class="no-photo">'+esc(initials)+'</span>')+'</a>'+
+    var visit=String(card.visitLabel||'').trim();
+    var city=card.city||loc,trade=cardCategoryLabel(card);
+    return '<article class="ey-card"><div class="photo"><div class="ey-strip">'+
+      (pic?shots.map(function(src,i){return '<a href="'+esc(href)+'" aria-label="'+esc(name)+', foto '+(i+1)+'"><img loading="lazy" src="'+esc(src)+'" alt=""></a>';}).join(''):'<a href="'+esc(href)+'"><span class="no-photo">'+esc(initials)+'</span></a>')+'</div>'+
+      (shots.length>1?'<span class="ey-dots" aria-hidden="true">'+shots.map(function(_,i){return '<i class="'+(i?'':'chosen')+'"></i>';}).join('')+'</span>':'')+
       '<button class="heart" aria-label="'+(fav?'Verwijder uit favorieten':'Bewaar als favoriet')+'" data-fav-slug="'+esc(card.slug)+'" aria-pressed="'+fav+'">'+icon('heart')+'</button>'+
       (photos>0?'<span class="count">'+icon('photo')+photos+(photos===1?' foto':' foto’s')+'</span>':'')+'</div>'+
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
       ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
+      '<div class="ey-meta">'+esc([trade,city].filter(Boolean).join(' · '))+'</div>'+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
       '<div class="flex tags">'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
+      (visit?'<span class="ey-visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
       '<div class="base"><div><small>Richtprijs</small><b>'+esc(price||'Op aanvraag')+'</b></div><a class="primary" href="'+esc(href)+'">Bekijk profiel</a></div></div></article>';
   }
 
   function directoryIntro() {
     var id=state.applied.work.categoryId;
     var images={dakwerken:'demo-roof-1',badkamer:'demo-bath-1',keuken:'demo-kitchen-1',gevel:'elyan-business-facade'};
-    var name=id?categoryLabel(id):'Vakbedrijven';
-    var text=id==='dakwerken'?'Vergelijk dakwerkers en richtprijzen in jouw regio.':'Vergelijk vakbedrijven voor jouw renovatie.';
+    var name=id?categoryLabel(id):'Ontdek jouw vakman';
+    var text=id==='dakwerken'?'Vergelijk dakwerkers en richtprijzen in jouw regio.':'Vergelijk vakbedrijven, prijzen en reviews.';
     return '<section class="intro"><img src="/assets/photos/'+(images[id]||'elyan-business-residence')+'.jpg" alt="" fetchpriority="high">'+
       '<small><a href="/">Home</a>　›　<a href="/vakmannen">Vakbedrijven</a></small><h1>'+esc(name)+'</h1><p>'+text+'</p></section>'+
       '<div class="facts"><div class="flex">'+icon('shield')+'Bedrijfs&shy;gegevens<br>bekijken</div><div class="flex">'+icon('doc')+'Richtprijzen<br>vergelijken</div><div class="flex">'+icon('users')+'Zoeken<br>in je regio</div></div>'+
@@ -3626,3 +3631,10 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     SearchIntent: SearchIntent
   };
 })();
+
+document.addEventListener('scroll',function(e){
+  var strip=e.target;
+  if(!strip.classList || !strip.classList.contains('ey-strip') || !strip.clientWidth)return;
+  var index=Math.round(strip.scrollLeft/strip.clientWidth);
+  strip.parentNode.querySelectorAll('.ey-dots i').forEach(function(dot,i){dot.classList.toggle('chosen',i===index);});
+},true);
