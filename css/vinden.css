@@ -340,3 +340,35 @@ html body.page-vakmannen #vk-app .ey-directory {
 .chips button{font-size:13px;font-weight:600;color:#373c32}
 .ey-card .ey-meta{font-size:12px;line-height:16px;letter-spacing:.065em;color:#3d4832}
 }}
+@media(max-width:767px){
+html body.page-vakmannen #vk-app .ey-directory {
+.intro:has(h1 span){padding:89px 0 49px clamp(10px,3.72vw,16px);text-align:left;background:#f4f2ec}
+.intro:has(h1 span) img{width:49%;object-position:70% 50%}
+.intro:has(h1 span):after,.intro:has(h1 span) p{display:none}
+.intro:has(h1 span) h1,.intro h1 span{text-align:left;color:#36452f;font-size:clamp(21px,6.98vw,30px);margin:0}
+.intro:has(h1 span)+.facts+.panel .tools{margin-top:15px}
+.panel,.ey-list{background:#f7f6f0}
+.results{margin:0;padding:14px 5px;gap:14px}
+.results h2{font:600 10px Montserrat;letter-spacing:1.5px;text-transform:uppercase;color:#556344}
+.results:after{content:'';flex:1;background:#d3d5ca;height:1px}
+.ey-list{padding:0;gap:9px}
+.ey-card{grid-template-columns:54% minmax(0,1fr);background:none;min-height:218px}
+.ey-card .info{position:static;z-index:3;margin:15px 0 15px -34px;padding:16px;background:white;font:400 12px/1.35 Montserrat,sans-serif}
+.id>:first-child{left:auto;top:0;right:8px;transform:none;box-shadow:0 0 0 1px #fff9;width:31px!important;height:31px!important}
+.id b a:after{inset:0 0 0 calc(54% - 34px)}
+.ey-card .ey-meta{order:-2;font:600 10.5px Montserrat;letter-spacing:1.3px;color:#556344;max-width:calc(100% - 26px)}
+.id b{font:600 clamp(14px,4.2vw,18px)/1.2 Montserrat;letter-spacing:-.6px;margin:5px 0}
+.id b svg{width:13px;height:13px}
+.licht-city{order:0;color:#626459}
+.match-score{margin:10px 0 6px;color:#242820;line-height:19px}
+.match-score b{font-weight:700}
+.ey-visit{font-size:clamp(10.5px,2.8vw,12px);line-height:1.35}
+.base{margin-top:14px;width:100%;padding-top:10px;border-top:1px solid #ddd}
+.base small{font:600 10.5px Montserrat;letter-spacing:1.3px}
+.base b{font:600 clamp(13px,3.73vw,16px) Montserrat;letter-spacing:-.45px}
+.photo .heart{left:1px;right:auto}
+.ey-card .photo .ey-dots,.ey-strip a:after{display:none}
+@media(max-width:399px){.ey-card .info{padding-inline:10px}.ey-card .ey-meta{font-size:10px;letter-spacing:1px}}
+}
+html body.page-vakmannen.ey-presenting #vk-app .ey-directory .ey-card .id svg.ey-symbol{width:31px!important;height:31px!important}
+}
