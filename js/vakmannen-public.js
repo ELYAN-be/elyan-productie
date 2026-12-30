@@ -1678,7 +1678,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
       ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
-      '<div class="ey-meta">'+esc([trade,city].filter(Boolean).join(' · '))+'</div>'+
+      (rating?'<div class="match-score"><b>'+esc(String(g.rating).replace('.',','))+'</b><strong>'+(g.rating>=4.8?'Uitstekend':g.rating>=4.5?'Zeer goed':'Beoordeling')+'</strong><span>· '+esc(String(g.count))+' reviews</span></div>':'')+
+      '<div class="ey-meta">'+icon('pin')+''+esc([trade,city].filter(Boolean).join(' · '))+'</div>'+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
       '<div class="flex tags">'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
       (visit?'<span class="ey-visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
@@ -1819,7 +1820,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     }
     return (
       '<div class="ey-list">' +
-        list.map(function (card) { return directoryCard(card); }).join('') +
+        list.map(function (card,i) { return directoryCard(card).replace('<article class="ey-card"', '<article class="ey-card'+(i>=3?' beyond':'')+'"'); }).join('') +
+      '</div><div class="ey-pages">'+(list.length>3?'<button disabled data-step="-1" aria-label="Vorige drie">←</button><span aria-live="polite">1 – 3 van '+list.length+'</span><button data-step="1" aria-label="Volgende drie">→</button>':'') +
       '</div>' +
       paginationHtml()
     );
@@ -3638,3 +3640,16 @@ document.addEventListener('scroll',function(e){
   var index=Math.round(strip.scrollLeft/strip.clientWidth);
   strip.parentNode.querySelectorAll('.ey-dots i').forEach(function(dot,i){dot.classList.toggle('chosen',i===index);});
 },true);
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.ey-pages button');
+  if(!b)return;
+  var nav=b.parentElement,list=nav.previousElementSibling,rows=list.children;
+  var start=Math.max(0,Math.min(Math.floor((rows.length-1)/3)*3,Number(nav.dataset.start||0)+Number(b.dataset.step)*3));
+  nav.dataset.start=start;
+  Array.from(rows).forEach(function(row,i){row.classList.toggle('beyond',i<start||i>=start+3);});
+  nav.firstElementChild.disabled=start===0;
+  nav.lastElementChild.disabled=start+3>=rows.length;
+  nav.querySelector('span').textContent=(start+1)+' – '+Math.min(start+3,rows.length)+' van '+rows.length;
+  list.scrollIntoView({block:'start',behavior:'instant'});
+});
