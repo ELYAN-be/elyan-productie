@@ -883,3 +883,10 @@ body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews #vbdReviewsMore:
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews #vbdReviewsMore.is-external::after{content:"↗"!important;}
 body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews #vbdReviewsMore:focus-visible{outline:2px solid #53643e!important;outline-offset:-2px!important;}
 }
+@media(max-width:767px){
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews.sr-reviews .sr-reviews-head .sr-score{flex-direction:column!important;gap:8px!important;align-items:center!important;margin:0 auto 21px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews.sr-reviews .sr-reviews-head .sr-score .sr-score-copy{flex-flow:row wrap!important;align-items:baseline!important;justify-content:center!important;gap:4px 8px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews.sr-reviews .sr-reviews-head .sr-score .vbd-reviews-source::before{content:"·"!important;margin-right:8px!important;}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews.sr-reviews .sr-reviews-head .sr-score .vbd-bk-score-num{position:relative!important;height:52px!important;padding:0 36px!important;font-size:34px!important;background:var(--sprig) left center/26px 49px no-repeat!important;--sprig:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 49'%3E%3Cg fill='%2379865e'%3E%3Cpath d='M9 13Q7 6 16 1Q16 8 9 13M7 22Q1 19 3 10Q8 14 7 22M8 24Q8 16 16 13Q15 20 8 24M9 32Q1 30 0 22Q7 24 9 32M11 33Q8 26 16 22Q16 29 11 33M15 40Q7 41 3 33Q10 33 15 40M17 40Q11 35 17 30Q20 36 17 40M24 46Q16 50 11 43Q18 41 24 46'/%3E%3Cpath d='M11 10Q0 30 25 46' fill='none' stroke='%2379865e' stroke-width='1'/%3E%3C/g%3E%3C/svg%3E");}
+body.page-vbd.vbd-profile-v12.vbd-showroom .sr-root #vbdReviews.sr-reviews .sr-reviews-head .sr-score .vbd-bk-score-num::after{content:""!important;display:block!important;position:absolute!important;inset:0 0 0 auto!important;width:26px!important;height:100%!important;background:var(--sprig) center/26px 49px no-repeat!important;transform:scaleX(-1)!important;}
+}
