@@ -79,7 +79,17 @@
   /** Capacity options exposed in the UI — real API states only (unknown capacity is never inferred). */
   var VISIBLE_CAPACITY = ['', 'available', 'limited'];
 
-  var FAV_STORAGE_KEY = 'elyan.vk.favorites.v1';
+  var presenting = (function(){
+    var value=new URLSearchParams(location.search).get('presentatie');
+    try {
+      if(value==='0')sessionStorage.removeItem('eyPresentation');
+      if(value==='1')sessionStorage.setItem('eyPresentation','yes');
+      return sessionStorage.getItem('eyPresentation')==='yes';
+    } catch(e){return value==='1';}
+  })();
+  if(presenting)document.body.classList.add('ey-presenting');
+  if(presenting && document.querySelector('meta[name=robots]')) document.querySelector('meta[name=robots]').content='noindex,nofollow';
+  var FAV_STORAGE_KEY = presenting ? 'elyan.presentation.favorites' : 'elyan.vk.favorites.v1';
   var VIEW_STORAGE_KEY = 'elyan.vk.view.v1';
 
   function readFavoriteSlugs() {
@@ -431,6 +441,7 @@
     if (route.page === 'profile') return;
     var ser = SearchUrl.serialize(state.applied);
     var full = ser.href;
+    if(presenting)full+=(full.includes('?')?'&':'?')+'presentatie=1';
     if (d1PreviewLatched) {
       full += (full.indexOf('?') >= 0 ? '&' : '?') + 'd1cards=1';
     }
@@ -1630,7 +1641,12 @@
   /** Horizontal category tiles — real taxonomy, selected state. */
 const paths={search:'M10 17a7 7 0 1 1 0-14a7 7 0 1 1 0 14M15 15L22 22',heart:'M12 21 3 12C-3 5 7 -1 12 6C17 -1 27 5 21 12Z',menu:'M3 5H21M3 12H21M3 19H21',shield:'M12 2Q17 5 21 5V11Q21 18 12 22Q3 18 3 11V5Q7 5 12 2ZM8 12L11 15L16 9',doc:'M5 2H15L20 7V22H5ZM14 2V8H20M8 12H16M8 16H16',users:'M8 12a4 4 0 1 0 0-8a4 4 0 1 0 0 8M1 21Q1 14 8 14Q15 14 15 21M16 5Q23 8 16 12M17 15Q22 15 23 21',pin:'M12 22S3 14 4 9a8 8 0 1 1 16 0Q20 15 12 22ZM12 12a3 3 0 1 0 0-6a3 3 0 1 0 0 6',roof:'M2 12L12 3L22 12M5 10V21H19V10M10 21V14H14V21',filter:'M3 6H21M6 12H18M9 18H15',check:'M12 2L15 4L19 5L20 9L22 12L20 15L19 19L15 20L12 22L9 20L5 19L4 15L2 12L4 9L5 5L9 4Z',photo:'M2 4H22V20H2ZM2 17L8 10L13 15L16 12L22 18',chat:'M3 3H21V17H9L3 22Z',user:'M12 11a4 4 0 1 0 0-8a4 4 0 1 0 0 8M4 22Q4 14 12 14Q20 14 20 22'}
 const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/>'+(k=='check'?'<path d="M7 12L11 16L17 9" stroke="white"/>':'')+'</svg>'
+  // Dedicated presentation mode: only this tab; do not write demo data to real profiles.
+  function showMark(id){return window.EYShowroom.mark(id);}
+  function showroomCards(intent){return window.EYShowroom.cards(intent);}
+  function showcasePath(c){return '/vakbedrijf-demo?bedrijf='+encodeURIComponent(c.slug);}
   function directoryLogo(card, initials) {
+    if(presenting && card.illustrative)return showMark(card.primaryCategoryId);
     if (card.profilePath === '/vakbedrijf-demo' && card.slug === 'noord-dakatelier') {
       return '<span class="ey-noord" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 27 L20 10 L36 27"/><path d="M11 27 L20 18 L29 27"/></svg><span>NOORD</span><small>DAKATELIER</small></span>';
     }
@@ -1642,7 +1658,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
   function directoryCard(card) {
     if (!card || !card.slug) return '';
     var href = withD1Query('/vakmannen/' + encodeURIComponent(card.slug));
-    if (card.profilePath === '/vakbedrijf-demo') href = card.profilePath;
+    if(presenting)href=showcasePath(card);
+    else if (card.profilePath === '/vakbedrijf-demo') href = card.profilePath;
     var name=card.displayName || 'Vakbedrijf';
     var initials=name.split(/\s+/).slice(0,2).map(function(w){return w.charAt(0);}).join('').toUpperCase();
     var pic=cardGalleryUrls(card)[0], loc=cardLocationText(card), price=cardPriceValue(card);
@@ -1655,7 +1672,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<button class="heart" aria-label="'+(fav?'Verwijder uit favorieten':'Bewaar als favoriet')+'" data-fav-slug="'+esc(card.slug)+'" aria-pressed="'+fav+'">'+icon('heart')+'</button>'+
       (photos>0?'<span class="count">'+icon('photo')+photos+(photos===1?' foto':' foto’s')+'</span>':'')+'</div>'+
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
-      ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview())?icon('check'):'')+'</b>'+
+      ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
       '<div class="flex tags">'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
@@ -1712,7 +1729,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       if (img.complete) ready();
     });
     var form=$('#eySearch');
-    if(!form)return;
+    if(form){
     var loc=$('#vkFindLoc'), trade=$('#eyTrade');
     function submit(service){
       if(!loc.reportValidity())return;
@@ -1739,12 +1756,15 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     if(active)active.parentNode.scrollLeft=Math.max(0,active.offsetLeft-active.parentNode.offsetLeft-30);
     var price=$('#eyPrice');
     if(price)price.onclick=function(){var info=$('#eyInfo'); info.hidden=!info.hidden;price.setAttribute('aria-expanded',String(!info.hidden));};
+    }
     var fav=$('#eySaved');
     if($('#eySavedNav') && fav) $('#eySavedNav').onclick=function(){fav.click();};
     if(fav)fav.onclick=function(){
       var dialog=$('#eySavedDialog'), slugs=readFavoriteSlugs();
       dialog.querySelector('div').innerHTML=slugs.length?slugs.map(function(slug){
-        return '<a href="/vakmannen/'+encodeURIComponent(slug)+'">'+esc(slug.replace(/-/g,' '))+' →</a>';
+        var c=presenting && showroomCards({}).find(function(row){return row.slug===slug;});
+        var url=c?showcasePath(c):'/vakmannen/'+encodeURIComponent(slug);
+        return '<a href="'+esc(url)+'">'+esc(c?c.displayName:slug.replace(/-/g,' '))+' →</a>';
       }).join(''):'Je hebt nog geen vakbedrijven bewaard.';
       dialog.showModal();
     };
@@ -1754,7 +1774,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<a class="vk-bnav-item" href="/">'+icon('roof')+'Home</a>'+
       '<a class="vk-bnav-item is-active" href="/vakmannen" aria-current="page">'+icon('users')+'Vakbedrijven</a>'+
       '<button class="vk-bnav-item" type="button" id="eySavedNav">'+icon('heart')+'Favorieten</button>'+
-      '<a class="vk-bnav-item" href="/vakbedrijf-demo">'+icon('doc')+'Demoprofiel</a>'+
+      (presenting?'':'<a class="vk-bnav-item" href="/vakbedrijf-demo">'+icon('doc')+'Demoprofiel</a>')+
       '<button class="vk-bnav-item" type="button" id="vkBnavMore">'+icon('menu')+'Meer</button></nav>';
   }
 
@@ -2323,6 +2343,10 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     Object.keys(q).forEach(function (k) {
       if (q[k] != null && q[k] !== '') params.set(k, String(q[k]));
     });
+    if(presenting){
+      state.draftPreviewTotal=showroomCards(intent).length;
+      state.draftPreviewStatus='ready';updateSheetCount();return;
+    }
     if (draftCountController) {
       try { draftCountController.abort(); } catch (e1) { /* ignore */ }
     }
@@ -3208,255 +3232,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
    * (same set used on elyan.be homepage demo + Noord Dakatelier profile).
    * Injected for localhost / safe-host ?d1cards=1 only — never on production hosts.
    */
-  function d1OfficialDemoSeed() {
-    var COVERS = {
-      dak: '/assets/photos/demo-roof-1.jpg',
-      dak2: '/assets/photos/demo-roof-2.jpg',
-      dak3: '/assets/photos/demo-roof-3.jpg',
-      bath: '/assets/photos/demo-bath-1.jpg',
-      bath2: '/assets/photos/demo-bath-2.jpg',
-      bath3: '/assets/photos/demo-bath-3.jpg',
-      kitchen: '/assets/photos/demo-kitchen-1.jpg',
-      kitchen2: '/assets/photos/demo-kitchen-2.jpg',
-      kitchen3: '/assets/photos/demo-kitchen-3.jpg',
-      facade: '/assets/photos/elyan-business-facade.jpg',
-      residence: '/assets/photos/elyan-business-residence.jpg'
-    };
-    var MARKET = {
-      dakwerken: '€ 160 – € 230 / m²',
-      badkamer: '€ 6.500 – € 18.000',
-      keuken: '€ 8.000 – € 22.000',
-      'ramen-deuren': '€ 600 – € 1.200 / m²',
-      isolatie: '€ 25 – € 120 / m²',
-      verwarming: '€ 15.000 – € 25.000',
-      elektriciteit: 'Prijs op aanvraag',
-      gevel: '€ 80 – € 220 / m²',
-      vloeren: '€ 45 – € 140 / m²',
-      schilderwerken: '€ 18 – € 45 / m²'
-    };
-    var defs = [
-      {
-        slug: 'noord-dakatelier',
-        profilePath: '/vakbedrijf-demo',
-        displayName: 'Noord Dakatelier',
-        primaryCategoryId: 'dakwerken',
-        specialisations: ['Dakrenovatie', 'Platte daken'],
-        city: 'Antwerpen',
-        province: 'Antwerpen',
-        visitLabel: 'binnen 2 weken',
-        capacityLabel: 'Nieuwe projecten mogelijk',
-        capacityId: 'available',
-        topChoice: true,
-        demoRating: { rating: 4.9, count: 31 },
-        coverUrl: COVERS.dak,
-        gallery: [COVERS.dak, COVERS.dak2, COVERS.dak3],
-        yearsActive: 18,
-        teamSize: 'Eigen team',
-        strength: 'Dakrenovatie',
-        prefer: 'Heldere planning',
-        intro: 'Noord Dakatelier is gespecialiseerd in dakrenovaties en dakisolatie in Antwerpen en omgeving. Met 18 jaar ervaring en een eigen team begeleiden ze projecten van de eerste inspectie tot de uiteindelijke oplevering.'
-      },
-      {
-        slug: 'demo-atelier-badkamer',
-        displayName: 'Atelier Badkamer',
-        primaryCategoryId: 'badkamer',
-        specialisations: ['Badkamerrenovatie', 'Inloopdouches'],
-        city: 'Mechelen',
-        province: 'Antwerpen',
-        visitLabel: 'vanaf oktober',
-        capacityLabel: 'Beperkt beschikbaar',
-        capacityId: 'limited',
-        demoRating: { rating: 4.8, count: 18 },
-        coverUrl: COVERS.bath,
-        gallery: [COVERS.bath, COVERS.bath2, COVERS.bath3],
-        intro: 'Badkamerrenovaties met heldere keuzes in sanitair, betegeling en waterdichte afwerking.',
-        strength: 'Inloopdouches',
-        prefer: 'Nette afwerking'
-      },
-      {
-        slug: 'demo-keukenhuis-rivier',
-        displayName: 'Keukenhuis Rivier',
-        primaryCategoryId: 'keuken',
-        specialisations: ['Keukenrenovatie', 'Maatwerk'],
-        city: 'Gent',
-        province: 'Oost-Vlaanderen',
-        visitLabel: 'op aanvraag',
-        capacityLabel: 'Op aanvraag',
-        capacityId: 'limited',
-        demoRating: { rating: 4.7, count: 42 },
-        coverUrl: COVERS.kitchen,
-        gallery: [COVERS.kitchen, COVERS.kitchen2, COVERS.kitchen3],
-        intro: 'Maatwerkkeukens en renovatieprojecten met aandacht voor indeling, materiaalkeuze en montage.',
-        strength: 'Maatwerk',
-        prefer: 'Montage inbegrepen'
-      },
-      {
-        slug: 'demo-raam-en-vorm',
-        displayName: 'Raam & Vorm',
-        primaryCategoryId: 'ramen-deuren',
-        specialisations: ['Ramen', 'Buitendeuren'],
-        city: 'Leuven',
-        province: 'Vlaams-Brabant',
-        visitLabel: 'op afspraak',
-        capacityLabel: 'Nieuwe projecten mogelijk',
-        capacityId: 'available',
-        demoRating: { rating: 4.9, count: 12 },
-        coverUrl: COVERS.facade,
-        gallery: [COVERS.facade, COVERS.residence, COVERS.dak2],
-        intro: 'Vervanging en plaatsing van ramen en buitendeuren met focus op isolatie en afwerking.',
-        strength: 'Isolerende ramen',
-        prefer: 'Nette plaatsing'
-      },
-      {
-        slug: 'demo-therma-isolatie',
-        displayName: 'Therma Isolatie',
-        primaryCategoryId: 'isolatie',
-        specialisations: ['Dakisolatie', 'Muurisolatie'],
-        city: 'Hasselt',
-        province: 'Limburg',
-        visitLabel: 'binnen 2 weken',
-        capacityLabel: 'Nieuwe projecten mogelijk',
-        capacityId: 'available',
-        demoRating: null,
-        coverUrl: COVERS.dak2,
-        gallery: [COVERS.dak2, COVERS.dak3, COVERS.dak],
-        intro: 'Isolatieprojecten voor dak en muren, gericht op comfortverbetering en duidelijke uitvoeringsstappen.',
-        strength: 'Dakisolatie',
-        prefer: 'Duidelijke stappen'
-      },
-      {
-        slug: 'demo-warmte-atelier',
-        displayName: 'Warmte Atelier',
-        primaryCategoryId: 'verwarming',
-        specialisations: ['Warmtepompen', 'Centrale verwarming'],
-        city: 'Brugge',
-        province: 'West-Vlaanderen',
-        visitLabel: 'vanaf oktober',
-        capacityLabel: 'Beperkt beschikbaar',
-        capacityId: 'limited',
-        demoRating: { rating: 4.8, count: 27 },
-        coverUrl: COVERS.residence,
-        gallery: [COVERS.residence, COVERS.facade, COVERS.kitchen2],
-        intro: 'Installatie en vernieuwing van verwarmingssystemen, inclusief warmtepomptrajecten.',
-        strength: 'Warmtepompen',
-        prefer: 'Woningrenovatie'
-      },
-      {
-        slug: 'demo-volt-en-woning',
-        displayName: 'Volt & Woning',
-        primaryCategoryId: 'elektriciteit',
-        specialisations: ['Elektrische renovatie', 'Laadpalen'],
-        city: 'Aalst',
-        province: 'Oost-Vlaanderen',
-        visitLabel: 'op aanvraag',
-        capacityLabel: 'Op aanvraag',
-        capacityId: 'limited',
-        demoRating: { rating: 4.6, count: 15 },
-        coverUrl: COVERS.residence,
-        gallery: [COVERS.residence, COVERS.kitchen3, COVERS.facade],
-        intro: 'Elektrische renovatie en laadinfra voor woningen, met aandacht voor keuring en veiligheid.',
-        strength: 'Laadpalen',
-        prefer: 'Keuring inbegrepen'
-      },
-      {
-        slug: 'demo-gevelwerk-studio',
-        displayName: 'Gevelwerk Studio',
-        primaryCategoryId: 'gevel',
-        specialisations: ['Gevelrenovatie', 'Voegwerken'],
-        city: 'Sint-Niklaas',
-        province: 'Oost-Vlaanderen',
-        visitLabel: 'op afspraak',
-        capacityLabel: 'Nieuwe projecten mogelijk',
-        capacityId: 'available',
-        demoRating: null,
-        coverUrl: COVERS.facade,
-        gallery: [COVERS.facade, COVERS.residence, COVERS.dak3],
-        intro: 'Gevelrenovatie en voegwerken met zorg voor uitstraling, bescherming en nette werfafwerking.',
-        strength: 'Voegwerken',
-        prefer: 'Nette werf'
-      },
-      {
-        slug: 'demo-vloer-en-materie',
-        displayName: 'Vloer & Materie',
-        primaryCategoryId: 'vloeren',
-        specialisations: ['Tegelvloeren', 'Parket'],
-        city: 'Kortrijk',
-        province: 'West-Vlaanderen',
-        visitLabel: 'binnen 2 weken',
-        capacityLabel: 'Nieuwe projecten mogelijk',
-        capacityId: 'available',
-        demoRating: { rating: 4.7, count: 22 },
-        coverUrl: COVERS.kitchen2,
-        gallery: [COVERS.kitchen2, COVERS.bath2, COVERS.kitchen3],
-        intro: 'Plaatsing van tegelvloeren en parket met focus op ondergrond, afwerking en duurzame materialen.',
-        strength: 'Parket',
-        prefer: 'Duurzame materialen'
-      },
-      {
-        slug: 'demo-lijn-schilderwerken',
-        displayName: 'Lijn Schilderwerken',
-        primaryCategoryId: 'schilderwerken',
-        specialisations: ['Binnenschilderwerk', 'Buitenschilderwerk'],
-        city: 'Brussel',
-        province: 'Brussel',
-        visitLabel: 'op aanvraag',
-        capacityLabel: 'Op aanvraag',
-        capacityId: 'limited',
-        demoRating: { rating: 4.9, count: 36 },
-        coverUrl: COVERS.residence,
-        gallery: [COVERS.residence, COVERS.facade, COVERS.kitchen],
-        intro: 'Binnen- en buitenschilderwerk met nette voorbereiding, duurzame producten en strakke afwerking.',
-        strength: 'Strakke afwerking',
-        prefer: 'Binnen & buiten'
-      }
-    ];
-
-    return defs.map(function (d) {
-      var chips = (d.specialisations || []).slice();
-      var priceLine = MARKET[d.primaryCategoryId] || 'Prijs op aanvraag';
-      var google = null;
-      if (d.demoRating && d.demoRating.rating != null && d.demoRating.count != null) {
-        google = {
-          show: true,
-          status: 'live',
-          rating: d.demoRating.rating,
-          count: d.demoRating.count
-        };
-      }
-      return {
-        slug: d.slug,
-        profilePath: d.profilePath || null,
-        displayName: d.displayName,
-        primaryCategoryId: d.primaryCategoryId,
-        coverUrl: d.coverUrl,
-        serviceChips: chips,
-        serviceAreaText: d.city + (d.province ? ' · ' + d.province : ''),
-        visitLabel: d.visitLabel,
-        illustrative: true,
-        isSample: true,
-        topChoice: !!d.topChoice,
-        google: google,
-        city: d.city,
-        province: d.province || '',
-        intro: d.intro || '',
-        strength: d.strength || '',
-        prefer: d.prefer || '',
-        yearsActive: d.yearsActive || null,
-        teamSize: d.teamSize || null,
-        capacityId: d.capacityId || 'available',
-        capacityLabel: d.capacityLabel || 'Nieuwe projecten mogelijk',
-        gallery: d.gallery || [d.coverUrl],
-        priceLine: priceLine,
-        pricing: priceLine === 'Prijs op aanvraag'
-          ? [{ serviceLabel: 'Richtprijs', displayString: 'Prijs op aanvraag', priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }]
-          : [{ serviceLabel: 'Richtprijs', displayString: priceLine, priceSource: 'partner', priceSourceLabel: 'ELYAN marktindicatie · geen offerte' }],
-        services: chips.map(function (label, i) {
-          return { id: 'svc-' + i, label: label };
-        })
-      };
-    });
-  }
-
+  function d1OfficialDemoSeed(){return window.EYShowroom.seed();}
   function d1PreviewCards() {
     return d1OfficialDemoSeed();
   }
@@ -3545,6 +3321,14 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
   var searchSequence = 0;
   function loadResults(retried) {
     var currentSearch = ++searchSequence;
+    if(presenting){
+      state.results=showroomCards(state.applied);
+      state.resultsTotal=state.results.length;
+      state.resultsStatus='ready';
+      state.emptyKind=state.resultsTotal?null:'B';
+      state.context={cards:showroomCards({work:{categoryId:state.applied.work.categoryId},location:state.applied.location}),caps:null,loaded:true};
+      render();return;
+    }
     state.resultsStatus = 'loading';
     state.resultsMessage = '';
     state.emptyKind = null;
@@ -3757,6 +3541,10 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     opts = opts || {};
     var route = parseRoute();
     if (route.page === 'profile') {
+      if(presenting) {
+        var card=showroomCards({}).find(function(c){return c.slug===route.slug;});
+        if(card){location.replace(showcasePath(card));return;}
+      }
       closeFilterSheet(false);
       loadProfile(route.slug);
       return;
@@ -3769,6 +3557,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     // Canonicalize legacy / non-canonical URLs without a history loop (drops one-shot ?filters=1)
     var ser = SearchUrl.serialize(state.applied);
     var canonical = ser.href;
+    if(presenting)canonical+=(canonical.includes('?')?'&':'?')+'presentatie=1';
     var current = location.pathname + (location.search || '');
     if (canonical !== current && !opts.skipCanonicalize) {
       history.replaceState({ elyanSearch: true }, '', canonical);

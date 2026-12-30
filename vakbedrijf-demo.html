@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/css/elyan-profile-booking.css?v=bk-4">
 <link rel="stylesheet" href="/css/elyan-profile-showroom.css?v=ey-editorial-20261229">
 <link rel="stylesheet" href="/css/elyan-profile-approved.css?v=ey-edgeatlas-20261230">
-<script defer src="/js/elyan-profile-approved.js?v=ey-zoom-20261230"></script>
+<script defer src="/js/elyan-profile-approved.js?v=ey-overview-2"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" media="(max-width:767px)">
 </head>
 <body class="page-vbd hp-v3 vbd-profile-v12 vbd-profile-premium vbd-showroom">
@@ -747,6 +747,8 @@
   </div>
 </div>
 
+<script src="/js/ey-showroom.js?v=1"></script>
+<script src="/js/ey-profile-data.js?v=1"></script>
 <script src="/js/be-postcodes.js?v=1"></script>
 <script src="/js/vbd-area-geo.js?v=2"></script>
 <script src="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
@@ -2614,7 +2616,7 @@
             return;
           }
           showStep('done');
-          ping((VBD_CO && VBD_CO.pingDone) || 'Aanvraag ontvangen. Wacht op bevestiging van het vakbedrijf.');
+          ping(window.eyShowcaseActive ? 'Demo afgerond. Er werd niets verzonden.' : (VBD_CO && VBD_CO.pingDone) || 'Aanvraag ontvangen. Wacht op bevestiging van het vakbedrijf.');
         } else if (state.step === 'done') {
           closeBook();
         }
@@ -3168,7 +3170,7 @@
 
 /* Profiel-top: dark nav, share/fav, trust row (alleen betrouwbare data). */
 (function initProfileTopChrome() {
-  var FAV_KEY = 'elyan.hpMp.favorites';
+  var FAV_KEY = window.eyShowcaseActive ? 'elyan.presentation.favorites' : 'elyan.hpMp.favorites';
   var header = document.getElementById('siteHeader');
   var menuBtn = document.getElementById('hpMenuBtn');
   var menuPanel = document.getElementById('hpMobileNav');

@@ -169,8 +169,8 @@
     const mobile=matchMedia('(max-width:767px)');
     const motion=matchMedia('(prefers-reduced-motion:no-preference)');
     const intro=document.createElement('div');intro.className='ey-motion-intro';
-    const lead=document.createElement('p');lead.className='ey-motion-headline';lead.textContent='Dakrenovatie en dakisolatie';
-    const sub=document.createElement('p');sub.className='ey-motion-summary';sub.textContent='Noord Dakatelier begeleidt projecten in de ruime regio Antwerpen, van inspectie tot oplevering.';
+    const lead=document.createElement('p');lead.className='ey-motion-headline';lead.textContent=window.VBD_COMPANY?.headline || 'Dakrenovatie en dakisolatie';
+    const sub=document.createElement('p');sub.className='ey-motion-summary';sub.textContent=window.VBD_COMPANY?.intro || 'Noord Dakatelier begeleidt projecten in de ruime regio Antwerpen, van inspectie tot oplevering.';
     let observer=null,mounted=false,started=false;
     const targets=[];
     function settle(el){

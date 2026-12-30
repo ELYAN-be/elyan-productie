@@ -162,3 +162,9 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-noord svg{width:20px;height:20px;color:#b1bb95}
 .ey-noord small{color:white;font-size:5px;letter-spacing:.045em}
 }
+html body.ey-presenting #vk-app .vk-bnav{grid-template-columns:repeat(4,1fr)!important}
+html body.ey-presenting #vk-app .ey-directory {
+.ey-symbol{width:42px;height:42px;flex:none}
+
+}
+html body.page-vakmannen.ey-presenting #vk-app .ey-directory .id svg.ey-symbol{width:42px!important;height:42px!important;flex:none}
