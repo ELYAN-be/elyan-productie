@@ -246,10 +246,10 @@ html body.page-vakmannen #vk-app .ey-directory {
 html body.page-vakmannen #vk-app .ey-directory {
 .ey-list{margin-inline:-12px;padding:10px 0;gap:12px;background:#f5f4ee}
 .ey-card{display:grid;grid-template-columns:44% minmax(0,1fr);margin:0;min-height:0;border:none;border-radius:0;box-shadow:none;background:white;color:#252923;position:relative;isolation:isolate;cursor:pointer}
-.ey-card .info{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:31px 10px 31px 27px;font:400 13px/normal Inter,sans-serif}
+.ey-card .info{display:flex;align-items:flex-start;justify-content:center;gap:0;padding:31px 10px 31px 27px;font:400 13px/normal Montserrat,Inter,sans-serif}
 .id,.id>div{display:contents}
 .id>:first-child{position:absolute;left:44%;top:50%;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 4px white;pointer-events:none;z-index:3}
-.id b{font:700 clamp(16px,4.66vw,20px)/1.14 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:6px 0;color:#252923;text-wrap:balance}
+.id b{font:600 clamp(15px,4.1vw,17.5px)/1.2 Montserrat,Inter,sans-serif;letter-spacing:-.025em;margin:6px 0;color:#252923;text-wrap:balance}
 .id b svg{width:14px;height:14px;color:#516143;vertical-align:0}
 .id b a{position:static;color:inherit}
 .id b a:after{content:'';position:absolute;inset:0;z-index:1}
@@ -264,12 +264,12 @@ html body.page-vakmannen #vk-app .ey-directory {
 .photo .ey-dots i{width:4px;height:4px;background:#ffffff8c}
 .photo .ey-dots .chosen{background:white}
 .licht-city{order:-1;color:#737867;font-size:12px}
-.ey-card .ey-meta{font:600 10px/1.3 Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#526044}
+.ey-card .ey-meta{font:600 10px/1.3 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#526044}
 .ey-card .tags,.stars,.base .primary,.ey-visit svg{display:none}
-.match-score{display:flex;align-items:center;gap:6px;margin:13px 0 7px;font:400 12px Inter,sans-serif;color:#686b66}
-.match-score b{font:700 14px Inter,sans-serif;letter-spacing:normal;color:#252923;margin:0}
+.match-score{display:flex;align-items:center;gap:6px;margin:13px 0 7px;font:400 12px Montserrat,Inter,sans-serif;color:#686b66}
+.match-score b{font:600 14px Montserrat,Inter,sans-serif;letter-spacing:normal;color:#252923;margin:0}
 .match-score em{font:16px Arial;color:#ecb128}
-.ey-visit{display:flex;align-items:center;gap:6px;font:550 12px Inter,sans-serif;color:#337142}
+.ey-visit{display:flex;align-items:center;gap:6px;font:600 12px Montserrat,Inter,sans-serif;color:#337142}
 .ey-visit:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
 .ey-visit.muted{color:#777}
 .base,.base>div{display:block;border:0;padding:0;text-align:left;margin:0}
