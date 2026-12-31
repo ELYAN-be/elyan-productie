@@ -1666,6 +1666,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var photos=Number(card.photoCount)||cardGalleryUrls(card).length;
     var visit=String(card.visitLabel||'').trim();
     var city=card.city||loc,trade=cardCategoryLabel(card);
+    var previewSpecs = {dakwerken:['Platte daken','Dakgoten','Isolatie'],badkamer:['Volledige renovatie','Tegelwerk','Sanitair'],keuken:['Maatwerk','Plaatsing','Apparatuur']};
+    if(presenting && previewSpecs[card.primaryCategoryId]) tags=previewSpecs[card.primaryCategoryId];
     return '<article class="ey-card"><div class="photo"><div class="ey-strip">'+
       (pic?shots.map(function(src,i){return '<a href="'+esc(href)+'" aria-label="'+esc(name)+', foto '+(i+1)+'"><img loading="lazy" src="'+esc(src)+'" alt=""></a>';}).join(''):'<a href="'+esc(href)+'"><span class="no-photo">'+esc(initials)+'</span></a>')+'</div>'+
       (shots.length>1?'<span class="ey-dots" aria-hidden="true">'+shots.map(function(_,i){return '<i class="'+(i?'':'chosen')+'"></i>';}).join('')+'</span>':'')+
@@ -1674,7 +1676,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
       ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
-      (city?'<div class="licht-city">'+esc(city)+'</div>':'')+
+      (city?'<div class="licht-city">'+icon('pin')+esc(city)+'</div>':'')+
       '<div class="ey-meta">'+esc(trade)+'</div>'+
       (rating?'<div class="match-score"><b><em>★</em> '+esc(String(g.rating).replace('.',','))+'</b><span>'+esc(String(g.count))+' reviews</span></div>':'')+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
