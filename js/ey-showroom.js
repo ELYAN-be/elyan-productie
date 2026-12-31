@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  function showMark(id) {
+  function showMark(id,card) {
     var marks = {
       dakwerken:['#292d26','#bbc69b','NOORD','M6 28L24 9L42 28M13 28L24 17L35 28'],
       badkamer:['#224854','#c5eee9','ATELIER','M24 5Q15 16 15 21A9 9 0 0 0 33 21Q33 16 24 5ZM8 24Q16 20 24 24T40 24'],
@@ -13,11 +13,27 @@
       vloeren:['#363839','#dabe93','MATERIE','M10 9L24 17L38 9M10 16L24 24L38 16M10 23L24 31L38 23M24 17V31'],
       schilderwerken:['#434366','#f7dabb','LIJN','M8 26Q14 5 19 17T29 17T40 10M13 29L36 26']
     };
-    var m=marks[id]; if(!m)return '';
+    var m=card && card.extraDemo ? card.brand : marks[id]; if(!m)return '';
     var north=id==='dakwerken';
     return '<svg class="ey-symbol" aria-hidden="true" viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" fill="'+m[0]+'"/><path d="'+m[3]+'" fill="none" stroke="'+m[1]+'" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><text x="24" y="'+(north?35:38)+'" text-anchor="middle" fill="white" style="font:600 6px Inter,sans-serif;letter-spacing:.5px">'+m[2]+'</text>'+(north?'<text x="24" y="40.5" text-anchor="middle" fill="white" style="font:500 4px Inter,sans-serif;letter-spacing:.3px">DAKATELIER</text>':'')+'</svg>';
   }
 
+  function moreExamples(ids){
+    return [
+      ['Badstudio Linde','badkamer','Gent','Oost-Vlaanderen','9000','9000-9052','Inloopdouches','Tegelwerk',12,5800,14500,'binnen 3 weken','demo-bath-1','demo-bath-3','demo-bath-2','#544637','LINDE','M24 28V12M24 22Q9 23 11 10Q24 9 24 22ZM24 17Q25 5 38 7Q38 20 24 17Z'],
+      ['Oever Sanitair','badkamer','Leuven','Vlaams-Brabant','3000','3000-3018','Badmeubels','Sanitair',16,7200,16900,'op afspraak','demo-bath-3','demo-bath-2','demo-bath-1','#26535b','OEVER','M9 22Q15 18 24 22T39 22M9 27Q15 23 24 27T39 27M15 17A9 9 0 0 1 33 17'],
+      ['Kaderwerk','ramen-deuren','Hasselt','Limburg','3500','3500-3520','Schuiframen','Aluminium',14,490,950,'binnen 4 weken','elyan-professionals-arch','elyan-business-interior','elyan-business-residence','#384439','KADER','M11 8H29V24H11ZM19 14H37V30H19Z'],
+      ['Lichtlijn','ramen-deuren','Brugge','West-Vlaanderen','8000','8000-8380','Beglazing','Houten ramen',9,560,1090,'op afspraak','elyan-business-interior','elyan-business-facade','elyan-business-welcome','#854d35','LICHT','M13 29V17A11 11 0 0 1 35 17V29ZM24 6V29M13 18H35']
+    ].map(function(a){
+      var bath=a[1]==='badkamer',unit=bath?'':'/m²',price='€ '+a[9].toLocaleString('nl-NL')+' – € '+a[10].toLocaleString('nl-NL')+(unit?' '+unit:'');
+      var gallery=a.slice(12,15).map(function(x){return '/assets/photos/'+x+'.jpg';});
+      return {slug:'demo-'+a[0].toLowerCase().replace(/ /g,'-'),displayName:a[0],primaryCategoryId:a[1],illustrative:true,isSample:true,extraDemo:true,
+        brand:[a[15],'#f4eacb',a[16],a[17]],city:a[2],province:a[3],postcode:a[4],area:a[5],serviceAreaText:a[2]+' · '+a[3],serviceIds:ids[a[1]],
+        serviceChips:[bath?'Badkamerrenovatie':'Ramen en deuren',a[6]],strength:a[6],prefer:a[7],gallery:gallery,coverUrl:gallery[0],
+        visitLabel:a[11],capacityId:a[11]==='op afspraak'?'limited':'available',yearsActive:a[8],priceLine:price,hasPublicPricing:true,demoRate:[a[9],a[10],unit],
+        intro:a[0]+' werkt in '+a[2]+' en omgeving. We combineren '+a[6].toLowerCase()+' met '+a[7].toLowerCase()+'. Bij de opmeting bespreken we de materiaalkeuze, de uitvoering en de planning.'};
+    });
+  }
   function showroomCards(intent) {
     var loc=intent.location||{}, work=intent.work||{}, filters=intent.filters||{};
     var ids={dakwerken:['volledig','plat','hellend','isolatie'],badkamer:['volledig','douche'],keuken:['vernieuwen','maatwerk'],'ramen-deuren':['ramen','buitendeuren'],isolatie:['dak','buitenmuur'],verwarming:['warmtepomp','cv'],elektriciteit:['renovatie','laadpaal'],gevel:['renovatie','voegen'],vloeren:['tegel','parket'],schilderwerken:['binnenmuren','buiten']};
@@ -30,7 +46,7 @@
       c.gallery=Array.from(new Set([c.coverUrl].concat(c.gallery))).slice(0,3);
       c.hasPublicPricing=c.priceLine!=='Prijs op aanvraag';
       return c;
-    }).filter(function(c){
+    }).concat(moreExamples(ids)).filter(function(c){
       if(work.categoryId && c.primaryCategoryId!==work.categoryId)return false;
       if(work.serviceId && !c.serviceIds.includes(work.serviceId))return false;
       if(filters.includeUnpriced===false && !c.hasPublicPricing)return false;

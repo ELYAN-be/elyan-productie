@@ -1643,7 +1643,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
   function showroomCards(intent){return window.EYShowroom.cards(intent);}
   function showcasePath(c){return '/vakbedrijf-demo?bedrijf='+encodeURIComponent(c.slug);}
   function directoryLogo(card, initials) {
-    if(presenting && card.illustrative)return showMark(card.primaryCategoryId);
+    if(presenting && card.illustrative)return window.EYShowroom.mark(card.primaryCategoryId,card);
     if (card.profilePath === '/vakbedrijf-demo' && card.slug === 'noord-dakatelier') {
       return '<span class="ey-noord" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 27 L20 10 L36 27"/><path d="M11 27 L20 18 L29 27"/></svg><span>NOORD</span><small>DAKATELIER</small></span>';
     }
@@ -1673,13 +1673,14 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       if(bath && shots.length>1)shots=[shots[1],shots[0]].concat(shots.slice(2));
     }
     return '<article class="ey-card"><div class="photo">'+
+      (card.extraDemo?'<span class="match-score" style="position:absolute;top:10px;left:10px;color:white;z-index:3;pointer-events:none">Demo · sfeerbeeld</span>':'')+
       '<div class="ey-strip">'+
       (pic?shots.map(function(src,i){return '<a href="'+esc(href)+'" aria-label="'+esc(name)+', foto '+(i+1)+'"><img loading="lazy" src="'+esc(src)+'" alt=""></a>';}).join(''):'<a href="'+esc(href)+'"><span class="no-photo">'+esc(initials)+'</span></a>')+'</div>'+
       (shots.length>1?'<span class="ey-dots" aria-hidden="true">'+shots.map(function(_,i){return '<i class="'+(i?'':'chosen')+'"></i>';}).join('')+'</span>':'')+
       '<button class="heart" aria-label="'+(fav?'Verwijder uit favorieten':'Bewaar als favoriet')+'" data-fav-slug="'+esc(card.slug)+'" aria-pressed="'+fav+'">'+icon('heart')+'</button>'+
       (photos>0?'<span class="count">'+icon('photo')+photos+(photos===1?' foto':' foto’s')+'</span>':'')+'</div>'+
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
-      ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
+      ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||(presenting&&!card.extraDemo))?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
       (city?'<div class="licht-city">'+esc(city)+'</div>':'')+
       '<div class="ey-meta">'+esc(trade)+'</div>'+

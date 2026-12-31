@@ -35,10 +35,19 @@
     schilderwerken:['Schilderwerken','Binnen- en buitenschilderwerk',13,'1000-1210','Plafonds|Houtwerk|Trappen|Behang',[[18,45,'/m²'],[25,55,'/m²'],[16,30,'/m²'],[40,70,'/u']],'We testen kleurstalen bij daglicht en kunstlicht. We beschermen de vloeren, herstellen de ondergrond en schilderen laag per laag.','De kleur komt precies overeen met het staal dat we samen kozen.']
   }[c.primaryCategoryId];
   if(!data)return;
+  if(c.extraDemo){
+    data[2]=c.yearsActive;data[3]=c.area;data[5]=[c.demoRate];
+    data[4]=data[4].split('|').filter(function(s){return !c.serviceChips.includes(s);}).join('|');
+    document.body.classList.add('sample-only');
+    var note=document.createElement('p');
+    note.textContent='Fictief bedrijf · Sfeerbeelden, geen eigen realisaties';
+    note.style.cssText='font:500 11px Montserrat;text-align:center;padding:8px;background:#eef0e9;color:#37412d;margin:0';
+    $('#vbdPhotos').before(note);
+  }
   var names=c.serviceChips.concat(data[4].split('|'));
   var services=names.map(function(work,i){return {id:'work'+i,work:work,price:i<data[5].length,text:i===0?data[6]:work+' in '+c.city+' en omgeving. Bij een plaatsbezoek bekijken we de afmetingen, materialen en uitvoering.'};});
   var rates=data[5].map(function(r,i){return {id:services[i].id,name:names[i],icon:'i-home',type:r[0]?'range':'on_request',min:r[0],max:r[1],unit:r[2],conditions:i?'Afhankelijk van de uitvoering':'Afhankelijk van het project',sheetCond:'Na opmeting ter plaatse',text:services[i].text};});
-  var co=window.VBD_COMPANY={slug:slug,displayName:c.displayName,category:data[0]+' · Demo',headline:data[1],intro:c.intro,yearsActive:data[2],place:c.city,verified:true,google:c.google,services:services,rates:rates,photos:c.gallery.map(function(src,i){return {src:src,alt:c.displayName+' · '+names[i]};})};
+  var co=window.VBD_COMPANY={slug:slug,displayName:c.displayName,category:data[0]+' · Demo',headline:data[1],intro:c.intro,yearsActive:data[2],place:c.city,verified:!c.extraDemo,google:c.google,services:services,rates:rates,photos:c.gallery.map(function(src,i){return {src:src,alt:c.displayName+' · '+names[i]};})};
   document.title=c.displayName+' | ELYAN';
   $('meta[name=description]').content=co.intro;
   $('[data-company]').dataset.company=c.displayName;
@@ -46,7 +55,7 @@
   document.querySelectorAll('[data-vbd-company]').forEach(function(el){el.textContent=c.displayName;});
   var tile=$('[data-vbd-logo]');
   tile.setAttribute('aria-label','Logo '+c.displayName);
-  tile.innerHTML=EYShowroom.mark(c.primaryCategoryId);
+  tile.innerHTML=EYShowroom.mark(c.primaryCategoryId,c);
   tile.classList.add('ey-company-logo');
   var style=document.createElement('style');
   style.textContent='body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-logo-tile.ey-company-logo{background:transparent!important;box-shadow:none!important;border:0!important;padding:0!important;overflow:visible!important}body.page-vbd.vbd-profile-v12.vbd-showroom .vbd-logo-tile.ey-company-logo svg.ey-symbol{width:100%!important;height:100%!important;max-width:none!important;margin:0!important;position:static!important;transform:none!important}';
@@ -62,6 +71,11 @@
   $('#vbdFlowNote').placeholder='Vertel iets meer over je project.';
   var details=['Opmeting ter plaatse*','Advies over materialen*','Nazorg na oplevering*'];
   document.querySelectorAll('.sr-trust-card.is-soft li').forEach(function(li,i){li.textContent=details[i];});
+  if(c.extraDemo){
+    text('.vbd-rail-meta','Demo · '+c.city);
+    window.ELYAN_PROFILE_REVIEWS={source:'example',reviews:[]};
+    return;
+  }
   text('.vbd-rail-meta',String(c.google.rating).replace('.',',')+' · '+c.city);
   window.ELYAN_PROFILE_REVIEWS={source:'example',rating:String(c.google.rating),count:c.google.count,googleUrl:'',reviews:[data[7],'Het team belde vooraf en liet alles netjes achter.','Duidelijke offerte. De planning werd in overleg aangepast.'].map(function(t,i){return {name:['Eline V.','Jonas D.','Lien M.'][i],text:t,stars:i===2?4:5,date:['2 weken geleden','1 maand geleden','2 maanden geleden'][i],service:names[i],verified:true};})};
 })();
