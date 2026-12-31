@@ -1070,3 +1070,11 @@
   .hp-photo-score span{color:#ffd05c;font-size:17px}
   .hp-photo-score small{font-size:12px;font-weight:400}
 }
+
+#vakbedrijven-bij-elyan .hp-rotation{display:none}
+@media(max-width:767px){
+  #vakbedrijven-bij-elyan .hp-featured-head.has-rotation{position:relative;display:block}
+  #vakbedrijven-bij-elyan .has-rotation .hp-mp-all-link{position:absolute;top:-3px;right:0;margin:0;line-height:20px}
+  #vakbedrijven-bij-elyan .has-rotation .hp-rotation{position:absolute;top:-13px;right:86px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;background:transparent;color:#3d4832;cursor:pointer}
+  #vakbedrijven-bij-elyan .hp-rotation svg{width:16px;height:16px}
+}

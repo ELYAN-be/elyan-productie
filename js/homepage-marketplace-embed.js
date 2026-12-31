@@ -624,7 +624,69 @@
     if (foot) foot.hidden = true;
   }
 
+  var stopRotation;
+  function bindRotation(grid) {
+    var head = document.querySelector(ROOT + ' .hp-featured-head');
+    if (!head || !window.IntersectionObserver) return;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hp-rotation';
+    button.setAttribute('aria-controls', grid.id);
+    head.appendChild(button);
+    head.classList.add('has-rotation');
+    var motion = matchMedia('(prefers-reduced-motion: reduce)');
+    var mobile = matchMedia('(max-width:767px)');
+    var playing = !motion.matches, visible = false, direction = 1, timer;
+    function advance() {
+      var cards = grid.querySelectorAll('.vk-card');
+      if (cards.length < 2) return;
+      var max = grid.scrollWidth - grid.clientWidth;
+      var x = grid.scrollLeft;
+      if (x >= max - 3) direction = -1;
+      if (x <= 3) direction = 1;
+      var step = cards[1].offsetLeft - cards[0].offsetLeft;
+      var target = direction > 0 ? (Math.floor((x+3)/step)+1)*step : (Math.ceil((x-3)/step)-1)*step;
+      grid.scrollTo({left: Math.min(max, Math.max(0,target)), behavior: motion.matches ? 'instant' : 'smooth'});
+      schedule();
+    }
+    function schedule() {
+      clearTimeout(timer);
+      if (playing && visible && mobile.matches && !document.hidden) timer = setTimeout(advance,6000);
+    }
+    function update() {
+      button.setAttribute('aria-label', playing ? 'Automatisch schuiven pauzeren' : 'Automatisch schuiven starten');
+      button.innerHTML = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="' +
+        (playing ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M4 2L14 8L4 14Z') + '"/></svg>';
+      schedule();
+    }
+    function pause() { if (playing) { playing = false; update(); } }
+    button.onclick = function () { playing = !playing; update(); };
+    var events = ['pointerdown','touchstart','focusin','wheel','keydown'];
+    events.forEach(function (name) { grid.addEventListener(name,pause,{passive:true,capture:true}); });
+    var observer = new IntersectionObserver(function (entries) {
+      visible = entries[entries.length-1].intersectionRatio >= 0.45;
+      schedule();
+    },{threshold:0.45});
+    observer.observe(grid);
+    document.addEventListener('visibilitychange',schedule);
+    mobile.addListener(schedule);
+    motion.addListener(pause);
+    update();
+    stopRotation = function () {
+      playing = false;
+      clearTimeout(timer);
+      observer.disconnect();
+      events.forEach(function (name) { grid.removeEventListener(name,pause,true); });
+      document.removeEventListener('visibilitychange',schedule);
+      mobile.removeListener(schedule);
+      motion.removeListener(pause);
+      button.remove();
+      head.classList.remove('has-rotation');
+    };
+  }
+
   function render() {
+    if (stopRotation) stopRotation();
     var grid = document.querySelector('#hpProGrid');
     var loading = document.querySelector('#hpProLoading');
     var empty = document.querySelector('#hpProEmpty');
@@ -642,6 +704,7 @@
       bindCarousel(grid);
       bindFavorites(grid);
       bindListNav(grid);
+      bindRotation(grid);
     }
   }
 
@@ -652,6 +715,7 @@
   }
 
   function unmount() {
+    if (stopRotation) stopRotation();
     setDemoChrome(false);
     var compare = document.querySelector('#hpCompareBar');
     if (compare) compare.hidden = false;
