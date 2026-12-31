@@ -636,7 +636,7 @@
     head.classList.add('has-rotation');
     var motion = matchMedia('(prefers-reduced-motion: reduce)');
     var mobile = matchMedia('(max-width:767px)');
-    var playing = !motion.matches, visible = false, direction = 1, timer;
+    var playing = !motion.matches, visible = false, position = 0, last = 0, timer;
     var items = Array.from(grid.querySelectorAll('.vk-card'));
     function spotlight() {
       var index = 0, best = 0;
@@ -651,21 +651,28 @@
     grid.addEventListener('scroll',spotlight,{passive:true});
     window.addEventListener('resize',spotlight);
     spotlight();
-    function advance() {
-      var cards = grid.querySelectorAll('.vk-card');
-      if (cards.length < 2) return;
-      var max = grid.scrollWidth - grid.clientWidth;
-      var x = grid.scrollLeft;
-      if (x >= max - 3) direction = -1;
-      if (x <= 3) direction = 1;
-      var step = cards[1].offsetLeft - cards[0].offsetLeft;
-      var target = direction > 0 ? (Math.floor((x+3)/step)+1)*step : (Math.ceil((x-3)/step)-1)*step;
-      grid.scrollTo({left: Math.min(max, Math.max(0,target)), behavior: motion.matches ? 'instant' : 'smooth'});
-      schedule();
+    function advance(now) {
+      if (!playing || !mobile.matches || !visible || document.hidden) return;
+      var first = grid.firstElementChild;
+      if (!first || !first.nextElementSibling || grid.scrollWidth <= grid.clientWidth) return;
+      if (last) position += Math.min(64,now-last) * .039;
+      last = now;
+      // Recycle only a fully offscreen item, keeping native links and events.
+      if (position >= grid.scrollWidth-grid.clientWidth-4) {
+        var step = first.nextElementSibling.offsetLeft-first.offsetLeft;
+        if (step > 0 && position >= step) {
+          grid.appendChild(first);
+          position -= step;
+        }
+      }
+      grid.scrollLeft = position;
+      timer = requestAnimationFrame(advance);
     }
     function schedule() {
-      clearTimeout(timer);
-      if (playing && visible && mobile.matches && !document.hidden) timer = setTimeout(advance,3000);
+      cancelAnimationFrame(timer);
+      last = 0;
+      position = grid.scrollLeft;
+      if (playing && visible && mobile.matches && !document.hidden) timer = requestAnimationFrame(advance);
     }
     function update() {
       button.setAttribute('aria-label', playing ? 'Automatisch schuiven pauzeren' : 'Automatisch schuiven starten');
@@ -678,23 +685,29 @@
     var events = ['pointerdown','touchstart','focusin','wheel','keydown'];
     events.forEach(function (name) { grid.addEventListener(name,pause,{passive:true,capture:true}); });
     var observer = new IntersectionObserver(function (entries) {
-      visible = entries[entries.length-1].intersectionRatio >= 0.25;
+      visible = entries[entries.length-1].intersectionRatio >= 0.08;
       schedule();
-    },{threshold:0.25});
+    },{threshold:0.08});
     observer.observe(grid);
     document.addEventListener('visibilitychange',schedule);
-    mobile.addListener(schedule);
+    function layout() {
+      if (!mobile.matches) items.forEach(function (item) { grid.appendChild(item); });
+      schedule();
+    }
+    mobile.addListener(layout);
+    window.addEventListener('resize',schedule);
     motion.addListener(pause);
     update();
     stopRotation = function () {
       playing = false;
-      clearTimeout(timer);
+      cancelAnimationFrame(timer);
       observer.disconnect();
       grid.removeEventListener('scroll',spotlight);
       window.removeEventListener('resize',spotlight);
       events.forEach(function (name) { grid.removeEventListener(name,pause,true); });
       document.removeEventListener('visibilitychange',schedule);
-      mobile.removeListener(schedule);
+      mobile.removeListener(layout);
+      window.removeEventListener('resize',schedule);
       motion.removeListener(pause);
       button.remove();
       head.classList.remove('has-rotation');
