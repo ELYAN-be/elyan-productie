@@ -1746,6 +1746,12 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
   }
   var moreWatcher, nextBatch;
   function bindDirectory(){
+    var results = document.querySelector('.ey-directory .results');
+    if(results && !results.querySelector('#eyViewMode')){
+      let b=document.createElement('button');b.id='eyViewMode';b.type='button';results.append(b);
+      let update=()=>{let g=document.body.classList.contains('ey-gallery');b.setAttribute('aria-pressed',String(g));b.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">'+(g?'<path d="M2 4H18M2 10H18M2 16H18"/>':'<rect x="1.5" y="2.5" width="17" height="15" rx="1"/><circle cx="7" cy="7" r="1.5"/><path d="M2 16l5-5 3 3 4-6 4 5"/>')+'</svg>'+(g?'Lijst':'Realisaties')};
+      update();b.onclick=()=>{document.body.classList.toggle('ey-gallery');update()};
+    }
     bindLogos(document);
     if(moreWatcher)moreWatcher.disconnect();
     var more=$('#eyMore'), list=$('.ey-list'), seq=searchSequence;

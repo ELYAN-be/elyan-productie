@@ -379,3 +379,59 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .match-score b{display:inline-flex;align-items:center;gap:5px;font-size:18px;line-height:1.2}
 .ey-card .match-score em{font-size:21px;line-height:1}
 }}
+
+#eyViewMode{display:none}
+@media(max-width:767px){
+html body.page-vakmannen #vk-app .ey-directory {
+.ey-list{gap:6px}
+.ey-card{grid-template-columns:46% 54%;min-height:218px;background:#fff}
+.ey-card .info{padding:18px 3.6vw}
+.ey-card .id b{font:600 clamp(14px,4.1vw,17.5px)/1.22 Montserrat;letter-spacing:-.65px;color:#292927}
+.ey-card .ey-meta{order:-1;color:#566444;font:600 10px Montserrat;letter-spacing:1.55px;margin:0 0 6px}
+.ey-card .match-score{margin:14px 0 8px;color:#62655e;gap:7px;font:400 12.5px Montserrat}
+.ey-card .match-score b{font-size:17px;color:#242920;gap:5px}
+.ey-card .match-score em{font-size:18px;color:#f5b400}
+.ey-card .base{margin-top:17px;border-color:#a1b285}
+.ey-card .base small{font-size:9.5px;letter-spacing:1.5px}
+.ey-card .base b{font-size:clamp(13px,3.8vw,16px)}
+.ey-card .id b a:after{left:46%}
+.ey-card .licht-city{bottom:15px;left:15px;font-weight:500}
+.ey-card .photo:after{inset:57% 0 0;background:linear-gradient(transparent,#14180ee0)}
+}
+html body.page-vakmannen #vk-app .ey-directory {
+.results{justify-content:space-between;align-items:center;padding:11px 6px}
+.results:after{display:none}
+.results h2{letter-spacing:1px}
+#eyViewMode{display:flex;gap:6px;align-items:center;color:#404b34;background:none;border:0;padding:4px 0;font:600 12px Montserrat}
+.ey-card{grid-template-columns:55% 45%;background:#f6f5f0;min-height:222px}
+.ey-card .info{background:white;margin:13px 0 13px -9vw;z-index:2;padding:16px 3.5vw 16px 4vw;box-shadow:-5px 5px 24px #191f1110}
+.ey-card .photo .heart{right:18%}
+.ey-card .id>:first-child{left:12px;top:13px}
+.ey-card .id b a:after{left:46%}
+.ey-card .match-score{margin:11px 0 8px}
+.ey-card .ey-visit{font-size:clamp(10px,2.7vw,12px);font-weight:500}
+.ey-card .base{margin-top:16px}
+.ey-card .licht-city{width:39%;left:13px;bottom:19px}
+.ey-card .photo:after{inset:55% 0 0;background:linear-gradient(transparent,#161e13b0)}
+}
+html body.page-vakmannen.ey-gallery #vk-app .ey-directory {
+.ey-card{display:block;height:360px;background:#fff}
+.ey-card .photo{width:100%;height:275px}
+.ey-card .photo .heart{right:10px}
+.ey-card .info{margin:0;padding:14px 18px;display:grid;grid-template-columns:1fr auto;grid-template-rows:20px 26px;box-shadow:none}
+.ey-card .ey-meta{grid-area:1/1;margin:0}
+.ey-card .id b{grid-area:2/1}
+.ey-card .base{grid-area:1/2/3/3;margin:0}
+.ey-card .match-score,.ey-card .ey-visit{display:none}
+.ey-card .licht-city{bottom:100px;left:18px}
+.ey-card .photo .ey-dots{display:flex}
+.ey-card .photo:after{inset:77% 0 0}
+}
+
+html body.page-vakmannen #vk-app .ey-directory #eyViewMode{flex:none}
+html body.page-vakmannen.ey-gallery #vk-app .ey-directory .ey-card .id b a:after{inset:275px 0 0}
+@media(max-width:375px){
+html body.page-vakmannen #vk-app .ey-directory .results h2{font-size:9px;letter-spacing:.6px}
+html body.page-vakmannen.ey-gallery #vk-app .ey-directory .ey-card .info{padding-inline:9px}
+}
+}
