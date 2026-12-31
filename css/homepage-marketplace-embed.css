@@ -1096,3 +1096,9 @@
  #hpProGrid .vk-card-shell{transition:none!important;transform:none!important}
  #hpProGrid .vk-card-shell:after{transition:none!important;opacity:0!important}
 }
+@media(max-width:767px){
+ #vakbedrijven-bij-elyan.is-mp-demo{z-index:3;margin-top:-84px;background:transparent}
+ #vakbedrijven-bij-elyan .hp-mp-curve-top{display:none}
+ #vakbedrijven-bij-elyan .hp-mp-fill{background:linear-gradient(transparent 84px,#f5f5f4 84px)}
+ #vakbedrijven-bij-elyan .has-rotation :is(.hp-rotation,.hp-mp-all-link){color:white;filter:drop-shadow(0 1px 3px #000b)}
+}
