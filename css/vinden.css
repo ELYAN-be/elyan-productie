@@ -347,7 +347,7 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .photo{border-radius:0}
 .ey-card .photo .heart{top:auto;bottom:0;right:0;width:36px;height:36px}
 .ey-card .photo .heart svg{width:16px;height:16px}
-.ey-card .id>:first-child{position:static;grid-area:1/2/3/3;justify-self:end;transform:translate(-2px,4px) scale(1.28205);transform-origin:center;box-shadow:none;width:36px!important;height:36px!important;pointer-events:none;z-index:3}
+.ey-card .id>:first-child{position:static;grid-area:1/2/3/3;justify-self:end;transform:translate(-2px,4px) scale(1.205128);transform-origin:center;box-shadow:none;width:36px!important;height:36px!important;pointer-events:none;z-index:3}
 .ey-card .info{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr auto;gap:4px 3px;padding:12px;align-items:start;font:500 11.5px Montserrat}
 .ey-card .ey-meta{grid-area:1/1;margin:0;font:600 10.5px Montserrat;letter-spacing:.6px}
 .ey-card .id b{grid-area:2/1;margin:0;font:600 clamp(13px,3.55vw,15px)/1.2 Montserrat;letter-spacing:-.6px;overflow-wrap:anywhere}
