@@ -1666,16 +1666,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var photos=Number(card.photoCount)||cardGalleryUrls(card).length;
     var visit=String(card.visitLabel||'').trim();
     var city=card.city||loc,trade=cardCategoryLabel(card);
-    var badge='';
-    if(presenting){
-      var north=card.slug==='noord-dakatelier', bath=card.slug==='demo-atelier-badkamer';
-      badge=north?'★  Topkeuze':bath?'☆  Uitgelicht':'Voorbeeld';
-      tags=north?['Geverifieerd','Heldere planning','18 j. ervaring','Eigen team']:['Geverifieerd',card.prefer,card.strength].filter(Boolean);
-      if(card.province && city!==card.province)city+=' · '+card.province;
-      if(bath && shots.length>1)shots=[shots[1],shots[0]].concat(shots.slice(2));
-    }
-    return '<article class="ey-card"><div class="photo">'+
-      (badge?'<span class="ey-ribbon">'+esc(badge)+'</span>':'')+'<div class="ey-strip">'+
+    return '<article class="ey-card"><div class="photo"><div class="ey-strip">'+
       (pic?shots.map(function(src,i){return '<a href="'+esc(href)+'" aria-label="'+esc(name)+', foto '+(i+1)+'"><img loading="lazy" src="'+esc(src)+'" alt=""></a>';}).join(''):'<a href="'+esc(href)+'"><span class="no-photo">'+esc(initials)+'</span></a>')+'</div>'+
       (shots.length>1?'<span class="ey-dots" aria-hidden="true">'+shots.map(function(_,i){return '<i class="'+(i?'':'chosen')+'"></i>';}).join('')+'</span>':'')+
       '<button class="heart" aria-label="'+(fav?'Verwijder uit favorieten':'Bewaar als favoriet')+'" data-fav-slug="'+esc(card.slug)+'" aria-pressed="'+fav+'">'+icon('heart')+'</button>'+
@@ -1688,7 +1679,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       (rating?'<div class="match-score"><b><em>★</em> '+esc(String(g.rating).replace('.',','))+'</b><span>'+esc(String(g.count))+' reviews</span></div>':'')+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
       '<div class="flex tags">'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
-      (visit?'<span class="ey-visit'+(/^op aanvraag/i.test(visit)?' muted':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
+      (visit?'<span class="ey-visit'+(/^op aanvraag/i.test(visit)?' muted':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(/^vanaf /i.test(visit)?'Beschikbaar '+visit:visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
       '<div class="base"><div><small>Richtprijs</small><b>'+esc(price||'Op aanvraag')+'</b></div><a class="primary" href="'+esc(href)+'">Bekijk profiel</a></div></div></article>';
   }
 
