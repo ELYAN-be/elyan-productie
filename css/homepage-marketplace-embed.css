@@ -1097,8 +1097,12 @@
  #hpProGrid .vk-card-shell:after{transition:none!important;opacity:0!important}
 }
 @media(max-width:767px){
- #vakbedrijven-bij-elyan.is-mp-demo{z-index:3;margin-top:-84px;background:transparent}
+ #vakbedrijven-bij-elyan.is-mp-demo{z-index:3;margin-top:-44px;background:transparent}
  #vakbedrijven-bij-elyan .hp-mp-curve-top{display:none}
- #vakbedrijven-bij-elyan .hp-mp-fill{background:linear-gradient(transparent 84px,#f5f5f4 84px)}
- #vakbedrijven-bij-elyan .has-rotation :is(.hp-rotation,.hp-mp-all-link){color:white;filter:drop-shadow(0 1px 3px #000b)}
+ #vakbedrijven-bij-elyan .hp-mp-fill{background:linear-gradient(transparent,#f5f5f4 43px)}
+ #vakbedrijven-bij-elyan .has-rotation :is(.hp-rotation,.hp-mp-all-link){color:#37422b;filter:none}
+}
+@media(max-width:767px){
+ #vakbedrijven-bij-elyan .hp-featured-head.has-rotation{margin-bottom:4px}
+ #top .hp-hero-stage:after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(transparent calc(100% - 106px),#f5f5f4e8 calc(100% - 43px),#f5f5f4)}
 }

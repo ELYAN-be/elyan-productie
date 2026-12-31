@@ -675,8 +675,34 @@
     }
     function pause() { if (playing) { playing = false; update(); } }
     button.onclick = function () { playing = !playing; update(); };
-    var events = ['pointerdown','touchstart','focusin','wheel','keydown'];
-    events.forEach(function (name) { grid.addEventListener(name,pause,{passive:true,capture:true}); });
+    // Lock the gesture direction only after the finger moves beyond tap jitter.
+    var start = null;
+    function clearTouch() { start = null; }
+    function checkSwipe(point) {
+      if (!start || !point || point.identifier !== start.id) return;
+      var dx = Math.abs(point.clientX - start.x);
+      var dy = Math.abs(point.clientY - start.y);
+      if (Math.max(dx,dy) < 12) return;
+      if (dx > dy * 1.3) pause();
+      clearTouch();
+    }
+    var actions = {
+      touchstart: function(e) {
+        var t = e.touches[0];
+        start = e.touches.length === 1 ? {x:t.clientX,y:t.clientY,id:t.identifier} : null;
+      },
+      touchmove: function(e) {
+        if (e.touches.length === 1) checkSwipe(e.touches[0]);
+        else clearTouch();
+      },
+      touchend: function(e) { checkSwipe(e.changedTouches[0]); clearTouch(); },
+      touchcancel: clearTouch,
+      wheel: function(e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && !e.ctrlKey) pause(); },
+      focusin: function(e) { if (e.target.matches(':focus-visible')) pause(); },
+      keydown: pause
+    };
+    var events = Object.keys(actions);
+    events.forEach(function (name) { grid.addEventListener(name,actions[name],{passive:true,capture:true}); });
     var observer = new IntersectionObserver(function (entries) {
       visible = entries[entries.length-1].intersectionRatio >= 0.25;
       schedule();
@@ -692,7 +718,7 @@
       observer.disconnect();
       grid.removeEventListener('scroll',spotlight);
       window.removeEventListener('resize',spotlight);
-      events.forEach(function (name) { grid.removeEventListener(name,pause,true); });
+      events.forEach(function (name) { grid.removeEventListener(name,actions[name],true); });
       document.removeEventListener('visibilitychange',schedule);
       mobile.removeListener(schedule);
       motion.removeListener(pause);
