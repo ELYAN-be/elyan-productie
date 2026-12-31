@@ -1700,18 +1700,39 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="facts"><div class="flex">'+icon('shield')+'Bedrijfs&shy;gegevens<br>bekijken</div><div class="flex">'+icon('doc')+'Richtprijzen<br>vergelijken</div><div class="flex">'+icon('users')+'Zoeken<br>in je regio</div></div>';
   }
 
+  var demoOrder='';
+  function tradeIcon(key){
+    var shapes={
+    "all": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+    "dakwerken": "M2 13l10-10 10 10M5 10v11h14V10M15 6V3h3v6M9 21v-7h6v7",
+    "badkamer": "M2 12h20M3 12v2q0 5 5 5h8q5 0 5-5v-2M6 19l-1 2m13-2 1 2M5 12V5a2 2 0 0 1 4 0M7 6h4",
+    "keuken": "M3 4h18v16H3zM3 11h18M10 11v9M6 14h1M13 14h5v3h-5zM7 8v-1M12 8v-1M17 8v-1",
+    "ramen-deuren": "M4 3h16v18H4zM12 3v18M4 10h16M2 21h20",
+    "isolatie": "M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5",
+    "verwarming": "M3 6h18v13H3zM6 9v7M10 9v7M14 9v7M18 9v7M5 19v2M19 19v2",
+    "elektriciteit": "M14 2L5 14h6l-1 8 9-12h-6z",
+    "gevel": "M2 4h20v16H2zM2 9h20M2 15h20M8 4v5M16 4v5M12 9v6M8 15v5M16 15v5",
+    "vloeren": "M3 3h18v18H3zM3 9h18M3 15h18M8 3v6M15 9v6M10 15v6",
+    "schilderwerken": "M3 3h15v6H3zM18 6h3v6H11v3M10 15h2v7h-2z",
+    "ventilatie": "M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0M11 10C5 0 20 0 14 9M14 11C24 5 24 20 15 14M13 14C19 24 4 24 10 15M10 13C0 19 0 4 9 10",
+    "zonnepanelen": "M5 5h14l3 13H2zM10 5L8 18M14 5l2 13M4 11h16M12 18v3M8 21h8",
+    "filters": "M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0",
+    "sort": "M7 3v18m-4-4 4 4 4-4M17 21V3m-4 4 4-4 4 4"
+};
+    return '<svg class="trade-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="'+(shapes[key]||shapes.all)+'"/></svg>';
+  }
   function directoryTools() {
     var id=state.applied.work.categoryId;
     var cats=categoryList();
     var opts=cats.map(function(c){return '<option value="'+esc(c.id)+'"'+(id===c.id?' selected':'')+'>'+esc(c.label)+'</option>';}).join('');
     var location=state.locationQuery || '';
-    return '<form class="tools" id="eySearch" role="search"><div class="query"><label><span>'+icon('pin')+'</span>Locatie<input type="search" enterkeyhint="search" autocomplete="off" placeholder="Postcode of stad" id="vkFindLoc" list="eyPlaces" pattern="(?:[1-9][0-9]{3}|[^0-9]+)" title="Vul vier cijfers of een gemeente in" value="'+esc(location)+'"></label>'+
+    return '<h1 class="mobile-title">Vakbedrijven</h1><form class="tools" id="eySearch" role="search"><div class="query"><label><span>'+icon('pin')+'</span>Locatie<input type="search" enterkeyhint="search" autocomplete="off" placeholder="Postcode of gemeente" id="vkFindLoc" list="eyPlaces" pattern="(?:[1-9][0-9]{3}|[^0-9]+)" title="Vul vier cijfers of een gemeente in" value="'+esc(location)+'"></label>'+
       '<label><span>'+icon('roof')+'</span>Vakgebied<select id="eyTrade"><option value="">Alle vakgebieden</option>'+opts+'</select></label></div>'+
       '<datalist id="eyPlaces"></datalist><button type="submit" class="go" aria-label="Zoeken">'+icon('search')+'</button>'+
-      '<button type="button" id="eyFilters" data-open-filter="'+((id || filtersAvailable())?'filters':'search')+'" aria-label="Filters openen">'+icon('filter')+'</button></form>'+
+      '<button type="button" id="eyFilters" data-open-filter="'+((id || filtersAvailable())?'filters':'search')+'" aria-label="Filters openen">'+tradeIcon('filters')+icon('filter')+'</button></form>'+
       '<div class="chips" aria-label="Kies je vakgebied">'+[{id:'',label:'Alles'}].concat(cats).map(function(c){
         var on=(id||'')===c.id;
-        return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-cat-chip="'+esc(c.id)+'">'+esc(c.label)+'</button>';
+        return '<button class="'+(on?'on':'')+'" aria-pressed="'+on+'" data-cat-chip="'+esc(c.id)+'">'+tradeIcon(c.id)+esc(c.label)+'</button>';
       }).join('')+'</div>';
   }
 
@@ -1720,7 +1741,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     if(state.resultsStatus!=='ready'||!n)return '';
     var noun=roof?(n===1?' dakwerker':' dakwerkers'):(n===1?' vakbedrijf':' vakbedrijven');
     return '<div class="line results"><h2>'+esc(String(n)+(presenting?(n===1&&!roof?" fictief":" fictieve"):"")+noun+(hasLocationIntent(state.applied)?' in jouw regio':''))+'</h2>'+
-      (isExplicitD1Preview()?'<span class="demo">Voorbeelden</span>':sortSelectHtml())+'</div>';
+      (isExplicitD1Preview()?'<span class="demo">Voorbeelden</span>':presenting && n>1?'<label class="mobile-order">'+tradeIcon('sort')+'<span>'+({name:'Naam',rating:'Score'}[demoOrder]||'Sorteren')+'</span><select id="demo-order" aria-label="Sorteren"><option value="">Standaard</option><option value="name">Naam A–Z</option><option value="rating">Hoogste score</option></select></label>':sortSelectHtml())+'</div>';
   }
 
   function bindSavedCards(root){
@@ -1783,6 +1804,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       }
     }
 
+    var sorter=$('#demo-order');
+    if(sorter){sorter.value=demoOrder;sorter.onchange=function(){demoOrder=this.value;loadResults();};}
     var form=$('#eySearch');
     if(form){
     var loc=$('#vkFindLoc'), trade=$('#eyTrade');
@@ -3360,6 +3383,8 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     nextBatch=2;state.applied.page=1;
     if(presenting){
       state.results=showroomCards(state.applied);
+      if(demoOrder==='name') state.results.sort(function(a,b){return a.displayName.localeCompare(b.displayName,'nl');});
+      if(demoOrder==='rating') state.results.sort(function(a,b){return (b.google?.rating||0)-(a.google?.rating||0);});
       state.resultsTotal=state.results.length;
       state.resultsStatus='ready';
       state.emptyKind=state.resultsTotal?null:'B';
