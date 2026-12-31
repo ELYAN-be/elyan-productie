@@ -1079,11 +1079,6 @@
   #vakbedrijven-bij-elyan .hp-rotation svg{width:16px;height:16px}
 }
 @media(max-width:767px){
- #vakbedrijven-bij-elyan .hp-mp-fill{padding-top:2px}
- #vakbedrijven-bij-elyan .hp-featured-head .hp-mp-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
- #vakbedrijven-bij-elyan .hp-featured-head.has-rotation{display:flex;align-items:center;justify-content:flex-end;gap:0;margin-bottom:6px}
- #vakbedrijven-bij-elyan .has-rotation .hp-rotation{position:static;transform:none;order:-1;width:40px;height:40px}
- #vakbedrijven-bij-elyan .has-rotation .hp-mp-all-link{position:static;margin:0;min-height:40px}
  #hpProGrid .vk-card-shell{transition:transform .65s ease}
  #hpProGrid .vk-card:not(.hp-lit):not(:focus-within) .vk-card-shell{transform:scale(.965)}
 #vakbedrijven-bij-elyan #hpProGrid .vk-card-shell{border:none!important;border-radius:0!important;overflow:hidden}
@@ -1095,14 +1090,4 @@
 @media(prefers-reduced-motion:reduce){
  #hpProGrid .vk-card-shell{transition:none!important;transform:none!important}
  #hpProGrid .vk-card-shell:after{transition:none!important;opacity:0!important}
-}
-@media(max-width:767px){
- #vakbedrijven-bij-elyan.is-mp-demo{z-index:3;margin-top:-44px;background:transparent}
- #vakbedrijven-bij-elyan .hp-mp-curve-top{display:none}
- #vakbedrijven-bij-elyan .hp-mp-fill{background:linear-gradient(transparent,#f5f5f4 43px)}
- #vakbedrijven-bij-elyan .has-rotation :is(.hp-rotation,.hp-mp-all-link){color:#37422b;filter:none}
-}
-@media(max-width:767px){
- #vakbedrijven-bij-elyan .hp-featured-head.has-rotation{margin-bottom:4px}
- #top .hp-hero-stage:after{content:'';position:absolute;inset:0;z-index:5;pointer-events:none;background:linear-gradient(transparent calc(100% - 106px),#f5f5f4e8 calc(100% - 43px),#f5f5f4)}
 }
