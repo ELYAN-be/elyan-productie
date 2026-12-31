@@ -1683,7 +1683,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
       (city?'<div class="licht-city">'+esc(city)+'</div>':'')+
       '<div class="ey-meta">'+esc(trade)+'</div>'+
-      (rating?'<div class="match-score"><b><em>★</em> '+esc(String(g.rating).replace('.',','))+'</b><span>'+esc(String(g.count))+' reviews</span></div>':'')+
+      (rating?'<div class="match-score"><b><em>★</em> '+esc(String(g.rating).replace('.',','))+'</b><span role="img" aria-label="'+esc(String(g.count))+' reviews">('+esc(String(g.count))+')</span></div>':'')+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
       '<div class="flex tags">'+tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join('')+'</div>'+
       (visit?'<span class="ey-visit'+(/^op aanvraag/i.test(visit)?' muted':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/></svg>'+esc(visit[0].toUpperCase()+visit.slice(1))+'</span>':'')+
