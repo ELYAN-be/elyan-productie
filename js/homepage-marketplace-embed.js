@@ -637,6 +637,20 @@
     var motion = matchMedia('(prefers-reduced-motion: reduce)');
     var mobile = matchMedia('(max-width:767px)');
     var playing = !motion.matches, visible = false, direction = 1, timer;
+    var items = Array.from(grid.querySelectorAll('.vk-card'));
+    function spotlight() {
+      var index = 0, best = 0;
+      var frame = grid.getBoundingClientRect();
+      items.forEach(function (item,i) {
+        var box = item.getBoundingClientRect();
+        var width = Math.min(box.right,frame.right)-Math.max(box.left,frame.left);
+        if (width > best) { best = width; index = i; }
+      });
+      items.forEach(function (item,i) { item.classList.toggle('hp-lit',index===i); });
+    }
+    grid.addEventListener('scroll',spotlight,{passive:true});
+    window.addEventListener('resize',spotlight);
+    spotlight();
     function advance() {
       var cards = grid.querySelectorAll('.vk-card');
       if (cards.length < 2) return;
@@ -651,7 +665,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (playing && visible && mobile.matches && !document.hidden) timer = setTimeout(advance,3000);
+      if (playing && visible && mobile.matches && !document.hidden) timer = setTimeout(advance,2000);
     }
     function update() {
       button.setAttribute('aria-label', playing ? 'Automatisch schuiven pauzeren' : 'Automatisch schuiven starten');
@@ -664,9 +678,9 @@
     var events = ['pointerdown','touchstart','focusin','wheel','keydown'];
     events.forEach(function (name) { grid.addEventListener(name,pause,{passive:true,capture:true}); });
     var observer = new IntersectionObserver(function (entries) {
-      visible = entries[entries.length-1].intersectionRatio >= 0.45;
+      visible = entries[entries.length-1].intersectionRatio >= 0.25;
       schedule();
-    },{threshold:0.45});
+    },{threshold:0.25});
     observer.observe(grid);
     document.addEventListener('visibilitychange',schedule);
     mobile.addListener(schedule);
@@ -676,6 +690,8 @@
       playing = false;
       clearTimeout(timer);
       observer.disconnect();
+      grid.removeEventListener('scroll',spotlight);
+      window.removeEventListener('resize',spotlight);
       events.forEach(function (name) { grid.removeEventListener(name,pause,true); });
       document.removeEventListener('visibilitychange',schedule);
       mobile.removeListener(schedule);
