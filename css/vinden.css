@@ -405,11 +405,7 @@ svg.trade-icon{display:block;width:21px;height:21px;fill:none;stroke:currentColo
 
 .ey-face{display:none}
 @media(max-width:767px){
-#vk-app .ey-face{display:block;position:relative;margin:0 -12px;height:clamp(142px,41.86vw,310px);background:linear-gradient(90deg,#2d3324ee 0%,#353b2acf 38%,transparent 65%),url(/assets/photos/elyan-hero-craftsman-desktop-now.jpg) 13.1% 0/133.72% auto no-repeat #303826;clip-path:ellipse(100% 100% at 50% 0%)}
-#vk-app .ey-face .ey-slogan{position:absolute;left:4.42%;top:45%;transform:translateY(-50%);margin:0;padding:0;color:white;font:600 clamp(20px,6.28vw,39px)/1.065 Montserrat,sans-serif!important;letter-spacing:-.046em!important}
-#vk-app .ey-slogan em{font:inherit;color:#d5e5ad;position:relative}
-#vk-app .ey-slogan svg{position:absolute;width:60%!important;left:18%;bottom:-8px;height:9px!important}
- #vk-app .ey-face{margin-bottom:0}#vk-app .ey-face+#eySearch.tools{margin:-24px 6px 19px!important;border-radius:11px;box-shadow:0 6px 18px #241e1017!important;gap:0!important}
- #vk-app .ey-face+#eySearch .query{background:white!important;border:0!important;border-radius:11px 0 0 11px!important}
- #vk-app .ey-face+#eySearch button{border-radius:0 11px 11px 0!important}
+#vk-app .ey-face{display:block;position:relative;margin:0 -12px 13px;height:clamp(142px,42.79vw,328px);background:linear-gradient(0deg,#1d2418ee 1%,transparent 55%),url(/assets/photos/elyan-hero-craftsman-desktop-now.jpg) 93.75% 0/122.33% auto no-repeat #303826}
+#vk-app .ey-face .ey-slogan{position:absolute;left:0;right:0;bottom:15px;text-align:center;margin:0;padding:0;color:white;font:600 clamp(19px,5.58vw,36px)/1.065 Montserrat,sans-serif!important;letter-spacing:-.052em!important}
+#vk-app .ey-slogan em{font:inherit;color:#d5e5ad}
 }
