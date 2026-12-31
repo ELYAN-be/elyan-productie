@@ -1666,8 +1666,6 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var photos=Number(card.photoCount)||cardGalleryUrls(card).length;
     var visit=String(card.visitLabel||'').trim();
     var city=card.city||loc,trade=cardCategoryLabel(card);
-    var previewSpecs = {dakwerken:['Platte daken','Dakgoten','Isolatie'],badkamer:['Volledige renovatie','Tegelwerk','Sanitair'],keuken:['Maatwerk','Plaatsing','Apparatuur']};
-    if(presenting && previewSpecs[card.primaryCategoryId]) tags=previewSpecs[card.primaryCategoryId];
     return '<article class="ey-card"><div class="photo"><div class="ey-strip">'+
       (pic?shots.map(function(src,i){return '<a href="'+esc(href)+'" aria-label="'+esc(name)+', foto '+(i+1)+'"><img loading="lazy" src="'+esc(src)+'" alt=""></a>';}).join(''):'<a href="'+esc(href)+'"><span class="no-photo">'+esc(initials)+'</span></a>')+'</div>'+
       (shots.length>1?'<span class="ey-dots" aria-hidden="true">'+shots.map(function(_,i){return '<i class="'+(i?'':'chosen')+'"></i>';}).join('')+'</span>':'')+
@@ -1676,7 +1674,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
       '<div class="info"><div class="id">'+directoryLogo(card,initials)+'<div><b><a href="'+esc(href)+'">'+esc(name)+'</a> '+
       ((card.verified===true||card.elyanVerified===true||isExplicitD1Preview()||presenting)?icon('check'):'')+'</b>'+
       '<div class="stars">'+(rating?'<strong>★</strong> '+esc(String(g.rating).replace('.',','))+' ('+esc(String(g.count))+' reviews)':esc(cardCategoryLabel(card)))+'</div></div></div>'+
-      (city?'<div class="licht-city">'+icon('pin')+esc(city)+'</div>':'')+
+      (city?'<div class="licht-city">'+esc(city)+'</div>':'')+
       '<div class="ey-meta">'+esc(trade)+'</div>'+
       (rating?'<div class="match-score"><b><em>★</em> '+esc(String(g.rating).replace('.',','))+'</b><span>'+esc(String(g.count))+' reviews</span></div>':'')+
       (loc?'<div class="sub">'+icon('pin')+esc(loc)+'</div>':'')+
@@ -1748,12 +1746,6 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
   }
   var moreWatcher, nextBatch;
   function bindDirectory(){
-    var results = document.querySelector('.ey-directory .results');
-    if(results && !results.querySelector('#eyViewMode')){
-      let b=document.createElement('button');b.id='eyViewMode';b.type='button';results.append(b);
-      let update=()=>{let g=document.body.classList.contains('ey-gallery');b.setAttribute('aria-pressed',String(g));b.innerHTML='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">'+(g?'<path d="M2 4H18M2 10H18M2 16H18"/>':'<rect x="1.5" y="2.5" width="17" height="15" rx="1"/><circle cx="7" cy="7" r="1.5"/><path d="M2 16l5-5 3 3 4-6 4 5"/>')+'</svg>'+(g?'Lijst':'Realisaties')};
-      update();b.onclick=()=>{document.body.classList.toggle('ey-gallery');update()};
-    }
     bindLogos(document);
     if(moreWatcher)moreWatcher.disconnect();
     var more=$('#eyMore'), list=$('.ey-list'), seq=searchSequence;
