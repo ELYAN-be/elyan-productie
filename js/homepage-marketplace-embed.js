@@ -665,7 +665,7 @@
     }
     function schedule() {
       clearTimeout(timer);
-      if (playing && visible && mobile.matches && !document.hidden) timer = setTimeout(advance,2000);
+      if (playing && visible && mobile.matches && !document.hidden) timer = setTimeout(advance,3000);
     }
     function update() {
       button.setAttribute('aria-label', playing ? 'Automatisch schuiven pauzeren' : 'Automatisch schuiven starten');
