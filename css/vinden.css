@@ -353,9 +353,9 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .id b{grid-area:2/1;margin:0;font:600 clamp(13px,3.55vw,15px)/1.2 Montserrat;letter-spacing:-.6px;overflow-wrap:anywhere}
 .ey-card .id b svg{width:12px;height:12px}
 .ey-card .licht-city{grid-area:3/1/4/3;color:#444541;font:500 11.5px Montserrat;order:0}
-.ey-card .match-score{position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;font:600 11px Montserrat;color:white;text-shadow:0 1px 3px #000b,0 0 7px #0007}
-.ey-card .match-score b{font:700 16px Montserrat;background:none;color:white;padding:0}
-.ey-card .match-score em{font-size:19px;color:#ffca23;line-height:1}
+.ey-card .match-score{position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;font:500 10.5px Montserrat;color:white;text-shadow:0 1px 3px #0009}
+.ey-card .match-score b{font:600 13px Montserrat;background:none;color:white;padding:0}
+.ey-card .match-score em{font-size:14px;color:#ffd15a;line-height:1}
 .ey-card .photo:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 122px 93px at 24px 20px,#10150f94,transparent)}
 .ey-card .ey-visit{grid-area:4/1/5/3;margin:6px 0 7px;font:600 12px Montserrat;letter-spacing:-.25px}
 .ey-card .ey-visit:before,.ey-card .tag:before{display:none}
