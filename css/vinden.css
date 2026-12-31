@@ -364,7 +364,7 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .tags .tag{font:500 10.4px Montserrat;letter-spacing:-.3px;background:#f1f1f0;color:#242422;padding:4px 8px;border-radius:20px}
 .ey-card .base{grid-area:6/1/7/3;display:flex;justify-content:end;margin:9px 0 2px;padding:0;border:0;width:100%}
 .ey-card .base>div{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;justify-content:end}
-.ey-card .base b{font:600 clamp(13.6px,calc(5vw - 4.7px),14.6px) Montserrat;letter-spacing:-.45px}
+.ey-card .base b{color:#383c34;font:600 clamp(13.6px,calc(5vw - 4.7px),14.6px) Montserrat;letter-spacing:-.45px}
 .ey-card .base small{margin:0;font:400 10.5px Montserrat;text-transform:none;letter-spacing:-.2px;color:#66665d}
 }}
 @media(max-width:365px){html body.page-vakmannen #vk-app .ey-directory {.ey-card .base small{font-size:10px}.ey-card .base b{font-size:clamp(11.5px,3.57vw,12.5px)}.ey-card .base>div{gap:4px}}}
