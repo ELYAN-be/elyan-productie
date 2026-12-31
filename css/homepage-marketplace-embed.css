@@ -1060,3 +1060,13 @@
     scroll-padding-left: 6px;
   }
 }
+
+#vakbedrijven-bij-elyan :is(.hp-photo-score,.hp-company-logo){display:none}
+@media(max-width:767px){
+  #vakbedrijven-bij-elyan .hp-company-logo + .vk-rating{display:none}
+  #vakbedrijven-bij-elyan .hp-company-logo{grid-area:rating;align-self:center;justify-self:end}
+  #vakbedrijven-bij-elyan :is(.hp-company-logo,.hp-company-logo svg){display:block;width:38px;height:38px;flex:none}
+  #vakbedrijven-bij-elyan .hp-photo-score{display:block;position:absolute;top:0;left:0;padding:10px 12px 32px;width:50%;background:radial-gradient(ellipse at top left,#10150f99,transparent 71%);color:white;z-index:3;font:600 14px Montserrat,sans-serif;text-shadow:0 1px 5px #0009;pointer-events:none}
+  .hp-photo-score span{color:#ffd05c;font-size:17px}
+  .hp-photo-score small{font-size:12px;font-weight:400}
+}

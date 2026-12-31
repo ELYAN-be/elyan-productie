@@ -458,6 +458,9 @@
         )
       : '';
     var rating = ratingHtml(card);
+    var mark = card.illustrative && window.EYShowroom && window.EYShowroom.mark(card.primaryCategoryId, card);
+    var score = mark && rating ? '<span class="hp-photo-score" title="' + esc(String(card.demoRating.count)) + ' reviews"><span aria-hidden="true">★</span> ' +
+      esc(String(card.demoRating.rating).replace('.', ',')) + ' <small>(' + esc(String(card.demoRating.count)) + ')</small></span>' : '';
 
     return (
       '<article class="vk-card" data-slug="' + esc(card.slug) + '" data-profile-href="' + esc(href) + '">' +
@@ -465,7 +468,7 @@
         '<div class="vk-card-shell">' +
           '<div class="vk-media' + (gallery.length > 1 ? ' has-carousel' : '') + '" data-card-carousel>' +
             '<div class="vk-slides">' + slides + '</div>' +
-            nav + dots +
+            nav + dots + score +
             placeOnPhotoHtml(card.city) +
             favoriteHtml(card.slug) +
           '</div>' +
@@ -476,7 +479,7 @@
                 '<a class="vk-name-text" href="' + esc(href) + '">' + esc(card.displayName) + '</a>' +
                 verifiedBadgeHtml(card.verified) +
               '</h3>' +
-              rating +
+              (mark ? '<span class="hp-company-logo">' + mark + '</span>' : '') + rating +
             '</div>' +
             featuresHtml(card.features, trade) +
             availHtml(card.visitLabel) +
