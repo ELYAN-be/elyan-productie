@@ -368,3 +368,11 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .base small{margin:0;font:400 10.5px Montserrat;text-transform:none;letter-spacing:-.2px;color:#66665d}
 }}
 @media(max-width:365px){html body.page-vakmannen #vk-app .ey-directory {.ey-card .base small{font-size:10px}.ey-card .base b{font-size:11.5px}.ey-card .base>div{gap:4px}}}
+@media(max-width:767px){
+html body.page-vakmannen #vk-app .ey-directory {
+.ey-card{min-height:214px}
+.ey-card .info{padding-bottom:8px}
+.ey-card .base{flex-direction:column;align-items:flex-end;gap:3px;margin:8px 0 0}
+.ey-card .base .primary{position:relative;z-index:2;display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0;background:transparent;color:#4b5c3c;font:600 11.5px Montserrat}
+.ey-card .base .primary:after{display:inline;content:'→';font-size:15px;margin:0}
+}}
