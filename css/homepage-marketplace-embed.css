@@ -1124,3 +1124,24 @@
  #top #hpSearchRow .hp-field{box-shadow:none!important;background:transparent!important}
  #top #hpSearchRow .hp-field input,#top #hpSearchRow .hp-field button{border:0!important;box-shadow:none!important}
 }
+@media(max-width:767px){
+html body.hp-v3.hp-v6.hp-hero-dark-live #top{height:468px!important;min-height:468px!important}
+#top .hp-hero-stage:after{content:'';z-index:3;position:absolute;inset:0;background:linear-gradient(180deg,transparent 36%,rgba(24,28,21,.14) 56%,rgba(33,36,26,.80) 74%,#282c22);pointer-events:none}
+#vakbedrijven-bij-elyan.is-mp-demo{margin-top:-151px!important;background:transparent!important;border-radius:0!important}
+#vakbedrijven-bij-elyan .hp-mp-fill{background:linear-gradient(transparent 149px,#f5f5f4 151px)!important;border-radius:0!important;padding-top:0!important}
+#vakbedrijven-bij-elyan .has-rotation :is(#hpProTitle,.hp-mp-all-link,.hp-rotation){color:white!important}
+#vakbedrijven-bij-elyan #hpProGrid .vk-card-shell{border:none!important;border-radius:9px!important;overflow:hidden}
+#vakbedrijven-bij-elyan #hpProGrid .vk-card{background:transparent!important}
+#vakbedrijven-bij-elyan #hpProGrid .vk-card-shell{opacity:1!important;filter:none;background:white}
+#vakbedrijven-bij-elyan #hpProGrid .vk-card-shell:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:6;background:white;opacity:0;transition:opacity .6s}
+#vakbedrijven-bij-elyan #hpProGrid .vk-card:not(.hp-lit) .vk-card-shell:after{opacity:.22}
+}
+@media(max-width:767px){
+ #vakbedrijven-bij-elyan .hp-featured-head .hp-mp-intro{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ #vakbedrijven-bij-elyan .hp-featured-head.has-rotation{justify-content:flex-end;gap:0;margin-bottom:6px}
+ #vakbedrijven-bij-elyan .has-rotation .hp-rotation{position:static;transform:none;order:-1;width:40px;height:40px}
+ #vakbedrijven-bij-elyan .has-rotation .hp-mp-all-link{min-height:40px}
+ #vakbedrijven-bij-elyan .hp-featured-head :is(.hp-mp-all-link,.hp-rotation){text-shadow:0 1px 5px #0007}
+ #vakbedrijven-bij-elyan.is-mp-demo{margin-top:-163px!important}
+ #vakbedrijven-bij-elyan .hp-mp-fill{background:linear-gradient(transparent 161px,#f5f5f4 163px)!important}
+}
