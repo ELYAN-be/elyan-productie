@@ -1727,7 +1727,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var cats=categoryList();
     var opts=cats.map(function(c){return '<option value="'+esc(c.id)+'"'+(id===c.id?' selected':'')+'>'+esc(c.label)+'</option>';}).join('');
     var location=state.locationQuery || '';
-    return '<div class="ey-face"><h1 class="ey-slogan">Vind de juiste <em>vakman.</em></h1></div><form class="tools" id="eySearch" role="search"><div class="query"><label><span>'+icon('pin')+'</span>Locatie<input type="search" enterkeyhint="search" autocomplete="off" placeholder="Postcode of gemeente" id="vkFindLoc" list="eyPlaces" pattern="(?:[1-9][0-9]{3}|[^0-9]+)" title="Vul vier cijfers of een gemeente in" value="'+esc(location)+'"></label>'+
+    return '<h1 class="mobile-title">Vakbedrijven</h1><form class="tools" id="eySearch" role="search"><div class="query"><label><span>'+icon('pin')+'</span>Locatie<input type="search" enterkeyhint="search" autocomplete="off" placeholder="Postcode of gemeente" id="vkFindLoc" list="eyPlaces" pattern="(?:[1-9][0-9]{3}|[^0-9]+)" title="Vul vier cijfers of een gemeente in" value="'+esc(location)+'"></label>'+
       '<label><span>'+icon('roof')+'</span>Vakgebied<select id="eyTrade"><option value="">Alle vakgebieden</option>'+opts+'</select></label></div>'+
       '<datalist id="eyPlaces"></datalist><button type="submit" class="go" aria-label="Zoeken">'+icon('search')+'</button>'+
       '<button type="button" id="eyFilters" data-open-filter="'+((id || filtersAvailable())?'filters':'search')+'" aria-label="Filters openen">'+tradeIcon('filters')+icon('filter')+'</button></form>'+
