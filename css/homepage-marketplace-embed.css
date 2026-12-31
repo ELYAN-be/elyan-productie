@@ -1084,10 +1084,7 @@
 #vakbedrijven-bij-elyan #hpProGrid .vk-card-shell{border:none!important;border-radius:0!important;overflow:hidden}
 #vakbedrijven-bij-elyan #hpProGrid .vk-card{background:transparent!important}
 #vakbedrijven-bij-elyan #hpProGrid .vk-card-shell{opacity:1!important;filter:none;background:white}
-#vakbedrijven-bij-elyan #hpProGrid .vk-card-shell:after{content:'';pointer-events:none;position:absolute;inset:0;z-index:6;background:white;opacity:0;transition:opacity .6s}
-#vakbedrijven-bij-elyan #hpProGrid .vk-card:not(.hp-lit) .vk-card-shell:after{opacity:.22}
 }
 @media(prefers-reduced-motion:reduce){
  #hpProGrid .vk-card-shell{transition:none!important;transform:none!important}
- #hpProGrid .vk-card-shell:after{transition:none!important;opacity:0!important}
 }
