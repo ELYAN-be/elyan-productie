@@ -381,22 +381,22 @@ html body.page-vakmannen #vk-app .ey-directory {
 @media(max-width:767px){
 html body.page-vakmannen #vk-app .ey-directory {
 .intro,.panel .query label+label,#eyFilters svg:not(.trade-icon){display:none}
-.panel{padding-top:56px;background:white}
+.panel{padding-top:56px;background:#e7e7e3}
 .mobile-title{display:block;color:#242621;font:600 28px/1.09 Montserrat;letter-spacing:-1.25px;text-align:center;margin:0;padding:20px 0 24px}
 .mobile-title small{display:block;text-transform:uppercase;font:600 10px/1.3 Montserrat;letter-spacing:1.75px;color:#586f42;margin-bottom:7px}
 .mobile-title em{position:relative;font:inherit;color:#586f42}
 .mobile-title em svg{position:absolute;width:60%;left:19%;bottom:-8px;height:9px}
-.panel #eySearch.tools{margin:0 4px 17px;gap:10px;box-shadow:none}
-.query{display:flex;padding:0;height:48px;background:#f6f6f3;border:1px solid #e6e6e1;border-radius:11px}
+.panel #eySearch.tools{background:transparent;margin:0 4px 14px;gap:10px;box-shadow:none}
+.query{display:flex;padding:0;height:48px;background:#fff;border:1px solid #e6e6e1;border-radius:11px}
 .query label{display:flex;flex:1;align-items:center;font-size:0;padding:0 14px;gap:0}
 .query label>span{margin-right:10px}
 .query label svg{width:20px;height:20px}
 .query input{font:500 13px Montserrat;height:44px}
-.query #vkFindLoc{-webkit-box-shadow:inset 0 0 0 1000px #f6f6f3!important;box-shadow:inset 0 0 0 1000px #f6f6f3!important}
+.query #vkFindLoc{-webkit-box-shadow:inset 0 0 0 1000px #fff!important;box-shadow:inset 0 0 0 1000px #fff!important}
 .query input:focus{font-size:16px}
 .tools>button{width:48px;height:48px;border-radius:11px}
 svg.trade-icon{display:block;width:21px;height:21px;fill:none;stroke:currentColor}
-.chips{gap:22px;padding-left:4px;box-shadow:none}
+.chips{gap:22px;margin-left:-12px;padding:12px 12px 0 16px;background:white;box-shadow:none}
 .chips button{display:grid;justify-items:center;gap:7px;padding:1px 2px 12px;color:#62655b;font:500 11.5px Montserrat}
 .chips button svg.trade-icon{height:26px;width:26px}
 .chips button.on{font-weight:600;color:#39482c}
