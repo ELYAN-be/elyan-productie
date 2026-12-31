@@ -347,15 +347,16 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .photo{border-radius:0}
 .ey-card .photo .heart{top:auto;bottom:0;right:0;width:36px;height:36px}
 .ey-card .photo .heart svg{width:16px;height:16px}
-.ey-card .id>:first-child{position:absolute;left:10px;top:10px;transform:none;box-shadow:0 0 0 1px #fffc;width:36px!important;height:36px!important;pointer-events:none;z-index:3}
+.ey-card .id>:first-child{position:static;grid-area:1/2/3/3;justify-self:end;transform:none;box-shadow:none;width:36px!important;height:36px!important;pointer-events:none;z-index:3}
 .ey-card .info{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto auto 1fr auto;gap:4px 3px;padding:12px;align-items:start;font:500 11.5px Montserrat}
 .ey-card .ey-meta{grid-area:1/1;margin:0;font:600 10.5px Montserrat;letter-spacing:.6px}
 .ey-card .id b{grid-area:2/1;margin:0;font:600 clamp(13px,3.55vw,15px)/1.2 Montserrat;letter-spacing:-.6px;overflow-wrap:anywhere}
 .ey-card .id b svg{width:12px;height:12px}
 .ey-card .licht-city{grid-area:3/1/4/3;color:#444541;font:500 11.5px Montserrat;order:0}
-.ey-card .match-score{grid-area:1/2/3/3;display:flex;flex-direction:column;align-items:flex-end;gap:4px;margin:0;font:400 10.5px Montserrat}
-.ey-card .match-score b{font:600 13px Montserrat;background:#f5f5f2;color:#222;padding:3px 8px;border-radius:15px}
-.ey-card .match-score em{font-size:13px;color:#f5b400}
+.ey-card .match-score{position:absolute;top:10px;left:10px;z-index:3;pointer-events:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0;font:600 11px Montserrat;color:white;text-shadow:0 1px 3px #000b,0 0 7px #0007}
+.ey-card .match-score b{font:700 16px Montserrat;background:none;color:white;padding:0}
+.ey-card .match-score em{font-size:19px;color:#ffca23;line-height:1}
+.ey-card .photo:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse 122px 93px at 24px 20px,#10150f94,transparent)}
 .ey-card .ey-visit{grid-area:4/1/5/3;margin:6px 0 7px;font:600 12px Montserrat;letter-spacing:-.25px}
 .ey-card .ey-visit:before,.ey-card .tag:before{display:none}
 .ey-card .ey-visit svg{display:inline;width:14px;height:14px}
