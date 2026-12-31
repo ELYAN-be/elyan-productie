@@ -1668,7 +1668,7 @@ const icon=k=>'<svg viewBox="0 0 24 24" fill="'+(k=='check'?'currentColor':'none
     var city=card.city||loc,trade=cardCategoryLabel(card);
     if(presenting){
       var north=card.slug==='noord-dakatelier', bath=card.slug==='demo-atelier-badkamer';
-      tags=north?['Geverifieerd','Heldere planning','18 j. ervaring','Eigen team']:['Geverifieerd',card.prefer,card.strength].filter(Boolean);
+      tags=north?['18 j. ervaring','Eigen team']:[card.strength,card.prefer].filter(Boolean);
       if(card.province && city!==card.province)city+=' · '+card.province;
       if(bath && shots.length>1)shots=[shots[1],shots[0]].concat(shots.slice(2));
     }

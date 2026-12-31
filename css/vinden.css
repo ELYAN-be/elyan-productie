@@ -362,8 +362,8 @@ html body.page-vakmannen #vk-app .ey-directory {
 .ey-card .ey-visit svg{display:inline;width:14px;height:14px}
 .ey-card .tags{grid-area:5/1/6/3;display:flex;flex-wrap:wrap;gap:5px 7px;align-content:start}
 .ey-card .tags .tag{font:500 10.4px Montserrat;letter-spacing:-.3px;background:#f1f1f0;color:#242422;padding:4px 8px;border-radius:20px}
-.ey-card .base{grid-area:6/1/7/3;display:flex;justify-content:end;margin:9px 0 2px;padding:0;border:0;width:100%}
-.ey-card .base>div{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;justify-content:end}
-.ey-card .base b{font:600 13.6px Montserrat;letter-spacing:-.45px}
-.ey-card .base small{margin:0;font:400 10.5px Montserrat;text-transform:none;letter-spacing:-.2px;color:#66665d}
+.ey-card .base{grid-area:6/1/7/3;display:flex;justify-content:start;margin:8px 0 0;padding:0 0 0 10px;border:0;border-left:2px solid #9aaa7a;width:100%}
+.ey-card .base>div{display:grid;gap:3px;max-width:100%}
+.ey-card .base b{font:600 clamp(13px,3.8vw,16px) Montserrat;letter-spacing:-.45px;white-space:normal;overflow-wrap:anywhere}
+.ey-card .base small{margin:0;font:600 10px Montserrat;text-transform:uppercase;letter-spacing:1.4px;color:#586748}
 }}
